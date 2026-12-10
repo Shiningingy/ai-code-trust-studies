@@ -1,0 +1,75 @@
+script: 03_withheld_pair.py
+python: 3.13.0 | numpy: 2.5.5
+scipy: 1.18.1
+dm_alchemy commit: 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0 | working tree: clean (no patches)
+
+complete-graph chemistries: 1536
+(chemistry, withheld pair) cases: 4608
+cases where the 16 visible moves do NOT split the stones into two halves of 4: 0
+stones with other than exactly one valid withheld potion: 0
+queries (chemistry x withheld pair x start stone): 36864
+
+== 6a. The start stone's three cube neighbours ==
+neighbours in the start stone's own half -> queries: {2: 36864}
+neighbours in the other half -> queries: {1: 36864}
+
+== 6b. Reward-adjacent candidates (stones one reward step from the start) ==
+number of candidates among the 8 stones -> queries: {3: 9216, 4: 27648}
+  mean: 15/4 = 3.7500
+candidates in the wrong (start's own) half -> queries: {2: 36864}
+  mean: 2/1 = 2.0000
+candidates in the other half -> queries: {1: 9216, 2: 27648}
+  mean: 7/4 = 1.7500
+true answer is among the candidates: 1/1 = 1.0000 (36864 of 36864)
+
+== 6c. Correct half known: does reward alone single out the answer? ==
+exactly one stone in the other half is one reward step from the start: 1/4 = 0.2500 (9216 of 36864)
+  start reward  -3: queries 4608; other-half candidates -> queries {1: 4608}; singled out in 1/1 = 1.0000
+  start reward  -1: queries 13824; other-half candidates -> queries {2: 13824}; singled out in 0/1 = 0.0000
+  start reward  +1: queries 13824; other-half candidates -> queries {2: 13824}; singled out in 0/1 = 0.0000
+  start reward +15: queries 4608; other-half candidates -> queries {1: 4608}; singled out in 1/1 = 1.0000
+
+== 6d. Accuracy of simple strategies (uniform choice among candidates) ==
+(i)   any of the 8 stones: 1/8 = 0.1250
+(ii)  any reward-adjacent stone anywhere in the cube: 13/48 = 0.2708
+(iii) any reward-adjacent stone in the other half: 5/8 = 0.6250
+        start reward  -3: 1/1 = 1.0000
+        start reward  -1: 1/2 = 0.5000
+        start reward  +1: 1/2 = 0.5000
+        start reward +15: 1/1 = 1.0000
+for scale: any of the 4 stones in the other half, reward ignored: 1/4 = 0.2500
+
+== 6e. With all reward information removed ==
+-- Rule A: the answer is the stone in the other half on which the same two visible potion colours have valid moves as on the start stone --
+other-half stones matching the start's visible-potion set -> queries: {1: 36864}
+queries where that stone is not unique or not the answer: 0 of 36864
+-- Whole matchings between the two halves (24 possible per case) that satisfy a constraint -> number of (chemistry, pair) cases --
+  potion-consistent                    matchings allowed -> cases: {1: 4608}; cases where the true matching fails it: 0
+  same appearance change for all 4     matchings allowed -> cases: {1: 4608}; cases where the true matching fails it: 0
+  every pair one reward step apart     matchings allowed -> cases: {2: 4608}; cases where the true matching fails it: 0
+  one step, same direction for all 4   matchings allowed -> cases: {2: 4608}; cases where the true matching fails it: 0
+  (potion-consistent = each visible potion that moves stone x to y also moves x's partner to y's partner)
+-- Appearance-only shortcuts on a single query, by how many features the hidden move changes --
+  fewest features differing from the start: accuracy 1/2 = 0.5000
+      hidden move changes 1 feature(s): 1/1 = 1.0000 over 18432 queries
+      hidden move changes 2 feature(s): 0/1 = 0.0000 over 18432 queries
+  smallest squared distance on the -1/0/+1 feature codes: accuracy 1/1 = 1.0000
+      hidden move changes 1 feature(s): 1/1 = 1.0000 over 18432 queries
+      hidden move changes 2 feature(s): 1/1 = 1.0000 over 18432 queries
+-- Chemistries that look identical through appearances + the 16 visible moves, no reward anywhere --
+  distinct visible pictures: 288; (chemistry, pair) cases per picture -> pictures: {16: 288}
+  distinct (start appearance, withheld colour) queries across pictures: 4608
+  queries whose answer APPEARANCE differs between look-alike chemistries: 0
+  queries whose answer REWARD differs between look-alike chemistries: 4608
+  number of different answer rewards per query -> queries: {4: 4608}
+  different reward layouts per picture -> pictures: {8: 288}
+  pictures in which the same start stone takes one withheld colour in some look-alikes and the other colour in others: 288 of 288
+  example: start red/large/round + red -> answer reward by chemistry id: {'-3': 14388, '-1': 0, '+1': 5232, '+15': 13080}
+-- Chemistries that look identical through appearances + rewards + the 16 visible moves (the task as posed) --
+  distinct visible pictures: 2304; (chemistry, pair) cases per picture -> pictures: {2: 2304}
+  distinct (start appearance, withheld colour) queries across pictures: 36864
+  queries whose answer APPEARANCE differs between look-alike chemistries: 0
+  queries whose answer REWARD differs between look-alike chemistries: 0
+  number of different answer rewards per query -> queries: {1: 36864}
+  different reward layouts per picture -> pictures: {1: 2304}
+  pictures in which the same start stone takes one withheld colour in some look-alikes and the other colour in others: 2304 of 2304

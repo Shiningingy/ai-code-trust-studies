@@ -1,0 +1,88 @@
+script: 02_reward_and_appearance.py
+python: 3.13.0 | numpy: 2.5.5
+scipy: 1.18.1
+dm_alchemy commit: 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0 | working tree: clean (no patches)
+
+complete-graph chemistries checked: 1536
+reward values by level: (-3, -1, 1, 15)
+
+== 1. Invariants ==
+reward multiset is {+15, +1, +1, +1, -1, -1, -1, -3}: 1536 of 1536 chemistries, violations 0
+moves checked (24 per chemistry): 36864
+moves whose two stones are NOT one reward step apart (violations): 0
+  a -3 stone moves to rewards {-1: 4608}; its three neighbours are {(-1, -1, -1): 1536}
+  a -1 stone moves to rewards {-3: 4608, 1: 9216}; its three neighbours are {(-3, 1, 1): 4608}
+  a +1 stone moves to rewards {-1: 9216, 15: 4608}; its three neighbours are {(-1, -1, 15): 4608}
+  a +15 stone moves to rewards {1: 4608}; its three neighbours are {(1, 1, 1): 1536}
+
+== 2. Reward against appearance, across chemistries ==
+stone occurrences (8 per chemistry): 12288
+per-appearance table written to output/02_appearance_reward.csv (27 rows)
+appearances that occur at all: 20 of 27
+appearances that never occur: ['blue/medium/medium_round', 'purple/small/medium_round', 'purple/medium/pointy', 'purple/medium/medium_round', 'purple/medium/round', 'purple/large/medium_round', 'red/medium/medium_round']
+  appearances with 0 middle value(s): 8, each in [384] chemistries
+  appearances with 1 middle value(s): 12, each in [768] chemistries
+reward counts (-3, -1, +1, +15) per occurring appearance -> number of appearances with that profile: {(48, 144, 144, 48): 8, (96, 288, 288, 96): 12}
+(appearance, reward) combinations that occur: 80 of 108
+reward marginal over stone occurrences (-3, -1, +1, +15): [1536, 4608, 4608, 1536]
+H(reward) = 1.811278 bits
+H(reward | appearance) = 1.811278 bits over 20 appearances; information gained 0.000000 bits
+best 'guess reward from appearance alone' rule: accuracy 3/8 = 0.3750
+best constant guess (no appearance): accuracy 3/8 = 0.3750
+H(reward | colour) = 1.811278 bits (3 values); best guess accuracy 3/8 = 0.3750
+H(reward | size) = 1.811278 bits (3 values); best guess accuracy 3/8 = 0.3750
+H(reward | roundness) = 1.811278 bits (3 values); best guess accuracy 3/8 = 0.3750
+H(reward | colour, size) = 1.811278 bits; best guess accuracy 3/8 = 0.3750
+H(reward | colour, roundness) = 1.811278 bits; best guess accuracy 3/8 = 0.3750
+H(reward | size, roundness) = 1.811278 bits; best guess accuracy 3/8 = 0.3750
+
+== 3. Potion colour against reward direction ==
+  red       raises reward on all 4 of its moves in 1/2 = 0.5000 of chemistries; lowers in 1/2 = 0.5000; mixed within one chemistry in 0
+  green     raises reward on all 4 of its moves in 1/2 = 0.5000 of chemistries; lowers in 1/2 = 0.5000; mixed within one chemistry in 0
+  orange    raises reward on all 4 of its moves in 1/2 = 0.5000 of chemistries; lowers in 1/2 = 0.5000; mixed within one chemistry in 0
+  yellow    raises reward on all 4 of its moves in 1/2 = 0.5000 of chemistries; lowers in 1/2 = 0.5000; mixed within one chemistry in 0
+  pink      raises reward on all 4 of its moves in 1/2 = 0.5000 of chemistries; lowers in 1/2 = 0.5000; mixed within one chemistry in 0
+  turquoise raises reward on all 4 of its moves in 1/2 = 0.5000 of chemistries; lowers in 1/2 = 0.5000; mixed within one chemistry in 0
+pairs whose two colours do NOT go in opposite reward directions: 0 of 4608
+direction of (red, orange, pink) jointly -> chemistries: {'lowers/lowers/lowers': 192, 'lowers/lowers/raises': 192, 'lowers/raises/lowers': 192, 'lowers/raises/raises': 192, 'raises/lowers/lowers': 192, 'raises/lowers/raises': 192, 'raises/raises/lowers': 192, 'raises/raises/raises': 192}
+
+== 4. Potion colour against the visible feature(s) it changes ==
+(chemistry, colour) cases where the colour's 4 moves do NOT all make the same appearance change: 0 of 9216
+pairs whose two colours do NOT make exactly opposite appearance changes: 0 of 4608
+  red       changes 1 feature in 1/2 = 0.5000, 2 features in 1/2 = 0.5000, 3 features in 0/1 = 0.0000
+            which features -> chemistries: {'colour': 256, 'roundness': 256, 'size': 256, 'colour+roundness': 256, 'colour+size': 256, 'size+roundness': 256}
+  green     changes 1 feature in 1/2 = 0.5000, 2 features in 1/2 = 0.5000, 3 features in 0/1 = 0.0000
+            which features -> chemistries: {'colour': 256, 'roundness': 256, 'size': 256, 'colour+roundness': 256, 'colour+size': 256, 'size+roundness': 256}
+  orange    changes 1 feature in 1/2 = 0.5000, 2 features in 1/2 = 0.5000, 3 features in 0/1 = 0.0000
+            which features -> chemistries: {'colour': 256, 'roundness': 256, 'size': 256, 'colour+roundness': 256, 'colour+size': 256, 'size+roundness': 256}
+  yellow    changes 1 feature in 1/2 = 0.5000, 2 features in 1/2 = 0.5000, 3 features in 0/1 = 0.0000
+            which features -> chemistries: {'colour': 256, 'roundness': 256, 'size': 256, 'colour+roundness': 256, 'colour+size': 256, 'size+roundness': 256}
+  pink      changes 1 feature in 1/2 = 0.5000, 2 features in 1/2 = 0.5000, 3 features in 0/1 = 0.0000
+            which features -> chemistries: {'colour': 256, 'roundness': 256, 'size': 256, 'colour+roundness': 256, 'colour+size': 256, 'size+roundness': 256}
+  turquoise changes 1 feature in 1/2 = 0.5000, 2 features in 1/2 = 0.5000, 3 features in 0/1 = 0.0000
+            which features -> chemistries: {'colour': 256, 'roundness': 256, 'size': 256, 'colour+roundness': 256, 'colour+size': 256, 'size+roundness': 256}
+  rotation 0: (chemistry, colour) cases by number of features changed: {1: 2304}
+  rotation 1: (chemistry, colour) cases by number of features changed: {1: 768, 2: 1536}
+  rotation 2: (chemistry, colour) cases by number of features changed: {1: 768, 2: 1536}
+  rotation 3: (chemistry, colour) cases by number of features changed: {1: 768, 2: 1536}
+size of a single-feature step, counted over changed features (1 = to or from a middle value, 2 = between the two end values): {1: 9216, 2: 4608}
+per-colour table written to output/02_potion_feature_change.csv
+
+== 5. Do the three appearance features tell the 8 stones apart? ==
+distinct appearances per chemistry -> chemistries: {8: 1536}
+  using only colour + size: distinct values per chemistry -> chemistries: {4: 768, 6: 768}
+  using only colour + roundness: distinct values per chemistry -> chemistries: {4: 768, 6: 768}
+  using only size + roundness: distinct values per chemistry -> chemistries: {4: 768, 6: 768}
+different sets of 8 appearances across chemistries: 4 | chemistries per set: [384, 384, 384, 384]
+
+== 7. Other constants that could mark position ==
+(a) reward level (-3=0, -1=1, +1=2, +15=3) equals the number of moves from the -3 stone: violations 0 of 1536 chemistries
+    the +15 stone is 3 moves from the -3 stone (opposite corner): violations 0
+(b) the set of potion colours that have a valid move from a stone:
+    chemistries where two stones share the same set: 0 of 1536
+    stones whose set is not exactly one colour from each pair: 0 of 12288
+    stones where (number of its valid potions that raise reward) != 3 - reward level: 0 of 12288
+(c) moves NOT undone by the other colour of the same pair: 0 of 36864
+(d) within one chemistry the latent reward sum (-3,-1,+1,+3) is an exact linear function w . (colour, size, roundness): chemistries where it is not: 0
+    distinct weight vectors w across chemistries: 32; chemistries per w: [48]
+    chemistries by number of features with weight 0 (feature carries no reward information there): {0: 384, 1: 1152}

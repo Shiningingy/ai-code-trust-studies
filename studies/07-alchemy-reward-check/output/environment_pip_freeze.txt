@@ -1,0 +1,11 @@
+﻿absl-py==2.5.1
+dataclasses-json==0.6.7
+dm-env==2.0
+frozendict==2.5.1
+marshmallow==3.26.2
+mypy_extensions==1.2.0
+numpy==2.5.5
+packaging==26.4
+scipy==1.18.1
+typing-inspect==0.9.0
+typing_extensions==4.16.0

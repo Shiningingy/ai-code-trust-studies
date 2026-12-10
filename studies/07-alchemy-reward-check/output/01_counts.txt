@@ -1,0 +1,47 @@
+script: 01_enumerate_and_count.py
+python: 3.13.0 | numpy: 2.5.5
+scipy: 1.18.1
+dm_alchemy commit: 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0 | working tree: clean (no patches)
+
+== Components enumerated by dm_alchemy ==
+potion maps (P_permute x P_reflect): 48
+stone maps (S_reflect): 8
+graphs (G): 109
+rotations (S_rotate): 4
+product = total chemistries: 167424 | equals 167,424: True
+
+== Rotation matrices (perceived = inverse(rotation) x aligned) ==
+rotation 0 [[1, 0, 0], [0, 1, 0], [0, 0, 1]] | entries in {-1,0,1}: True
+rotation 1 [[1, 1, 0], [-1, 1, 0], [0, 0, 1]] | entries in {-1,0,1}: True
+rotation 2 [[1, 0, -1], [0, 1, 0], [1, 0, 1]] | entries in {-1,0,1}: True
+rotation 3 [[1, 0, 0], [0, 1, 1], [0, -1, 1]] | entries in {-1,0,1}: True
+
+== Graphs by number of constraints, and readings of 'complete' ==
+graphs per number of constraints: {0: 1, 1: 12, 2: 48, 3: 48}
+graphs per number of directed moves: {14: 48, 16: 36, 18: 12, 20: 12, 24: 1}
+  reading: every vertex has exactly 3 outgoing edges (the later paper's is_graph_complete) -> graphs 1, chemistries 1536
+  reading: 24 directed moves in total -> graphs 1, chemistries 1536
+  reading: every vertex has at least 2 outgoing edges -> graphs 31, chemistries 47616
+  reading: every vertex has at least 1 outgoing edge -> graphs 109, chemistries 167424
+  reading: at most 1 cube edge missing (>= 22 directed moves) -> graphs 1, chemistries 1536
+index of the complete graph in the sorted graph list: [0]
+
+== Complete-graph chemistries: duplicates under each notion of 'the same' ==
+chemistries built (potion map x stone map x rotation on the complete graph): 1536
+  distinct by stone tokens + potion colours on every move (what the model sees): 1536
+  distinct by appearance + potion colours, reward dropped: 192
+  distinct by appearance + reward, potion colours dropped: 32
+  distinct by latent position + reward + potion colours, appearance dropped: 48
+  distinct by the set of 8 (appearance, reward) stones only: 32
+  distinct by the set of 8 appearances only: 4
+
+== All 167424 chemistries (every graph): distinct observable tables ==
+chemistries built: 167424
+distinct tables (stone tokens + potion colours): 167424
+distinct tables with reward dropped: 20928
+chemistries per number of directed moves: {14: 73728, 16: 55296, 18: 18432, 20: 18432, 24: 1536}
+distinct tables among those with 24 moves: 1536
+
+== Counts under the definitions tried ==
+counts obtained under the definitions tried: [4, 32, 48, 192, 1536, 18432, 20928, 47616, 55296, 73728, 167424]
+complete-graph chemistries used in scripts 02 and 03: 1536

@@ -1,0 +1,68 @@
+script: 04_compare_released_data.py
+python: 3.13.0 | numpy: 2.5.5
+scipy: 1.18.1
+dm_alchemy commit: 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0 | working tree: clean (no patches)
+
+my complete-graph chemistries: 1536
+
+== withheld potion pair (held-out, 4 edges) ==
+  train file: heldout_train.json  sha256 2f4e65afc6263e7180fa1e5c07dc4c454a2904639f01d29e629ac91055ba5922
+    metadata num_episodes (before the complete-graph filter): 150683
+    episodes in file: 1371
+    episode ids not among my complete chemistries: 0
+    support lines per episode: {16: 1371}
+    query lines per episode: {8: 1371}
+    lines replayed on my chemistry: 32904, reproduced: 32904, failed: 0
+    withheld pair per episode: {'orange/yellow': 454, 'pink/turquoise': 456, 'red/green': 461}
+  val file: heldout_val.json  sha256 76dbcc7381190141f527b348041c327adee9c116a47451975bea4fe51d2c756b
+    metadata num_episodes (before the complete-graph filter): 16742
+    episodes in file: 165
+    episode ids not among my complete chemistries: 0
+    support lines per episode: {16: 165}
+    query lines per episode: {8: 165}
+    lines replayed on my chemistry: 3960, reproduced: 3960, failed: 0
+    withheld pair per episode: {'orange/yellow': 52, 'pink/turquoise': 60, 'red/green': 53}
+  train + val episodes: 1371 + 165 = 1536 (overlap 0)
+  train + val ids equal my set of complete chemistries: True
+  validation share: 0.1074
+
+== decomposition, 2-hop support ==
+  train file: decomp_train_shop2.json.tar.gz  sha256 d5d4d2452ffa120802d4d0653a1df18812bdeb8d82fa3f8d1df552d102fbdecf
+    metadata num_episodes (before the complete-graph filter): 150683
+    episodes in file: 1371
+    episode ids not among my complete chemistries: 0
+    support lines per episode: {48: 1371}
+    query lines per episode: {24: 1371}
+    lines replayed on my chemistry: 98712, reproduced: 98712, failed: 0
+  val file: decomp_val_shop2.json.tar.gz  sha256 92f775ae3223a400112b276ed26484c95b76948db1b31cf9466d83c8d424db8f
+    metadata num_episodes (before the complete-graph filter): 16742
+    episodes in file: 165
+    episode ids not among my complete chemistries: 0
+    support lines per episode: {48: 165}
+    query lines per episode: {24: 165}
+    lines replayed on my chemistry: 11880, reproduced: 11880, failed: 0
+  train + val episodes: 1371 + 165 = 1536 (overlap 0)
+  train + val ids equal my set of complete chemistries: True
+  validation share: 0.1074
+
+== composition, 2-hop query ==
+  train file: comp_train_qhop2.json  sha256 6342b7817448adc3913313b404d5c1e3c9d2e6bc5b9d52ba0ce068cd1fdd487a
+    metadata num_episodes (before the complete-graph filter): 150683
+    episodes in file: 1371
+    episode ids not among my complete chemistries: 0
+    support lines per episode: {24: 1371}
+    query lines per episode: {48: 1371}
+    lines replayed on my chemistry: 98712, reproduced: 98712, failed: 0
+  val file: comp_val_qhop2.json  sha256 db11666cb3b8dab5e3a09cc0765dfa8eea8a8c9dd18d3033d204be4cdc67d1a8
+    metadata num_episodes (before the complete-graph filter): 16742
+    episodes in file: 165
+    episode ids not among my complete chemistries: 0
+    support lines per episode: {24: 165}
+    query lines per episode: {48: 165}
+    lines replayed on my chemistry: 11880, reproduced: 11880, failed: 0
+  train + val episodes: 1371 + 165 = 1536 (overlap 0)
+  train + val ids equal my set of complete chemistries: True
+  validation share: 0.1074
+
+== All files together ==
+lines replayed: 258048, reproduced: 258048, failed: 0

@@ -1,0 +1,23 @@
+script: 00_check_data.py
+python: 3.13.0 | numpy: 2.5.5
+scipy: 1.18.1
+dm_alchemy commit: 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0 | working tree: clean (no patches)
+
+val file sha256 checked: 76dbcc7381190141f527b348041c327adee9c116a47451975bea4fe51d2c756b
+chemistries: train 1371, val 165, overlap 0
+episodes (chemistry x 3 pairs x 3 conditions): train 12339, val 1485
+val episodes on the pair the paper withheld: 495 (165 chemistries x 3 conditions; x 8 queries = 3960)
+
+[train] queries 98712; oracle gives one stone 98712; equals target 98712
+[train] query-hidden: answer stone appears in support 32904 of 32904
+[train] all-hidden episodes with any reward token: 0
+[train] episodes per condition: {'shown': 4113, 'query-hidden': 4113, 'all-hidden': 4113}
+[train] reward-slot targets (0..3 = -3/-1/+1/+15, 4 = _): {0: 8226, 1: 24678, 2: 24678, 3: 8226, 4: 32904}
+
+[val] queries 11880; oracle gives one stone 11880; equals target 11880
+[val] query-hidden: answer stone appears in support 3960 of 3960
+[val] all-hidden episodes with any reward token: 0
+[val] episodes per condition: {'shown': 495, 'query-hidden': 495, 'all-hidden': 495}
+[val] reward-slot targets (0..3 = -3/-1/+1/+15, 4 = _): {0: 990, 1: 2970, 2: 2970, 3: 990, 4: 3960}
+
+chance floors (Study 07, 03_withheld_pair.txt): any of 8 stones 1/8 = 0.125; any stone in the other half 1/4 = 0.25

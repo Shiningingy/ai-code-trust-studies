@@ -11,6 +11,10 @@ Reward conditions (the "reward slot" test):
   2  "all-hidden"   every reward is "_"                            -> target = "_"
                     (Study 07, 03_withheld_pair.txt: with every reward hidden all
                     4 reward values occur as the answer for every query)
+  3  "partial"      (second run only, load(partial=True)) the rewards of 1..7 random
+                    stones are "_" wherever they appear -> target = the answer's reward
+                    if the visible rewards determine it over all look-alike
+                    chemistries, else "_" (see resample_partial)
 
 Encodings: appearance feature value -1/0/+1 -> 0/1/2; reward level 0..3 = -3/-1/+1/+15,
 4 = "_" (hidden). Potion colour index 0..5 as in alchemy_common.POTION_COLOURS.
@@ -31,7 +35,8 @@ import alchemy_common as ac  # noqa: E402
 
 VAL_FILE_SHA256 = "76dbcc7381190141f527b348041c327adee9c116a47451975bea4fe51d2c756b"
 HIDDEN = 4
-CONDITIONS = ("shown", "query-hidden", "all-hidden")
+CONDITIONS = ("shown", "query-hidden", "all-hidden", "partial")
+KINDS = ("visible", "inferable", "unknowable")   # partial condition, per query
 
 
 def read_val_ids(path):
@@ -56,9 +61,62 @@ def paper_withheld_pair(data):
     return out
 
 
-def build(chems, ids, paper_pair=None):
-    """Returns a dict of numpy arrays, one row per (chemistry, pair, condition)."""
+def picture_key(c, pair):
+    """What a model sees of (chemistry, withheld pair) when no reward is shown:
+    the 16 visible moves written in appearances. Same key = look-alike chemistries."""
+    return frozenset((c.appearance[s], p, c.appearance[d]) for s, p, d in c.moves if p // 2 != pair)
+
+
+def reward_layouts(chems):
+    """(cid, pair) -> int array (L, 8): every reward layout (level of each of this
+    chemistry's stones, in its own stone order) found among its look-alikes.
+    The true layout is always one of them. Also returns group statistics."""
+    groups = {}
+    for c in chems:
+        for pair in range(3):
+            groups.setdefault(picture_key(c, pair), []).append((c, pair))
+    out = {}
+    for members in groups.values():
+        for c, pair in members:
+            lays = set()
+            for c2, _ in members:
+                lev_of_app = {c2.appearance[i]: c2.level[i] for i in range(8)}
+                lays.add(tuple(lev_of_app[c.appearance[i]] for i in range(8)))
+            out[(c.cid, pair)] = np.array(sorted(lays), np.int64)
+    sizes = sorted({len(m) for m in groups.values()})
+    n_lay = sorted({len(v) for v in out.values()})
+    stats = {"groups": len(groups), "group_sizes": sizes, "layouts_per_case": n_lay}
+    return out, stats
+
+
+def resample_partial(A, idx, rng):
+    """Hides the rewards of a random set of 1..7 stones in each "partial" row of idx
+    (hidden everywhere the stone appears) and sets each query's target: the answer's
+    reward if every layout consistent with the visible rewards agrees on it, else "_".
+    q_kind: 0 = answer's own reward visible, 1 = hidden but inferable, 2 = unknowable."""
+    for r in idx:
+        lev = A["lev"][r]
+        h = rng.integers(1, 8)
+        hidden = np.zeros(8, bool)
+        hidden[rng.choice(8, h, replace=False)] = True
+        lays = A["layouts"][r][A["layout_ok"][r]]                      # (L, 8)
+        consistent = ((lays == lev) | hidden).all(1)                   # (L,)
+        cl = lays[consistent]
+        assert (cl == lev).all(1).any()                                # true layout survives
+        A["rew_in_support"][r] = np.where(hidden, HIDDEN, lev)
+        A["rew_in_query"][r] = np.where(hidden[A["q_src"][r]], HIDDEN, lev[A["q_src"][r]])
+        ans = A["q_dst"][r]
+        determined = (cl[:, ans] == lev[ans]).all(0)                   # (8,)
+        A["rew_target"][r] = np.where(determined, lev[ans], HIDDEN)
+        A["q_kind"][r] = np.where(~hidden[ans], 0, np.where(determined, 1, 2))
+        A["n_hidden"][r] = h
+
+
+def build(chems, ids, paper_pair=None, layouts=None, mask_rng=None):
+    """Returns a dict of numpy arrays, one row per (chemistry, pair, condition).
+    With `layouts` given, a fourth condition "partial" is added (masks from mask_rng)."""
     by_id = {c.cid: c for c in chems}
+    n_cond = 4 if layouts is not None else 3
     rows = []
     for cid in ids:
         c = by_id[cid]
@@ -68,7 +126,7 @@ def build(chems, ids, paper_pair=None):
             support = [m for m in c.moves if m[1] // 2 != pair]
             query = sorted([m for m in c.moves if m[1] // 2 == pair])
             assert len(support) == 16 and len(query) == 8
-            for cond in range(3):
+            for cond in range(n_cond):
                 rows.append((c, app, lev, pair, cond, support, query))
     n = len(rows)
     A = {
@@ -99,10 +157,23 @@ def build(chems, ids, paper_pair=None):
         A["rew_in_support"][r] = lev if cond < 2 else HIDDEN
         A["rew_in_query"][r] = lev[A["q_src"][r]] if cond == 0 else HIDDEN
         A["rew_target"][r] = lev[A["q_dst"][r]] if cond < 2 else HIDDEN
+    A["q_kind"] = np.full((n, 8), -1, np.int64)
+    A["n_hidden"] = np.zeros(n, np.int64)
+    if layouts is not None:
+        lmax = max(len(v) for v in layouts.values())
+        A["layouts"] = np.zeros((n, lmax, 8), np.int64)
+        A["layout_ok"] = np.zeros((n, lmax), bool)
+        for r in range(n):
+            L = layouts[(int(A["cid"][r]), int(A["pair"][r]))]
+            A["layouts"][r, :len(L)] = L
+            A["layout_ok"][r, :len(L)] = True
+        resample_partial(A, np.where(A["cond"] == 3)[0], mask_rng)
     return A
 
 
-def load(dm_src, val_file):
+def load(dm_src, val_file, partial=False, val_mask_seed=777, train_mask_seed=0):
+    """partial=True adds the "partial" condition; validation masks are fixed by
+    val_mask_seed (same for every run), training masks are redrawn each epoch."""
     chems, _ = ac.enumerate_complete_chemistries(dm_src)
     val_ids, data = read_val_ids(val_file)
     all_ids = sorted(c.cid for c in chems)
@@ -110,4 +181,9 @@ def load(dm_src, val_file):
     assert vset <= set(all_ids)
     train_ids = [i for i in all_ids if i not in vset]
     pp = paper_withheld_pair(data)
-    return chems, build(chems, train_ids), build(chems, val_ids, pp), train_ids, val_ids
+    if not partial:
+        return chems, build(chems, train_ids), build(chems, val_ids, pp), train_ids, val_ids
+    lays, _ = reward_layouts(chems)
+    tr = build(chems, train_ids, layouts=lays, mask_rng=np.random.default_rng(train_mask_seed))
+    va = build(chems, val_ids, pp, layouts=lays, mask_rng=np.random.default_rng(val_mask_seed))
+    return chems, tr, va, train_ids, val_ids

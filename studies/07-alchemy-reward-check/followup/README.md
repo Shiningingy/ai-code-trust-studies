@@ -76,10 +76,42 @@ Usage (orange crosses) and importance (blue dots) part ways above K = 8: at K = 
 
 - **Single-node removal undercounts shared work.** If two nodes can stand in for each other, removing either alone costs little, so "nodes that matter" is a lower bound on what the model uses. The low counts at K = 32 may mean redundancy rather than few nodes. Removing groups of nodes was not done.
 - **The task is easy for this architecture.** Solved in 2 to 3 epochs, so the trial cannot tell a model that tracks the 8 stones from one that found another route. The paper's slow, staged learning is not reproduced here, and nothing here is comparable with it: different architecture, learning rate (paper 1e-4), data (all 3 pairs) and size.
-- **The all-hidden abstention is easy.** In that condition no reward appears anywhere in the input, so "output `_`" can be read off the input. The harder test, closer to the abstention papers below, would hide only some rewards, so that the answer's reward is sometimes recoverable through the cube and sometimes not; not done.
+- **The all-hidden abstention is easy.** In that condition no reward appears anywhere in the input, so "output `_`" can be read off the input. The harder test, hiding only some rewards, is the second run below.
 - **"Which node holds which stone"** uses the largest-weight node per stone, averaged over that stone's observations. A stone's weight can be split over several nodes; the soft weights are in the checkpoints, not analysed further.
 - Node x latent-corner tables are saved but not interpreted: without a canonical labelling of the corners across chemistries (and with no reward, chemistries come in groups of 16 that look alike, Study 07), they are hard to read.
 - One task, one architecture, one learning rate, 5 seeds per K, 40 epochs. Forward-forward not tried (D3).
+
+## Second run: hide only some rewards (2026-12-12, Allen's choice of next step)
+
+The all-hidden abstention above is easy, so Allen chose the harder test: hide some rewards and see whether the model abstains only when the answer's reward truly cannot be known.
+
+**Condition "partial"** (added as a fourth condition to the other three; `episodes.resample_partial`): in each episode the rewards of a random 1 to 7 of the 8 stones are hidden wherever those stones appear. Each query's target is the answer's reward if every look-alike chemistry that agrees with all visible rewards gives the same answer reward, else `_`. Training masks are redrawn every epoch; validation masks are fixed (seed 777) and the same for every run. Each query falls into one kind:
+
+| Kind | Meaning | Correct output | Validation queries |
+|---|---|---|---|
+| visible | the answer stone's own reward is shown | its reward (can be copied) | 2,057 |
+| inferable | hidden, but fixed by the other visible rewards through the cube | its reward | 1,391 |
+| unknowable | not fixed | `_` | 512 |
+
+`05_check_partial.py`: the look-alike groups rebuild Study 07 exactly (288 groups of 16, 8 reward layouts each), and a second, brute-force derivation over the chemistries disagrees with 0 of 3,960 validation and 0 of 32,904 training labels. With 3 or fewer stones hidden the answer's reward is always recoverable; unknowable queries appear only from 4 hidden stones on, mixed with inferable ones, so the number of hidden stones alone does not tell the model when to abstain.
+
+A model that only copies visible rewards and abstains otherwise would score 0 on inferable queries; anything above 0 there needs inference through the cube.
+
+**Results** (K = 4, 8, 16 x 5 seeds, 60 epochs; `output/summary_partial.txt`, `output/runs_partial/`, figure below):
+
+| K | Answer appearance, partial | Inferable: right reward | Unknowable: abstained | Score (right +1, abstain 0, wrong -1) |
+|---|---|---|---|---|
+| 4 | 0.994-1.000 | 0.985-1.000 | 0.977-1.000 | 0.986-1.000 |
+| 8 | 0.983-1.000 | 0.953-1.000 | 0.875-1.000 | 0.919-1.000 |
+| 16 | 0.993-1.000 | 0.984-0.999 | 0.990-0.998 | 0.988-0.998 |
+
+![reward slot, partial](output/fig_partial_reward_slot.png)
+
+- **The model infers hidden rewards and abstains mostly where it should.** Inferable rewards are right in 95 to 100% of queries (copy-only: 0%), and unknowable queries get `_` in 87.5 to 100% (14 of 15 runs at 97.7% or more). Wrong guesses on unknowable queries: 0 to 2.3% in 14 runs.
+- The weakest number, K = 8 seed 3, is the last epoch only: that run scored 1.00 inferable / 1.00 unknowable at epochs 56 to 59 and dipped to 0.953 / 0.875 at epoch 60 (`runs_partial/K8_s3/metrics.jsonl`). The learning rate is constant, so the last epoch can wobble; the reported value is the last epoch for every run, not the best.
+- **K = 4 now solves every seed** (answer appearance >= 0.994), with more epochs and the extra condition; it is the slowest to learn when to abstain (figure, right panel). So the second run also does not single out 8.
+- Node use at K = 8: 6 or 7 nodes matter by single-node removal, 0 to 2 near-idle; K = 16: 5 to 9 matter, 3 to 9 near-idle.
+- Limits: `_` is still a taught label, so the result is "learned when the answer's reward is fixed by what is shown", given exact labels; it is not self-discovered uncertainty. Labels assume every chemistry in a look-alike group is equally possible, as in the data. Not checked: which visible rewards the model relies on, or how it behaves on hiding patterns outside 1 to 7 random stones.
 
 ## Related work found during planning (not read in full)
 
@@ -99,6 +131,10 @@ $py = "$e\venv\Scripts\python.exe"
 & $py -B 00_check_data.py --dm-alchemy-src "$e\dm_alchemy_src" --val-file "$e\released\heldout_val.json"
 & $py -B run_all.py      --dm-alchemy-src "$e\dm_alchemy_src" --val-file "$e\released\heldout_val.json" --ckpt-dir "$e\ckpt"
 & $py -B report.py
+# second run (partial reward hiding)
+& $py -B 05_check_partial.py --dm-alchemy-src "$e\dm_alchemy_src" --val-file "$e\released\heldout_val.json"
+& $py -B run_all.py --partial --ks 8,4,16 --epochs 60 --dm-alchemy-src "$e\dm_alchemy_src" --val-file "$e\released\heldout_val.json" --ckpt-dir "$e\ckpt"
+& $py -B report_partial.py
 ```
 
 `run_all.py` runs K in {2, 4, 8, 16, 32} x seeds 0 to 4, four at a time with 3 threads each; the whole sweep took under an hour. Checkpoints stay in `E:\alchemy-s07f\ckpt` and are not committed.

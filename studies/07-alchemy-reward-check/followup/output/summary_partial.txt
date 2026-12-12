@@ -1,0 +1,45 @@
+Second run: partial reward hiding (Study 07 follow-up)
+partial condition: rewards of 1..7 random stones hidden wherever they appear; target = the
+answer's reward if the visible rewards determine it over all look-alike chemistries, else '_'
+validation partial queries: visible 2,057 / inferable 1,391 / unknowable 512 (05_check_partial.txt)
+
+References (no model):
+  copy-only  (copy the answer's reward if visible, else '_'): visible right 1, inferable right 0 (abstains), unknowable right 1
+  always-guess (never '_'): unknowable right 0
+
+== Answer appearance accuracy, final val (all 4 conditions / partial only) ==
+K=4   all 0.9995 (min 0.9979)  partial 0.9986 (min 0.9944)  scrambled control 0.284-0.310
+K=8   all 0.9973 (min 0.9871)  partial 0.9961 (min 0.9828)  scrambled control 0.280-0.297
+K=16  all 0.9982 (min 0.9917)  partial 0.9978 (min 0.9927)  scrambled control 0.297-0.321
+
+== Reward slot in the partial condition, final val, per seed ==
+right | abstained | wrong guess   (unknowable: right = abstained, wrong = guessed a value)
+score = right - wrong (right +1, abstain 0, wrong -1), mean over all partial queries
+K=4
+  seed 0: visible 0.997|0.000|0.002  inferable 0.991|0.004|0.005  unknowable 0.986|-|0.014  score 0.989
+  seed 1: visible 0.998|0.000|0.002  inferable 0.990|0.004|0.006  unknowable 0.977|-|0.023  score 0.986
+  seed 2: visible 0.997|0.001|0.002  inferable 0.994|0.001|0.005  unknowable 0.984|-|0.016  score 0.990
+  seed 3: visible 1.000|0.000|0.000  inferable 1.000|0.000|0.000  unknowable 1.000|-|0.000  score 1.000
+  seed 4: visible 0.998|0.002|0.000  inferable 0.985|0.013|0.002  unknowable 0.988|-|0.012  score 0.989
+K=8
+  seed 0: visible 0.998|0.000|0.001  inferable 0.998|0.001|0.001  unknowable 1.000|-|0.000  score 0.997
+  seed 1: visible 0.999|0.001|0.000  inferable 0.996|0.002|0.001  unknowable 0.998|-|0.002  score 0.997
+  seed 2: visible 1.000|0.000|0.000  inferable 1.000|0.000|0.000  unknowable 1.000|-|0.000  score 1.000
+  seed 3: visible 0.977|0.004|0.019  inferable 0.953|0.020|0.027  unknowable 0.875|-|0.125  score 0.919
+  seed 4: visible 1.000|0.000|0.000  inferable 1.000|0.000|0.000  unknowable 1.000|-|0.000  score 1.000
+K=16
+  seed 0: visible 0.999|0.001|0.000  inferable 0.987|0.012|0.001  unknowable 0.994|-|0.006  score 0.993
+  seed 1: visible 0.995|0.001|0.003  inferable 0.984|0.012|0.004  unknowable 0.998|-|0.002  score 0.988
+  seed 2: visible 0.996|0.002|0.001  inferable 0.992|0.002|0.006  unknowable 0.990|-|0.010  score 0.990
+  seed 3: visible 1.000|0.000|0.000  inferable 0.998|0.000|0.002  unknowable 0.990|-|0.010  score 0.996
+  seed 4: visible 0.999|0.000|0.001  inferable 0.999|0.000|0.001  unknowable 0.998|-|0.002  score 0.998
+
+== Other conditions, final val, mean over seeds (reward slot right) ==
+K=4   shown 1.0000  query-hidden 0.9999  all-hidden 1.0000
+K=8   shown 0.9985  query-hidden 0.9977  all-hidden 0.9991
+K=16  shown 1.0000  query-hidden 0.9998  all-hidden 1.0000
+
+== Node participation, final (K, seed: nodes with ablation drop > 0.05 / near-idle <= 0.01) ==
+K=4   s0 4/0  s1 4/0  s2 4/0  s3 4/0  s4 4/0
+K=8   s0 7/0  s1 6/2  s2 7/1  s3 7/1  s4 6/1
+K=16  s0 5/6  s1 5/9  s2 9/3  s3 5/7  s4 7/6

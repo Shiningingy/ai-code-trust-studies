@@ -1,0 +1,123 @@
+K4_s1 ep   0   0.0m loss 0.000 | train 0.056 | val 0.063 (shown 0.058 qh 0.060 ah 0.067) rew-right 0.20/0.23/0.47 | eff 3.98 distinct {'2': 137, '3': 1059, '4': 784}
+    partial: app 0.066 | visible right 0.139 | inferable right 0.154 abstain 0.313 wrong 0.533 | unknowable abstain 0.396 guessed 0.604
+K4_s1 ep   1   0.1m loss 1.617 | train 0.393 | val 0.409 (shown 0.413 qh 0.420 ah 0.386) rew-right 0.79/0.38/1.00 | eff 3.84 distinct {'1': 20, '2': 1362, '3': 598}
+    partial: app 0.417 | visible right 0.637 | inferable right 0.509 abstain 0.130 wrong 0.361 | unknowable abstain 0.906 guessed 0.094
+K4_s1 ep   2   0.2m loss 0.764 | train 0.745 | val 0.728 (shown 0.729 qh 0.727 ah 0.732) rew-right 0.81/0.57/1.00 | eff 3.82 distinct {'2': 487, '3': 983, '4': 510}
+    partial: app 0.725 | visible right 0.717 | inferable right 0.569 abstain 0.106 wrong 0.325 | unknowable abstain 0.885 guessed 0.115
+K4_s1 ep   3   0.3m loss 0.482 | train 0.752 | val 0.733 (shown 0.734 qh 0.733 ah 0.737) rew-right 0.85/0.77/1.00 | eff 3.80 distinct {'2': 130, '3': 1406, '4': 444}
+    partial: app 0.729 | visible right 0.807 | inferable right 0.674 abstain 0.036 wrong 0.290 | unknowable abstain 0.660 guessed 0.340
+K4_s1 ep   4   0.5m loss 0.363 | train 0.753 | val 0.736 (shown 0.738 qh 0.735 ah 0.736) rew-right 0.87/0.83/1.00 | eff 3.81 distinct {'2': 145, '3': 1072, '4': 763}
+    partial: app 0.734 | visible right 0.790 | inferable right 0.673 abstain 0.106 wrong 0.221 | unknowable abstain 0.891 guessed 0.109
+K4_s1 ep   5   0.6m loss 0.327 | train 0.753 | val 0.736 (shown 0.735 qh 0.736 ah 0.738) rew-right 0.87/0.85/1.00 | eff 3.85 distinct {'2': 112, '3': 1270, '4': 598}
+    partial: app 0.734 | visible right 0.840 | inferable right 0.738 abstain 0.052 wrong 0.210 | unknowable abstain 0.738 guessed 0.262
+K4_s1 ep   6   0.7m loss 0.310 | train 0.752 | val 0.738 (shown 0.735 qh 0.737 ah 0.737) rew-right 0.87/0.85/1.00 | eff 3.82 distinct {'2': 17, '3': 1337, '4': 626}
+    partial: app 0.743 | visible right 0.827 | inferable right 0.755 abstain 0.055 wrong 0.190 | unknowable abstain 0.814 guessed 0.186
+K4_s1 ep   7   0.8m loss 0.303 | train 0.751 | val 0.739 (shown 0.738 qh 0.740 ah 0.740) rew-right 0.87/0.86/1.00 | eff 3.86 distinct {'2': 4, '3': 1197, '4': 779}
+    partial: app 0.738 | visible right 0.847 | inferable right 0.758 abstain 0.068 wrong 0.174 | unknowable abstain 0.830 guessed 0.170
+K4_s1 ep   8   0.9m loss 0.288 | train 0.751 | val 0.736 (shown 0.734 qh 0.739 ah 0.738) rew-right 0.87/0.86/1.00 | eff 3.84 distinct {'2': 15, '3': 1135, '4': 830}
+    partial: app 0.733 | visible right 0.870 | inferable right 0.812 abstain 0.023 wrong 0.165 | unknowable abstain 0.654 guessed 0.346
+K4_s1 ep   9   1.0m loss 0.289 | train 0.755 | val 0.740 (shown 0.742 qh 0.744 ah 0.738) rew-right 0.87/0.87/1.00 | eff 3.85 distinct {'2': 1, '3': 1235, '4': 744}
+    partial: app 0.737 | visible right 0.858 | inferable right 0.794 abstain 0.048 wrong 0.157 | unknowable abstain 0.828 guessed 0.172
+K4_s1 ep  10   1.1m loss 0.280 | train 0.772 | val 0.758 (shown 0.771 qh 0.768 ah 0.733) rew-right 0.87/0.87/1.00 | eff 3.87 distinct {'2': 2, '3': 994, '4': 984}
+    partial: app 0.758 | visible right 0.872 | inferable right 0.840 abstain 0.012 wrong 0.147 | unknowable abstain 0.631 guessed 0.369
+K4_s1 ep  11   1.2m loss 0.256 | train 0.823 | val 0.824 (shown 0.823 qh 0.826 ah 0.832) rew-right 0.90/0.90/1.00 | eff 3.90 distinct {'2': 71, '3': 913, '4': 996}
+    partial: app 0.814 | visible right 0.869 | inferable right 0.812 abstain 0.053 wrong 0.134 | unknowable abstain 0.838 guessed 0.162
+K4_s1 ep  12   1.3m loss 0.218 | train 0.824 | val 0.826 (shown 0.823 qh 0.825 ah 0.830) rew-right 0.91/0.91/1.00 | eff 3.89 distinct {'2': 129, '3': 875, '4': 976}
+    partial: app 0.824 | visible right 0.900 | inferable right 0.871 abstain 0.031 wrong 0.098 | unknowable abstain 0.717 guessed 0.283
+K4_s1 ep  13   1.4m loss 0.205 | train 0.825 | val 0.828 (shown 0.830 qh 0.828 ah 0.831) rew-right 0.91/0.91/1.00 | eff 3.90 distinct {'3': 1015, '4': 965}
+    partial: app 0.821 | visible right 0.902 | inferable right 0.854 abstain 0.032 wrong 0.114 | unknowable abstain 0.746 guessed 0.254
+K4_s1 ep  14   1.6m loss 0.200 | train 0.826 | val 0.832 (shown 0.834 qh 0.835 ah 0.828) rew-right 0.92/0.92/1.00 | eff 3.90 distinct {'2': 46, '3': 958, '4': 976}
+    partial: app 0.830 | visible right 0.917 | inferable right 0.873 abstain 0.026 wrong 0.101 | unknowable abstain 0.787 guessed 0.213
+K4_s1 ep  15   1.7m loss 0.192 | train 0.825 | val 0.828 (shown 0.829 qh 0.828 ah 0.828) rew-right 0.91/0.91/1.00 | eff 3.88 distinct {'3': 985, '4': 995}
+    partial: app 0.827 | visible right 0.910 | inferable right 0.866 abstain 0.029 wrong 0.106 | unknowable abstain 0.785 guessed 0.215
+K4_s1 ep  16   1.8m loss 0.183 | train 0.831 | val 0.837 (shown 0.841 qh 0.842 ah 0.831) rew-right 0.92/0.92/1.00 | eff 3.89 distinct {'2': 135, '3': 867, '4': 978}
+    partial: app 0.835 | visible right 0.914 | inferable right 0.870 abstain 0.027 wrong 0.103 | unknowable abstain 0.756 guessed 0.244
+K4_s1 ep  17   1.9m loss 0.185 | train 0.839 | val 0.846 (shown 0.859 qh 0.860 ah 0.833) rew-right 0.92/0.92/1.00 | eff 3.93 distinct {'2': 49, '3': 953, '4': 978}
+    partial: app 0.834 | visible right 0.918 | inferable right 0.881 abstain 0.019 wrong 0.101 | unknowable abstain 0.721 guessed 0.279
+K4_s1 ep  18   2.0m loss 0.171 | train 0.892 | val 0.897 (shown 0.894 qh 0.895 ah 0.912) rew-right 0.94/0.94/1.00 | eff 3.95 distinct {'2': 79, '3': 728, '4': 1173}
+    partial: app 0.887 | visible right 0.916 | inferable right 0.863 abstain 0.058 wrong 0.080 | unknowable abstain 0.898 guessed 0.102
+K4_s1 ep  19   2.1m loss 0.128 | train 0.909 | val 0.916 (shown 0.916 qh 0.916 ah 0.918) rew-right 0.96/0.96/1.00 | eff 3.94 distinct {'2': 45, '3': 648, '4': 1287}
+    partial: app 0.914 | visible right 0.934 | inferable right 0.896 abstain 0.029 wrong 0.075 | unknowable abstain 0.885 guessed 0.115
+K4_s1 ep  20   2.2m loss 0.105 | train 0.921 | val 0.926 (shown 0.911 qh 0.909 ah 0.974) rew-right 0.96/0.96/1.00 | eff 3.95 distinct {'2': 16, '3': 575, '4': 1389}
+    partial: app 0.911 | visible right 0.927 | inferable right 0.894 abstain 0.057 wrong 0.050 | unknowable abstain 0.926 guessed 0.074
+K4_s1 ep  21   2.3m loss 0.104 | train 0.933 | val 0.934 (shown 0.913 qh 0.916 ah 0.988) rew-right 0.96/0.96/1.00 | eff 3.97 distinct {'2': 11, '3': 814, '4': 1155}
+    partial: app 0.919 | visible right 0.943 | inferable right 0.917 abstain 0.022 wrong 0.061 | unknowable abstain 0.832 guessed 0.168
+K4_s1 ep  22   2.4m loss 0.078 | train 0.996 | val 0.996 (shown 0.996 qh 0.994 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 461, '4': 1519}
+    partial: app 0.993 | visible right 0.982 | inferable right 0.960 abstain 0.013 wrong 0.027 | unknowable abstain 0.801 guessed 0.199
+K4_s1 ep  23   2.5m loss 0.027 | train 0.998 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 701, '4': 1279}
+    partial: app 0.996 | visible right 0.984 | inferable right 0.960 abstain 0.013 wrong 0.027 | unknowable abstain 0.846 guessed 0.154
+K4_s1 ep  24   2.7m loss 0.028 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.95 distinct {'3': 336, '4': 1644}
+    partial: app 0.994 | visible right 0.973 | inferable right 0.943 abstain 0.020 wrong 0.037 | unknowable abstain 0.889 guessed 0.111
+K4_s1 ep  25   2.8m loss 0.026 | train 0.999 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 441, '4': 1539}
+    partial: app 0.997 | visible right 0.983 | inferable right 0.960 abstain 0.019 wrong 0.021 | unknowable abstain 0.920 guessed 0.080
+K4_s1 ep  26   2.9m loss 0.021 | train 0.999 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 650, '4': 1330}
+    partial: app 0.998 | visible right 0.982 | inferable right 0.958 abstain 0.015 wrong 0.027 | unknowable abstain 0.891 guessed 0.109
+K4_s1 ep  27   3.0m loss 0.021 | train 0.998 | val 0.998 (shown 0.998 qh 0.998 ah 0.999) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 425, '4': 1555}
+    partial: app 0.995 | visible right 0.984 | inferable right 0.955 abstain 0.017 wrong 0.027 | unknowable abstain 0.916 guessed 0.084
+K4_s1 ep  28   3.1m loss 0.017 | train 0.999 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 536, '4': 1444}
+    partial: app 0.997 | visible right 0.996 | inferable right 0.985 abstain 0.004 wrong 0.011 | unknowable abstain 0.906 guessed 0.094
+K4_s1 ep  29   3.2m loss 0.016 | train 0.998 | val 0.998 (shown 0.997 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 463, '4': 1517}
+    partial: app 0.995 | visible right 0.989 | inferable right 0.976 abstain 0.009 wrong 0.014 | unknowable abstain 0.893 guessed 0.107
+K4_s1 ep  30   3.3m loss 0.023 | train 0.997 | val 0.998 (shown 0.999 qh 0.998 ah 0.998) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 548, '4': 1432}
+    partial: app 0.996 | visible right 0.985 | inferable right 0.957 abstain 0.030 wrong 0.013 | unknowable abstain 0.955 guessed 0.045
+K4_s1 ep  31   3.4m loss 0.020 | train 0.998 | val 0.998 (shown 0.998 qh 0.998 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 639, '4': 1341}
+    partial: app 0.994 | visible right 0.991 | inferable right 0.973 abstain 0.018 wrong 0.009 | unknowable abstain 0.955 guessed 0.045
+K4_s1 ep  32   3.5m loss 0.014 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 639, '4': 1341}
+    partial: app 0.997 | visible right 0.987 | inferable right 0.969 abstain 0.019 wrong 0.012 | unknowable abstain 0.967 guessed 0.033
+K4_s1 ep  33   3.6m loss 0.015 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.95 distinct {'3': 586, '4': 1394}
+    partial: app 0.998 | visible right 0.990 | inferable right 0.964 abstain 0.025 wrong 0.011 | unknowable abstain 0.965 guessed 0.035
+K4_s1 ep  34   3.8m loss 0.017 | train 0.998 | val 0.997 (shown 0.998 qh 0.998 ah 0.998) rew-right 1.00/1.00/1.00 | eff 3.94 distinct {'3': 485, '4': 1495}
+    partial: app 0.993 | visible right 0.988 | inferable right 0.976 abstain 0.011 wrong 0.013 | unknowable abstain 0.953 guessed 0.047
+K4_s1 ep  35   3.9m loss 0.012 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 591, '4': 1389}
+    partial: app 0.998 | visible right 0.993 | inferable right 0.983 abstain 0.008 wrong 0.009 | unknowable abstain 0.920 guessed 0.080
+K4_s1 ep  36   4.0m loss 0.014 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 349, '4': 1631}
+    partial: app 0.999 | visible right 0.997 | inferable right 0.993 abstain 0.006 wrong 0.001 | unknowable abstain 0.975 guessed 0.025
+K4_s1 ep  37   4.1m loss 0.009 | train 0.999 | val 0.999 (shown 0.999 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 403, '4': 1577}
+    partial: app 0.996 | visible right 0.995 | inferable right 0.973 abstain 0.012 wrong 0.014 | unknowable abstain 0.945 guessed 0.055
+K4_s1 ep  38   4.2m loss 0.011 | train 0.998 | val 0.998 (shown 0.997 qh 1.000 ah 0.999) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 520, '4': 1460}
+    partial: app 0.997 | visible right 0.994 | inferable right 0.988 abstain 0.009 wrong 0.002 | unknowable abstain 0.961 guessed 0.039
+K4_s1 ep  39   4.3m loss 0.013 | train 0.998 | val 0.999 (shown 0.999 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 483, '4': 1497}
+    partial: app 0.996 | visible right 0.993 | inferable right 0.978 abstain 0.016 wrong 0.006 | unknowable abstain 0.939 guessed 0.061
+K4_s1 ep  40   4.4m loss 0.015 | train 0.999 | val 0.999 (shown 0.999 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 497, '4': 1483}
+    partial: app 0.998 | visible right 0.998 | inferable right 0.986 abstain 0.010 wrong 0.004 | unknowable abstain 0.945 guessed 0.055
+K4_s1 ep  41   4.5m loss 0.011 | train 0.997 | val 0.996 (shown 0.995 qh 0.996 ah 0.997) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 644, '4': 1336}
+    partial: app 0.995 | visible right 0.992 | inferable right 0.982 abstain 0.003 wrong 0.015 | unknowable abstain 0.879 guessed 0.121
+K4_s1 ep  42   4.6m loss 0.015 | train 0.999 | val 0.999 (shown 0.999 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.94 distinct {'3': 552, '4': 1428}
+    partial: app 0.999 | visible right 0.995 | inferable right 0.981 abstain 0.004 wrong 0.016 | unknowable abstain 0.916 guessed 0.084
+K4_s1 ep  43   4.7m loss 0.008 | train 1.000 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 599, '4': 1381}
+    partial: app 0.998 | visible right 0.990 | inferable right 0.984 abstain 0.008 wrong 0.008 | unknowable abstain 0.965 guessed 0.035
+K4_s1 ep  44   4.8m loss 0.014 | train 0.999 | val 0.998 (shown 0.998 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 415, '4': 1565}
+    partial: app 0.995 | visible right 0.995 | inferable right 0.984 abstain 0.008 wrong 0.008 | unknowable abstain 0.984 guessed 0.016
+K4_s1 ep  45   5.0m loss 0.009 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 389, '4': 1591}
+    partial: app 1.000 | visible right 0.993 | inferable right 0.983 abstain 0.005 wrong 0.012 | unknowable abstain 0.926 guessed 0.074
+K4_s1 ep  46   5.1m loss 0.010 | train 0.999 | val 0.998 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 592, '4': 1388}
+    partial: app 0.994 | visible right 0.997 | inferable right 0.991 abstain 0.004 wrong 0.005 | unknowable abstain 0.949 guessed 0.051
+K4_s1 ep  47   5.2m loss 0.008 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.95 distinct {'3': 495, '4': 1485}
+    partial: app 1.000 | visible right 1.000 | inferable right 0.994 abstain 0.006 wrong 0.001 | unknowable abstain 0.969 guessed 0.031
+K4_s1 ep  48   5.3m loss 0.004 | train 0.999 | val 0.999 (shown 0.999 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 559, '4': 1421}
+    partial: app 0.998 | visible right 0.994 | inferable right 0.986 abstain 0.012 wrong 0.002 | unknowable abstain 0.980 guessed 0.020
+K4_s1 ep  49   5.4m loss 0.013 | train 0.999 | val 0.999 (shown 0.998 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 304, '4': 1676}
+    partial: app 0.996 | visible right 0.989 | inferable right 0.972 abstain 0.011 wrong 0.017 | unknowable abstain 0.969 guessed 0.031
+K4_s1 ep  50   5.5m loss 0.015 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.95 distinct {'3': 511, '4': 1469}
+    partial: app 0.996 | visible right 0.995 | inferable right 0.987 abstain 0.007 wrong 0.006 | unknowable abstain 0.986 guessed 0.014
+K4_s1 ep  51   5.6m loss 0.007 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 477, '4': 1503}
+    partial: app 0.998 | visible right 0.997 | inferable right 0.990 abstain 0.005 wrong 0.005 | unknowable abstain 0.963 guessed 0.037
+K4_s1 ep  52   5.7m loss 0.006 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 393, '4': 1587}
+    partial: app 0.999 | visible right 0.990 | inferable right 0.975 abstain 0.009 wrong 0.016 | unknowable abstain 0.980 guessed 0.020
+K4_s1 ep  53   5.8m loss 0.005 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.96 distinct {'3': 649, '4': 1331}
+    partial: app 0.999 | visible right 0.998 | inferable right 0.996 abstain 0.004 wrong 0.001 | unknowable abstain 0.988 guessed 0.012
+K4_s1 ep  54   6.0m loss 0.008 | train 0.999 | val 0.999 (shown 0.999 qh 0.999 ah 0.999) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 467, '4': 1513}
+    partial: app 0.997 | visible right 0.995 | inferable right 0.986 abstain 0.011 wrong 0.004 | unknowable abstain 0.951 guessed 0.049
+K4_s1 ep  55   6.1m loss 0.011 | train 0.999 | val 0.999 (shown 0.999 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 591, '4': 1389}
+    partial: app 0.998 | visible right 0.991 | inferable right 0.979 abstain 0.007 wrong 0.014 | unknowable abstain 0.945 guessed 0.055
+K4_s1 ep  56   6.2m loss 0.012 | train 0.999 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 549, '4': 1431}
+    partial: app 0.998 | visible right 0.997 | inferable right 0.988 abstain 0.005 wrong 0.006 | unknowable abstain 0.938 guessed 0.062
+K4_s1 ep  57   6.3m loss 0.010 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 558, '4': 1422}
+    partial: app 1.000 | visible right 0.999 | inferable right 0.994 abstain 0.005 wrong 0.001 | unknowable abstain 0.990 guessed 0.010
+K4_s1 ep  58   6.4m loss 0.007 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 246, '4': 1734}
+    partial: app 0.999 | visible right 0.998 | inferable right 0.986 abstain 0.011 wrong 0.003 | unknowable abstain 0.992 guessed 0.008
+K4_s1 ep  59   6.5m loss 0.007 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.97 distinct {'3': 377, '4': 1603}
+    partial: app 0.999 | visible right 1.000 | inferable right 0.995 abstain 0.004 wrong 0.001 | unknowable abstain 0.971 guessed 0.029
+K4_s1 ep  60   6.6m loss 0.007 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 3.98 distinct {'3': 168, '4': 1812}
+    partial: app 0.999 | visible right 0.998 | inferable right 0.990 abstain 0.004 wrong 0.006 | unknowable abstain 0.977 guessed 0.023
+K4_s1 done: completed val app_exact 0.9998

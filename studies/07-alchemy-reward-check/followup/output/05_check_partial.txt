@@ -1,0 +1,32 @@
+script: 05_check_partial.py
+python: 3.13.0 | numpy: 2.5.5
+scipy: 1.18.1
+dm_alchemy commit: 68a26254b5c0f15e84fa0c15d66bf0c626ede8e0 | working tree: clean (no patches)
+
+look-alike groups (chemistry x pair, rewards hidden): {'groups': 288, 'group_sizes': [16], 'layouts_per_case': [8]}
+Study 07 for comparison: 288 pictures of 16 look-alikes, 8 reward layouts each
+
+[val] partial episodes 495, queries 3960
+[val] labels that disagree with the brute-force check: 0
+[val] query kinds: {'unknowable': 512, 'inferable': 1391, 'visible': 2057}
+[val] by number of stones hidden:
+    1 hidden: {'visible': 483, 'inferable': 69}
+    2 hidden: {'inferable': 174, 'visible': 522}
+    3 hidden: {'visible': 380, 'inferable': 228}
+    4 hidden: {'inferable': 296, 'visible': 304, 'unknowable': 8}
+    5 hidden: {'visible': 177, 'inferable': 235, 'unknowable': 60}
+    6 hidden: {'inferable': 234, 'unknowable': 144, 'visible': 126}
+    7 hidden: {'unknowable': 300, 'inferable': 155, 'visible': 65}
+
+[train (first draw of masks)] partial episodes 4113, queries 32904
+[train (first draw of masks)] labels that disagree with the brute-force check: 0
+[train (first draw of masks)] query kinds: {'inferable': 11769, 'unknowable': 4592, 'visible': 16543}
+[train (first draw of masks)] by number of stones hidden:
+    1 hidden: {'visible': 4032, 'inferable': 576}
+    2 hidden: {'visible': 3732, 'inferable': 1244}
+    3 hidden: {'visible': 2990, 'inferable': 1794}
+    4 hidden: {'visible': 2360, 'inferable': 2268, 'unknowable': 92}
+    5 hidden: {'visible': 1695, 'inferable': 2317, 'unknowable': 508}
+    6 hidden: {'inferable': 2122, 'unknowable': 1310, 'visible': 1144}
+    7 hidden: {'unknowable': 2682, 'visible': 590, 'inferable': 1448}
+

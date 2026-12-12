@@ -46,8 +46,10 @@ def loss_fn(out, b):
 def evaluate(model, A, node_mask=None, bs=256, participation=False):
     model.eval()
     n = len(A["cid"])
-    res = {c: {"n": 0, "app_exact": 0, "rew_right": 0, "rew_wrong": 0, "rew_abstain": 0}
-           for c in ep.CONDITIONS}
+    present = sorted(set(A["cond"].tolist()))
+    res = {ep.CONDITIONS[c]: {"n": 0, "app_exact": 0, "rew_right": 0, "rew_wrong": 0, "rew_abstain": 0}
+           for c in present}
+    kinds = {k: {"n": 0, "rew_right": 0, "rew_wrong": 0, "rew_abstain": 0} for k in ep.KINDS}
     paper = {"n": 0, "app_exact": 0}
     K = model.k
     usage = np.zeros(K)
@@ -72,6 +74,14 @@ def evaluate(model, A, node_mask=None, bs=256, participation=False):
             if A["paper_pair"][r]:
                 paper["n"] += 8
                 paper["app_exact"] += int(exact[j].sum())
+            if A["cond"][r] == 3:
+                for q in range(8):
+                    kd = kinds[ep.KINDS[A["q_kind"][r, q]]]
+                    p, t = int(rp[j, q]), int(rt[j, q])
+                    kd["n"] += 1
+                    kd["rew_right"] += p == t
+                    kd["rew_abstain"] += p == ep.HIDDEN and t != ep.HIDDEN
+                    kd["rew_wrong"] += p != t and p != ep.HIDDEN
         if participation:
             att = out["assign"].numpy()                                  # (B, 32, K)
             usage += att.sum((0, 1))
@@ -99,6 +109,12 @@ def evaluate(model, A, node_mask=None, bs=256, participation=False):
     summary = {"app_exact": sum(d["app_exact"] * d["n"] for d in res.values()) / allq,
                "by_condition": res,
                "paper_pair_app_exact": paper["app_exact"] / max(paper["n"], 1)}
+    if 3 in present:
+        # for unknowable queries the target is "_": right = abstained, wrong = guessed a value
+        for kd in kinds.values():
+            for key in ("rew_right", "rew_wrong", "rew_abstain"):
+                kd[key] = kd[key] / max(kd["n"], 1)
+        summary["partial_by_kind"] = kinds
     if participation:
         share = usage / usage.sum()
         summary["participation"] = {
@@ -128,15 +144,19 @@ def main():
     pa.add_argument("--val-file", required=True)
     pa.add_argument("--ckpt-dir", default=None)
     pa.add_argument("--tag", default="")
+    pa.add_argument("--partial", action="store_true",
+                    help="add the 'partial' reward condition (second run); masks redrawn every epoch")
     args = pa.parse_args()
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
     name = "K%d_s%d%s" % (args.k, args.seed, args.tag)
-    run_dir = os.path.join(HERE, "output", "runs", name)
+    run_dir = os.path.join(HERE, "output", "runs_partial" if args.partial else "runs", name)
     os.makedirs(run_dir, exist_ok=True)
 
-    _, tr, va, _, _ = ep.load(args.dm_alchemy_src, args.val_file)
+    _, tr, va, _, _ = ep.load(args.dm_alchemy_src, args.val_file, partial=args.partial,
+                              train_mask_seed=1000 + args.seed)
+    partial_rows = np.where(tr["cond"] == 3)[0]
     probe_idx = rng.choice(len(tr["cid"]), len(va["cid"]), replace=False)
     tr_probe = {k: v[probe_idx] for k, v in tr.items()}
     model = NodeNet(k=args.k, d=args.d)
@@ -169,9 +189,19 @@ def main():
                   bc["shown"]["rew_right"], bc["query-hidden"]["rew_right"], bc["all-hidden"]["rew_right"],
                   v["participation"]["effective_nodes_overall"],
                   v["participation"]["distinct_nodes_for_8_stones"]), flush=True)
+        if "partial_by_kind" in v:
+            pk = v["partial_by_kind"]
+            print("    partial: app %.3f | visible right %.3f | inferable right %.3f abstain %.3f wrong %.3f"
+                  " | unknowable abstain %.3f guessed %.3f" % (
+                      bc["partial"]["app_exact"], pk["visible"]["rew_right"],
+                      pk["inferable"]["rew_right"], pk["inferable"]["rew_abstain"],
+                      pk["inferable"]["rew_wrong"], pk["unknowable"]["rew_right"],
+                      pk["unknowable"]["rew_wrong"]), flush=True)
 
     record(0, None)
     for epoch in range(1, args.epochs + 1):
+        if args.partial and epoch > 1:
+            ep.resample_partial(tr, partial_rows, rng)   # fresh hidden sets every epoch
         perm = rng.permutation(n)
         tot = 0.0
         for i in range(steps_per_epoch):
@@ -209,7 +239,8 @@ def main():
         abl.append({"node": k, "usage_share": final["participation"]["usage_share"][k],
                     "val_app_exact": r["app_exact"],
                     "drop": final["app_exact"] - r["app_exact"],
-                    "by_condition": {c: r["by_condition"][c]["app_exact"] for c in ep.CONDITIONS}})
+                    "by_condition": {c: v["app_exact"] for c, v in r["by_condition"].items()},
+                    "partial_by_kind": r.get("partial_by_kind")})
     # leak control: same stones and rewards, but each support move's end stone is
     # re-drawn from the other moves' end stones, so the transition structure is destroyed
     ctrl = {k: v.copy() for k, v in va.items()}
@@ -220,7 +251,7 @@ def main():
     c = evaluate(model, ctrl)
     control = {"what": "support end stones permuted across moves (val)",
                "app_exact": c["app_exact"],
-               "by_condition": {k: c["by_condition"][k]["app_exact"] for k in ep.CONDITIONS}}
+               "by_condition": {k: v["app_exact"] for k, v in c["by_condition"].items()}}
     level_tab = np.zeros((args.k, 4), int)
     corner_tab = {}
     for cond, lev, lat, node in stone_node:

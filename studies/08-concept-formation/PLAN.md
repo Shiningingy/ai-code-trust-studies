@@ -1,0 +1,108 @@
+# Study 08 (plan): do concepts of the chemistry form inside a network as information arrives?
+
+**Status: plan only. Nothing built, nothing run.** Written 2026-12-12 from a discussion between Zili Luo and Claude; the ideas and rulings are his, the method proposals are marked where they are Claude's. References marked "unchecked" were named from memory and have not been read for this plan.
+
+## Where this comes from
+
+The Study 07 follow-up (`../07-alchemy-reward-check/followup/`) trained K-node networks with backpropagation on the withheld-pair task. They learned it (100% on held-out chemistries at K >= 8; K = 4 also solved with more epochs), learned when a hidden reward could be inferred and when to answer "_", and spread each episode's 8 stones over about 5 nodes rather than one node per stone.
+
+That was the classic setup: fixed inputs that already carry the cube (appearance codes place every stone on a rotated cube, Study 07), one forward pass, a supervised "_" label, and accuracy tables as the result. It showed that 8 nodes are enough, not that a state space forms. This study asks the second question.
+
+## The question
+
+As information about one chemistry arrives piece by piece, does a network form concepts of that chemistry's state space, does each concept appear when the information supports it (and not before), and does the network represent what is still missing, without that being the answer itself? Concepts are not built into the model; they are found afterwards, counted and named.
+
+His example: given only one potion pair, which cannot identify a chemistry, the network should register that it is not enough; when something is hidden, it should separate what can be derived from what cannot.
+
+## Decisions
+
+| # | Decision | Whose |
+|---|---|---|
+| 1 | Concepts are not built in or limited by hand. A validation method finds how many formed and which is which | Zili Luo |
+| 2 | Input as arbitrary as possible: stones and potions are random symbols, drawn again for every episode. No colour, size or roundness | Zili Luo (Claude raised the option) |
+| 3 | Reward as 4 arbitrary symbols, drawn again per episode, and optional: none, some or all stones show one. "No reward" is the condition where none is shown. Also lets the reward shortcut (Study 07) be watched directly | Zili Luo |
+| 4 | Train only on true outcomes of experiments (stone + potion -> stone); no "unknown" label. Where the information is not enough, the same input leads to different outcomes across chemistries, so a well-trained predictor has to spread its prediction; whether that spread matches the oracle is then a test, not something taught | Claude's proposal, not objected to; to confirm |
+| 5 | A continuous process: moves arrive one at a time; each is injected into the nodes, activity spreads and settles, and the settled state carries what has been derived so far into the next step (spreading activation). The history is not re-read | Zili Luo |
+| 6 | Number of nodes not fixed at 8 (about 32 to start). He notes the 8-node hypothesis may be wrong; the Study 07 follow-up showed 8 is enough, not that 8 forms | Zili Luo |
+| 7 | Stages: (a) connections learned across episodes, fixed within an episode, so the derivation lives in node activity; then (b) connections that also change within an episode (fast, Hebbian), reset afterwards; then (c) below | Zili Luo |
+| 8 | Stage (c): a central network where reasoning happens, plus specialist nodes or modules that hold knowledge for other problems and connect to the central network only when their problem appears, with a node that notices the problem and changes the connections. Different from current mixture-of-experts (see below) | Zili Luo |
+| 9 | The second problem in (c) uses the same input format (symbols and transitions) with a different structure (for example a ring of 8 states or a 4-D cube of 16), so that "noticing" has to come from structure, not from the look of the input | Claude's proposal, accepted |
+| 10 | Build (a) with gates already in place (nodes and links that can be switched on or off), so (c) needs no rebuild; do not train a second problem until (a)'s probes work | Claude's proposal, accepted |
+
+Open: probe first or asking first (below). Claude leans probe first: asking only means something once we know what the state holds.
+
+## Concepts to look for
+
+With arbitrary symbols the perceptual concepts of Study 07 (colour, size, roundness, stone map, rotation) do not exist. What remains to be formed:
+
+| Level | Concept | Notes |
+|---|---|---|
+| Tokens | Which symbol is a stone, which a potion, which a reward | Symbols are new every episode, so even this is bound in context |
+| Relations | Edge: stone + potion -> stone | 24 directed edges per chemistry |
+| Relations | No effect: a potion that does nothing to a stone | Each stone accepts one potion per pair |
+| Relations | Undo: the paired potion reverses an edge | Defines the 3 pairs |
+| Structure | Pairs = axes: which potions belong together | |
+| Structure | Position of each stone on the cube | Only up to the cube's symmetries unless reward is shown |
+| Structure | Halves: the two groups of four stones once a pair is hidden | |
+| Structure | Which edges are determined so far, which not | Changes as moves arrive |
+| Reward (when shown) | Order of the 4 reward symbols | Derivable from structure: the end levels have one kind of neighbour |
+| Reward (when shown) | Reward level of each stone; distance to the top stone | Reward lies along the cube's long diagonal |
+| Missing | What is still undetermined; which next experiment would settle the most | "What it needs, not the answer" |
+
+## Oracle
+
+For any set of observed moves (and reward symbols), list every hypothesis still consistent with them: stone symbol -> cube corner (8! ways), potion symbol -> signed axis (6! = 720 ways, since with arbitrary symbols even the pairs are unknown; the original game fixes the pairs, which gives its 48 potion maps), reward symbol -> level (4! ways, when reward is shown). The cube's 48 symmetries make many of these equivalent. Whether this is cheap in numpy is the first thing to measure. From the consistent set the oracle gives, after every move:
+
+- for each concept above: determined or not;
+- for each possible experiment: the distribution of outcomes (the posterior predictive);
+- the experiment that would rule out the most hypotheses (expected information gain).
+
+dm_alchemy ships an ideal observer (`dm_alchemy/ideal_observer/`: `BeliefState`, `BeliefStateWithRotation`; `symbolic_alchemy.py`: `get_belief_state_edge_vals`, `get_belief_state_potion_map_obs`, `get_belief_state_stone_map_obs`, `get_belief_state_rotation`). It works in the perceptual setting; whether parts carry over to arbitrary symbols is not checked. Its belief is organised by the same concepts, which makes it a useful cross-check.
+
+## How concepts would be found and counted
+
+1. **Uncertainty without teaching (decision 4).** After each move, compare the network's predicted outcome distribution for each experiment with the oracle's posterior predictive. Claim to test: the network is uncertain where, and only where, the oracle is.
+2. **Probes on the frozen network.** For each concept, a small readout fitted on node activity (per node and whole network) after each move. Prediction: a concept becomes decodable when the oracle says it is determined, not before. The network is never trained on these labels.
+3. **Concepts not on our list.** A sparse autoencoder on node activity, trained without labels; its features are matched to the concept table. Matched features count as formed concepts; stable unmatched ones are candidates for concepts nobody listed. This is the same tool as the Universal Sparse Autoencoder work (York reading; the reverse-route idea stays a separate candidate study).
+4. **Causal check.** Remove or edit a found direction or node and see whether predictions change the way that concept says they should.
+5. **What is missing.** Probe for the oracle's undetermined set and its best next experiment. The asking agent (open question) would act on this.
+
+## Stage (c) in more detail (later)
+
+Zili Luo's picture: a general central network where reasoning and solving happen, and many specialist nodes (experts) for different problems that join the central network when their problem appears and contribute their knowledge; a node notices the new problem and changes the connections. He compares it to brain areas.
+
+How it differs from mixture-of-experts in current LLMs: there, experts are flat alternatives inside each layer, a router picks some for every token, the chosen experts do the processing and their outputs are summed, and no central state is held. Here there is a hub and spokes, the central network holds the ongoing state and does the reasoning, and modules contribute knowledge and stay connected while relevant.
+
+Testable core: reasoning separated from knowledge.
+- Removing a module loses that problem's knowledge but keeps reasoning on the other problems.
+- The central network's state has a similar form across problems; modules are problem-specific.
+- From the Study 07 follow-up: at K = 32, 17 to 22 nodes were near-idle on Alchemy alone. With a second problem, do idle nodes become that problem's knowledge nodes, silent during Alchemy?
+
+## First steps when started
+
+1. Oracle for arbitrary symbols; measure its cost per episode.
+2. Episode generator: 1,536 complete chemistries (or the structure alone, since perception is gone), random symbols, moves in random order, optional reward symbols.
+3. Stage (a) network, with gates in place; training on outcomes only.
+4. Uncertainty comparison and probes against the oracle timeline.
+
+## Open questions
+
+- Probe first or asking first (Claude leans probe first).
+- How the asking would be trained (reward for right answers minus a cost per question, or reading the probed "missing" state directly), and scored against the oracle's best questions.
+- Whether chemistries with missing edges (108 other graphs) come in later.
+- A translator from node states to words (his "like chain of thought"): structured concept labels first; language later, since an LLM translator brings its own knowledge.
+- What counts as failure: no concept decodable beyond chance, or concepts decodable before the oracle says they are determined (which would point to a leak or a shortcut).
+
+## Related work named during the discussion (unchecked unless stated)
+
+- Spreading activation: Collins and Loftus (1975).
+- Working memory in sustained activity (prefrontal studies) vs in short-term synaptic change: Mongillo, Barak and Tsodyks, "Synaptic theory of working memory" (2008).
+- Global workspace theory: Baars (1988); Dehaene's global neuronal workspace. In ML: Goyal, Bengio et al., "Coordination Among Neural Modules Through a Shared Global Workspace" (ICLR 2022); Recurrent Independent Mechanisms.
+- Context-dependent gating against forgetting: Masse, Grant and Freedman (2018). Prefrontal cortex as context controller: Miller and Cohen (2001).
+- Domain-general "multiple-demand" network (Duncan); language network (Fedorenko). Hub-and-spoke semantic memory: Patterson, Nestor and Rogers (2007).
+- Maps formed from experience: clone-structured cognitive graphs (George et al. 2021); Tolman-Eichenbaum Machine.
+- Persistent-state sequence models: state-space models such as Mamba.
+- Mixture-of-experts specialisation: Mixtral's report found experts specialised more by token type and syntax than by topic (from memory).
+- Abstention: Wang, Shou, Gong, Duan, Jiang, "No Answer is Better Than Wrong Answer" (Findings of EMNLP 2020; abstract read); "Honesty over Accuracy" (arXiv 2511.11500; search summary only).
+- Alchemy: Wang et al. (2021, arXiv 2102.02926), designed for agents that run experiments; Saha, Aminmansour and Fyshe (arXiv 2511.19328), which turned it into in-context prediction (read, Study 07).
+- Slot attention: Locatello et al. (2020), used in the Study 07 follow-up.

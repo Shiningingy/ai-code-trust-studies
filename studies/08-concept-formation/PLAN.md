@@ -45,7 +45,7 @@ With arbitrary symbols the perceptual concepts of Study 07 (colour, size, roundn
 | Structure | Position of each stone on the cube | Only up to the cube's symmetries unless reward is shown |
 | Structure | Halves: the two groups of four stones once a pair is hidden | |
 | Structure | Which edges are determined so far, which not | Changes as moves arrive |
-| Reward (when shown) | Order of the 4 reward symbols | Derivable from structure: the end levels have one kind of neighbour |
+| Reward (when shown) | Order of the 4 reward symbols | Derivable only up to reversal: which symbols are ends and which middles, and which stones share a level, but not which end is -3 and which +15 (reversing the cube end to end keeps every transition; found by the oracle check, `output/01_oracle_check.txt`). Corrected 2026-12-12; the first version of this plan said the order was derivable |
 | Reward (when shown) | Reward level of each stone; distance to the top stone | Reward lies along the cube's long diagonal |
 | Missing | What is still undetermined; which next experiment would settle the most | "What it needs, not the answer" |
 
@@ -85,6 +85,18 @@ Testable core: reasoning separated from knowledge.
 - Removing a module loses that problem's knowledge but keeps reasoning on the other problems.
 - The central network's state has a similar form across problems; modules are problem-specific.
 - From the Study 07 follow-up: at K = 32, 17 to 22 nodes were near-idle on Alchemy alone. With a second problem, do idle nodes become that problem's knowledge nodes, silent during Alchemy?
+
+## Progress
+
+**Step 1 done (2026-12-12): the oracle** (`oracle.py`, check `01_oracle_check.py`, output `output/01_oracle_check.txt`).
+
+- 4,838,400 worlds (40,320 stone placements x 120 potion maps in canonical axis order); outcome table 221 MB; built in about 1.3 s.
+- Against dm_alchemy: each of the 1,536 complete chemistries, revealed in full (stone and colour indices as symbols), leaves exactly 8 worlds after its 48 experiments (the cube's axis flips change no transition) and exactly 2 after its 8 reward symbols too, whose levels are the chemistry's levels and their reversal (1,536 of 1,536).
+- 200 random episodes (100 without reward, 100 with the 8 reward symbols mixed in): the true world was never lost.
+- Cost: filtering one observation takes about 0.5 ms; all concept statistics about 30 ms per step on average, up to about 4 s at step 0, when every world is still possible (the same for every episode, so it can be cached). Cheap enough for labelling a probe set of a few thousand episodes.
+- Timeline (no reward, random order of the 48 experiments, mean of 100 episodes): after 6 experiments 27% of experiments are determined, after 10 about 70%, after 18 more than 99%; potion partners and stone distances follow a similar curve, partners slightly later. Without reward, "same level" is fixed for 57% of stone pairs at most (pairs an odd number of steps apart differ in level; the others stay open). With reward symbols, same-level relations fill in as symbols arrive; the level itself is never determined (reversal).
+
+So concepts become determined at clearly different moments, which is what the probes need.
 
 ## First steps when started
 

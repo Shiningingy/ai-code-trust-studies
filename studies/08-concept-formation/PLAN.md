@@ -98,6 +98,15 @@ Testable core: reasoning separated from knowledge.
 
 So concepts become determined at clearly different moments, which is what the probes need.
 
+**Step 2 (2026-12-12): how many experiments** (`02_how_many_experiments.py`): random order needs 11.9 on average (7-19) to determine every experiment, a greedy most-informative order 8.2 (6-11); no order can average fewer than 6.4.
+
+**Step 3 (2026-12-12): stage (a) network, first runs** (`data.py`, `model.py`, `03_train.py`, `04_recall_check.py`; outputs `output/stage_a/`). SpreadNet, 32 nodes, d 64, 881,888 parameters, true outcomes only, CPU.
+
+- `N32_s0`, 90 minutes, episodes of 0-20 experiments, random queries: learned the prior and nothing more. Distance to the oracle (TV) 0.759 -> 0.373, flat after 7 minutes. Its top probability is about 0.50 in every case (the chance that a potion leaves the stone unchanged), so where the oracle is certain it is right 57% and never confident; "no overconfidence" here only means it never commits. Recall check: for queries repeating an experiment already shown, right 49.1% = always guessing "nothing happens" (49.1%). It did not store any single experiment.
+- `N32_easy_s0`, 20 minutes, an easy start (training episodes of at most 4 experiments, half the queries repeating a shown experiment; still true outcomes only): recall appears. Repeat queries right 71.8% (probability on the truth 0.60) vs the 49.1% baseline, tested on full-length episodes. No inference beyond recall (queries with a seen stone and an unseen potion 49.5%, baseline 50.2%). Determined accuracy on the probe set 0.64, top probability 0.59.
+
+Reading: the failure was at least partly training (no learning signal until events are kept apart), not only the architecture. Activity alone can hold some facts once given an easy start; whether it can go past recall to inference is still open.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

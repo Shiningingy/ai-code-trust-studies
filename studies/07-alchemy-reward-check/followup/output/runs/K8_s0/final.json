@@ -1,0 +1,281 @@
+{
+ "app_exact": 1.0,
+ "by_condition": {
+  "shown": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "query-hidden": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "all-hidden": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  }
+ },
+ "paper_pair_app_exact": 1.0,
+ "participation": {
+  "usage_share": [
+   0.1086,
+   0.1054,
+   0.0853,
+   0.2318,
+   0.1256,
+   0.0618,
+   0.0976,
+   0.1839
+  ],
+  "effective_nodes_overall": 7.375896227087437,
+  "effective_nodes_per_episode_mean": 6.985535144805908,
+  "distinct_nodes_for_8_stones": {
+   "4": 42,
+   "5": 999,
+   "6": 414,
+   "7": 30
+  },
+  "pointer_hits_answer_node": 0.10749158249158249
+ },
+ "stopped": "completed",
+ "minutes": 3.87,
+ "ablation": [
+  {
+   "node": 0,
+   "usage_share": 0.1086,
+   "val_app_exact": 0.7278619528619529,
+   "drop": 0.2721380471380471,
+   "by_condition": {
+    "shown": 0.7255050505050505,
+    "query-hidden": 0.7255050505050505,
+    "all-hidden": 0.7325757575757575
+   }
+  },
+  {
+   "node": 1,
+   "usage_share": 0.1054,
+   "val_app_exact": 0.7311447811447811,
+   "drop": 0.2688552188552189,
+   "by_condition": {
+    "shown": 0.7386363636363636,
+    "query-hidden": 0.7388888888888889,
+    "all-hidden": 0.7159090909090909
+   }
+  },
+  {
+   "node": 2,
+   "usage_share": 0.0853,
+   "val_app_exact": 0.960942760942761,
+   "drop": 0.03905723905723901,
+   "by_condition": {
+    "shown": 0.9674242424242424,
+    "query-hidden": 0.966919191919192,
+    "all-hidden": 0.9484848484848485
+   }
+  },
+  {
+   "node": 3,
+   "usage_share": 0.2318,
+   "val_app_exact": 0.5597643097643098,
+   "drop": 0.4402356902356902,
+   "by_condition": {
+    "shown": 0.5353535353535354,
+    "query-hidden": 0.5361111111111111,
+    "all-hidden": 0.6078282828282828
+   }
+  },
+  {
+   "node": 4,
+   "usage_share": 0.1256,
+   "val_app_exact": 0.6283670033670034,
+   "drop": 0.37163299663299665,
+   "by_condition": {
+    "shown": 0.6383838383838384,
+    "query-hidden": 0.6371212121212121,
+    "all-hidden": 0.6095959595959596
+   }
+  },
+  {
+   "node": 5,
+   "usage_share": 0.0618,
+   "val_app_exact": 1.0,
+   "drop": 0.0,
+   "by_condition": {
+    "shown": 1.0,
+    "query-hidden": 1.0,
+    "all-hidden": 1.0
+   }
+  },
+  {
+   "node": 6,
+   "usage_share": 0.0976,
+   "val_app_exact": 0.6168350168350168,
+   "drop": 0.38316498316498315,
+   "by_condition": {
+    "shown": 0.6106060606060606,
+    "query-hidden": 0.6080808080808081,
+    "all-hidden": 0.6318181818181818
+   }
+  },
+  {
+   "node": 7,
+   "usage_share": 0.1839,
+   "val_app_exact": 0.6182659932659933,
+   "drop": 0.3817340067340067,
+   "by_condition": {
+    "shown": 0.6179292929292929,
+    "query-hidden": 0.61489898989899,
+    "all-hidden": 0.621969696969697
+   }
+  }
+ ],
+ "control_scrambled_moves": {
+  "what": "support end stones permuted across moves (val)",
+  "app_exact": 0.264983164983165,
+  "by_condition": {
+   "shown": 0.26212121212121214,
+   "query-hidden": 0.26085858585858585,
+   "all-hidden": 0.271969696969697
+  }
+ },
+ "node_by_reward_level_shown": [
+  [
+   66,
+   159,
+   273,
+   69
+  ],
+  [
+   18,
+   159,
+   12,
+   12
+  ],
+  [
+   78,
+   75,
+   108,
+   84
+  ],
+  [
+   138,
+   357,
+   423,
+   90
+  ],
+  [
+   66,
+   177,
+   261,
+   72
+  ],
+  [
+   0,
+   0,
+   24,
+   15
+  ],
+  [
+   45,
+   204,
+   90,
+   60
+  ],
+  [
+   84,
+   354,
+   294,
+   93
+  ]
+ ],
+ "latent_corner_by_node_shown": {
+  "(-1, -1, -1)": [
+   66,
+   18,
+   78,
+   138,
+   66,
+   0,
+   45,
+   84
+  ],
+  "(1, -1, -1)": [
+   84,
+   45,
+   21,
+   96,
+   81,
+   0,
+   69,
+   99
+  ],
+  "(-1, 1, -1)": [
+   27,
+   57,
+   21,
+   132,
+   66,
+   0,
+   84,
+   108
+  ],
+  "(1, 1, -1)": [
+   81,
+   0,
+   27,
+   141,
+   87,
+   3,
+   48,
+   108
+  ],
+  "(-1, -1, 1)": [
+   48,
+   57,
+   33,
+   129,
+   30,
+   0,
+   51,
+   147
+  ],
+  "(1, -1, 1)": [
+   87,
+   0,
+   21,
+   141,
+   96,
+   6,
+   27,
+   117
+  ],
+  "(-1, 1, 1)": [
+   105,
+   12,
+   60,
+   141,
+   78,
+   15,
+   15,
+   69
+  ],
+  "(1, 1, 1)": [
+   69,
+   12,
+   84,
+   90,
+   72,
+   15,
+   60,
+   93
+  ]
+ }
+}

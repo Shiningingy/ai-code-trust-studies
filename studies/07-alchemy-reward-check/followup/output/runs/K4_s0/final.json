@@ -1,0 +1,175 @@
+{
+ "app_exact": 0.9143939393939394,
+ "by_condition": {
+  "shown": {
+   "n": 3960,
+   "app_exact": 0.9136363636363637,
+   "rew_right": 0.9547979797979798,
+   "rew_wrong": 0.0452020202020202,
+   "rew_abstain": 0.0
+  },
+  "query-hidden": {
+   "n": 3960,
+   "app_exact": 0.9138888888888889,
+   "rew_right": 0.9555555555555556,
+   "rew_wrong": 0.044444444444444446,
+   "rew_abstain": 0.0
+  },
+  "all-hidden": {
+   "n": 3960,
+   "app_exact": 0.9156565656565656,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  }
+ },
+ "paper_pair_app_exact": 0.9136363636363637,
+ "participation": {
+  "usage_share": [
+   0.2789,
+   0.2725,
+   0.2206,
+   0.228
+  ],
+  "effective_nodes_overall": 3.978526793289065,
+  "effective_nodes_per_episode_mean": 3.613837480545044,
+  "distinct_nodes_for_8_stones": {
+   "3": 450,
+   "4": 1035
+  },
+  "pointer_hits_answer_node": 0.5080808080808081
+ },
+ "stopped": "completed",
+ "minutes": 3.04,
+ "ablation": [
+  {
+   "node": 0,
+   "usage_share": 0.2789,
+   "val_app_exact": 0.442003367003367,
+   "drop": 0.4723905723905724,
+   "by_condition": {
+    "shown": 0.43333333333333335,
+    "query-hidden": 0.43636363636363634,
+    "all-hidden": 0.45631313131313134
+   }
+  },
+  {
+   "node": 1,
+   "usage_share": 0.2725,
+   "val_app_exact": 0.28265993265993267,
+   "drop": 0.6317340067340067,
+   "by_condition": {
+    "shown": 0.2787878787878788,
+    "query-hidden": 0.2744949494949495,
+    "all-hidden": 0.2946969696969697
+   }
+  },
+  {
+   "node": 2,
+   "usage_share": 0.2206,
+   "val_app_exact": 0.2660774410774411,
+   "drop": 0.6483164983164984,
+   "by_condition": {
+    "shown": 0.2679292929292929,
+    "query-hidden": 0.27045454545454545,
+    "all-hidden": 0.25984848484848483
+   }
+  },
+  {
+   "node": 3,
+   "usage_share": 0.228,
+   "val_app_exact": 0.5072390572390573,
+   "drop": 0.40715488215488216,
+   "by_condition": {
+    "shown": 0.5088383838383839,
+    "query-hidden": 0.51010101010101,
+    "all-hidden": 0.5027777777777778
+   }
+  }
+ ],
+ "control_scrambled_moves": {
+  "what": "support end stones permuted across moves (val)",
+  "app_exact": 0.28939393939393937,
+  "by_condition": {
+   "shown": 0.28914141414141414,
+   "query-hidden": 0.2964646464646465,
+   "all-hidden": 0.2825757575757576
+  }
+ },
+ "node_by_reward_level_shown": [
+  [
+   144,
+   438,
+   375,
+   144
+  ],
+  [
+   132,
+   435,
+   411,
+   129
+  ],
+  [
+   129,
+   306,
+   318,
+   120
+  ],
+  [
+   90,
+   306,
+   381,
+   102
+  ]
+ ],
+ "latent_corner_by_node_shown": {
+  "(-1, -1, -1)": [
+   144,
+   132,
+   129,
+   90
+  ],
+  "(1, -1, -1)": [
+   150,
+   132,
+   114,
+   99
+  ],
+  "(-1, 1, -1)": [
+   156,
+   159,
+   96,
+   84
+  ],
+  "(1, 1, -1)": [
+   144,
+   153,
+   99,
+   99
+  ],
+  "(-1, -1, 1)": [
+   132,
+   144,
+   96,
+   123
+  ],
+  "(1, -1, 1)": [
+   111,
+   138,
+   105,
+   141
+  ],
+  "(-1, 1, 1)": [
+   120,
+   120,
+   114,
+   141
+  ],
+  "(1, 1, 1)": [
+   144,
+   129,
+   120,
+   102
+  ]
+ }
+}

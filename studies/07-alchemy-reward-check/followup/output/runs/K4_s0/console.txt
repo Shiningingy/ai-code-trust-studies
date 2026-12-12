@@ -1,0 +1,42 @@
+K4_s0 ep   0   0.0m loss 0.000 | train 0.008 | val 0.008 (shown 0.012 qh 0.012 ah 0.000) rew-right 0.20/0.17/0.14 | eff 3.99 distinct {'1': 135, '2': 12, '3': 804, '4': 534}
+K4_s0 ep   1   0.1m loss 1.619 | train 0.293 | val 0.305 (shown 0.302 qh 0.304 ah 0.308) rew-right 0.78/0.37/1.00 | eff 3.57 distinct {'1': 510, '2': 903, '3': 72}
+K4_s0 ep   2   0.1m loss 0.764 | train 0.636 | val 0.630 (shown 0.627 qh 0.626 ah 0.637) rew-right 0.83/0.50/1.00 | eff 3.91 distinct {'2': 951, '3': 534}
+K4_s0 ep   3   0.2m loss 0.534 | train 0.635 | val 0.627 (shown 0.629 qh 0.627 ah 0.626) rew-right 0.83/0.72/1.00 | eff 3.79 distinct {'2': 150, '3': 1125, '4': 210}
+K4_s0 ep   4   0.3m loss 0.385 | train 0.738 | val 0.732 (shown 0.719 qh 0.711 ah 0.765) rew-right 0.87/0.85/1.00 | eff 3.81 distinct {'2': 84, '3': 750, '4': 651}
+K4_s0 ep   5   0.4m loss 0.228 | train 0.881 | val 0.866 (shown 0.847 qh 0.857 ah 0.893) rew-right 0.91/0.91/1.00 | eff 3.86 distinct {'3': 816, '4': 669}
+K4_s0 ep   6   0.5m loss 0.097 | train 0.926 | val 0.915 (shown 0.914 qh 0.916 ah 0.914) rew-right 0.96/0.96/1.00 | eff 3.92 distinct {'2': 36, '3': 666, '4': 783}
+K4_s0 ep   7   0.5m loss 0.078 | train 0.926 | val 0.916 (shown 0.917 qh 0.914 ah 0.916) rew-right 0.95/0.96/1.00 | eff 3.93 distinct {'2': 36, '3': 666, '4': 783}
+K4_s0 ep   8   0.6m loss 0.103 | train 0.924 | val 0.915 (shown 0.913 qh 0.914 ah 0.917) rew-right 0.96/0.96/1.00 | eff 3.93 distinct {'3': 732, '4': 753}
+K4_s0 ep   9   0.7m loss 0.078 | train 0.926 | val 0.915 (shown 0.914 qh 0.915 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 624, '4': 861}
+K4_s0 ep  10   0.8m loss 0.077 | train 0.927 | val 0.914 (shown 0.913 qh 0.915 ah 0.914) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 732, '4': 753}
+K4_s0 ep  11   0.8m loss 0.077 | train 0.925 | val 0.914 (shown 0.914 qh 0.914 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 732, '4': 753}
+K4_s0 ep  12   0.9m loss 0.077 | train 0.925 | val 0.914 (shown 0.914 qh 0.915 ah 0.914) rew-right 0.95/0.95/1.00 | eff 3.92 distinct {'3': 732, '4': 753}
+K4_s0 ep  13   1.0m loss 0.077 | train 0.925 | val 0.915 (shown 0.916 qh 0.914 ah 0.917) rew-right 0.95/0.95/1.00 | eff 3.92 distinct {'3': 732, '4': 753}
+K4_s0 ep  14   1.1m loss 0.077 | train 0.926 | val 0.913 (shown 0.914 qh 0.914 ah 0.912) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'2': 36, '3': 696, '4': 753}
+K4_s0 ep  15   1.1m loss 0.077 | train 0.924 | val 0.915 (shown 0.914 qh 0.915 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.92 distinct {'3': 702, '4': 783}
+K4_s0 ep  16   1.2m loss 0.114 | train 0.923 | val 0.913 (shown 0.911 qh 0.913 ah 0.916) rew-right 0.96/0.96/1.00 | eff 3.93 distinct {'3': 702, '4': 783}
+K4_s0 ep  17   1.3m loss 0.078 | train 0.924 | val 0.916 (shown 0.916 qh 0.918 ah 0.913) rew-right 0.96/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  18   1.4m loss 0.077 | train 0.925 | val 0.915 (shown 0.915 qh 0.914 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  19   1.4m loss 0.077 | train 0.924 | val 0.913 (shown 0.912 qh 0.912 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  20   1.5m loss 0.077 | train 0.926 | val 0.915 (shown 0.914 qh 0.915 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  21   1.6m loss 0.077 | train 0.926 | val 0.914 (shown 0.913 qh 0.913 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  22   1.7m loss 0.077 | train 0.924 | val 0.914 (shown 0.914 qh 0.915 ah 0.913) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  23   1.7m loss 0.077 | train 0.923 | val 0.912 (shown 0.910 qh 0.912 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  24   1.8m loss 0.077 | train 0.925 | val 0.915 (shown 0.915 qh 0.914 ah 0.916) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 702, '4': 783}
+K4_s0 ep  25   1.9m loss 0.102 | train 0.900 | val 0.890 (shown 0.879 qh 0.887 ah 0.905) rew-right 0.95/0.94/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  26   2.0m loss 0.095 | train 0.923 | val 0.914 (shown 0.914 qh 0.914 ah 0.916) rew-right 0.96/0.96/1.00 | eff 3.93 distinct {'3': 648, '4': 837}
+K4_s0 ep  27   2.0m loss 0.077 | train 0.923 | val 0.916 (shown 0.915 qh 0.916 ah 0.916) rew-right 0.96/0.95/1.00 | eff 3.93 distinct {'3': 648, '4': 837}
+K4_s0 ep  28   2.1m loss 0.077 | train 0.924 | val 0.914 (shown 0.911 qh 0.916 ah 0.914) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 648, '4': 837}
+K4_s0 ep  29   2.2m loss 0.077 | train 0.924 | val 0.914 (shown 0.915 qh 0.915 ah 0.913) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 648, '4': 837}
+K4_s0 ep  30   2.3m loss 0.077 | train 0.924 | val 0.913 (shown 0.914 qh 0.913 ah 0.913) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 648, '4': 837}
+K4_s0 ep  31   2.4m loss 0.077 | train 0.922 | val 0.913 (shown 0.913 qh 0.913 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.93 distinct {'3': 648, '4': 837}
+K4_s0 ep  32   2.4m loss 0.077 | train 0.926 | val 0.914 (shown 0.915 qh 0.915 ah 0.912) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  33   2.5m loss 0.077 | train 0.924 | val 0.913 (shown 0.913 qh 0.912 ah 0.914) rew-right 0.94/0.95/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  34   2.6m loss 0.077 | train 0.925 | val 0.913 (shown 0.913 qh 0.913 ah 0.912) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  35   2.6m loss 0.077 | train 0.925 | val 0.914 (shown 0.912 qh 0.914 ah 0.915) rew-right 0.94/0.94/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  36   2.7m loss 0.077 | train 0.925 | val 0.914 (shown 0.913 qh 0.915 ah 0.914) rew-right 0.94/0.95/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  37   2.8m loss 0.077 | train 0.924 | val 0.910 (shown 0.907 qh 0.908 ah 0.915) rew-right 0.95/0.95/1.00 | eff 3.94 distinct {'3': 648, '4': 837}
+K4_s0 ep  38   2.9m loss 0.077 | train 0.919 | val 0.911 (shown 0.909 qh 0.909 ah 0.915) rew-right 0.95/0.94/1.00 | eff 3.95 distinct {'3': 588, '4': 897}
+K4_s0 ep  39   3.0m loss 0.118 | train 0.924 | val 0.915 (shown 0.915 qh 0.914 ah 0.916) rew-right 0.96/0.96/1.00 | eff 3.97 distinct {'3': 618, '4': 867}
+K4_s0 ep  40   3.0m loss 0.077 | train 0.923 | val 0.914 (shown 0.914 qh 0.914 ah 0.916) rew-right 0.95/0.96/1.00 | eff 3.98 distinct {'3': 450, '4': 1035}
+K4_s0 done: completed val app_exact 0.9144

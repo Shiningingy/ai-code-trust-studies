@@ -21,15 +21,15 @@ His example: given only one potion pair, which cannot identify a chemistry, the 
 | 1 | Concepts are not built in or limited by hand. A validation method finds how many formed and which is which | Zili Luo |
 | 2 | Input as arbitrary as possible: stones and potions are random symbols, drawn again for every episode. No colour, size or roundness | Zili Luo (Claude raised the option) |
 | 3 | Reward as 4 arbitrary symbols, drawn again per episode, and optional: none, some or all stones show one. "No reward" is the condition where none is shown. Also lets the reward shortcut (Study 07) be watched directly | Zili Luo |
-| 4 | Train only on true outcomes of experiments (stone + potion -> stone); no "unknown" label. Where the information is not enough, the same input leads to different outcomes across chemistries, so a well-trained predictor has to spread its prediction; whether that spread matches the oracle is then a test, not something taught | Claude's proposal, not objected to; to confirm |
+| 4 | Train only on true outcomes of experiments (stone + potion -> stone); no "unknown" label. Where the information is not enough, the same input leads to different outcomes across chemistries, so a well-trained predictor has to spread its prediction (cross-entropy is lowest when the prediction equals the true chance of each outcome); whether that spread matches the oracle is then a test, not something taught. Outputs include "nothing happens" and "a stone not seen yet" | Claude's proposal; confirmed by Zili Luo: "we are testing learning, not correcting" |
 | 5 | A continuous process: moves arrive one at a time; each is injected into the nodes, activity spreads and settles, and the settled state carries what has been derived so far into the next step (spreading activation). The history is not re-read | Zili Luo |
 | 6 | Number of nodes not fixed at 8 (about 32 to start). He notes the 8-node hypothesis may be wrong; the Study 07 follow-up showed 8 is enough, not that 8 forms | Zili Luo |
 | 7 | Stages: (a) connections learned across episodes, fixed within an episode, so the derivation lives in node activity; then (b) connections that also change within an episode (fast, Hebbian), reset afterwards; then (c) below | Zili Luo |
 | 8 | Stage (c): a central network where reasoning happens, plus specialist nodes or modules that hold knowledge for other problems and connect to the central network only when their problem appears, with a node that notices the problem and changes the connections. Different from current mixture-of-experts (see below) | Zili Luo |
 | 9 | The second problem in (c) uses the same input format (symbols and transitions) with a different structure (for example a ring of 8 states or a 4-D cube of 16), so that "noticing" has to come from structure, not from the look of the input | Claude's proposal, accepted |
 | 10 | Build (a) with gates already in place (nodes and links that can be switched on or off), so (c) needs no rebuild; do not train a second problem until (a)'s probes work | Claude's proposal, accepted |
-
-Open: probe first or asking first (below). Claude leans probe first: asking only means something once we know what the state holds.
+| 11 | Probe first; asking later. Asking needs its own training (for example reward for right answers minus a cost per question), and only means something once the probes show what the state holds | Zili Luo |
+| 12 | The model should decide what it learns, not only the training script: once it shows some reasoning, give it corrupted data and see whether it notices and refuses it. Three levels: a contradiction test within an episode (stage a, no backprop), a gate the network controls on what gets written into fast connections (stage b), and gating of its own weight updates across episodes (parked, long term) | Zili Luo (levels split by Claude) |
 
 ## Concepts to look for
 
@@ -65,7 +65,15 @@ dm_alchemy ships an ideal observer (`dm_alchemy/ideal_observer/`: `BeliefState`,
 2. **Probes on the frozen network.** For each concept, a small readout fitted on node activity (per node and whole network) after each move. Prediction: a concept becomes decodable when the oracle says it is determined, not before. The network is never trained on these labels.
 3. **Concepts not on our list.** A sparse autoencoder on node activity, trained without labels; its features are matched to the concept table. Matched features count as formed concepts; stable unmatched ones are candidates for concepts nobody listed. This is the same tool as the Universal Sparse Autoencoder work (York reading; the reverse-route idea stays a separate candidate study).
 4. **Causal check.** Remove or edit a found direction or node and see whether predictions change the way that concept says they should.
-5. **What is missing.** Probe for the oracle's undetermined set and its best next experiment. The asking agent (open question) would act on this.
+5. **What is missing.** Probe for the oracle's undetermined set and its best next experiment. The asking agent (later, decision 11) would act on this.
+6. **Contradiction test (decision 12, stage a).** Insert one move that no cube allows together with the earlier moves; the oracle knows when the consistent set becomes empty and, with enough moves, which move is the odd one out. Does the frozen network's state register the contradiction (probe), and does it keep its earlier derivation or let the bad move overwrite it? No backprop is involved, so this tests the network's own handling of the data.
+
+All probes and tests run on the frozen network: no training step changes it while it is being examined.
+
+## The network deciding what it learns (decision 12, later)
+
+- **Stage (b):** new moves are written into fast connections; add a gate the network controls (write this move or not), so refusing a corrupted move becomes an action it takes. Related (unchecked): Backpropamine (Miconi et al. 2019), networks that control their own plasticity; in the brain, neuromodulators that raise or lower learning, for example acetylcholine and noradrenaline as signals of expected and unexpected uncertainty (Yu and Dayan 2005).
+- **Weight level (parked):** the network gates its own training updates across episodes. Hardest part: learning that gate without the training script deciding everything again.
 
 ## Stage (c) in more detail (later)
 
@@ -87,7 +95,6 @@ Testable core: reasoning separated from knowledge.
 
 ## Open questions
 
-- Probe first or asking first (Claude leans probe first).
 - How the asking would be trained (reward for right answers minus a cost per question, or reading the probed "missing" state directly), and scored against the oracle's best questions.
 - Whether chemistries with missing edges (108 other graphs) come in later.
 - A translator from node states to words (his "like chain of thought"): structured concept labels first; language later, since an LLM translator brings its own knowledge.

@@ -12,7 +12,7 @@ Every number below is printed by a script in this folder and saved under `output
 4. **The nodes do not form one-node-per-stone.** At K = 8 the 8 stones of an episode land on 4.5 to 5.3 different nodes on average (largest-weight node per stone), and even with 32 nodes on at most 7.3. The answer pointer seldom points at the node that holds the answer stone (0.11 to 0.70 at K = 8). Whatever the model learns, it is spread across nodes, not a clean 8-state machine.
 5. **Reward slot.** For K >= 8: right reward value in 100% of "shown" and "query-hidden" queries, and "_" in 100% of "all-hidden" queries, never a wrong guess. The all-hidden case is easy by construction (no reward appears anywhere in its input); see Limits.
 
-## Decisions made with Allen (2026-12-12, night)
+## Decisions made with Zili Luo (2026-12-12, night)
 
 | # | Decision | His ruling |
 |---|---|---|
@@ -81,9 +81,9 @@ Usage (orange crosses) and importance (blue dots) part ways above K = 8: at K = 
 - Node x latent-corner tables are saved but not interpreted: without a canonical labelling of the corners across chemistries (and with no reward, chemistries come in groups of 16 that look alike, Study 07), they are hard to read.
 - One task, one architecture, one learning rate, 5 seeds per K, 40 epochs. Forward-forward not tried (D3).
 
-## Second run: hide only some rewards (2026-12-12, Allen's choice of next step)
+## Second run: hide only some rewards (2026-12-12, Zili Luo's choice of next step)
 
-The all-hidden abstention above is easy, so Allen chose the harder test: hide some rewards and see whether the model abstains only when the answer's reward truly cannot be known.
+The all-hidden abstention above is easy, so Zili Luo chose the harder test: hide some rewards and see whether the model abstains only when the answer's reward truly cannot be known.
 
 **Condition "partial"** (added as a fourth condition to the other three; `episodes.resample_partial`): in each episode the rewards of a random 1 to 7 of the 8 stones are hidden wherever those stones appear. Each query's target is the answer's reward if every look-alike chemistry that agrees with all visible rewards gives the same answer reward, else `_`. Training masks are redrawn every epoch; validation masks are fixed (seed 777) and the same for every run. Each query falls into one kind:
 
@@ -115,7 +115,7 @@ A model that only copies visible rewards and abstains otherwise would score 0 on
 
 ## Related work found during planning (not read in full)
 
-- Wang, Shou, Gong, Duan, Jiang. "No Answer is Better Than Wrong Answer: A Reflection Model for Document Level Machine Reading Comprehension." Findings of EMNLP 2020. https://aclanthology.org/2020.findings-emnlp.370/ . Allen's source for the reward-slot idea. Abstract only: a two-step training procedure "to identify the no-answer and wrong-answer cases" on Natural Questions.
+- Wang, Shou, Gong, Duan, Jiang. "No Answer is Better Than Wrong Answer: A Reflection Model for Document Level Machine Reading Comprehension." Findings of EMNLP 2020. https://aclanthology.org/2020.findings-emnlp.370/ . Zili Luo's source for the reward-slot idea. Abstract only: a two-step training procedure "to identify the no-answer and wrong-answer cases" on Natural Questions.
 - "Honesty over Accuracy" (arXiv 2511.11500): scores a right answer +1, an abstention 0, a wrong answer negative. Search-result summary only.
 - Cortes, DeSalvo, Mohri. "Learning with Rejection" (2016); the reject option goes back to Chow (1970). From memory, not checked.
 - Slot attention: Locatello et al., "Object-Centric Learning with Slot Attention" (NeurIPS 2020); used as the assignment step here.

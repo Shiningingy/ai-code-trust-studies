@@ -1,4 +1,4 @@
-"""K-node model with learned soft assignment (Allen's 8-node hypothesis, trial).
+"""K-node model with learned soft assignment (Zili Luo's 8-node hypothesis, trial).
 
 Pipeline per episode:
 1. Observations: each of the 16 support moves gives two stone observations (start

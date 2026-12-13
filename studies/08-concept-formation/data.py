@@ -24,11 +24,22 @@ REWARD_CONDS = ("none", "some", "all")
 EV_EXP, EV_REW, EV_PAD = 0, 1, 2
 
 
-def make_episode(rng, max_exp=MAX_EXP, reward_cond=None):
-    sigma, pmap = orc.true_world(rng)
-    st = rng.choice(STONE_POOL, 8, replace=False)       # token of stone i
-    pt = rng.choice(POTION_POOL, 6, replace=False)      # token of potion p
-    rt = rng.choice(REWARD_POOL, 4, replace=False)      # token of reward level l
+def fixed_world(seed):
+    """One chemistry with fixed symbols, for the sanity check (07_fixed_world_check.py)."""
+    r = np.random.default_rng(seed)
+    sigma, pmap = orc.true_world(r)
+    return {"sigma": sigma, "pmap": pmap, "st": r.choice(STONE_POOL, 8, replace=False),
+            "pt": r.choice(POTION_POOL, 6, replace=False), "rt": r.choice(REWARD_POOL, 4, replace=False)}
+
+
+def make_episode(rng, max_exp=MAX_EXP, reward_cond=None, fixed=None):
+    if fixed is None:
+        sigma, pmap = orc.true_world(rng)
+        st = rng.choice(STONE_POOL, 8, replace=False)       # token of stone i
+        pt = rng.choice(POTION_POOL, 6, replace=False)      # token of potion p
+        rt = rng.choice(REWARD_POOL, 4, replace=False)      # token of reward level l
+    else:
+        sigma, pmap, st, pt, rt = (fixed[k] for k in ("sigma", "pmap", "st", "pt", "rt"))
     n_exp = int(rng.integers(0, max_exp + 1))
     exps = rng.permutation(48)[:n_exp]
     events = [(EV_EXP, int(e) // 6, int(e) % 6) for e in exps]
@@ -59,13 +70,13 @@ def encode(ep):
     return typ, a, b, c
 
 
-def batch(rng, n, n_query=4, max_exp=MAX_EXP, repeat_frac=0.0):
+def batch(rng, n, n_query=4, max_exp=MAX_EXP, repeat_frac=0.0, fixed=None):
     """A training batch. Events padded to the longest episode; a query block after every
     event step (and one before the first event, step 0).
     repeat_frac: share of queries (once an experiment has been shown) that repeat one of
     the experiments already shown -- an easy start (recall before inference); targets are
     still the true outcomes."""
-    eps = [make_episode(rng, max_exp) for _ in range(n)]
+    eps = [make_episode(rng, max_exp, fixed=fixed) for _ in range(n)]
     T = max(1, max(len(e["events"]) for e in eps))
     typ = np.full((n, T), EV_PAD)
     a = np.zeros((n, T), np.int64)

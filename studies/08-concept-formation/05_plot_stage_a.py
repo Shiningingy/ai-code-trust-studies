@@ -12,8 +12,9 @@ import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "output", "stage_a")
-RUNS = [("N32_s0", "90 min, normal start", "#f47230"),
-        ("N32_easy_s0", "20 min, easy start", "#257de0")]
+RUNS = [("N32_s0", "spreading, 90 min, normal start", "#f47230"),
+        ("N32_easy_s0", "spreading, 20 min, easy start", "#257de0"),
+        ("TF_s0", "attention, 90 min, normal start", "#00b894")]
 ORACLE, TEXT, MUTED, GRID = "#191919", "#191919", "#666666", "#e6e6e6"
 
 cal = {r: json.load(open(os.path.join(OUT, r, "calibration.json"))) for r, _, _ in RUNS}
@@ -68,29 +69,29 @@ for a in ax[:2]:
 # C: recall check
 kinds = [("repeat", "exact repeat\n(recall)"), ("stone_seen", "seen stone,\nnew potion (inference)"),
          ("stone_new", "stone not\nseen yet")]
-w = 0.36
+w = 0.26
 rc = {r: recall(r) for r, _, _ in RUNS}
 for j, (r, name, col) in enumerate(RUNS):
     for i, (k, _) in enumerate(kinds):
         v = rc[r][k][0]
-        ax[2].bar(i + (j - 0.5) * (w + 0.02), v, w, color=col, label=name if i == 0 else None)
-        ax[2].text(i + (j - 0.5) * (w + 0.02), v + 0.015, "%.0f%%" % (100 * v), ha="center", color=TEXT, fontsize=9)
+        ax[2].bar(i + (j - 1) * (w + 0.02), v, w, color=col, label=name if i == 0 else None)
+        ax[2].text(i + (j - 1) * (w + 0.02), v + 0.015, "%.0f%%" % (100 * v), ha="center", color=TEXT, fontsize=9)
 for i, (k, _) in enumerate(kinds):
     base = rc["N32_s0"][k][1]
     ax[2].plot([i - 0.42, i + 0.42], [base, base], color=ORACLE, lw=1.5, ls=":")
 ax[2].text(2.42, rc["N32_s0"]["stone_new"][1] + 0.12, "dotted: always\n\"nothing happens\"", ha="right", color=MUTED, fontsize=9)
 ax[2].set_xticks(range(3))
 ax[2].set_xticklabels([lab for _, lab in kinds])
-ax[2].set_ylim(0, 1)
+ax[2].set_ylim(0, 1.18)
 ax[2].set_title("C. Recall check (full-length episodes)", loc="left", color=TEXT)
 ax[2].set_ylabel("share right")
-ax[2].legend(frameon=False, loc="upper right")
+ax[2].legend(frameon=False, loc="upper right", fontsize=8.5)
 
 for a in ax:
     a.grid(axis="y", color=GRID, lw=0.8)
     a.set_axisbelow(True)
 
-fig.suptitle("Study 08 stage (a), 32 nodes, trained on true outcomes only: the oracle becomes certain, the networks barely follow",
+fig.suptitle("Study 08 stage (a), trained on true outcomes only: spreading network (32 nodes) vs attention, same data and test set",
              x=0.01, ha="left", color=TEXT, fontsize=12)
 fig.tight_layout(rect=(0, 0, 1, 0.95))
 path = os.path.join(OUT, "stage_a_first_runs.png")

@@ -1,0 +1,8 @@
+recall check: TF_s0.pt, 2000 episodes, 8 queries per step
+
+kind               n     acc   p_true  same-stone acc
+repeat         30185   1.000    1.000           0.491
+stone_seen    131175   0.555    0.419           0.502
+stone_new      75008   0.499    0.273           0.499
+
+mass on stone tokens queried in the episode (a subset of its 8): 0.837

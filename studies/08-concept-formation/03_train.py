@@ -143,6 +143,7 @@ def main():
                "train_loss": float(np.mean(run_loss[-200:])) if run_loss else None, "calib": c}
         log.write(json.dumps(row) + "\n")
         log.flush()
+        torch.save(model.state_dict(), os.path.join(args.cache_dir, tag + ".pt"))   # kept current, so a crash loses little
         bs = {b["steps"]: b for b in c["by_step"]}
         print("batch %6d %5.1fm loss %.3f | TV %.3f | determined acc %.3f top %.3f | open top %.3f (oracle %.3f) overconf %.3f"
               % (it, row["minutes"], row["train_loss"] or 0, c["tv_mean"], c["determined"]["acc"],

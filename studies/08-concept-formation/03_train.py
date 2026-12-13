@@ -25,7 +25,7 @@ import torch.nn.functional as F
 
 import data as D
 import oracle as orc
-from model import SpreadNet
+from model_tf import build
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -95,7 +95,8 @@ def calibration(model, eps, labels, bt):
 def main():
     pa = argparse.ArgumentParser()
     pa.add_argument("--nodes", type=int, default=32)
-    pa.add_argument("--d", type=int, default=64)
+    pa.add_argument("--arch", choices=("spread", "tf"), default="spread", help="tf = attention positive control (model_tf.py)")
+    pa.add_argument("--d", type=int, default=None, help="default 64 (spread), 128 (tf)")
     pa.add_argument("--rounds", type=int, default=2)
     pa.add_argument("--bs", type=int, default=128)
     pa.add_argument("--lr", type=float, default=1e-3)
@@ -111,7 +112,7 @@ def main():
     args = pa.parse_args()
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
-    tag = args.tag or "N%d_s%d" % (args.nodes, args.seed)
+    tag = args.tag or ("TF_s%d" % args.seed if args.arch == "tf" else "N%d_s%d" % (args.nodes, args.seed))
     run_dir = os.path.join(HERE, "output", "stage_a", tag)
     os.makedirs(run_dir, exist_ok=True)
     os.makedirs(args.cache_dir, exist_ok=True)
@@ -128,7 +129,7 @@ def main():
         print("probe set built in %.0f s" % (time.time() - t0), flush=True)
     pbt = probe_tensors(eps)
 
-    model = SpreadNet(args.nodes, args.d, args.rounds)
+    model = build(args.arch, args.nodes, args.d, args.rounds)
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     cfg = dict(vars(args), n_params=sum(p.numel() for p in model.parameters()), torch=torch.__version__)
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1)

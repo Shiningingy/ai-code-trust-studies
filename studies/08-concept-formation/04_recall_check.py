@@ -18,20 +18,21 @@ import numpy as np
 import torch
 
 import data
-from model import SpreadNet
+from model_tf import build
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", required=True)
 ap.add_argument("--nodes", type=int, default=32)
+ap.add_argument("--arch", choices=("spread", "tf"), default="spread")
 ap.add_argument("--episodes", type=int, default=2000)
 ap.add_argument("--seed", type=int, default=4242)
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
 
 torch.set_num_threads(8)
-model = SpreadNet(n_nodes=args.nodes)
+model = build(args.arch, args.nodes)
 model.load_state_dict(torch.load(args.ckpt, map_location="cpu"))
 model.eval()
 

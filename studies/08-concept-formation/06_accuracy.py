@@ -16,7 +16,7 @@ import numpy as np
 import torch
 
 import oracle as orc
-from model import SpreadNet
+from model_tf import build
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import importlib
@@ -25,6 +25,7 @@ train = importlib.import_module("03_train")
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", action="append", required=True)
 ap.add_argument("--nodes", type=int, default=32)
+ap.add_argument("--arch", action="append", default=None, help="one per --ckpt (spread or tf); default spread")
 ap.add_argument("--probe", default=r"E:\alchemy-s08\probe_300.pkl")
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
@@ -65,8 +66,9 @@ for k in kinds + ["all"]:
     m = km == k if k != "all" else np.ones(len(meta), bool)
     lines.append("%-20s %7d %6.1f%% | %8.3f %10.3f" % (k, m.sum(), 100 * m.mean(), oracle_hit[m].mean(), same_hit[m].mean()))
 lines.append("")
-for ck in args.ckpt:
-    model = SpreadNet(n_nodes=args.nodes)
+archs = args.arch or ["spread"] * len(args.ckpt)
+for ck, arch in zip(args.ckpt, archs):
+    model = build(arch, args.nodes)
     model.load_state_dict(torch.load(ck, map_location="cpu"))
     model.eval()
     with torch.no_grad():

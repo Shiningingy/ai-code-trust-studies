@@ -22,10 +22,28 @@ An exact oracle (all 4,838,400 worlds consistent with what has been shown) says 
 
 - The spreading-activation network learned only that guess; attention learned recall at once and part of the rules. Both answer open questions with about the oracle's uncertainty (attention: confidence 0.80 where the oracle is certain, 0.49 where it is open), without being taught to abstain.
 - The START token (position 0, "nothing shown yet") works as an attention sink: one decoder head looks at the matching event for recall (0.96) and at START for questions about unseen stones (1.00).
-- **The cube is not there yet.** The world implied by the attention network's 48 answers forms the cube graph in 0.2% of late steps (oracle: 96%), and the geometry of its memory adds little beyond what co-occurrence in events gives for free. It answers question by question with local rules.
+- **After 90 minutes the cube is not there yet** (see the 10-hour run below). The world implied by the attention network's 48 answers forms the cube graph in 0.2% of late steps (oracle: 96%), and the geometry of its memory adds little beyond what co-occurrence in events gives for free. It answers question by question with local rules.
 - Concept probes: which stones have appeared is decodable; potion opposites are not; stone distance only faintly.
 
-Running now: two 10-hour attention runs, one on fresh data and one on a fixed set of 50,048 episodes with strong weight decay (the grokking setup), with hourly snapshots to see whether the cube forms with longer training.
+### Longer training: the cube starts to form (10 hours, fresh data)
+
+The same attention network trained for 10 hours on fresh episodes (18.2M episodes, none repeated; the 90-minute run saw 2.4M). Share of late steps (17 or more events) whose 48 implied answers form the cube graph, and whose 48 answers are all right. With at most 20 experiments shown, at least 28 of the 48 must be inferred, so "all right" means the rest of the cube was filled in.
+
+| Snapshot | Forms the cube graph | All 48 right |
+|---|---|---|
+| 1 h | 0.004 | 0.000 |
+| 3 h | 0.130 | 0.061 |
+| 5 h | 0.289 | 0.150 |
+| 8 h | 0.434 | 0.273 |
+| 10 h | 0.430 | **0.315** |
+| Oracle's most likely world | 0.961 | 0.866 |
+| Copy-only rule | 0.000 | 0.000 |
+
+- The rise is steady (about 3 points an hour), not a sudden jump, and had not levelled off at 10 hours. Accuracy on certain answers 0.81 → 0.91; open questions still at the oracle's uncertainty.
+- In the memory geometry, potions on the same axis are pushed apart (cosine distance 0.94 vs 0.76 for other pairs; untrained 0.86 vs 0.80), but stone vectors are barely more cube-like than untrained (Spearman 0.42 vs 0.31). The cube shows in the answers before it shows as a shape in memory.
+- The grokking attempt (fixed set of 50,048 episodes, weight decay 1.0) failed as a setup: its training loss stayed at 1.64, worse than the fresh run's 1.34, so it never memorised and the cube score stayed 0. This says nothing yet about grokking.
+
+Running now: the fresh run continued from its 10-hour weights on new episodes, and a second grokking attempt (10,112 fixed episodes, weight decay 0.1).
 
 ## Related work
 
@@ -44,7 +62,7 @@ The closest study is Saha, Aminmansour and Fyshe, "Understanding the Staged Dyna
 | `07_fixed_world_check.py` | Sanity check: one fixed chemistry is learned in about a minute |
 | `08_sink_check.py`, `12_sink_detail.py`, `13_plot_start_weight.py` | Attention on START |
 | `09_concept_probe.py`, `11_concept_probe_v2.py`, `10_build_probe_set.py` | Concept probes and their labelled episodes |
-| `14_cube_tests.py` | Is the cube in the network's answers or in its memory? |
+| `14_cube_tests.py` | Is the cube in the network's answers or in its memory? (results per snapshot in `output/stage_a/TF_long_s0/`) |
 | `05_plot_stage_a.py` | Figure of the first runs |
 
 ## How to run

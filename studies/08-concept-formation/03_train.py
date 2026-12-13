@@ -113,6 +113,10 @@ def main():
                     help="> 0: a fixed training set of this many batches, cycled in shuffled order every epoch (grokking setup)")
     pa.add_argument("--max-exp", type=int, default=D.MAX_EXP, help="training episodes only; the probe set keeps 20")
     pa.add_argument("--repeat-frac", type=float, default=0.0, help="share of training queries repeating a shown experiment")
+    pa.add_argument("--init-from", default=None,
+                    help="continue from these weights (a .pt state dict); its <name>_opt.pt optimiser state is loaded too if present")
+    pa.add_argument("--data-seed", type=int, default=None,
+                    help="seed for the training episodes (default = --seed); give a new one when continuing, or old episodes repeat")
     args = pa.parse_args()
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
@@ -138,11 +142,17 @@ def main():
         opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     else:
         opt = torch.optim.Adam(model.parameters(), lr=args.lr)
+    if args.init_from:
+        model.load_state_dict(torch.load(args.init_from))
+        opt_path = args.init_from[:-3] + "_opt.pt"
+        if os.path.exists(opt_path):
+            opt.load_state_dict(torch.load(opt_path))
+        print("continuing from %s (optimiser state %s)" % (args.init_from, "loaded" if os.path.exists(opt_path) else "fresh"), flush=True)
     next_snap = args.snapshot_every
     cfg = dict(vars(args), n_params=sum(p.numel() for p in model.parameters()), torch=torch.__version__)
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1)
     log = open(os.path.join(run_dir, "metrics.jsonl"), "w")
-    rng = np.random.default_rng(args.seed)
+    rng = np.random.default_rng(args.seed if args.data_seed is None else args.data_seed)
     t0, it, run_loss = time.time(), 0, []
 
     def evaluate():
@@ -152,6 +162,7 @@ def main():
         log.write(json.dumps(row) + "\n")
         log.flush()
         torch.save(model.state_dict(), os.path.join(args.cache_dir, tag + ".pt"))   # kept current, so a crash loses little
+        torch.save(opt.state_dict(), os.path.join(args.cache_dir, tag + "_opt.pt"))  # so the run can be continued exactly
         bs = {b["steps"]: b for b in c["by_step"]}
         print("batch %6d %5.1fm loss %.3f | TV %.3f | determined acc %.3f top %.3f | open top %.3f (oracle %.3f) overconf %.3f"
               % (it, row["minutes"], row["train_loss"] or 0, c["tv_mean"], c["determined"]["acc"],

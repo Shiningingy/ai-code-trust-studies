@@ -113,6 +113,13 @@ So concepts become determined at clearly different moments, which is what the pr
 
 Reading: the failure was at least partly training (no learning signal until events are kept apart), not only the architecture. Activity alone can hold some facts once given an easy start; whether it can go past recall to inference is still open.
 
+**Step 4 (2026-12-13): longer training, the cube test over time** (`14_cube_tests.py` on hourly snapshots; outputs `output/stage_a/TF_long_s0/cube_tests_mNNNN.txt`). Zili Luo's hypothesis: with long enough training the network will put its answers, and later its memory, into the cube.
+
+- `TF_long_s0`: attention network, 10 hours on fresh data (142,015 batches, 18.2M episodes, none repeated). Late steps (17+ events) whose 48 implied answers form the cube graph: 0.4% (1 h), 13% (3 h), 29% (5 h), 43% (8-10 h); all 48 right: 0, 6%, 15%, 27%, 31.5% (oracle 96% / 87%, copy rule 0). Steady, not a jump, still rising at the end. TV 0.182 (at 90 min) -> 0.118; accuracy where the oracle is certain 0.81 -> 0.91; open questions still at the oracle's top (0.500 vs 0.501).
+- Geometry at 10 h: same-axis potions pushed apart (0.94 vs 0.76; untrained 0.86 vs 0.80); stones barely more cube-like (Spearman 0.42; untrained 0.31, raw events 0.36). The cube is first in the answers, not yet a shape in memory.
+- `TF_grok_s0`: fixed set of 391 batches (50,048 episodes), AdamW weight decay 1.0, 10 hours. Training loss flat at 1.64 (fresh run: 1.34), so it never memorised its own set; cube score 0 throughout. A failed setup, not evidence against grokking: decay too strong, set too large to memorise, or both.
+- Next (started 2026-12-13 afternoon): `TF_long2_s0` continues `TF_long_s0` from its 10-hour weights on new episodes (`--init-from`, `--data-seed 1`; Adam state fresh, since it was not saved then; saved from now on), 10 more hours. `TF_grok2_s0`: 79 fixed batches (10,112 episodes), weight decay 0.1, 12 hours, evaluated every 2,000 batches; first check that its training loss falls well below the fresh run's (memorising), else the setup is still wrong.
+
 ## Discussion notes, night of 2026-12-12/13 (after the attention control)
 
 Recorded so the thread can be picked up later. "Zili Luo:" marks his own points; the rest is Claude's explanation or suggestion, unchecked against the papers unless stated.

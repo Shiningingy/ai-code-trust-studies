@@ -78,6 +78,8 @@ for k in kinds:
     ys = S[k][ok] / N[k][ok]
     ax.plot(xs, ys, color=colors[k], lw=2, marker="o", ms=5, label=names[k])
     dy = {"stone not seen yet": -9, "unsure, stone seen": 7}.get(k, 0)
+    if args.layer == 2 and k in ("stone not seen yet", "unsure, stone seen"):
+        continue                                   # end labels would sit on the inference line; legend names them
     ax.annotate(names[k], (xs[-1], ys[-1]), xytext=(8, dy), textcoords="offset points", va="center",
                 color=TEXT, fontsize=9)
 ax.set_xlabel("events shown so far", color=TEXT)

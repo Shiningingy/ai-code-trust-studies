@@ -1,0 +1,7 @@
+Sink check: decoder cross-attention of E:\alchemy-s08\TF_s0.pt on the probe set (steps >= 1)
+
+question type               n | layer 1: START  match  top-event | layer 2: START  match  top-event
+recall                  24739 |         0.360  0.395  0.404    |         0.876  0.010  0.039   
+inferred                44306 |         0.572      -  0.217    |         0.514      -  0.105   
+unsure, stone seen      62307 |         0.819      -  0.093    |         0.621      -  0.106   
+stone not seen yet      50616 |         0.883      -  0.075    |         0.774      -  0.090   

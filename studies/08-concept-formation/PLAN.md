@@ -113,6 +113,30 @@ So concepts become determined at clearly different moments, which is what the pr
 
 Reading: the failure was at least partly training (no learning signal until events are kept apart), not only the architecture. Activity alone can hold some facts once given an easy start; whether it can go past recall to inference is still open.
 
+## Discussion notes, night of 2026-12-12/13 (after the attention control)
+
+Recorded so the thread can be picked up later. "Zili Luo:" marks his own points; the rest is Claude's explanation or suggestion, unchecked against the papers unless stated.
+
+**What the runs taught us**
+- Zili Luo: backprop usually fits data over several epochs, while here the latent structure was shown 1.6 million times in fresh form, so either the expectation is wrong or something more interesting is needed. Answer so far: backprop does not need epochs for shared structure (language models train about one pass), and the attention control shows the task is learnable on this data and budget. The spreading network's gap is reaching back to earlier events: it squeezes every event into a fixed 32 x 64 state and never learned to keep them apart.
+- Every episode is a new chemistry with new symbols, so nothing about one chemistry can be stored in the weights; what can be learned is the cube rule plus a way to hold this episode's facts. The one-chemistry sanity check (100% in a minute, on its training facts) shows the machinery works and that the hard part is learning within an episode.
+
+**How attention works here (explained to Zili Luo)**
+- One token = one event; position 0 = a learned START ("nothing shown yet"); T+1 positions = T+1 moments to ask (before any event, after each event). A question at step t sees positions 0..t only (causal mask), the same information as the oracle.
+- Query = what the asking position looks for; key = what each stored event offers for matching; value = what it hands over. Answer = sum of values weighted by softmax(query . key / sqrt(d)). Key and value are split because what makes an event findable (stone, potion) differs from what is wanted from it (outcome). Hence a KV cache: past keys and values are reused by every later query; a query is used once.
+- No threshold: every visible event gets a weight above zero; the exponential makes weak matches tiny when the score gap is large, but many weak matches add up (dilution) when it is small. Sparse variants (sparsemax, entmax, top-k, sliding windows) cut keys off.
+- Removing an event from history is possible but invalidates everything computed after it (from layer 2 on): exact editing at a recompute cost. A fixed state (spreading network, fast weights, state-space models) costs the same per event but can only push a bad event back out approximately. Relevant to decision 12.
+- History: attention came in to fix exactly the fixed-vector bottleneck (Bahdanau, Cho and Bengio 2014, machine translation); "Attention Is All You Need" (2017) removed recurrence for parallel training and short paths, with no brain motivation. The brain link came later (Whittington et al. 2022: a transformer relates to the Tolman-Eichenbaum Machine, a hippocampus model).
+- Zili Luo: the START token could be the attention sink. Testable: weight on START should be high for questions about unseen stones and low for recall (the sink check below).
+
+**Memory, weights and the draft idea**
+- Zili Luo: getting everything back is an advantage of computers, but it is only good when everything is true; real life is not black and white. Storing facts in weights sounds weird for the same reason: a weight treats what is written into it as true.
+- Zili Luo: what is needed is attention or something like it that keeps a **draft**: each event adds a relation, and the draft eventually becomes "a cube, with these rules for stones and potions". Current attention keeps raw evidence and re-derives an answer at each question; it does not commit to a model or revise old evidence.
+- Claude's suggestions toward the draft: (1) a fast-weight memory with the delta rule (write only the difference between what the draft predicted and what happened, so wrong associations are overwritten; a per-event write strength acts as trust; DeltaNet, Gated DeltaNet), a candidate design for stage (b); (2) thinking steps between events to consolidate the draft (adaptive computation time; replay); (3) relations with confidence rather than yes/no, without training the state on the oracle's concepts (that would limit concepts by hand); (4) a **noise test**: a share of experiments report a wrong outcome; the oracle counts disagreements instead of crossing worlds out; a lookup should copy the lie on recall questions while a draft could outvote it with the cube, and spotting the liar is decision 12 with more than one bad event.
+- Open question raised: does a memory bottleneck push a network toward forming concepts, if it can be trained at all? Attention can keep every event and has little pressure to compress; a fixed state must compress the episode into structure. Brains keep only a few items in working memory and extract structure slowly (complementary learning systems), so this bears on why brains might form concepts.
+
+**TEM in one paragraph (for later):** the Tolman-Eichenbaum Machine (Whittington et al., Cell 2020) separates structure (an abstract position g, grid-cell-like, learned slowly across environments) from content (sensory input x), and binds them in a fast Hebbian memory p (place-cell-like). Trained only to predict the next observation over many environments with random content, it grows grid and place cells and predicts what it has never seen from a new route. Our task maps onto it (episode = environment, stones = positions, potions = actions, random tokens = random content), with one difference that makes ours harder: TEM's actions mean the same thing everywhere, our potion symbols do not.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

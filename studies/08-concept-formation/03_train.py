@@ -107,6 +107,10 @@ def main():
     pa.add_argument("--probe-n", type=int, default=300)
     pa.add_argument("--cache-dir", default=r"E:\alchemy-s08")
     pa.add_argument("--tag", default=None)
+    pa.add_argument("--weight-decay", type=float, default=0.0, help="> 0: AdamW with this decoupled weight decay")
+    pa.add_argument("--snapshot-every", type=float, default=0.0, help="minutes between kept snapshots (0 = none)")
+    pa.add_argument("--fixed-batches", type=int, default=0,
+                    help="> 0: a fixed training set of this many batches, cycled in shuffled order every epoch (grokking setup)")
     pa.add_argument("--max-exp", type=int, default=D.MAX_EXP, help="training episodes only; the probe set keeps 20")
     pa.add_argument("--repeat-frac", type=float, default=0.0, help="share of training queries repeating a shown experiment")
     args = pa.parse_args()
@@ -130,7 +134,11 @@ def main():
     pbt = probe_tensors(eps)
 
     model = build(args.arch, args.nodes, args.d, args.rounds)
-    opt = torch.optim.Adam(model.parameters(), lr=args.lr)
+    if args.weight_decay > 0:
+        opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+    else:
+        opt = torch.optim.Adam(model.parameters(), lr=args.lr)
+    next_snap = args.snapshot_every
     cfg = dict(vars(args), n_params=sum(p.numel() for p in model.parameters()), torch=torch.__version__)
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1)
     log = open(os.path.join(run_dir, "metrics.jsonl"), "w")
@@ -151,9 +159,20 @@ def main():
               flush=True)
         return c
 
+    fixed, order = None, []
+    if args.fixed_batches:
+        fixed = [{k: torch.from_numpy(v) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp,
+                                                              repeat_frac=args.repeat_frac).items()}
+                 for _ in range(args.fixed_batches)]
+        print("fixed training set: %d batches, %d episodes" % (len(fixed), len(fixed) * args.bs), flush=True)
     evaluate()
     while (time.time() - t0) / 60 < args.minutes:
-        bt = {k: torch.from_numpy(v) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=args.repeat_frac).items()}
+        if fixed is not None:
+            if not order:
+                order = list(rng.permutation(len(fixed)))
+            bt = fixed[order.pop()]
+        else:
+            bt = {k: torch.from_numpy(v) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=args.repeat_frac).items()}
         logits = model(bt)["logits"]                         # (B, T+1, Q, POOL)
         mask = bt["valid"].unsqueeze(-1).expand_as(bt["qy"])
         loss = F.cross_entropy(logits[mask], bt["qy"][mask])
@@ -165,6 +184,9 @@ def main():
         it += 1
         if it % args.eval_every == 0:
             evaluate()
+        if args.snapshot_every and (time.time() - t0) / 60 >= next_snap:
+            torch.save(model.state_dict(), os.path.join(args.cache_dir, "%s_m%04d.pt" % (tag, round(next_snap))))
+            next_snap += args.snapshot_every
     final = evaluate()
     json.dump(final, open(os.path.join(run_dir, "calibration.json"), "w"), indent=1)
     torch.save(model.state_dict(), os.path.join(args.cache_dir, tag + ".pt"))

@@ -62,7 +62,33 @@ Every rule-fixed question not shown is labelled by the fewest shown experiments 
 - What one or two experiments fix is answered perfectly already at 90 minutes. All the growth over 20 hours is in answers that need three or more experiments combined, and every remaining miss is there (69%) or in answers that need the reward events (31%). Using rewards, which only makes sense through a stone's place on the cube (its level), is barely learned.
 - Where the extra loss over the oracle sits at 20 h: open questions 82%, three-or-more 13%, rewards 5.5%. Most of the remaining training signal is in how it spreads probability over the outcomes still possible, which also depends on the whole picture.
 - Edge alignment (`18_directions.py`): if stones are held as cube corners, the vector steps between stones one potion apart point the same way along each axis. In memory (the encoder) the 20-hour network scores 0.18, the untrained one already 0.13 (co-occurrence with the same potions), a wrong cube 0.00. In the decoder it grows with training (0.25, 0.30), and at the answer stage reaches 0.53, but correct answers alone produce 0.56 there. The axis directions are not shared across episodes (no more than for a wrong cube).
-- Reading so far: short inferences are learned exactly and first, long chains slowly, and a cube shape appears where answers are formed, not in memory. Whether the decoder layers hold a cube code or only the answer taking shape needs a causal test.
+- Reading so far: short inferences are learned exactly and first, long chains slowly, and a cube shape appears where answers are formed, not in memory.
+- Causal edit (`19_causal_edit.py`): move a stone's state in decoder layer 1 by the axis step measured on the OTHER edges of that axis, run the rest of the network, and count how many of its 6 answers become its neighbour's. 20 h: 0.38, against 0.28 with no edit and 0.26 for a step from a wrong cube (the stone's own edge step, the upper bound: 0.73). 90 min: 0.20 for all three. A weak but causal cube code forms in the decoder with training; it is built per episode, not reused across episodes.
+
+### Unexpected concepts: features with no name carry the cube (20-hour network, decoder layer 1)
+
+Zili Luo's concept-space idea, steps 1-2 (PLAN.md): a hand-made dictionary of concepts, a sparse autoencoder (`20_concept_dictionary.py`; 1,024 features, 303 in use, about 10 active per vector, 88% of the variance), and each feature matched to a concept if the concept holds on at least 90% of its firing (`21_feature_meaning.py`; task concepts, symbol identity, the network's own predicted answer, and every AND of two):
+
+| Group | Features | What they mean |
+|---|---|---|
+| symbol | 73 | which stone or potion token the question is about (precision 1.00) |
+| "fixed" | 83 | the answer is fixed, not tied to any answer token |
+| other task concepts | 34 | e.g. shown and the stone stays; potion not yet seen |
+| unexplained | 113 | nothing in the dictionary (best precision 0.15 or less) |
+
+Which group carries the cube (`22_where_is_the_cube.py`):
+
+| Group | Edge alignment, true / wrong cube | Inferred accuracy without it | Shown accuracy without it |
+|---|---|---|---|
+| all features kept (reference) | 0.14 / 0.00 | 0.805 | 0.999 |
+| symbol | 0.03 / 0.00 | 0.539 | 0.826 |
+| "fixed" | 0.31 / 0.00 | 0.732 | 0.779 |
+| other task concepts | 0.12 / 0.00 | 0.797 | 0.989 |
+| **unexplained** | **0.40 / 0.00** | **0.598** | 0.994 |
+
+- The features the dictionary cannot name hold the strongest cube alignment, and removing them costs 21 points on rule-fixed unseen answers while recall stays at 0.994. They are the network's machinery for inference, and they line up with the cube's axes.
+- The "fixed" features are the recall machinery: without them, shown answers drop to 0.78.
+- The SAE itself loses some information (inferred 0.878 unedited, 0.805 rebuilt from all features), so knock-outs are compared with 0.805. One seed, one SAE, one layer.
 
 ## Related work
 
@@ -83,7 +109,8 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `09_concept_probe.py`, `11_concept_probe_v2.py`, `10_build_probe_set.py` | Concept probes and their labelled episodes |
 | `14_cube_tests.py` | Is the cube in the network's answers or in its memory? (results per snapshot in `output/stage_a/TF_long_s0/`) |
 | `15_knows_what_it_knows.py`, `16_asking.py` | Does it know when it knows; does it choose informative experiments (`output/stage_a/asking/`) |
-| `17_miss_depth.py`, `18_directions.py` | Where it misses by inference length; edge alignment inside the network (`output/stage_a/inside/`) |
+| `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
+| `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py` | Sparse autoencoder, concept dictionary, which features carry the cube |
 | `05_plot_stage_a.py` | Figure of the first runs |
 
 ## How to run

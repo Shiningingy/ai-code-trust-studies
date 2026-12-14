@@ -1,0 +1,21 @@
+Which features carry the cube? TF_long2_s0.pt, decoder layer 1, SAE groups from 21_feature_meaning.py
+
+Groups: token 73, fixed 83, role/world 34, unexplained 113
+
+1. Edge alignment in feature space (steps with 13+ events)
+  features     | same-axis cos true / wrong | share of edge energy true / wrong
+  all          |        0.143 / 0.002       |         1.000 / 1.000       
+  token        |        0.034 / -0.000      |         0.660 / 0.614       
+  fixed        |        0.308 / 0.004       |         0.173 / 0.197       
+  role/world   |        0.119 / 0.003       |         0.047 / 0.045       
+  unexplained  |        0.402 / 0.000       |         0.120 / 0.144       
+
+2. Knock-out: answers after removing one group's features from the layer-1 state (all steps)
+  layer-1 state          |   shown  inferred  open: top in | same top answer as the unedited network
+                         |     acc       acc      possible |
+  unedited               |   1.000     0.878         0.977 | 1.000
+  all features           |   0.999     0.805         0.966 | 0.920
+  without token          |   0.826     0.539         0.793 | 0.327
+  without fixed          |   0.779     0.732         0.966 | 0.875
+  without role/world     |   0.989     0.797         0.965 | 0.916
+  without unexplained    |   0.994     0.598         0.950 | 0.857

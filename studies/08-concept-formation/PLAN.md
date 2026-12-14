@@ -167,6 +167,25 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 
 **Is this already done? (Zili Luo's question; quick search 12-13, not a full review):** the mechanisms are not new: fast weights, the delta rule, hybrids of attention and fast weights, and learned stopping all exist and are used at scale. TEM (above) already showed a fast Hebbian memory plus slowly learned structure forming a latent map. What the search did not find: these memories compared on whether a latent structure (here the cube) forms from symbols that are redrawn every episode, scored against an exact oracle, with the fast weights opened to look for the structure. The question is the contribution, not the machinery; a proper literature check comes before any claim of novelty.
 
+## Discussion notes, 2026-12-14 (after the 20-hour result): knowing the task vs knowing the cube
+
+**Where things stand:** the network behaves as if it partly knows the cube (rule-fixed unseen answers 0.87 right, confidence separates fixed from open at AUROC 0.89, asks halfway to the oracle, all 48 answers right in 0.40 of late steps), but the answer-cube has flattened. **Zili Luo's reading:** it knows the task as good local rules plus a way of chaining them, a kind of internal reasoning, and does not know what a cube is; training only rewards one answer at a time, so the global picture is never asked for. Claude: a hypothesis, not yet a result; 0.40 all-right is a lot for pure local rules. Two cheap checks decide it:
+- **Miss analysis:** do the misses on rule-fixed questions pile up where several rules must be chained (one-step answers near perfect)? Also the network's loss vs the oracle's on chained vs one-step questions, to see how little of the training signal asks for the global picture.
+- **Direction count:** within an episode, how many directions do the 8 stone vectors really span? Corners of any cube (stretched or rotated) span exactly 3; 8 unrelated points up to 7. Then: do the 3 directions line up with potion moves; are the same 3 directions reused across episodes (the shape in the weights, only the labels per episode); does the count fall over the snapshots 1 h → 20 h. Plus a layer-by-layer read-out: if one-step answers are ready after layer 1 and chained ones only later, the layers do the chaining.
+
+**Zili Luo's idea, the concept space (the "universal concept"):**
+1. Set up a concept space by hand: corner 1-8, axis 1-3, "these potions are opposites", and so on.
+2. Map the network's inner vectors into it. What the hand-made concepts explain is known; what is left over are candidate **unexpected concepts** the network formed without being told.
+3. Change the world: chemistries of other shapes (cube, square, triangle, ...), and add the task of saying which type a chemistry is.
+4. Test: does the new "cube" answer use one of the unexpected vectors from step 2? If yes, the network had an unnamed cube concept and naming it only revealed it: the "word" the behavioural tests could not find.
+
+**Claude's notes:**
+- Known tools: step 1 is probing with a concept dictionary (concept activation vectors, Kim et al. 2018); step 2 is what sparse autoencoders / dictionary learning do (split activations into a small set of recurring features, named or not); step 4 asks whether naming a concept finds it or creates it, an open question this setup tests directly.
+- Correction 1: the embedding layer cannot be the translator. Symbols are redrawn every episode, so a stone's embedding carries nothing about its corner; "stone 1" has to mean "corner 1" (only defined up to the cube's 48 symmetries), and it exists only after the network has read the episode. The mapping works on later-layer vectors.
+- Correction 2: training the whole network to name the type can plant the concept there, and then step 4 proves nothing. Fair version: freeze the network and train only a small read-out for the type (it can only use what is already there); retraining the whole network comes second, as a separate stage, since type labels break decision 4 (true outcomes only).
+- The shapes: a chemistry is stones joined by the moves potions make. The cube is three flip-axes, a square two; a triangle needs a potion that rotates (A→B→C→A). Defined that way, every shape is the same kind of world, so one network can be trained on mixed shapes from outcomes only, and the type question asks whether it tells them apart inside. Cost: the network is small enough for a sparse autoencoder on CPU; the mixed-shape world and its oracle are a few days of building.
+- Order: (1) miss analysis + direction count on the current network; (2) concept dictionary + sparse autoencoder on it (steps 1-2, useful on their own); (3) mixed shapes, frozen type read-out, step 4.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

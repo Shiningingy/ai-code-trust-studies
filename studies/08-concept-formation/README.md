@@ -46,7 +46,23 @@ The same attention network trained for 10 hours on fresh episodes (18.2M episode
 - In the memory geometry, potions on the same axis are pushed apart (cosine distance 0.94 vs 0.76 for other pairs; untrained 0.86 vs 0.80), but stone vectors are barely more cube-like than untrained (Spearman 0.42 vs 0.31). The cube shows in the answers before it shows as a shape in memory.
 - The grokking attempt (fixed set of 50,048 episodes, weight decay 1.0) failed as a setup: its training loss stayed at 1.64, worse than the fresh run's 1.34, so it never memorised and the cube score stayed 0. This says nothing yet about grokking.
 
-Running now: a second grokking attempt (10,112 fixed episodes, weight decay 0.1; memorises to training loss ~0.39 but held-out error rises, no snap so far), then two Grokfast attempts on smaller fixed sets (1,024 and 128 episodes).
+- Three more grokking attempts, 12 hours each, all memorised their fixed set and none generalised: 10,112 episodes with weight decay 0.1 (training loss 0.38, held-out TV 0.46), and with Grokfast (gradient filter, Lee et al. 2024) 1,024 episodes (0.10, 0.54) and 128 episodes (0.03, 0.64). The smaller the set, the faster it memorises and the worse it does on new episodes (fresh-data run at 20 h: TV 0.11).
+
+### Where it misses, and what is inside (20-hour network)
+
+Every rule-fixed question not shown is labelled by the fewest shown experiments that already fix its answer (checked exactly over all worlds; `17_miss_depth.py`):
+
+| Rule-fixed question needs | n | 90 min | 10 h | 20 h |
+|---|---|---|---|---|
+| 1 experiment | 9,846 | 1.000 | 1.000 | 1.000 |
+| 2 experiments | 6,590 | 0.998 | 0.998 | 0.999 |
+| 3 or more | 25,428 | 0.571 | 0.825 | 0.850 |
+| experiments plus reward events | 3,694 | 0.424 | 0.502 | 0.531 |
+
+- What one or two experiments fix is answered perfectly already at 90 minutes. All the growth over 20 hours is in answers that need three or more experiments combined, and every remaining miss is there (69%) or in answers that need the reward events (31%). Using rewards, which only makes sense through a stone's place on the cube (its level), is barely learned.
+- Where the extra loss over the oracle sits at 20 h: open questions 82%, three-or-more 13%, rewards 5.5%. Most of the remaining training signal is in how it spreads probability over the outcomes still possible, which also depends on the whole picture.
+- Edge alignment (`18_directions.py`): if stones are held as cube corners, the vector steps between stones one potion apart point the same way along each axis. In memory (the encoder) the 20-hour network scores 0.18, the untrained one already 0.13 (co-occurrence with the same potions), a wrong cube 0.00. In the decoder it grows with training (0.25, 0.30), and at the answer stage reaches 0.53, but correct answers alone produce 0.56 there. The axis directions are not shared across episodes (no more than for a wrong cube).
+- Reading so far: short inferences are learned exactly and first, long chains slowly, and a cube shape appears where answers are formed, not in memory. Whether the decoder layers hold a cube code or only the answer taking shape needs a causal test.
 
 ## Related work
 
@@ -66,6 +82,8 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `08_sink_check.py`, `12_sink_detail.py`, `13_plot_start_weight.py` | Attention on START |
 | `09_concept_probe.py`, `11_concept_probe_v2.py`, `10_build_probe_set.py` | Concept probes and their labelled episodes |
 | `14_cube_tests.py` | Is the cube in the network's answers or in its memory? (results per snapshot in `output/stage_a/TF_long_s0/`) |
+| `15_knows_what_it_knows.py`, `16_asking.py` | Does it know when it knows; does it choose informative experiments (`output/stage_a/asking/`) |
+| `17_miss_depth.py`, `18_directions.py` | Where it misses by inference length; edge alignment inside the network (`output/stage_a/inside/`) |
 | `05_plot_stage_a.py` | Figure of the first runs |
 
 ## How to run

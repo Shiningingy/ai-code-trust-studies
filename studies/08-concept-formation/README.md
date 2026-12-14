@@ -35,15 +35,18 @@ The same attention network trained for 10 hours on fresh episodes (18.2M episode
 | 3 h | 0.130 | 0.061 |
 | 5 h | 0.289 | 0.150 |
 | 8 h | 0.434 | 0.273 |
-| 10 h | 0.430 | **0.315** |
+| 10 h | 0.430 | 0.315 |
+| 18 h (continued, new episodes) | 0.492 | 0.395 |
+| 20 h (continued, new episodes) | 0.501 | **0.399** |
 | Oracle's most likely world | 0.961 | 0.866 |
 | Copy-only rule | 0.000 | 0.000 |
 
-- The rise is steady (about 3 points an hour), not a sudden jump, and had not levelled off at 10 hours. Accuracy on certain answers 0.81 → 0.91; open questions still at the oracle's uncertainty.
+- The rise is steady (about 3 points an hour) over the first 10 hours, not a sudden jump. The continuation (10 more hours from the 10-hour weights, new episodes, fresh optimiser state) gains most of its ground early and then flattens: 0.395 by 18 h, 0.399 at 20 h. Accuracy on certain answers 0.81 → 0.91 (10 h) → 0.92 (20 h); open questions still at the oracle's uncertainty.
+- At 20 hours, stone vectors are still barely cube-like (Spearman 0.42, as at 10 h); same-axis potions 0.955 vs 0.772.
 - In the memory geometry, potions on the same axis are pushed apart (cosine distance 0.94 vs 0.76 for other pairs; untrained 0.86 vs 0.80), but stone vectors are barely more cube-like than untrained (Spearman 0.42 vs 0.31). The cube shows in the answers before it shows as a shape in memory.
 - The grokking attempt (fixed set of 50,048 episodes, weight decay 1.0) failed as a setup: its training loss stayed at 1.64, worse than the fresh run's 1.34, so it never memorised and the cube score stayed 0. This says nothing yet about grokking.
 
-Running now: the fresh run continued from its 10-hour weights on new episodes, and a second grokking attempt (10,112 fixed episodes, weight decay 0.1).
+Running now: a second grokking attempt (10,112 fixed episodes, weight decay 0.1; memorises to training loss ~0.39 but held-out error rises, no snap so far), then two Grokfast attempts on smaller fixed sets (1,024 and 128 episodes).
 
 ## Related work
 

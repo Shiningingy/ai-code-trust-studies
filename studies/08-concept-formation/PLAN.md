@@ -198,6 +198,12 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 - Where the cube is: edge alignment per group, true / wrong: unexplained 0.40 / 0.00, fixed 0.31, task 0.12, symbol 0.03. Knock-out from the SAE reconstruction (inferred 0.805, shown 0.999): without unexplained 0.598 / 0.994; without fixed 0.732 / 0.779; without task 0.797 / 0.989; without symbol 0.539 / 0.826.
 - Reading: the unnamed features are the inference machinery and carry the cube's axes; recall runs on the "fixed" features. This is the first candidate for his "unexpected concepts". Not yet known: what single unexplained features do (each a piece of a per-episode cube code?), whether this holds for another seed / SAE / layer 2. Step (3), mixed shapes with a frozen type read-out, would ask whether "cube" as a type uses these features.
 
+**Feature steering, 2026-12-14 night** (his question: do the named features really do what their names say? `23_feature_steering.py`):
+- Stone-symbol swap (A's features off, B's mean profile on): answers become the network's own answers for B in 0.66 of questions (control stone 0.07; open questions 0.85). Shown questions keep their own answer (0.80): recall no longer needs the symbol by layer 1. Switching A off alone: no shift to any stone (0.10 / 0.10). The 53 stone-symbol features are used, not just present.
+- Layer 1 has no potion-symbol feature (0 of 16 tokens), so the potion swap edited nothing. Open: where the potion is carried (in the unexplained features? in pairs?).
+- "Fixed" group off: shown confidence 1.00 to 0.84, accuracy 0.83 (random same-size group 0.99 / 1.00). Their average direction added to open questions: confidence 0.485 to 0.535 (control 0.480). Needed for recall; weak as a "knows" signal on its own.
+- Single features pushed alone (x2 mean activation): no recognisable cube move; unexplained change 3.3% of answers vs 3.0% for random directions; legal share and level up/down like random. Reading: with axes relabelled every episode, a single fixed feature cannot mean "axis 2"; the cube is in the per-episode combination of unexplained features. Next test for that: steer along the episode's own axis step restricted to the unexplained features (like `19_causal_edit.py`, but only through that group), and the cross-episode check in feature space.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

@@ -71,10 +71,10 @@ Zili Luo's concept-space idea, steps 1-2 (PLAN.md): a hand-made dictionary of co
 
 | Group | Features | What they mean |
 |---|---|---|
-| symbol | 73 | which stone or potion token the question is about (precision 1.00) |
+| symbol | 73 | 53 name the query stone's token (precision 1.00, all 24 tokens covered); 20 an answer token or a pair of tokens. None names a potion token |
 | "fixed" | 83 | the answer is fixed, not tied to any answer token |
 | other task concepts | 34 | e.g. shown and the stone stays; potion not yet seen |
-| unexplained | 113 | nothing in the dictionary (best precision 0.15 or less) |
+| unexplained | 113 | nothing in the dictionary reaches 0.9 (one, feature 884, reaches 0.86 for "open and potion seen"; the rest 0.15 or less) |
 
 Which group carries the cube (`22_where_is_the_cube.py`):
 
@@ -89,6 +89,21 @@ Which group carries the cube (`22_where_is_the_cube.py`):
 - The features the dictionary cannot name hold the strongest cube alignment, and removing them costs 21 points on rule-fixed unseen answers while recall stays at 0.994. They are the network's machinery for inference, and they line up with the cube's axes.
 - The "fixed" features are the recall machinery: without them, shown answers drop to 0.78.
 - The SAE itself loses some information (inferred 0.878 unedited, 0.805 rebuilt from all features), so knock-outs are compared with 0.805. One seed, one SAE, one layer.
+
+Do the named features do what their names say? Steering (`23_feature_steering.py`): edit the layer-1 state through the features (as a delta, so what the SAE cannot rebuild is kept) and let the rest of the network answer.
+
+| Edit | Questions | Answers equal to the network's own answers for stone B / for a control stone C / unchanged |
+|---|---|---|
+| none | all | 0.06 / 0.06 / 1.00 |
+| stone A's symbol features off, stone B's on | all | **0.66** / 0.07 / 0.32 |
+| same | open | **0.85** / 0.03 / 0.11 |
+| same | shown | 0.26 / 0.12 / **0.80** |
+| stone A's symbol features off, nothing on | all | 0.10 / 0.10 / 0.71 |
+
+- The stone-symbol features are used, not just present: swap them and the network answers about the other stone, most clearly on open questions. Questions already shown mostly keep their own answer (0.80): by layer 1 the shown outcome has already been looked up and is held elsewhere (the "fixed" features), so recall does not depend on the symbol any more.
+- Layer 1 has no potion-symbol feature at all, so the potion swap edits nothing. How the potion is carried here is not yet known.
+- "Fixed" features: switching the group off drops confidence on shown questions from 1.00 to 0.84 and accuracy to 0.83 (a same-size random group: 0.99 / 1.00). Adding their average direction raises confidence on open questions only a little (0.485 to 0.535; control 0.480). They are needed for recall; their average alone does not make the network believe it knows.
+- One feature at a time (each of the 230 non-symbol features pushed to twice its mean activation, 60 episodes, late steps): no single feature does a recognisable cube move. The unexplained features change 3.3% of answers (median), the same as random directions of the same size (3.0%); among changed answers, the share still legal (the query stone or one cube step from it) is 0.70 for unexplained features, 0.63-0.82 for random directions; level up and down are balanced. This fits the earlier finding that the cube's axes are rebuilt per episode: a fixed feature cannot mean "move along axis 2" when the axes are relabelled every episode, so the cube lives in how the unexplained features combine within an episode, not in any one of them.
 
 ## Related work
 
@@ -110,7 +125,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `14_cube_tests.py` | Is the cube in the network's answers or in its memory? (results per snapshot in `output/stage_a/TF_long_s0/`) |
 | `15_knows_what_it_knows.py`, `16_asking.py` | Does it know when it knows; does it choose informative experiments (`output/stage_a/asking/`) |
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
-| `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py` | Sparse autoencoder, concept dictionary, which features carry the cube |
+| `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features |
 | `05_plot_stage_a.py` | Figure of the first runs |
 
 ## How to run

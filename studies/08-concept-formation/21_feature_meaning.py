@@ -39,6 +39,7 @@ ap.add_argument("--probe", default=r"E:\alchemy-s08\probe_300.pkl")
 ap.add_argument("--layer", type=int, default=1)
 ap.add_argument("--precision", type=float, default=0.9)
 ap.add_argument("--out", default=None)
+ap.add_argument("--tag", default="", help="suffix for the saved groups file, e.g. _2048")
 args = ap.parse_args()
 torch.set_num_threads(8)
 
@@ -205,4 +206,4 @@ if args.out:
     open(args.out, "w", encoding="utf-8").write(txt + "\n")
 grp = np.array([("fixed" if (kind_of[j] == "role/world" and names[meaning[j]].startswith("fixed")) else kind_of[j])
                 for j in range(len(live))])
-np.savez(os.path.join(os.path.dirname(args.out or "."), "21_feature_groups.npz"), live=live, group=grp)
+np.savez(os.path.join(os.path.dirname(args.out or "."), "21_feature_groups%s.npz" % args.tag), live=live, group=grp)

@@ -204,6 +204,13 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 - "Fixed" group off: shown confidence 1.00 to 0.84, accuracy 0.83 (random same-size group 0.99 / 1.00). Their average direction added to open questions: confidence 0.485 to 0.535 (control 0.480). Needed for recall; weak as a "knows" signal on its own.
 - Single features pushed alone (x2 mean activation): no recognisable cube move; unexplained change 3.3% of answers vs 3.0% for random directions; legal share and level up/down like random. Reading: with axes relabelled every episode, a single fixed feature cannot mean "axis 2"; the cube is in the per-episode combination of unexplained features. Next test for that: steer along the episode's own axis step restricted to the unexplained features (like `19_causal_edit.py`, but only through that group), and the cross-episode check in feature space.
 
+**Checks after steering, 2026-12-14 night** (`24_combination_checks.py`, second SAE):
+- Correction to the knock-out reading: random 113 non-symbol features cost inferred 0.654 (10 draws, 0.636-0.667) and shown 0.900; unexplained 0.598 / 0.994. Most of the "-21 points" is size; the specific part is a few points more on inference and recall spared.
+- Cube step through one group only (same size): unexplained 0.292, fixed 0.294, all features 0.336, no edit 0.281, wrong cube 0.26. Alignment is not causal use: the unexplained features line up with the cube but do not move answers along it on their own.
+- Axis subspaces across episodes: unexplained 0.069 true vs 0.056 wrong; not shared. Rebuilt per episode.
+- Second SAE (2,048, seed 1): 259 live; groups 56 / 71 / 27 / 105; alignment and knock-outs within 0.02 of the first. The grouping is not an artefact of one SAE.
+- Revised reading: the network has a weak per-episode cube code, spread over many features and partly outside what a linear dictionary rebuilds; the unexplained features are where it lines up most, not a separate "cube module". For his step 4 this means: look for "cube" as a pattern over features within an episode, not as one vector.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

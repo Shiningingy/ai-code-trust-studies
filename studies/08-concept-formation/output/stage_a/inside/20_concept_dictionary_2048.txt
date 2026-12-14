@@ -1,0 +1,64 @@
+Concept dictionary + sparse autoencoder on TF_long2_s0.pt, decoder layer 1
+
+SAE: 2048 features, trained on 480424 vectors from 4000 fresh episodes
+
+  L1 1      unexplained variance 0.124  active features per vector 9.7  live features 261
+  used: L1 1
+
+Live features (active on >= 0.1% of probe vectors): 259
+  explained by a dictionary concept (best match >= 0.85): 0
+  unexplained (candidate unexpected concepts): 259
+  share of all feature activity in unexplained features: 1.000
+
+Per concept: best-matching feature and how many features match it (>= 0.85)
+  shown                best 0.732   features 0
+  fixed                best 0.628   features 0
+  inferred             best 0.605   features 0
+  open                 best 0.628   features 0
+  moves                best 0.558   features 0
+  moves & fixed        best 0.630   features 0
+  stays & fixed        best 0.651   features 0
+  stone seen           best 0.686   features 0
+  potion seen          best 0.670   features 0
+  raises               best 0.507   features 0
+  reward of s shown    best 0.595   features 0
+  early (<7 events)    best 0.679   features 0
+  late (13+ events)    best 0.610   features 0
+  level s = 0          best 0.513   features 0
+  level s = 1          best 0.510   features 0
+  level s = 2          best 0.507   features 0
+  level s = 3          best 0.514   features 0
+  level out = 0        best 0.511   features 0
+  level out = 1        best 0.505   features 0
+  level out = 2        best 0.504   features 0
+  level out = 3        best 0.508   features 0
+
+Unexplained features, most active first: frequency, best match (concept), and what is true when it fires
+  feat    freq best match                   | share of firing vectors that are: shown / fixed / moves / late / stone seen / level s 0,1,2,3
+  899    0.069 0.732 (shown)                | 0.99 / 1.00 / 0.01 / 0.39 / 1.00 / 0.13,0.37,0.38,0.12
+  1914   0.092 0.697 (shown)                | 0.58 / 1.00 / 0.52 / 0.25 / 1.00 / 0.12,0.38,0.38,0.12
+  209    0.049 0.506 (reward of s shown)    | 0.06 / 0.25 / 0.51 / 0.19 / 0.61 / 0.12,0.41,0.36,0.11
+  460    0.048 0.508 (shown)                | 0.06 / 0.27 / 0.47 / 0.20 / 0.60 / 0.09,0.36,0.44,0.10
+  1966   0.046 0.503 (level s = 0)          | 0.09 / 0.33 / 0.49 / 0.23 / 0.64 / 0.14,0.37,0.37,0.12
+  1500   0.043 0.513 (level s = 0)          | 0.09 / 0.28 / 0.50 / 0.19 / 0.63 / 0.18,0.32,0.39,0.11
+  1020   0.168 0.686 (stone seen)           | 0.00 / 0.01 / 0.50 / 0.00 / 0.13 / 0.13,0.37,0.38,0.13
+  849    0.046 0.508 (level s = 0)          | 0.05 / 0.29 / 0.49 / 0.23 / 0.62 / 0.09,0.39,0.37,0.16
+  727    0.041 0.514 (level s = 3)          | 0.09 / 0.34 / 0.50 / 0.24 / 0.62 / 0.16,0.42,0.37,0.05
+  973    0.049 0.514 (level s = 3)          | 0.05 / 0.27 / 0.51 / 0.23 / 0.61 / 0.15,0.33,0.33,0.19
+  1403   0.039 0.511 (level s = 0)          | 0.05 / 0.29 / 0.49 / 0.20 / 0.60 / 0.19,0.37,0.29,0.16
+  464    0.040 0.508 (level s = 3)          | 0.07 / 0.25 / 0.51 / 0.18 / 0.62 / 0.12,0.35,0.37,0.16
+  878    0.038 0.507 (level s = 0)          | 0.10 / 0.33 / 0.50 / 0.24 / 0.68 / 0.08,0.36,0.40,0.16
+  710    0.035 0.507 (level s = 3)          | 0.11 / 0.31 / 0.49 / 0.21 / 0.66 / 0.11,0.38,0.43,0.08
+  1612   0.040 0.508 (level s = 3)          | 0.07 / 0.28 / 0.51 / 0.19 / 0.62 / 0.11,0.32,0.41,0.17
+  301    0.042 0.510 (level s = 1)          | 0.10 / 0.39 / 0.49 / 0.29 / 0.77 / 0.07,0.49,0.34,0.10
+  547    0.036 0.518 (shown)                | 0.00 / 0.14 / 0.51 / 0.11 / 0.49 / 0.09,0.38,0.39,0.14
+  324    0.042 0.508 (stone seen)           | 0.19 / 0.52 / 0.51 / 0.34 / 0.86 / 0.16,0.37,0.36,0.10
+  123    0.041 0.507 (potion seen)          | 0.18 / 0.52 / 0.49 / 0.38 / 0.84 / 0.14,0.32,0.43,0.10
+  1105   0.038 0.519 (shown)                | 0.00 / 0.12 / 0.53 / 0.10 / 0.47 / 0.12,0.40,0.37,0.11
+  1871   0.034 0.516 (shown)                | 0.00 / 0.14 / 0.52 / 0.12 / 0.55 / 0.15,0.34,0.33,0.18
+  1522   0.061 0.551 (late (13+ events))    | 0.16 / 0.70 / 0.60 / 0.56 / 0.88 / 0.13,0.39,0.37,0.12
+  1508   0.020 0.540 (shown)                | 0.63 / 1.00 / 0.53 / 0.47 / 1.00 / 0.19,0.40,0.33,0.08
+  1872   0.065 0.556 (potion seen)          | 0.19 / 0.67 / 0.57 / 0.54 / 0.86 / 0.12,0.38,0.37,0.12
+  1692   0.055 0.552 (late (13+ events))    | 0.14 / 0.67 / 0.57 / 0.57 / 0.88 / 0.13,0.39,0.37,0.11
+
+Base rates on the probe set: shown 0.13, fixed 0.36, moves 0.50, late (13+ events) 0.24, stone seen 0.67

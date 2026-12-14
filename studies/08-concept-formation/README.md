@@ -86,9 +86,15 @@ Which group carries the cube (`22_where_is_the_cube.py`):
 | other task concepts | 0.12 / 0.00 | 0.797 | 0.989 |
 | **unexplained** | **0.40 / 0.00** | **0.598** | 0.994 |
 
-- The features the dictionary cannot name hold the strongest cube alignment, and removing them costs 21 points on rule-fixed unseen answers while recall stays at 0.994. They are the network's machinery for inference, and they line up with the cube's axes.
+- The features the dictionary cannot name hold the strongest cube alignment (0.40, wrong cube 0.00). Removing them costs 21 points on rule-fixed unseen answers while recall stays at 0.994. Size control (`24_combination_checks.py`): removing 113 random non-symbol features costs about as much on inference (0.654, range of 10 draws 0.636-0.667) but also hurts recall (0.900). So most of the 21 points is the number of features removed; what is specific to the unexplained group is that it takes inference down a little further (0.598, below every random draw) while leaving recall intact.
 - The "fixed" features are the recall machinery: without them, shown answers drop to 0.78.
 - The SAE itself loses some information (inferred 0.878 unedited, 0.805 rebuilt from all features), so knock-outs are compared with 0.805. One seed, one SAE, one layer.
+
+A second SAE (2,048 features, another seed; `--tag _2048`) uses 259 features (first: 303) and gives the same picture: 56 symbol, 71 "fixed", 27 other task, 105 unexplained (37% of activity); edge alignment unexplained 0.41 / 0.00, fixed 0.32; knock-out inferred 0.599 without unexplained, shown 0.761 without fixed. About 260-300 features is what this layer uses, not a setting of the dictionary.
+
+Is the cube in how the unexplained features combine? (`24_combination_checks.py`)
+- Moving a stone one cube step through the features (the axis step of the other edges, as in `19_causal_edit.py`): all features 0.336, unexplained only 0.292, fixed only 0.294, against no edit 0.281 and a wrong cube 0.26 (group steps scaled to the same size). The unexplained features line up with the cube but carry little of its causal effect on their own; the causal cube step is spread across groups and partly in what the SAE does not rebuild (raw-state edit: 0.375).
+- The axis directions are not shared across episodes: overlap of two episodes' 3-d axis subspaces, unexplained features 0.069 true vs 0.056 wrong cube (all features 0.067 vs 0.062). The cube is rebuilt per episode.
 
 Do the named features do what their names say? Steering (`23_feature_steering.py`): edit the layer-1 state through the features (as a delta, so what the SAE cannot rebuild is kept) and let the rest of the network answer.
 
@@ -125,7 +131,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `14_cube_tests.py` | Is the cube in the network's answers or in its memory? (results per snapshot in `output/stage_a/TF_long_s0/`) |
 | `15_knows_what_it_knows.py`, `16_asking.py` | Does it know when it knows; does it choose informative experiments (`output/stage_a/asking/`) |
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
-| `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features |
+| `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
 | `05_plot_stage_a.py` | Figure of the first runs |
 
 ## How to run

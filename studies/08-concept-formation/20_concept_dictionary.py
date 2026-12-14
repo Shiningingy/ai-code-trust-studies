@@ -55,10 +55,12 @@ ap.add_argument("--feats", type=int, default=1024)
 ap.add_argument("--l1", type=float, action="append", default=None)
 ap.add_argument("--threshold", type=float, default=0.85)
 ap.add_argument("--out", default=None)
+ap.add_argument("--tag", default="", help="suffix for the saved SAE and feature files, e.g. _2048 (default: none)")
+ap.add_argument("--seed", type=int, default=0)
 args = ap.parse_args()
 l1s = args.l1 or [1.0, 3.0, 10.0]
 torch.set_num_threads(8)
-torch.manual_seed(0)
+torch.manual_seed(args.seed)
 t0 = time.time()
 
 model = build("tf")
@@ -116,7 +118,7 @@ class SAE(torch.nn.Module):
 def fit(l1, epochs=12):
     sae = SAE(X.shape[1], args.feats)
     opt = torch.optim.Adam(sae.parameters(), lr=1e-3)
-    perm_rng = torch.Generator().manual_seed(0)
+    perm_rng = torch.Generator().manual_seed(args.seed)
     for ep in range(epochs):
         for idx in torch.randperm(len(X), generator=perm_rng).split(1024):
             x = X[idx]
@@ -243,6 +245,6 @@ txt = "\n".join(lines)
 print(txt)
 if args.out:
     open(args.out, "w", encoding="utf-8").write(txt + "\n")
-np.savez_compressed(os.path.join(os.path.dirname(args.out or "."), "20_sae_features.npz"),
+np.savez_compressed(os.path.join(os.path.dirname(args.out or "."), "20_sae_features%s.npz" % args.tag),
                     live=live_f, score=score, names=np.array(names), freq=freq)
-torch.save({"sae": sae.state_dict(), "mu": mu, "sd": sd, "l1": l1}, r"E:\alchemy-s08\sae_dec%d.pt" % args.layer)
+torch.save({"sae": sae.state_dict(), "mu": mu, "sd": sd, "l1": l1}, r"E:\alchemy-s08\sae_dec%d%s.pt" % (args.layer, args.tag))

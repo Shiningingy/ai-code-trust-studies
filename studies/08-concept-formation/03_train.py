@@ -115,6 +115,13 @@ def main():
     pa.add_argument("--repeat-frac", type=float, default=0.0, help="share of training queries repeating a shown experiment")
     pa.add_argument("--init-from", default=None,
                     help="continue from these weights (a .pt state dict); its <name>_opt.pt optimiser state is loaded too if present")
+    pa.add_argument("--trace-every", type=int, default=0,
+                    help="> 0: every this many batches, write per-layer weight norm, weight change, gradient size and "
+                         "slow-gradient share to trace.jsonl (use the fixed set's size for one row per pass)")
+    pa.add_argument("--grokfast-alpha", type=float, default=0.0,
+                    help="> 0: Grokfast (Lee et al. 2024, arXiv 2405.20233): add lambda x an EMA of past gradients "
+                         "to each gradient, amplifying the slow part; typical alpha 0.98")
+    pa.add_argument("--grokfast-lambda", type=float, default=2.0)
     pa.add_argument("--data-seed", type=int, default=None,
                     help="seed for the training episodes (default = --seed); give a new one when continuing, or old episodes repeat")
     args = pa.parse_args()
@@ -155,6 +162,39 @@ def main():
     rng = np.random.default_rng(args.seed if args.data_seed is None else args.data_seed)
     t0, it, run_loss = time.time(), 0, []
 
+    def group_of(name):
+        parts = name.split(".")
+        return ".".join(parts[:3]) if parts[0] == "enc" else ".".join(parts[:2]) if parts[0] == "dec" else parts[0]
+    named = list(model.named_parameters())
+    groups = sorted({group_of(n) for n, _ in named}, key=[group_of(n) for n, _ in named].index)
+    gf_ema = {}                                                  # Grokfast's gradient EMA (changes training)
+    tr = None
+    if args.trace_every:                                         # trace only measures, never changes training
+        tr = {"file": open(os.path.join(run_dir, "trace.jsonl"), "w"),
+              "w_prev": {n: q.detach().clone() for n, q in named},
+              "g_ema": {n: torch.zeros_like(q) for n, q in named},
+              "g_sq": {g: 0.0 for g in groups}, "n": 0, "loss": []}
+
+    def write_trace():
+        row = {"batch": it, "minutes": round((time.time() - t0) / 60, 2),
+               "loss_mean": float(np.mean(tr["loss"])), "loss_std": float(np.std(tr["loss"])), "layers": {}}
+        for g in groups:
+            w2 = d2 = e2 = 0.0
+            for n, q in named:
+                if group_of(n) != g:
+                    continue
+                w2 += float(q.detach().pow(2).sum())
+                d2 += float((q.detach() - tr["w_prev"][n]).pow(2).sum())
+                e2 += float(tr["g_ema"][n].pow(2).sum())
+                tr["w_prev"][n] = q.detach().clone()
+            g_rms = (tr["g_sq"][g] / max(tr["n"], 1)) ** 0.5    # typical size of one step's gradient
+            row["layers"][g] = {"w_norm": w2 ** 0.5, "w_change": d2 ** 0.5, "grad": g_rms,
+                                "slow_share": (e2 ** 0.5) / g_rms if g_rms > 0 else None}
+            tr["g_sq"][g] = 0.0
+        tr["n"], tr["loss"] = 0, []
+        tr["file"].write(json.dumps(row) + "\n")
+        tr["file"].flush()
+
     def evaluate():
         c = calibration(model, eps, labels, pbt)
         row = {"batch": it, "minutes": round((time.time() - t0) / 60, 1),
@@ -189,10 +229,31 @@ def main():
         loss = F.cross_entropy(logits[mask], bt["qy"][mask])
         opt.zero_grad()
         loss.backward()
+        if tr is not None:                                       # raw gradient, before Grokfast and clipping
+            with torch.no_grad():
+                for n, q in named:
+                    if q.grad is None:
+                        continue
+                    tr["g_sq"][group_of(n)] += float(q.grad.pow(2).sum())
+                    tr["g_ema"][n].mul_(0.98).add_(q.grad, alpha=0.02)
+            tr["n"] += 1
+            tr["loss"].append(loss.item())
+        if args.grokfast_alpha > 0:
+            with torch.no_grad():
+                for n, q in named:
+                    if q.grad is None:
+                        continue
+                    if n not in gf_ema:
+                        gf_ema[n] = q.grad.detach().clone()
+                    else:
+                        gf_ema[n].mul_(args.grokfast_alpha).add_(q.grad, alpha=1 - args.grokfast_alpha)
+                    q.grad.add_(gf_ema[n], alpha=args.grokfast_lambda)
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         run_loss.append(loss.item())
         it += 1
+        if tr is not None and it % args.trace_every == 0:
+            write_trace()
         if it % args.eval_every == 0:
             evaluate()
         if args.snapshot_every and (time.time() - t0) / 60 >= next_snap:

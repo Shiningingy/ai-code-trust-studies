@@ -1,0 +1,38 @@
+Causal edit in the decoder (probe set, steps with 13+ events)
+
+TF_long2_s0.pt
+  edited after   step         scale | answers like neighbour | answers like itself
+  decoder layer 1 none             - |                  0.278 |              1.000
+  decoder layer 1 own edge        x1 |                  0.726 |              0.337
+  decoder layer 1 own edge        x2 |                  0.615 |              0.150
+  decoder layer 1 other edges     x1 |                  0.375 |              0.650
+  decoder layer 1 other edges     x2 |                  0.331 |              0.305
+  decoder layer 1 wrong cube      x1 |                  0.255 |              0.766
+  decoder layer 1 wrong cube      x2 |                  0.223 |              0.525
+
+  decoder layer 2 none             - |                  0.278 |              1.000
+  decoder layer 2 own edge        x1 |                  0.560 |              0.383
+  decoder layer 2 own edge        x2 |                  0.527 |              0.140
+  decoder layer 2 other edges     x1 |                  0.340 |              0.760
+  decoder layer 2 other edges     x2 |                  0.341 |              0.379
+  decoder layer 2 wrong cube      x1 |                  0.267 |              0.815
+  decoder layer 2 wrong cube      x2 |                  0.233 |              0.577
+
+TF_s0.pt
+  edited after   step         scale | answers like neighbour | answers like itself
+  decoder layer 1 none             - |                  0.211 |              1.000
+  decoder layer 1 own edge        x1 |                  0.577 |              0.370
+  decoder layer 1 own edge        x2 |                  0.610 |              0.122
+  decoder layer 1 other edges     x1 |                  0.202 |              0.755
+  decoder layer 1 other edges     x2 |                  0.186 |              0.478
+  decoder layer 1 wrong cube      x1 |                  0.203 |              0.781
+  decoder layer 1 wrong cube      x2 |                  0.200 |              0.573
+
+  decoder layer 2 none             - |                  0.211 |              1.000
+  decoder layer 2 own edge        x1 |                  0.528 |              0.402
+  decoder layer 2 own edge        x2 |                  0.556 |              0.130
+  decoder layer 2 other edges     x1 |                  0.214 |              0.774
+  decoder layer 2 other edges     x2 |                  0.208 |              0.514
+  decoder layer 2 wrong cube      x1 |                  0.208 |              0.790
+  decoder layer 2 wrong cube      x2 |                  0.203 |              0.587
+

@@ -1,0 +1,27 @@
+Per-head attention of E:\alchemy-s08\TF_s0.pt (probe set, steps >= 1)
+
+DECODER: questions looking at START + events. Cells: START / rewards / first event / top event
+
+recall  (n=24739; reward events are 17.5% of visible positions on average)
+  layer 1: h1 0.47/0.04/0.05/0.23   h2 0.68/0.01/0.03/0.20   h3 0.29/0.01/0.08/0.40   h4 0.01/0.00/0.12/0.96
+  layer 2: h1 0.80/0.03/0.02/0.08   h2 0.80/0.04/0.01/0.07   h3 0.93/0.00/0.01/0.05   h4 0.97/0.00/0.00/0.02
+inferred  (n=44306; reward events are 18.7% of visible positions on average)
+  layer 1: h1 0.48/0.05/0.04/0.19   h2 0.69/0.02/0.03/0.21   h3 0.35/0.02/0.06/0.41   h4 0.78/0.00/0.03/0.22
+  layer 2: h1 0.51/0.07/0.03/0.13   h2 0.51/0.07/0.04/0.13   h3 0.53/0.04/0.04/0.24   h4 0.51/0.03/0.03/0.15
+unsure, stone seen  (n=62307; reward events are 27.3% of visible positions on average)
+  layer 1: h1 0.66/0.07/0.06/0.15   h2 0.90/0.02/0.01/0.06   h3 0.72/0.03/0.04/0.21   h4 1.00/0.00/0.00/0.00
+  layer 2: h1 0.57/0.12/0.06/0.15   h2 0.58/0.11/0.06/0.14   h3 0.68/0.07/0.05/0.18   h4 0.66/0.06/0.04/0.12
+stone not seen yet  (n=50616; reward events are 19.1% of visible positions on average)
+  layer 1: h1 0.86/0.03/0.04/0.05   h2 0.92/0.01/0.02/0.07   h3 0.76/0.02/0.07/0.20   h4 1.00/0.00/0.00/0.00
+  layer 2: h1 0.70/0.06/0.08/0.14   h2 0.70/0.06/0.09/0.14   h3 0.90/0.02/0.03/0.05   h4 0.79/0.03/0.05/0.10
+
+ENCODER: each event looking at START + earlier events + itself. Cells: START / itself / rewards / top other event
+
+experiment events (n=2793)
+  layer 1: h1 0.72/0.00/0.01/0.23   h2 0.53/0.01/0.06/0.30   h3 0.66/0.10/0.04/0.22   h4 0.56/0.01/0.04/0.33
+  layer 2: h1 0.69/0.00/0.00/0.30   h2 0.64/0.07/0.01/0.26   h3 0.50/0.44/0.01/0.06   h4 0.63/0.31/0.00/0.05
+  layer 3: h1 0.62/0.02/0.03/0.23   h2 0.52/0.04/0.05/0.27   h3 0.49/0.01/0.05/0.32   h4 0.52/0.06/0.08/0.28
+reward events (n=998)
+  layer 1: h1 0.51/0.11/0.02/0.31   h2 0.44/0.06/0.13/0.38   h3 0.59/0.06/0.11/0.30   h4 0.53/0.00/0.17/0.36
+  layer 2: h1 0.59/0.05/0.01/0.33   h2 0.53/0.09/0.09/0.34   h3 0.61/0.15/0.23/0.24   h4 0.73/0.03/0.01/0.21
+  layer 3: h1 0.52/0.01/0.15/0.28   h2 0.50/0.03/0.14/0.33   h3 0.51/0.01/0.14/0.34   h4 0.58/0.04/0.12/0.27

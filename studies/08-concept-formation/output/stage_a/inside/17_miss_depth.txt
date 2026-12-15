@@ -1,0 +1,37 @@
+Where does the network miss? (probe set, 300 episodes, 196368 questions)
+
+questions per label: shown 24739, inferred, 1 fact 9846, inferred, 2 facts 6590, inferred, 3+ facts 25428, inferred, + rewards 3694, open 126071
+
+TF_s0.pt
+  label                      n     acc   conf    loss       share of   share of extra
+                                                       inferred miss   loss vs oracle
+  shown                  24739   1.000  1.000   0.000                           0.000
+  inferred, 1 fact        9846   1.000  1.000   0.000          0.000            0.000
+  inferred, 2 facts       6590   0.998  0.974   0.033          0.001            0.002
+  inferred, 3+ facts     25428   0.571  0.531   1.143          0.836            0.262
+  inferred, + rewards     3694   0.424  0.454   1.573          0.163            0.052
+  open                  126071   0.466  0.478   2.057                           0.684
+  mean extra loss per question over the oracle: 0.565
+
+TF_long_s0.pt
+  label                      n     acc   conf    loss       share of   share of extra
+                                                       inferred miss   loss vs oracle
+  shown                  24739   1.000  1.000   0.001                           0.000
+  inferred, 1 fact        9846   1.000  1.000   0.000          0.000            0.000
+  inferred, 2 facts       6590   0.998  0.995   0.007          0.002            0.001
+  inferred, 3+ facts     25428   0.825  0.793   0.481          0.706            0.144
+  inferred, + rewards     3694   0.502  0.513   1.265          0.292            0.055
+  open                  126071   0.474  0.490   1.996                           0.801
+  mean extra loss per question over the oracle: 0.434
+
+TF_long2_s0.pt
+  label                      n     acc   conf    loss       share of   share of extra
+                                                       inferred miss   loss vs oracle
+  shown                  24739   1.000  1.000   0.001                           0.000
+  inferred, 1 fact        9846   1.000  1.000   0.000          0.000            0.000
+  inferred, 2 facts       6590   0.999  0.996   0.005          0.001            0.000
+  inferred, 3+ facts     25428   0.850  0.815   0.416          0.687            0.129
+  inferred, + rewards     3694   0.531  0.523   1.216          0.312            0.055
+  open                  126071   0.474  0.485   1.987                           0.816
+  mean extra loss per question over the oracle: 0.418
+

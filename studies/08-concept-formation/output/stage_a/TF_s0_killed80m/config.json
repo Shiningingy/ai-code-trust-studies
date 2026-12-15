@@ -1,0 +1,19 @@
+{
+ "nodes": 32,
+ "arch": "tf",
+ "d": null,
+ "rounds": 2,
+ "bs": 128,
+ "lr": 0.001,
+ "seed": 0,
+ "minutes": 90.0,
+ "eval_every": 1000,
+ "threads": 8,
+ "probe_n": 300,
+ "cache_dir": "E:\\alchemy-s08",
+ "tag": null,
+ "max_exp": 20,
+ "repeat_frac": 0.0,
+ "n_params": 915840,
+ "torch": "2.15.0+cpu"
+}

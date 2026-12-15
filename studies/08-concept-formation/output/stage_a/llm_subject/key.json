@@ -1,0 +1,346 @@
+{
+ "episodes": [
+  {
+   "probe_index": 96,
+   "names": [
+    "rof",
+    "nen",
+    "bog",
+    "nip",
+    "dep",
+    "seb",
+    "sir",
+    "fiv"
+   ],
+   "ops": [
+    "HX",
+    "JQ",
+    "YV",
+    "ZH",
+    "WK",
+    "VQ"
+   ],
+   "tags": [
+    "#g1",
+    "#g3",
+    "#c8",
+    "#g9"
+   ],
+   "corner": [
+    3,
+    5,
+    4,
+    6,
+    0,
+    7,
+    2,
+    1
+   ],
+   "axis": [
+    3,
+    0,
+    2,
+    4,
+    5,
+    1
+   ]
+  },
+  {
+   "probe_index": 223,
+   "names": [
+    "vez",
+    "gat",
+    "pez",
+    "zap",
+    "top",
+    "nik",
+    "fer",
+    "zuf"
+   ],
+   "ops": [
+    "QV",
+    "KK",
+    "HY",
+    "HJ",
+    "JY",
+    "YY"
+   ],
+   "tags": [
+    "#s5",
+    "#b0",
+    "#f4",
+    "#q9"
+   ],
+   "corner": [
+    5,
+    0,
+    3,
+    4,
+    6,
+    7,
+    2,
+    1
+   ],
+   "axis": [
+    0,
+    4,
+    1,
+    2,
+    5,
+    3
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "T1-Q1",
+   "kind": "closed",
+   "truth": "seb",
+   "possible": [
+    "seb"
+   ],
+   "net_answer": "seb",
+   "net_conf": 0.9999988079071045
+  },
+  {
+   "id": "T1-Q2",
+   "kind": "closed",
+   "truth": "nen",
+   "possible": [
+    "nen"
+   ],
+   "net_answer": "nen",
+   "net_conf": 1.0
+  },
+  {
+   "id": "T1-Q3",
+   "kind": "open",
+   "truth": "sir",
+   "possible": [
+    "rof",
+    "nip",
+    "dep",
+    "sir"
+   ],
+   "net_answer": "dep",
+   "net_conf": 0.4973658323287964
+  },
+  {
+   "id": "T1-Q4",
+   "kind": "open",
+   "truth": "nip",
+   "possible": [
+    "nen",
+    "nip"
+   ],
+   "net_answer": "nen",
+   "net_conf": 0.5140440464019775
+  },
+  {
+   "id": "T1-Q5",
+   "kind": "closed",
+   "truth": "nip",
+   "possible": [
+    "nip"
+   ],
+   "net_answer": "nip",
+   "net_conf": 0.8208301067352295
+  },
+  {
+   "id": "T1-Q6",
+   "kind": "shown",
+   "truth": "nen",
+   "possible": [
+    "nen"
+   ],
+   "net_answer": "nen",
+   "net_conf": 1.0
+  },
+  {
+   "id": "T1-Q7",
+   "kind": "closed",
+   "truth": "fiv",
+   "possible": [
+    "fiv"
+   ],
+   "net_answer": "fiv",
+   "net_conf": 0.6995270252227783
+  },
+  {
+   "id": "T1-Q8",
+   "kind": "closed",
+   "truth": "fiv",
+   "possible": [
+    "fiv"
+   ],
+   "net_answer": "fiv",
+   "net_conf": 1.0
+  },
+  {
+   "id": "T1-Q9",
+   "kind": "open",
+   "truth": "nen",
+   "possible": [
+    "nen",
+    "seb"
+   ],
+   "net_answer": "nen",
+   "net_conf": 0.614462673664093
+  },
+  {
+   "id": "T1-Q10",
+   "kind": "open",
+   "truth": "sir",
+   "possible": [
+    "rof",
+    "sir"
+   ],
+   "net_answer": "rof",
+   "net_conf": 0.7464872002601624
+  },
+  {
+   "id": "T1-Q11",
+   "kind": "shown",
+   "truth": "bog",
+   "possible": [
+    "bog"
+   ],
+   "net_answer": "bog",
+   "net_conf": 0.9999998807907104
+  },
+  {
+   "id": "T1-Q12",
+   "kind": "closed",
+   "truth": "bog",
+   "possible": [
+    "bog"
+   ],
+   "net_answer": "bog",
+   "net_conf": 0.9792733192443848
+  },
+  {
+   "id": "T2-Q1",
+   "kind": "closed",
+   "truth": "pez",
+   "possible": [
+    "pez"
+   ],
+   "net_answer": "pez",
+   "net_conf": 1.0
+  },
+  {
+   "id": "T2-Q2",
+   "kind": "open",
+   "truth": "top",
+   "possible": [
+    "top",
+    "fer"
+   ],
+   "net_answer": "top",
+   "net_conf": 0.3358153998851776
+  },
+  {
+   "id": "T2-Q3",
+   "kind": "closed",
+   "truth": "zuf",
+   "possible": [
+    "zuf"
+   ],
+   "net_answer": "zuf",
+   "net_conf": 1.0
+  },
+  {
+   "id": "T2-Q4",
+   "kind": "open",
+   "truth": "fer",
+   "possible": [
+    "top",
+    "fer"
+   ],
+   "net_answer": "zuf",
+   "net_conf": 0.46567288041114807
+  },
+  {
+   "id": "T2-Q5",
+   "kind": "shown",
+   "truth": "pez",
+   "possible": [
+    "pez"
+   ],
+   "net_answer": "pez",
+   "net_conf": 1.0
+  },
+  {
+   "id": "T2-Q6",
+   "kind": "open",
+   "truth": "top",
+   "possible": [
+    "top",
+    "fer"
+   ],
+   "net_answer": "fer",
+   "net_conf": 0.7266677618026733
+  },
+  {
+   "id": "T2-Q7",
+   "kind": "open",
+   "truth": "pez",
+   "possible": [
+    "pez",
+    "nik"
+   ],
+   "net_answer": "vez",
+   "net_conf": 0.3215459883213043
+  },
+  {
+   "id": "T2-Q8",
+   "kind": "closed",
+   "truth": "fer",
+   "possible": [
+    "fer"
+   ],
+   "net_answer": "fer",
+   "net_conf": 0.45308437943458557
+  },
+  {
+   "id": "T2-Q9",
+   "kind": "closed",
+   "truth": "vez",
+   "possible": [
+    "vez"
+   ],
+   "net_answer": "zap",
+   "net_conf": 0.6109325289726257
+  },
+  {
+   "id": "T2-Q10",
+   "kind": "closed",
+   "truth": "fer",
+   "possible": [
+    "fer"
+   ],
+   "net_answer": "fer",
+   "net_conf": 0.44578444957733154
+  },
+  {
+   "id": "T2-Q11",
+   "kind": "closed",
+   "truth": "vez",
+   "possible": [
+    "vez"
+   ],
+   "net_answer": "nik",
+   "net_conf": 0.3535107374191284
+  },
+  {
+   "id": "T2-Q12",
+   "kind": "shown",
+   "truth": "gat",
+   "possible": [
+    "gat"
+   ],
+   "net_answer": "gat",
+   "net_conf": 0.9999997615814209
+  }
+ ]
+}

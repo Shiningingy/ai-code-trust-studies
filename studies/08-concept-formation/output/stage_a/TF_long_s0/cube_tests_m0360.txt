@@ -1,0 +1,60 @@
+Cube tests on E:/alchemy-s08/TF_long_s0_m0360.pt (probe set, 300 episodes)
+
+1. IMPLIED WORLD: share of steps whose 48 answers form ...
+
+network
+  events        n   3 potions per stone   4 stones per potion     every move undone            cube graph  all 48 right
+  1-3         847                 0.000                 0.000                 0.482                 0.000         0.000
+  4-6         770                 0.000                 0.000                 0.196                 0.000         0.000
+  7-9         662                 0.002                 0.002                 0.076                 0.000         0.000
+  10-12       533                 0.015                 0.009                 0.039                 0.011         0.004
+  13-16       518                 0.058                 0.060                 0.039                 0.097         0.015
+  17-28       461                 0.262                 0.286                 0.210                 0.332         0.195
+
+oracle's most likely world
+  events        n   3 potions per stone   4 stones per potion     every move undone            cube graph  all 48 right
+  1-3         847                 0.000                 0.000                 0.473                 0.000         0.000
+  4-6         770                 0.001                 0.005                 0.188                 0.004         0.001
+  7-9         662                 0.035                 0.071                 0.091                 0.092         0.033
+  10-12       533                 0.199                 0.315                 0.201                 0.366         0.195
+  13-16       518                 0.481                 0.620                 0.481                 0.739         0.473
+  17-28       461                 0.866                 0.894                 0.866                 0.961         0.866
+
+copy-only rule
+  events        n   3 potions per stone   4 stones per potion     every move undone            cube graph  all 48 right
+  1-3         847                 0.000                 0.000                 0.459                 0.000         0.000
+  4-6         770                 0.000                 0.000                 0.148                 0.000         0.000
+  7-9         662                 0.000                 0.000                 0.062                 0.000         0.000
+  10-12       533                 0.000                 0.000                 0.026                 0.000         0.000
+  13-16       518                 0.000                 0.000                 0.010                 0.000         0.000
+  17-28       461                 0.000                 0.000                 0.000                 0.000         0.000
+
+2. GEOMETRY OF MEMORY: mean cosine distance between vectors (higher = further apart)
+
+raw events (before any processing)
+  events   | stones 1 / 2 / 3 axes apart | Spearman rho | potions same axis / different axis
+  1-3      |       0.353 / 0.704 / 0.693 |        0.439 | 0.705 / 0.649
+  4-6      |       0.494 / 0.677 / 0.684 |        0.279 | 0.685 / 0.620
+  7-9      |       0.512 / 0.644 / 0.655 |        0.258 | 0.657 / 0.592
+  10-12    |       0.506 / 0.622 / 0.637 |        0.284 | 0.640 / 0.570
+  13-16    |       0.493 / 0.601 / 0.614 |        0.322 | 0.616 / 0.546
+  17-28    |       0.466 / 0.568 / 0.581 |        0.370 | 0.581 / 0.506
+
+attention, trained
+  events   | stones 1 / 2 / 3 axes apart | Spearman rho | potions same axis / different axis
+  1-3      |       0.409 / 0.815 / 0.815 |        0.421 | 0.825 / 0.767
+  4-6      |       0.594 / 0.810 / 0.827 |        0.283 | 0.843 / 0.765
+  7-9      |       0.631 / 0.797 / 0.824 |        0.286 | 0.848 / 0.766
+  10-12    |       0.638 / 0.793 / 0.824 |        0.313 | 0.867 / 0.767
+  13-16    |       0.637 / 0.784 / 0.822 |        0.349 | 0.884 / 0.763
+  17-28    |       0.612 / 0.767 / 0.813 |        0.424 | 0.909 / 0.748
+
+attention, untrained
+  events   | stones 1 / 2 / 3 axes apart | Spearman rho | potions same axis / different axis
+  1-3      |       0.422 / 0.818 / 0.848 |        0.446 | 0.862 / 0.808
+  4-6      |       0.620 / 0.816 / 0.850 |        0.271 | 0.853 / 0.813
+  7-9      |       0.665 / 0.801 / 0.842 |        0.250 | 0.857 / 0.812
+  10-12    |       0.669 / 0.792 / 0.833 |        0.261 | 0.857 / 0.808
+  13-16    |       0.665 / 0.785 / 0.818 |        0.257 | 0.856 / 0.804
+  17-28    |       0.644 / 0.769 / 0.798 |        0.314 | 0.858 / 0.796
+

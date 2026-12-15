@@ -1,0 +1,7 @@
+script: 02_how_many_experiments.py | numpy: 2.5.5
+worlds: 4838400 | bits to learn: 19.21 (log2 worlds - log2 8); no strategy can AVERAGE fewer than 6.40 experiments (at most 3 bits each on average); single episodes can need fewer
+valid-only is a reference, not a strategy: choosing only working moves uses knowledge of the world
+
+random     episodes 100, never fully known 0 | experiments needed: mean 11.92, min 7, median 11, max 19 | {7: 2, 8: 6, 9: 6, 10: 19, 11: 19, 12: 13, 13: 7, 14: 7, 15: 10, 16: 8, 17: 1, 18: 1, 19: 1} | 53 s
+valid-only episodes 100, never fully known 0 | experiments needed: mean 7.83, min 5, median 8, max 14 | {5: 2, 6: 15, 7: 31, 8: 26, 9: 14, 10: 5, 11: 5, 13: 1, 14: 1} | 12 s
+greedy     episodes 100, never fully known 0 | experiments needed: mean 8.16, min 6, median 8, max 11 | {6: 5, 7: 15, 8: 45, 9: 30, 10: 4, 11: 1} | 54 s

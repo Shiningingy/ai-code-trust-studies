@@ -1,0 +1,6 @@
+{"batch": 0, "minutes": 0.0, "fixed_world": {"step0": 0.125, "all_steps": 0.03931660451626269}, "random_worlds": {"step0": 0.03875, "all_steps": 0.03939628063326827}}
+{"batch": 100, "minutes": 1.1, "loss": 0.0002, "fixed_world": {"step0": 1.0, "all_steps": 1.0}}
+{"batch": 200, "minutes": 2.2, "loss": 0.0001, "fixed_world": {"step0": 1.0, "all_steps": 1.0}}
+{"batch": 300, "minutes": 3.3, "loss": 0.0, "fixed_world": {"step0": 1.0, "all_steps": 1.0}}
+{"batch": 400, "minutes": 4.3, "loss": 0.0, "fixed_world": {"step0": 1.0, "all_steps": 1.0}}
+{"batch": 457, "minutes": 5.0, "final": true, "fixed_world": {"step0": 1.0, "all_steps": 1.0}, "random_worlds": {"step0": 0.14729166666666665, "all_steps": 0.14325797007156799}}

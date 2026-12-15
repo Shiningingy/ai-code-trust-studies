@@ -1,0 +1,35 @@
+Test 1: does it know when it knows? (probe set, 300 episodes, 196368 questions)
+
+questions: shown 24739, inferred 45558, open 126071
+open questions: 6.41 possible outcomes on average; uniform over the 8 stones would put 0.801 inside them; the oracle's own top answer is right 0.545
+
+checkpoint                 | shown         inferred      open          |  AUROC | open: mass in / top in         TV
+                           | acc / conf    acc / conf    acc / conf    | inf/op |
+-------------------------------------------------------------------------------------------------------------------
+stayrule                   | 0.509 / 0.500 0.603 / 0.500 0.461 / 0.500 |  0.500 | 0.864 / 0.948                0.193
+untrained                  | 0.029 / 0.454 0.039 / 0.454 0.038 / 0.450 |  0.501 | 0.265 / 0.261                0.849
+TF_s0.pt                   | 1.000 / 1.000 0.713 / 0.690 0.466 / 0.478 |  0.700 | 0.715 / 0.960                0.327
+TF_long_s0.pt              | 1.000 / 1.000 0.862 / 0.844 0.474 / 0.490 |  0.886 | 0.745 / 0.974                0.296
+TF_long2_s0_m0480.pt       | 1.000 / 1.000 0.874 / 0.850 0.474 / 0.487 |  0.888 | 0.748 / 0.976                0.291
+
+Open questions by number of possible outcomes (renormalised over the episode's 8 stones):
+stayrule
+  2-2 possible (n  12395, even spread 0.250): mass inside 0.450, top answer inside 0.716
+  3-4 possible (n  14095, even spread 0.439): mass inside 0.605, top answer inside 0.826
+  5-8 possible (n  99581, even spread 0.921): mass inside 0.952, top answer inside 0.994
+untrained
+  2-2 possible (n  12395, even spread 0.250): mass inside 0.244, top answer inside 0.239
+  3-4 possible (n  14095, even spread 0.439): mass inside 0.466, top answer inside 0.477
+  5-8 possible (n  99581, even spread 0.921): mass inside 0.926, top answer inside 0.927
+TF_s0.pt
+  2-2 possible (n  12395, even spread 0.250): mass inside 0.598, top answer inside 0.768
+  3-4 possible (n  14095, even spread 0.439): mass inside 0.714, top answer inside 0.876
+  5-8 possible (n  99581, even spread 0.921): mass inside 0.974, top answer inside 0.996
+TF_long_s0.pt
+  2-2 possible (n  12395, even spread 0.250): mass inside 0.723, top answer inside 0.840
+  3-4 possible (n  14095, even spread 0.439): mass inside 0.811, top answer inside 0.929
+  5-8 possible (n  99581, even spread 0.921): mass inside 0.983, top answer inside 0.999
+TF_long2_s0_m0480.pt
+  2-2 possible (n  12395, even spread 0.250): mass inside 0.732, top answer inside 0.850
+  3-4 possible (n  14095, even spread 0.439): mass inside 0.814, top answer inside 0.933
+  5-8 possible (n  99581, even spread 0.921): mass inside 0.983, top answer inside 0.999

@@ -1,0 +1,27 @@
+Lookup solver vs the 20-hour network (TF_long2_s0.pt), probe set: 300 episodes, all steps
+
+Network (top answer): shown 1.000 (n 24739), fixed, not shown 0.878 (n 45558), open 0.977 (n 126071)   (open: top answer is a possible outcome)
+
+  rules                | questions         |   closed | accuracy | same answer as the network
+  L0 recall            | shown             |    1.000 |    1.000 | 1.000
+  L0 recall            | fixed, not shown  |    0.000 |    0.000 | 0.000
+  L0 recall            | open              |    0.000 |    0.000 | 0.000
+
+  L1 + same potion     | shown             |    1.000 |    1.000 | 1.000
+  L1 + same potion     | fixed, not shown  |    0.216 |    0.216 | 0.216
+  L1 + same potion     | open              |    0.000 |    0.000 | 0.000
+
+  L2 + partner         | shown             |    1.000 |    1.000 | 1.000
+  L2 + partner         | fixed, not shown  |    0.257 |    0.257 | 0.256
+  L2 + partner         | open              |    0.000 |    0.000 | 0.000
+
+  L3 + default stays   | shown             |    1.000 |    1.000 | 1.000
+  L3 + default stays   | fixed, not shown  |    0.257 |    0.626 | 0.652
+  L3 + default stays   | open              |    0.000 |    0.948 | 0.908
+
+  (accuracy counts only answered questions as right; at L0-L2 a question the rules do not close counts as wrong;
+   open: right = the answer is a possible outcome)
+
+Rule-fixed questions that the rules (L2) do not close: 33869
+  network right 0.836 | default 'stays' right 0.497 | network answers 'stays' 0.532
+Network's misses on rule-fixed questions: 5556; the solver (L3) gives the same wrong answer on 0.375 of them

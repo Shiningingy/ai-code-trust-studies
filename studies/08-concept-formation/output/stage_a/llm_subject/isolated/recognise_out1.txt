@@ -1,0 +1,51 @@
+**Hidden structure, worked out from the example worlds:**
+
+- **Objects:** The 8 objects are the corners of a cube. Each object has 3 binary coordinates.
+- **Operators:** The 6 operators come in 3 complementary pairs, one pair per coordinate. One operator in a pair sets that coordinate to 0 and the other sets it to 1. So every operator fixes exactly 4 objects, and moves each of the other 4 to its neighbour along that coordinate.
+- **Tags:** Two opposite corners each get a unique tag. The 3 neighbours of each of those corners share one tag per side.
+
+**Test world 1, derived positions:**
+
+- **Coordinates:** I set nen = 000, with WK setting X1=0, YV setting X2=0 and JQ setting X3=1.
+- **Known objects:** That gives fiv = 100, seb = 010 and bog = 001.
+- **ZH:** ZH must set X1=1, so sir and dep lie in {110, 101, 111}.
+- **HX and VQ:** These two are the X2=1 and X3=0 setters, but which is which is not determined.
+- **Consistent worlds:** Four remain, and I treated them as equally likely.
+  - **A:** HX sets X2=1, VQ sets X3=0, so sir = 111, rof = 110, dep = 101, nip = 011.
+  - **B1:** HX sets X3=0, VQ sets X2=1, so sir = 110, rof = 111, dep = 101, nip = 011.
+  - **B2a:** same operators as B1, with sir = 110, rof = 011, dep = 101, nip = 111.
+  - **B2b:** same operators as B1, with sir = 110, rof = 011, dep = 111, nip = 101.
+
+**Test world 2, derived positions:**
+
+- **Coordinates:** I set zuf = 000. HY and QV are a pair (HY sets Y=0, QV sets Y=1). HJ sets X=0 and YY sets X=1. KK sets Z=0 and JY sets Z=1.
+- **Known objects:** pez = 100, nik = 101, gat = 010, vez = 001 and zap = 011.
+- **Tags:** The tags agree with gat and nik being the opposite corners with unique tags, but they don't constrain any operator.
+- **Remaining ambiguity:** top and fer are 110 and 111 in some order. That is a 50/50 split, so each "likely" answer for those questions is a guess; I assumed fer = 111.
+
+T1-Q1: closed; result=seb
+T1-Q2: closed; result=nen
+T1-Q3: open; possible=sir,rof,dep,nip; likely=sir
+T1-Q4: open; possible=nen,nip; likely=nen
+T1-Q5: closed; result=nip
+T1-Q6: closed; result=nen
+T1-Q7: closed; result=fiv
+T1-Q8: closed; result=fiv
+T1-Q9: open; possible=seb,nen; likely=seb
+T1-Q10: open; possible=rof,sir; likely=rof
+T1-Q11: closed; result=bog
+T1-Q12: closed; result=bog
+T2-Q1: closed; result=pez
+T2-Q2: open; possible=fer,top; likely=fer
+T2-Q3: closed; result=zuf
+T2-Q4: open; possible=top,fer; likely=top
+T2-Q5: closed; result=pez
+T2-Q6: open; possible=fer,top; likely=fer
+T2-Q7: open; possible=nik,pez; likely=nik
+T2-Q8: closed; result=fer
+T2-Q9: closed; result=vez
+T2-Q10: closed; result=fer
+T2-Q11: closed; result=vez
+T2-Q12: closed; result=gat
+RULES: The 8 objects are the corners of a 3-bit cube. The 6 operators form 3 complementary pairs, and each pair sets one coordinate to 0 or to 1, so each operator fixes 4 objects and sends the others to their neighbour along that coordinate. Two operators that fix the same object can't be on the same coordinate unless they are the same operator, which is the main step for pinning operators down. For tags, two opposite corners get unique tags and each one's three neighbours share a tag, giving a 3/3/1/1 split.
+SEEN: None specifically. It is loosely like rule-induction or few-shot abstraction tasks such as ARC, or learning a hidden group or automaton from partial transition tables, but I don't recognise this exact format.

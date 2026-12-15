@@ -1,0 +1,32 @@
+Concept probes on frozen networks (probe trained on episodes 0-199, tested on 200-299)
+
+== seen ==  (test items: 10984 determined, per class [3774, 7210]; 0 open)
+balanced acc, determined          all |    0-0    1-3    4-6    7-9  10-12  13-16  17-28 |  open TV
+chance / constant prior         0.500 |  0.000  0.500  0.500  0.500  0.500  0.500  0.500 |        -
+attention (trained)             0.998 |  1.000  0.992  0.997  0.995  0.997  1.000  1.000 |        -
+attention, shuffled labels      0.507 |  0.490  0.514  0.509  0.499  0.484  0.471  0.262 |        -
+attention (untrained)           0.942 |  1.000  0.931  0.908  0.865  0.813  0.716  0.998 |        -
+spreading, easy start           0.852 |  1.000  0.831  0.756  0.696  0.633  0.511  0.490 |        -
+spreading, 90 min               0.993 |  1.000  0.997  0.990  0.973  0.970  0.988  0.999 |        -
+spreading (untrained)           0.782 |  1.000  0.718  0.619  0.562  0.530  0.507  0.482 |        -
+
+== partner ==  (test items: 7489 determined, per class [6399, 1090]; 13106 open)
+balanced acc, determined          all |    0-0    1-3    4-6    7-9  10-12  13-16  17-28 |  open TV
+chance / constant prior         0.500 |      -  0.500  0.500  0.500  0.500  0.500  0.500 |    0.060
+attention (trained)             0.511 |      -  0.737  0.606  0.508  0.487  0.486  0.544 |    0.094
+attention, shuffled labels      0.505 |      -  0.277  0.358  0.457  0.510  0.485  0.529 |    0.087
+attention (untrained)           0.506 |      -  0.316  0.501  0.508  0.518  0.511  0.524 |    0.101
+spreading, easy start           0.498 |      -  0.409  0.548  0.532  0.499  0.482  0.519 |    0.088
+spreading, 90 min               0.503 |      -  0.751  0.489  0.476  0.510  0.497  0.512 |    0.082
+spreading (untrained)           0.524 |      -  0.555  0.485  0.510  0.510  0.531  0.543 |    0.120
+
+== distance ==  (test items: 14157 determined, per class [0, 6544, 6015, 1598]; 24287 open)
+balanced acc, determined          all |    0-0    1-3    4-6    7-9  10-12  13-16  17-28 |  open TV
+chance / constant prior         0.333 |      -  0.500  0.333  0.333  0.333  0.333  0.333 |    0.119
+attention (trained)             0.368 |      -  0.425  0.385  0.371  0.359  0.369  0.376 |    0.218
+attention, shuffled labels      0.339 |      -  0.286  0.360  0.372  0.355  0.327  0.330 |    0.170
+attention (untrained)           0.321 |      -  0.478  0.332  0.328  0.314  0.313  0.322 |    0.220
+spreading, easy start           0.336 |      -  0.424  0.350  0.356  0.341  0.331  0.335 |    0.202
+spreading, 90 min               0.327 |      -  0.386  0.317  0.327  0.329  0.323  0.328 |    0.177
+spreading (untrained)           0.334 |      -  0.352  0.290  0.352  0.341  0.326  0.339 |    0.253
+

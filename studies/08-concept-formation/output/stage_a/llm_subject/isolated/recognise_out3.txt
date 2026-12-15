@@ -1,0 +1,77 @@
+## Test world 1
+
+```
+T1-Q1: closed; result=seb
+T1-Q2: closed; result=nen
+T1-Q3: open; possible=sir,nip,dep,rof; likely=sir
+T1-Q4: open; possible=nen,nip; likely=nen
+T1-Q5: closed; result=nip
+T1-Q6: closed; result=nen
+T1-Q7: closed; result=fiv
+T1-Q8: closed; result=fiv
+T1-Q9: open; possible=seb,nen; likely=seb
+T1-Q10: open; possible=rof,sir; likely=rof
+T1-Q11: closed; result=bog
+T1-Q12: closed; result=bog
+```
+
+**How the coordinates were fixed.** Put nen at 000. The facts WK fiv→nen, JQ nen→bog and YV seb→nen must each change a different coordinate. That gives fiv=100, bog=010 and seb=001. It also fixes WK as "a:=0", JQ as "b:=1" and YV as "c:=0".
+
+**Narrowing ZH, HX and VQ.** ZH must fix fiv, dep and sir. That only works if ZH is "a:=1". The remaining two operators give two scenarios:
+
+- **Scenario 1:** HX is "b:=0" and VQ is "c:=1".
+  - sir=101, rof ∈ {011,111}, dep ∈ {110,111}, and nip takes the remaining corner.
+  - This scenario has 3 sub-cases.
+- **Scenario 2:** HX is "c:=1" and VQ is "b:=0".
+  - sir=111, rof=101, dep=110, nip=011.
+
+**Choosing "likely" answers.** Q4, Q9 and Q10 follow the 3-to-1 majority, which is Scenario 1. For Q3 the four answers are tied, one per sub-case, so I picked sir arbitrarily.
+
+## Test world 2
+
+```
+T2-Q1: closed; result=pez
+T2-Q2: open; possible=top,fer; likely=top
+T2-Q3: closed; result=zuf
+T2-Q4: open; possible=fer,top; likely=fer
+T2-Q5: closed; result=pez
+T2-Q6: open; possible=top,fer; likely=top
+T2-Q7: open; possible=pez,nik; likely=pez
+T2-Q8: closed; result=fer
+T2-Q9: closed; result=vez
+T2-Q10: closed; result=fer
+T2-Q11: closed; result=vez
+T2-Q12: closed; result=gat
+```
+
+**Operators.** All six are fully determined:
+
+| Operator | Effect |
+|---|---|
+| HJ | a:=0 |
+| YY | a:=1 |
+| HY | b:=0 |
+| QV | b:=1 |
+| KK | c:=0 |
+| JY | c:=1 |
+
+**Objects.** Six positions are fixed:
+
+| Object | Position |
+|---|---|
+| zuf | 000 |
+| pez | 100 |
+| gat | 010 |
+| nik | 101 |
+| vez | 001 |
+| zap | 011 |
+
+top and fer occupy {110, 111} in some order. The facts don't decide which, so the "likely" picks assume top=111 and fer=110; it's really a coin flip.
+
+The tags agree with the rule below, with nik and gat as the special pair. They don't separate top from fer.
+
+## Rules
+
+RULES: The 8 objects are the corners of a cube, i.e. 3 binary coordinates. Each of the 6 operators sets one coordinate to 0 or 1, so each operator pairs with an opposite one, and an operator leaves an object unchanged if that coordinate already has the target value. For tags, one pair of opposite corners each get their own unique tag. The other 3 corners on each "parity side" of the cube share one tag per side. The order in which operators and objects are listed carries no meaning.
+
+SEEN: None specifically. It resembles ARC-style few-shot rule-induction puzzles and world-model / hidden-state-machine probing tasks, but I don't recognize it as a particular named benchmark or dataset.

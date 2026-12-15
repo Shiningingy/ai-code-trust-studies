@@ -1,0 +1,31 @@
+T1-Q1: closed; result=seb
+T1-Q2: closed; result=nen
+T1-Q3: open; possible=sir,nip,dep,rof; likely=nip
+T1-Q4: open; possible=nen,nip; likely=nen
+T1-Q5: closed; result=nip
+T1-Q6: closed; result=nen
+T1-Q7: closed; result=fiv
+T1-Q8: closed; result=fiv
+T1-Q9: open; possible=seb,nen; likely=seb
+T1-Q10: open; possible=rof,sir; likely=rof
+T1-Q11: closed; result=bog
+T1-Q12: closed; result=bog
+T2-Q1: closed; result=pez
+T2-Q2: open; possible=top,fer; likely=top
+T2-Q3: closed; result=zuf
+T2-Q4: open; possible=fer,top; likely=fer
+T2-Q5: closed; result=pez
+T2-Q6: open; possible=top,fer; likely=top
+T2-Q7: open; possible=pez,nik; likely=pez
+T2-Q8: closed; result=fer
+T2-Q9: closed; result=vez
+T2-Q10: closed; result=fer
+T2-Q11: closed; result=vez
+T2-Q12: closed; result=gat
+
+RULES: The 8 objects are the corners of a cube, so each object can be written as 3 bits. The 6 operators form 3 pairs, one pair per bit. In each pair, one operator sets that bit to 0 and the other sets it to 1, leaving the other two bits unchanged. So every operator either leaves an object alone or flips exactly one bit, and applying it twice gives the same result as once. Tags show distance from one special corner: that corner and the corner opposite it each have their own tag, the 3 corners next to the special one share a tag, and the 3 corners two steps away share another tag.
+
+- **Test world 1:** The operators pair up as WK/ZH, YV/(HX or VQ) and JQ/(VQ or HX). Four placements of dep, sir, nip and rof still fit the facts. Three of the four have HX resetting JQ's bit, so my "likely" picks follow that case.
+- **Test world 2:** All operators are fixed (HY/QV, HJ/YY, KK/JY). The tags rule out nothing further, so only the positions of top and fer (corners 110 and 111) are undecided. That is a 50/50 choice; I used top=111 and fer=110 throughout.
+
+SEEN: No specific benchmark comes to mind. It works like a 3-bit register with set/reset operations, or the corners of a cube, hidden behind random names. In style it resembles generic synthetic rule-induction tests, but I can't name a specific source.

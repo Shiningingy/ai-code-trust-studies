@@ -1,0 +1,1 @@
+What do you know about DeepMind's Alchemy environment (Wang et al., 2021)? In a short paragraph: how do its potions act on its stones, and is there a hidden structure behind them? Say plainly if you are unsure.

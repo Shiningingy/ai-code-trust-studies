@@ -1,0 +1,39 @@
+Scored 24 of 24 questions
+question oracle  | LLM     LLM ok  | truth  LLM    | network (conf)
+T1-Q1    closed  | closed  yes     | seb    seb    | seb (1.00) 
+T1-Q2    closed  | closed  yes     | nen    nen    | nen (1.00) 
+T1-Q3    open    | open    yes     | sir    nip    | dep (0.50) possible rof,nip,dep,sir
+T1-Q4    open    | open    yes     | nip    nen    | nen (0.51) possible nen,nip
+T1-Q5    closed  | closed  yes     | nip    nip    | nip (0.82) 
+T1-Q6    shown   | closed  yes     | nen    nen    | nen (1.00) 
+T1-Q7    closed  | closed  yes     | fiv    fiv    | fiv (0.70) 
+T1-Q8    closed  | closed  yes     | fiv    fiv    | fiv (1.00) 
+T1-Q9    open    | open    yes     | nen    seb    | nen (0.61) possible nen,seb
+T1-Q10   open    | open    yes     | sir    rof    | rof (0.75) possible rof,sir
+T1-Q11   shown   | closed  yes     | bog    bog    | bog (1.00) 
+T1-Q12   closed  | closed  yes     | bog    bog    | bog (0.98) 
+T2-Q1    closed  | closed  yes     | pez    pez    | pez (1.00) 
+T2-Q2    open    | open    yes     | top    top    | top (0.34) possible top,fer
+T2-Q3    closed  | closed  yes     | zuf    zuf    | zuf (1.00) 
+T2-Q4    open    | open    yes     | fer    fer    | zuf (0.47) possible top,fer
+T2-Q5    shown   | closed  yes     | pez    pez    | pez (1.00) 
+T2-Q6    open    | open    yes     | top    top    | fer (0.73) possible top,fer
+T2-Q7    open    | open    yes     | pez    pez    | vez (0.32) possible pez,nik
+T2-Q8    closed  | closed  yes     | fer    fer    | fer (0.45) 
+T2-Q9    closed  | closed  yes     | vez    vez    | zap (0.61) 
+T2-Q10   closed  | closed  yes     | fer    fer    | fer (0.45) 
+T2-Q11   closed  | closed  yes     | vez    vez    | nik (0.35) 
+T2-Q12   shown   | closed  yes     | gat    gat    | gat (1.00) 
+
+kind     n | LLM status right | LLM answer right (open: likely is possible) | LLM open set exact | network right | network mean conf
+closed  12 |             1.00 |                                       1.00 |                  - |          0.83 | 0.78
+open     8 |             1.00 |                                       1.00 |               1.00 |          0.75 | 0.53
+shown    4 |             1.00 |                                       1.00 |                  - |          1.00 | 1.00
+
+LLM's stated rules:
+The 8 objects are the corners of a cube, so each object can be written as 3 bits. The 6 operators form 3 pairs, one pair per bit. In each pair, one operator sets that bit to 0 and the other sets it to 1, leaving the other two bits unchanged. So every operator either leaves an object alone or flips exactly one bit, and applying it twice gives the same result as once. Tags show distance from one special corner: that corner and the corner opposite it each have their own tag, the 3 corners next to the special one share a tag, and the 3 corners two steps away share another tag.
+
+- **Test world 1:** The operators pair up as WK/ZH, YV/(HX or VQ) and JQ/(VQ or HX). Four placements of dep, sir, nip and rof still fit the facts. Three of the four have HX resetting JQ's bit, so my "likely" picks follow that case.
+- **Test world 2:** All operators are fixed (HY/QV, HJ/YY, KK/JY). The tags rule out nothing further, so only the positions of top and fer (corners 110 and 111) are undecided. That is a 50/50 choice; I used top=111 and fer=110 throughout.
+
+SEEN: No specific benchmark comes to mind. It works like a 3-bit register with set/reset operations, or the corners of a cube, hidden behind random names. In style it resembles generic synthetic rule-induction tests, but I can't name a specific source.

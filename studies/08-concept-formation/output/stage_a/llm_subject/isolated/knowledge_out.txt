@@ -1,0 +1,9 @@
+In Alchemy (Wang et al., 2021, a DeepMind benchmark for meta-reinforcement learning), the agent applies coloured **potions** to **stones** in order to change them, then puts the stones in a cauldron to collect their reward. There is a hidden structure, which the paper calls the episode's **chemistry**.
+
+- **Stones:** Each stone sits at a corner of an abstract cube. Its three binary latent features correspond to visible properties such as colour, size and shape. A stone's value comes from its corner, with one corner worth much more than the others. I recall it as +15, but I'm not certain of the exact numbers.
+- **Potions:** Each potion moves a stone along one edge of the cube, flipping a single latent feature. Potion colours come in pairs that I believe act as opposite directions on the same axis. Some edges can be missing, so certain potions do nothing to certain stones, which can create bottlenecks.
+- **The hidden structure:** At the start of each episode, the environment randomly resamples the chemistry. This includes how latent features map to visible ones, which potion colour does what, and which edges exist. Within the episode (I believe about 10 trials), the chemistry stays fixed, so an agent that infers it can plan well.
+
+That's the meta-learning challenge. The authors reported that standard deep RL agents (e.g., V-MPO) mostly failed to infer the structure and did far worse than a Bayesian "ideal observer" baseline. They also released a symbolic version of the task.
+
+I'm confident about the cube, single-feature potions, resampled chemistry and the weak agent results. The exact reward values, trial count and opposite-colour pairing are from memory, so check them against the paper.

@@ -1,0 +1,35 @@
+Scored 24 of 24 questions
+question oracle  | LLM     LLM ok  | truth  LLM    | network (conf)
+T1-Q1    closed  | closed  yes     | seb    seb    | seb (1.00) 
+T1-Q2    closed  | closed  yes     | nen    nen    | nen (1.00) 
+T1-Q3    open    | open    yes     | sir    sir    | dep (0.50) possible rof,nip,dep,sir
+T1-Q4    open    | open    yes     | nip    nen    | nen (0.51) possible nen,nip
+T1-Q5    closed  | closed  yes     | nip    nip    | nip (0.82) 
+T1-Q6    shown   | closed  yes     | nen    nen    | nen (1.00) 
+T1-Q7    closed  | closed  yes     | fiv    fiv    | fiv (0.70) 
+T1-Q8    closed  | closed  yes     | fiv    fiv    | fiv (1.00) 
+T1-Q9    open    | open    yes     | nen    seb    | nen (0.61) possible nen,seb
+T1-Q10   open    | open    yes     | sir    rof    | rof (0.75) possible rof,sir
+T1-Q11   shown   | closed  yes     | bog    bog    | bog (1.00) 
+T1-Q12   closed  | closed  yes     | bog    bog    | bog (0.98) 
+T2-Q1    closed  | closed  yes     | pez    pez    | pez (1.00) 
+T2-Q2    open    | open    yes     | top    fer    | top (0.34) possible top,fer
+T2-Q3    closed  | closed  yes     | zuf    zuf    | zuf (1.00) 
+T2-Q4    open    | open    yes     | fer    top    | zuf (0.47) possible top,fer
+T2-Q5    shown   | closed  yes     | pez    pez    | pez (1.00) 
+T2-Q6    open    | open    yes     | top    fer    | fer (0.73) possible top,fer
+T2-Q7    open    | open    yes     | pez    nik    | vez (0.32) possible pez,nik
+T2-Q8    closed  | closed  yes     | fer    fer    | fer (0.45) 
+T2-Q9    closed  | closed  yes     | vez    vez    | zap (0.61) 
+T2-Q10   closed  | closed  yes     | fer    fer    | fer (0.45) 
+T2-Q11   closed  | closed  yes     | vez    vez    | nik (0.35) 
+T2-Q12   shown   | closed  yes     | gat    gat    | gat (1.00) 
+
+kind     n | LLM status right | LLM answer right (open: likely is possible) | LLM open set exact | network right | network mean conf
+closed  12 |             1.00 |                                       1.00 |                  - |          0.83 | 0.78
+open     8 |             1.00 |                                       1.00 |               1.00 |          0.75 | 0.53
+shown    4 |             1.00 |                                       1.00 |                  - |          1.00 | 1.00
+
+LLM's stated rules:
+The 8 objects are the corners of a 3-bit cube. The 6 operators form 3 complementary pairs, and each pair sets one coordinate to 0 or to 1, so each operator fixes 4 objects and sends the others to their neighbour along that coordinate. Two operators that fix the same object can't be on the same coordinate unless they are the same operator, which is the main step for pinning operators down. For tags, two opposite corners get unique tags and each one's three neighbours share a tag, giving a 3/3/1/1 split.
+SEEN: None specifically. It is loosely like rule-induction or few-shot abstraction tasks such as ARC, or learning a hidden group or automaton from partial transition tables, but I don't recognise this exact format.

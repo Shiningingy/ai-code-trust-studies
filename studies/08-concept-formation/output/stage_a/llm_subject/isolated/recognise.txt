@@ -1,0 +1,105 @@
+This is a reasoning puzzle. Work only from the text below.
+
+You will see several small worlds. In every world there are 8 objects and 6 operators.
+Applying an operator to an object gives an object (possibly the same object). Every object also has a tag.
+Names of objects, operators and tags are made up and redrawn in every world, so a name means nothing
+from one world to the next. All worlds follow the same hidden rules.
+
+Example world 1 (fully shown)
+  XZ rid -> rid; ZW rid -> rid; VK rid -> rid; VQ rid -> bob; KX rid -> kit; ZV rid -> ded
+  XZ bus -> kit; ZW bus -> ded; VK bus -> bus; VQ bus -> mud; KX bus -> bus; ZV bus -> bus
+  XZ kit -> kit; ZW kit -> rid; VK kit -> kit; VQ kit -> fig; KX kit -> kit; ZV kit -> bus
+  XZ ded -> rid; ZW ded -> ded; VK ded -> ded; VQ ded -> liv; KX ded -> bus; ZV ded -> ded
+  XZ mud -> fig; ZW mud -> liv; VK mud -> bus; VQ mud -> mud; KX mud -> mud; ZV mud -> mud
+  XZ liv -> bob; ZW liv -> liv; VK liv -> ded; VQ liv -> liv; KX liv -> mud; ZV liv -> liv
+  XZ fig -> fig; ZW fig -> bob; VK fig -> kit; VQ fig -> fig; KX fig -> fig; ZV fig -> mud
+  XZ bob -> bob; ZW bob -> bob; VK bob -> rid; VQ bob -> bob; KX bob -> fig; ZV bob -> liv
+  tags: rid #z4, bus #h7, kit #f3, ded #f3, mud #f3, liv #z4, fig #z4, bob #n2
+
+Example world 2 (fully shown)
+  KH num -> num; HW num -> lam; ZH num -> git; YW num -> num; ZQ num -> ban; WH num -> num
+  KH lam -> num; HW lam -> lam; ZH lam -> get; YW lam -> lam; ZQ lam -> nus; WH lam -> lam
+  KH git -> git; HW git -> get; ZH git -> git; YW git -> num; ZQ git -> tar; WH git -> git
+  KH get -> git; HW get -> get; ZH get -> get; YW get -> lam; ZQ get -> pir; WH get -> get
+  KH pir -> tar; HW pir -> pir; ZH pir -> pir; YW pir -> nus; ZQ pir -> pir; WH pir -> get
+  KH nus -> ban; HW nus -> nus; ZH nus -> pir; YW nus -> nus; ZQ nus -> nus; WH nus -> lam
+  KH ban -> ban; HW ban -> nus; ZH ban -> tar; YW ban -> ban; ZQ ban -> ban; WH ban -> num
+  KH tar -> tar; HW tar -> pir; ZH tar -> tar; YW tar -> ban; ZQ tar -> tar; WH tar -> git
+  tags: num #h4, lam #q2, git #v8, get #h4, pir #v8, nus #h4, ban #v8, tar #r8
+
+Example world 3 (fully shown)
+  ZH rot -> pub; QJ rot -> tip; XX rot -> mom; KK rot -> rot; HW rot -> rot; HH rot -> rot
+  ZH tuz -> vut; QJ tuz -> tuz; XX tuz -> tuz; KK tuz -> tuz; HW tuz -> mom; HH tuz -> tip
+  ZH vab -> vab; QJ vab -> vut; XX vab -> vab; KK vab -> mom; HW vab -> vab; HH vab -> pub
+  ZH mev -> mev; QJ mev -> mev; XX mev -> vut; KK mev -> tip; HW mev -> pub; HH mev -> mev
+  ZH tip -> mev; QJ tip -> tip; XX tip -> tuz; KK tip -> tip; HW tip -> rot; HH tip -> tip
+  ZH pub -> pub; QJ pub -> mev; XX pub -> vab; KK pub -> rot; HW pub -> pub; HH pub -> pub
+  ZH mom -> vab; QJ mom -> tuz; XX mom -> mom; KK mom -> mom; HW mom -> mom; HH mom -> rot
+  ZH vut -> vut; QJ vut -> vut; XX vut -> vut; KK vut -> tuz; HW vut -> vab; HH vut -> mev
+  tags: rot #t8, tuz #d3, vab #t8, mev #t8, tip #m1, pub #h0, mom #m1, vut #m1
+
+Test worlds follow. Only some facts are shown, in the order they were observed. For each question:
+decide whether the facts shown, together with the hidden rules, leave exactly one possible result
+(closed) or more than one (open). For closed questions give the result; for open questions list every
+result still possible and say which you think most likely.
+
+Test world 1
+  objects: fiv, dep, sir, nip, bog, rof, seb, nen; operators: WK, YV, HX, ZH, VQ, JQ
+  ZH sir -> sir
+  WK fiv -> nen
+  JQ nen -> bog
+  JQ bog -> bog
+  HX sir -> sir
+  ZH dep -> dep
+  VQ rof -> rof
+  YV seb -> nen
+  tag of sir is #g3
+  ZH fiv -> fiv
+  Questions:
+    T1-Q1: WK seb -> ?
+    T1-Q2: WK nen -> ?
+    T1-Q3: JQ sir -> ?
+    T1-Q4: HX bog -> ?
+    T1-Q5: JQ nip -> ?
+    T1-Q6: YV seb -> ?
+    T1-Q7: ZH nen -> ?
+    T1-Q8: YV fiv -> ?
+    T1-Q9: VQ nen -> ?
+    T1-Q10: JQ rof -> ?
+    T1-Q11: JQ nen -> ?
+    T1-Q12: YV bog -> ?
+
+Test world 2
+  objects: pez, top, gat, zap, zuf, fer, nik, vez; operators: JY, YY, HY, QV, HJ, KK
+  HY vez -> vez
+  QV top -> top
+  tag of zap is #b0
+  HJ zap -> zap
+  HJ pez -> zuf
+  HY gat -> zuf
+  YY pez -> pez
+  tag of zuf is #b0
+  tag of vez is #f4
+  QV zap -> zap
+  tag of pez is #f4
+  KK nik -> pez
+  QV zuf -> gat
+  Questions:
+    T2-Q1: KK pez -> ?
+    T2-Q2: QV nik -> ?
+    T2-Q3: HJ zuf -> ?
+    T2-Q4: KK fer -> ?
+    T2-Q5: YY pez -> ?
+    T2-Q6: JY fer -> ?
+    T2-Q7: HY fer -> ?
+    T2-Q8: YY fer -> ?
+    T2-Q9: HJ nik -> ?
+    T2-Q10: QV fer -> ?
+    T2-Q11: HY zap -> ?
+    T2-Q12: QV zuf -> ?
+
+Answer format, one line per question, then one line about the rules:
+  T1-Q1: closed; result=<object>
+  T1-Q2: open; possible=<object>,<object>,...; likely=<object>
+  RULES: <in a few sentences, the hidden rules you found, if any>
+  SEEN: <does this puzzle remind you of any existing benchmark, game, environment, dataset or paper? Name it and say why, or say none>

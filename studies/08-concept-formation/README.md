@@ -124,6 +124,21 @@ Do the named features do what their names say? Steering (`23_feature_steering.py
 - On the 33,869 rule-fixed questions the rules do not close, the network is right 0.836; the "stays" default 0.497. The solver makes the same mistake as the network on only 0.375 of the network's misses.
 - So the network does much more than these lookups. With `17_miss_depth.py`: it is right on all questions one or two facts fix (1.000 / 0.999), which is where simple rules live (36% of rule-fixed questions), and on 0.85 of those that need three or more facts combined. The heads look like lookups by eye, but they read encoder states, and after 3 encoder layers each event's state has already looked at earlier events: the combining likely happens there, before the question reads. Not yet checked.
 
+### Where facts are combined: encoder vs decoder
+
+`28_encoder_mixing.py`: in the trained 20-hour network, encoder events are stopped from attending to each other (each sees only itself and START), in one layer or all; every probe question is rerun, split by how many shown experiments fix its answer (labels as in `17_miss_depth.py`, cached).
+
+| Encoder | Shown | 1 fact | 2 facts | 3+ facts | + rewards | Open |
+|---|---|---|---|---|---|---|
+| unedited | 1.000 | 1.000 | 0.999 | 0.850 | 0.531 | 0.977 |
+| no mixing in layer 1 | 0.999 | 1.000 | 0.983 | 0.553 | 0.422 | 0.958 |
+| no mixing in layer 2 | 0.999 | 1.000 | 0.992 | 0.677 | 0.454 | 0.966 |
+| no mixing in layer 3 | 1.000 | 1.000 | 0.998 | 0.755 | 0.483 | 0.972 |
+| no mixing in any layer | 1.000 | 1.000 | 0.998 | **0.459** | 0.403 | 0.952 |
+
+- A division of labour: with every event left as a single fact, the decoder alone still gets recall, 1-fact and 2-fact answers (0.998), so reading two events and combining them happens in the decoder. Answers that need three or more facts fall from 0.85 to 0.46 (about guessing level), so chaining beyond two facts is done by events attending to earlier events in the encoder, most of it in encoder layer 1.
+- Caveat: switching mixing off feeds later layers inputs they never saw in training, so the drops show which parts are needed, not a clean split of the work.
+
 ### A reasoner with the concept: the same task given to a language model
 
 `26_llm_subject.py`: the task in neutral words (made-up names for objects, operators and tags, redrawn per world; no task words), 3 fully shown example worlds, then 2 probe-set episodes at their last step with 24 questions (4 shown, 12 closed but not shown, 8 open). The model (a Claude Opus 5.5 subagent, no tools) says closed or open, gives the result or every possible result, and states the rules. Prompt, key, answers and score in `output/stage_a/llm_subject/`.
@@ -159,6 +174,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
 | `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
 | `25_attention_look.py` | Which events each question reads, three episodes (`25_attention_look.html`) |
+| `28_encoder_mixing.py` | Encoder event-to-event attention switched off, by layer |
 | `27_lookup_solver.py` | Hand-written lookup rules vs the network |
 | `26_llm_subject.py` | The same task given to a language model in neutral words (`output/stage_a/llm_subject/`) |
 | `05_plot_stage_a.py` | Figure of the first runs |

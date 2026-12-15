@@ -221,6 +221,8 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 - Zili Luo's reading, after USAEs (Universal Sparse Autoencoders, Thasarathan et al. 2025, named from memory, unchecked: one dictionary shared across several models, so their common concepts land in one concept space): mapped onto a concept space, this model converged to directions that look up the same potion and the same stone, and predicts from them. He asked for a static script of that solution.
 - `27_lookup_solver.py`: recall + "a potion never moves the stone it produced" + partner potions + default "stays" closes 0.257 of rule-fixed unseen questions and gets 0.626 of them right; the network 0.878, and 0.836 on the ones the rules cannot close (default 0.497). The solver shares only 0.375 of the network's mistakes. Reading: the network goes well beyond these lookups (it gets 0.85 of questions needing 3+ facts combined). Where the combining happens is open; the encoder (events attending to earlier events) is the first suspect, since the decoder heads read processed event states, not raw events.
 
+**Encoder vs decoder, 2026-12-14 late** (`28_encoder_mixing.py`): with encoder events unable to see each other, recall and 1-2-fact answers survive (0.998) and 3+-fact answers fall 0.850 -> 0.459 (layer 1 alone: 0.553). Decoder = reads and combines up to two facts; encoder event-to-event attention = the chaining beyond that. Zili Luo's remark before it: in larger networks each layer likely works out small parts, and he wants to make that abstract process meaningful; he is thinking about the direction.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

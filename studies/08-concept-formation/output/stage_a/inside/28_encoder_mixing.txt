@@ -1,0 +1,13 @@
+Where are facts combined? TF_long2_s0.pt, probe set (300 episodes). 'No mixing': encoder events attend only to themselves and START.
+
+check: manual run matches the model on 1.0000 of answers
+questions: shown 24739, 1 fact 9846, 2 facts 6590, 3+ facts 25428, + rewards 3694, open 126071
+
+  encoder                        |    shown |   1 fact |  2 facts | 3+ facts | + rewards |     open | same answer as unedited
+  unedited                       |    1.000 |    1.000 |    0.999 |    0.850 |    0.531 |    0.977 | 1.000
+  no mixing in encoder layer 1   |    0.999 |    1.000 |    0.983 |    0.553 |    0.422 |    0.958 | 0.894
+  no mixing in encoder layer 2   |    0.999 |    1.000 |    0.992 |    0.677 |    0.454 |    0.966 | 0.920
+  no mixing in encoder layer 3   |    1.000 |    1.000 |    0.998 |    0.755 |    0.483 |    0.972 | 0.944
+  no mixing in layers 2-3        |    1.000 |    1.000 |    0.995 |    0.648 |    0.450 |    0.964 | 0.911
+  no mixing in any layer         |    1.000 |    1.000 |    0.998 |    0.459 |    0.403 |    0.952 | 0.870
+  (open: top answer is a possible outcome)

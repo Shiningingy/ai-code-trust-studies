@@ -216,6 +216,11 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 - `26_llm_subject.py`: a Claude subagent, neutral names, 3 example worlds, 2 probe episodes: 24/24 closed/open calls, all closed answers, all open sets exact; it named the cube and the tag pattern itself. The network on the same questions: closed 10/12, open top possible 6/8. One model, one prompt, two worlds.
 - His conclusion: attention helps (lookups) and hurts (no global picture); the network's cube is behaviour, not a tool. The contrast case is a reasoner that has the concept and applies it exactly.
 
+**Sharpening the idea, 2026-12-14 late** (Zili Luo: something is missing, or the direction is wrong; dig and sharpen):
+- Claude's proposal for "a concept formed" = what lets the network do something it was not trained for (two potions in a row, closed/open read-out, opposite stones), so a solution unlike ours still counts. Zili Luo: does not think so; noted, his own definition to come.
+- Zili Luo's reading, after USAEs (Universal Sparse Autoencoders, Thasarathan et al. 2025, named from memory, unchecked: one dictionary shared across several models, so their common concepts land in one concept space): mapped onto a concept space, this model converged to directions that look up the same potion and the same stone, and predicts from them. He asked for a static script of that solution.
+- `27_lookup_solver.py`: recall + "a potion never moves the stone it produced" + partner potions + default "stays" closes 0.257 of rule-fixed unseen questions and gets 0.626 of them right; the network 0.878, and 0.836 on the ones the rules cannot close (default 0.497). The solver shares only 0.375 of the network's mistakes. Reading: the network goes well beyond these lookups (it gets 0.85 of questions needing 3+ facts combined). Where the combining happens is open; the encoder (events attending to earlier events) is the first suspect, since the decoder heads read processed event states, not raw events.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

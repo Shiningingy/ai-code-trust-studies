@@ -111,6 +111,19 @@ Do the named features do what their names say? Steering (`23_feature_steering.py
 - "Fixed" features: switching the group off drops confidence on shown questions from 1.00 to 0.84 and accuracy to 0.83 (a same-size random group: 0.99 / 1.00). Adding their average direction raises confidence on open questions only a little (0.485 to 0.535; control 0.480). They are needed for recall; their average alone does not make the network believe it knows.
 - One feature at a time (each of the 230 non-symbol features pushed to twice its mean activation, 60 episodes, late steps): no single feature does a recognisable cube move. The unexplained features change 3.3% of answers (median), the same as random directions of the same size (3.0%); among changed answers, the share still legal (the query stone or one cube step from it) is 0.70 for unexplained features, 0.63-0.82 for random directions; level up and down are balanced. This fits the earlier finding that the cube's axes are rebuilt per episode: a fixed feature cannot mean "move along axis 2" when the axes are relabelled every episode, so the cube lives in how the unexplained features combine within an episode, not in any one of them.
 
+### Is the network just "same potion, same stone" lookups? A hand-written solver
+
+`27_lookup_solver.py` writes Zili Luo's reading of the attention look as fixed rules, with no cube and no coordinates: recall; a potion never moves a stone it has just produced (x + p -> y gives y + p -> y); partner potions (p moved x -> y and q moved y -> x, so q undoes p, giving b + q -> a and a + q -> a for every move a + p -> b); otherwise "the stone stays". Rewards ignored. Probe set, all steps, against the oracle and the 20-hour network:
+
+| | Shown | Fixed, not shown | Open (answer possible) |
+|---|---|---|---|
+| Rules close | 1.000 | 0.257 | 0 |
+| Rules + "stays" default, accuracy | 1.000 | 0.626 | 0.948 |
+| Network, accuracy | 1.000 | 0.878 | 0.977 |
+
+- On the 33,869 rule-fixed questions the rules do not close, the network is right 0.836; the "stays" default 0.497. The solver makes the same mistake as the network on only 0.375 of the network's misses.
+- So the network does much more than these lookups. With `17_miss_depth.py`: it is right on all questions one or two facts fix (1.000 / 0.999), which is where simple rules live (36% of rule-fixed questions), and on 0.85 of those that need three or more facts combined. The heads look like lookups by eye, but they read encoder states, and after 3 encoder layers each event's state has already looked at earlier events: the combining likely happens there, before the question reads. Not yet checked.
+
 ### A reasoner with the concept: the same task given to a language model
 
 `26_llm_subject.py`: the task in neutral words (made-up names for objects, operators and tags, redrawn per world; no task words), 3 fully shown example worlds, then 2 probe-set episodes at their last step with 24 questions (4 shown, 12 closed but not shown, 8 open). The model (a Claude Opus 5.5 subagent, no tools) says closed or open, gives the result or every possible result, and states the rules. Prompt, key, answers and score in `output/stage_a/llm_subject/`.
@@ -146,6 +159,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
 | `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
 | `25_attention_look.py` | Which events each question reads, three episodes (`25_attention_look.html`) |
+| `27_lookup_solver.py` | Hand-written lookup rules vs the network |
 | `26_llm_subject.py` | The same task given to a language model in neutral words (`output/stage_a/llm_subject/`) |
 | `05_plot_stage_a.py` | Figure of the first runs |
 

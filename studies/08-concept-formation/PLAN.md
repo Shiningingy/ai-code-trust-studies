@@ -211,6 +211,11 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 - Second SAE (2,048, seed 1): 259 live; groups 56 / 71 / 27 / 105; alignment and knock-outs within 0.02 of the first. The grouping is not an artefact of one SAE.
 - Revised reading: the network has a weak per-episode cube code, spread over many features and partly outside what a linear dictionary rebuilds; the unexplained features are where it lines up most, not a separate "cube module". For his step 4 this means: look for "cube" as a pattern over features within an episode, not as one vector.
 
+**Attention look and the LLM comparison, 2026-12-14 night** (his reading: the network behaves as if it knows the cube, but the cube is not learned as a tool; "like asking you about the cube"):
+- `25_attention_look.py`, 3 episodes by eye: decoder layer 1 has a "same potion elsewhere" head (L1H2) and a "same experiment / same stone" head (L1H3); reward events get almost no weight; L2H2 rests on START when the answer is known. Local lookups, not a whole-cube view. Not yet counted over the probe set.
+- `26_llm_subject.py`: a Claude subagent, neutral names, 3 example worlds, 2 probe episodes: 24/24 closed/open calls, all closed answers, all open sets exact; it named the cube and the tag pattern itself. The network on the same questions: closed 10/12, open top possible 6/8. One model, one prompt, two worlds.
+- His conclusion: attention helps (lookups) and hurts (no global picture); the network's cube is behaviour, not a tool. The contrast case is a reasoner that has the concept and applies it exactly.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

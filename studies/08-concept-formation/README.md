@@ -111,6 +111,18 @@ Do the named features do what their names say? Steering (`23_feature_steering.py
 - "Fixed" features: switching the group off drops confidence on shown questions from 1.00 to 0.84 and accuracy to 0.83 (a same-size random group: 0.99 / 1.00). Adding their average direction raises confidence on open questions only a little (0.485 to 0.535; control 0.480). They are needed for recall; their average alone does not make the network believe it knows.
 - One feature at a time (each of the 230 non-symbol features pushed to twice its mean activation, 60 episodes, late steps): no single feature does a recognisable cube move. The unexplained features change 3.3% of answers (median), the same as random directions of the same size (3.0%); among changed answers, the share still legal (the query stone or one cube step from it) is 0.70 for unexplained features, 0.63-0.82 for random directions; level up and down are balanced. This fits the earlier finding that the cube's axes are rebuilt per episode: a fixed feature cannot mean "move along axis 2" when the axes are relabelled every episode, so the cube lives in how the unexplained features combine within an episode, not in any one of them.
 
+### A reasoner with the concept: the same task given to a language model
+
+`26_llm_subject.py`: the task in neutral words (made-up names for objects, operators and tags, redrawn per world; no task words), 3 fully shown example worlds, then 2 probe-set episodes at their last step with 24 questions (4 shown, 12 closed but not shown, 8 open). The model (a Claude Opus 5.5 subagent, no tools) says closed or open, gives the result or every possible result, and states the rules. Prompt, key, answers and score in `output/stage_a/llm_subject/`.
+
+| | Closed/open call right | Closed: answer right | Open: possible set exact |
+|---|---|---|---|
+| Language model | 24 / 24 | 12 / 12 | 8 / 8 |
+| 20-hour network (top answer) | (no such output) | 10 / 12 (mean confidence 0.78) | top answer possible in 6 / 8 |
+
+- Its stated rule: "The 8 objects are the corners of a cube, so each object is a 3-bit coordinate. The 6 operators form 3 complementary pairs. Each operator sets one coordinate to a fixed value..." It also worked out the tags (opposite corners unique, their neighbours sharing a tag) and counted the layouts still consistent (4 in world 1, 2 in world 2). Where the oracle's outcome probabilities are unequal (0.75 / 0.25), its "likely" pick is the oracle's more probable outcome in 3 of 3; the true outcome happened to be the less probable one each time.
+- So a reasoner that has the concept names the cube from three examples and then uses it as a tool, exactly; the network, after 20 hours, answers most questions but never builds that tool. Caveats: one model, one prompt, two test worlds; the model may know cube-shaped puzzles from its training, which is the point of the comparison rather than a flaw, but it means this does not show learning from scratch.
+
 ## Related work
 
 This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dynamics of Transformers in Learning Latent Structure" ([arXiv 2511.19328](https://arxiv.org/abs/2511.19328)): a small transformer trained on Alchemy learns recall before structure, in stages. Study 07 in this repository checked that paper's released data and the data question behind its reward ablation (no model run). That paper's evidence is behavioural (accuracy and test-time ablations); it does not look for the structure inside the model, which is what this study does. Other differences: symbols carry no meaning across episodes, a recurrent (spreading-activation) network is compared with attention, and answers are scored against an exact oracle split into certain and open cases. Further related work is listed in [PLAN.md](PLAN.md).
@@ -132,6 +144,8 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `15_knows_what_it_knows.py`, `16_asking.py` | Does it know when it knows; does it choose informative experiments (`output/stage_a/asking/`) |
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
 | `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
+| `25_attention_look.py` | Which events each question reads, three episodes (`25_attention_look.html`) |
+| `26_llm_subject.py` | The same task given to a language model in neutral words (`output/stage_a/llm_subject/`) |
 | `05_plot_stage_a.py` | Figure of the first runs |
 
 ## How to run

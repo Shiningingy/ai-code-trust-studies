@@ -1,0 +1,25 @@
+T1-Q1: closed; result=seb
+T1-Q2: closed; result=nen
+T1-Q3: open; possible=rof,nip,dep,sir; likely=rof
+T1-Q4: open; possible=nen,nip; likely=nen
+T1-Q5: closed; result=nip
+T1-Q6: closed; result=nen
+T1-Q7: closed; result=fiv
+T1-Q8: closed; result=fiv
+T1-Q9: open; possible=seb,nen; likely=seb
+T1-Q10: open; possible=rof,sir; likely=rof
+T1-Q11: closed; result=bog
+T1-Q12: closed; result=bog
+T2-Q1: closed; result=pez
+T2-Q2: open; possible=fer,top; likely=fer
+T2-Q3: closed; result=zuf
+T2-Q4: open; possible=top,fer; likely=top
+T2-Q5: closed; result=pez
+T2-Q6: open; possible=fer,top; likely=fer
+T2-Q7: open; possible=nik,pez; likely=nik
+T2-Q8: closed; result=fer
+T2-Q9: closed; result=vez
+T2-Q10: closed; result=fer
+T2-Q11: closed; result=vez
+T2-Q12: closed; result=gat
+RULES: The 8 objects are the corners of a cube, so each object is a 3-bit coordinate. The 6 operators form 3 complementary pairs. Each operator sets one coordinate to a fixed value: 0 for one operator of the pair, 1 for the other. So every operator is idempotent, and it maps each object either to itself or to the neighbour that differs in that one coordinate. Tags: two opposite corners each have a unique tag. The three neighbours of one of those corners share a tag, and the three neighbours of the other share a second tag; each of these groups is one parity class with its corner removed. In world 1 four layouts fit the facts and in world 2 two do (top and fer can swap). I weighted each layout equally, so where an open question has two equally likely answers, "likely" is an arbitrary pick.

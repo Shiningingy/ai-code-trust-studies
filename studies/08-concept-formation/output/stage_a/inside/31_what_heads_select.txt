@@ -1,0 +1,35 @@
+What do encoder layer-1 heads select? TF_long2_s0.pt, probe set (300 episodes); attending position = an experiment event
+
+Cell: mean attention mass on events with that relation (lift over uniform attention in brackets).
+
+Events where the stone moved (1373 events). Uniform-attention mass per relation in the last column.
+  relation           |            H0 |            H1 |            H2 |            H3 | uniform
+  START              |  0.722 ( 4.4x) |  0.734 ( 4.5x) |  0.731 ( 4.5x) |  0.721 ( 4.4x) | 0.163
+  itself             |  0.009 ( 0.1x) |  0.014 ( 0.1x) |  0.020 ( 0.1x) |  0.055 ( 0.3x) | 0.163
+  reverses           |  0.005 ( 0.4x) |  0.000 ( 0.0x) |  0.000 ( 0.0x) |  0.006 ( 0.5x) | 0.011
+  feeds in           |  0.169 ( 2.3x) |  0.001 ( 0.0x) |  0.000 ( 0.0x) |  0.026 ( 0.4x) | 0.072
+  continues          |  0.005 ( 0.1x) |  0.006 ( 0.1x) |  0.009 ( 0.1x) |  0.026 ( 0.4x) | 0.068
+  same potion        |  0.003 ( 0.0x) |  0.242 ( 3.2x) |  0.006 ( 0.1x) |  0.031 ( 0.4x) | 0.076
+  partner potion     |  0.017 ( 0.2x) |  0.002 ( 0.0x) |  0.006 ( 0.1x) |  0.037 ( 0.4x) | 0.092
+  same start stone   |  0.104 ( 1.7x) |  0.000 ( 0.0x) |  0.196 ( 3.2x) |  0.021 ( 0.3x) | 0.061
+  same result stone  |  0.000 ( 0.0x) |  0.006 ( 0.1x) |  0.000 ( 0.0x) |  0.020 ( 0.4x) | 0.054
+  shares a stone     |  0.246 ( 1.4x) |  0.007 ( 0.0x) |  0.205 ( 1.2x) |  0.073 ( 0.4x) | 0.175
+  reward: j's stone  |  0.007 ( 0.2x) |  0.000 ( 0.0x) |  0.007 ( 0.2x) |  0.001 ( 0.0x) | 0.032
+  reward: other      |  0.000 ( 0.0x) |  0.001 ( 0.0x) |  0.000 ( 0.0x) |  0.004 ( 0.0x) | 0.103
+  unrelated          |  0.013 ( 0.0x) |  0.007 ( 0.0x) |  0.031 ( 0.1x) |  0.118 ( 0.4x) | 0.298
+
+Events where the stone stayed (1420 events). Uniform-attention mass per relation in the last column.
+  relation           |            H0 |            H1 |            H2 |            H3 | uniform
+  START              |  0.913 ( 5.6x) |  0.619 ( 3.8x) |  0.583 ( 3.6x) |  0.749 ( 4.6x) | 0.162
+  itself             |  0.000 ( 0.0x) |  0.040 ( 0.2x) |  0.000 ( 0.0x) |  0.022 ( 0.1x) | 0.162
+  reverses           |  0.000 (  - ) |  0.000 (  - ) |  0.000 (  - ) |  0.000 (  - ) | 0.000
+  feeds in           |  0.001 ( 0.0x) |  0.056 ( 1.0x) |  0.000 ( 0.0x) |  0.025 ( 0.4x) | 0.057
+  continues          |  0.001 ( 0.0x) |  0.000 ( 0.0x) |  0.250 ( 4.2x) |  0.025 ( 0.4x) | 0.059
+  same potion        |  0.014 ( 0.2x) |  0.329 ( 4.0x) |  0.020 ( 0.2x) |  0.035 ( 0.4x) | 0.082
+  partner potion     |  0.014 ( 0.2x) |  0.002 ( 0.0x) |  0.106 ( 1.2x) |  0.037 ( 0.4x) | 0.091
+  same start stone   |  0.001 ( 0.0x) |  0.000 ( 0.0x) |  0.250 ( 4.2x) |  0.025 ( 0.4x) | 0.059
+  same result stone  |  0.001 ( 0.0x) |  0.056 ( 1.0x) |  0.000 ( 0.0x) |  0.025 ( 0.4x) | 0.057
+  shares a stone     |  0.001 ( 0.0x) |  0.056 ( 0.6x) |  0.250 ( 2.7x) |  0.044 ( 0.5x) | 0.093
+  reward: j's stone  |  0.000 ( 0.0x) |  0.000 ( 0.0x) |  0.027 ( 1.7x) |  0.001 ( 0.0x) | 0.016
+  reward: other      |  0.002 ( 0.0x) |  0.002 ( 0.0x) |  0.008 ( 0.1x) |  0.006 ( 0.0x) | 0.118
+  unrelated          |  0.070 ( 0.2x) |  0.009 ( 0.0x) |  0.112 ( 0.3x) |  0.149 ( 0.4x) | 0.378

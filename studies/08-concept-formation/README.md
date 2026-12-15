@@ -158,6 +158,19 @@ Do the named features do what their names say? Steering (`23_feature_steering.py
 - How much a head's weights moved in training does not say how much it matters: encoder L2 H2 moved most (211x its start) and removing it changes almost nothing; encoder L1 H3 moved least (6x) and removing it costs 16 points on 3+-fact answers.
 - Zero-ablation feeds later layers inputs they never saw, so these are upper bounds on each head's role.
 
+What the encoder layer-1 heads select (`31_what_heads_select.py`; every experiment event in the probe set, attention summed by the relation of each earlier event to it; lift = mass over what uniform attention would give):
+
+| Head | Moved events: selects | Stayed events ("nothing happens"): selects |
+|---|---|---|
+| H0 | the event whose result is this event's start stone (2.3x), same start stone (1.7x) | rests on START (0.91) |
+| **H1** (the chaining head) | **same potion** (3.2x), nothing else | **same potion** (4.0x) |
+| H2 | same start stone (3.2x) | same stone (4.2x) |
+| H3 | spread thinly over everything (0.4x each) | the same |
+
+- All four heads put 60-90% of their weight on START; rewards and the hidden partner potion get almost nothing.
+- So the chaining head is a "same potion" head among the events: each event gathers the earlier uses of its own potion, building a summary of what that potion does to other stones. A question that later reads one event of potion p then reads the whole profile of p. The network does "same potion" twice: among events (encoder L1 H1) and from the question (decoder L1 H2).
+- H3 is diffuse yet costs 16 points on 3+-fact answers when removed (`30_head_knockout.py`); a spread-out head acts like an average over all events, which may serve as a count. Not checked.
+
 ### Same architecture, two paths: the 20-hour network vs grok2, by their weights
 
 `29_weight_compare.py`: both started from the same seed-0 weights (rebuilt; grok2 is clearly closer to it than to a seed-1 start, 110 vs 131), so each run's change can be measured block by block and head by head (`output/stage_a/inside/29_weight_compare_20h_vs_grok2.txt`).
@@ -203,6 +216,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
 | `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
 | `25_attention_look.py` | Which events each question reads, three episodes (`25_attention_look.html`) |
+| `31_what_heads_select.py` | What each encoder layer-1 head attends to, by relation |
 | `30_head_knockout.py` | Each attention head removed on its own |
 | `29_weight_compare.py` | Two trained networks compared by their weights, block and head |
 | `28_encoder_mixing.py` | Encoder event-to-event attention switched off, by layer |

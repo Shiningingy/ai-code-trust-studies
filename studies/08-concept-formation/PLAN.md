@@ -229,6 +229,8 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 
 **Weights and heads, 2026-12-14 late** (Zili Luo: compare the 20-hour network and grok2 by their weights; no new models for now). `29_weight_compare.py`: same start, unrelated changes (cosine 0.02-0.19 per block); the 20-hour run focused (fewer directions, a few heads changed strongly), grok2 spread out (all heads about 3-4x); they share only the recall head (decoder L1 H3). `30_head_knockout.py`: Claude's lead (encoder L2 H2, the most-changed head) was wrong, removing it changes almost nothing; the circuit is encoder L1 H1 (chaining: 3+ facts 0.85 -> 0.49), decoder L1 H2 (all inference) and decoder L1 H3 (recall). Grokking (his question): from memory, it appears only near a critical dataset size with weight decay, not reliably, and not from model size; our fresh-data run sits above any such size, the fixed-set runs below.
 
+**What the chaining head selects, 2026-12-14 night** (his go-ahead before sleeping; `31_what_heads_select.py`): encoder L1 H1 attends from each experiment to earlier experiments with the same potion (3.2x moved, 4.0x stayed) and to nothing else, so each event carries a profile of its potion; H0 links an event to the event that produced its start stone; H2 to the same stone; H3 is diffuse. The circuit so far: events gather same-potion and same-stone history (encoder L1), questions read the matching event (decoder L1 H3, recall) and the same-potion events (decoder L1 H2). Open: what H3's diffuse attention carries; whether the potion profile can be read out of the event states (e.g. "this potion moves stones along one axis").
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

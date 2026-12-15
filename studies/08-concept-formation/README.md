@@ -139,6 +139,25 @@ Do the named features do what their names say? Steering (`23_feature_steering.py
 - A division of labour: with every event left as a single fact, the decoder alone still gets recall, 1-fact and 2-fact answers (0.998), so reading two events and combining them happens in the decoder. Answers that need three or more facts fall from 0.85 to 0.46 (about guessing level), so chaining beyond two facts is done by events attending to earlier events in the encoder, most of it in encoder layer 1.
 - Caveat: switching mixing off feeds later layers inputs they never saw in training, so the drops show which parts are needed, not a clean split of the work.
 
+### One head at a time: a small circuit
+
+`30_head_knockout.py`: each of the 20 heads removed on its own (zero-ablation of its output columns), every probe question rerun, accuracy by how many facts fix the answer.
+
+| Removed head | Shown | 1 fact | 2 facts | 3+ facts | + rewards |
+|---|---|---|---|---|---|
+| none | 1.000 | 1.000 | 0.999 | 0.850 | 0.531 |
+| encoder L1 H1 | 0.996 | 1.000 | 0.983 | **0.486** | 0.397 |
+| encoder L1 H3 | 1.000 | 1.000 | 0.998 | 0.693 | 0.496 |
+| decoder L1 H2 ("same potion" in the attention look) | 0.733 | 0.963 | **0.553** | **0.385** | 0.366 |
+| decoder L1 H3 ("same experiment") | **0.529** | **0.696** | 0.999 | 0.831 | 0.515 |
+| decoder L2 H2 | 1.000 | 1.000 | 0.887 | 0.770 | 0.517 |
+| encoder L2 H2 (moved most in training) | 1.000 | 1.000 | 0.999 | 0.844 | 0.529 |
+| each of the other 13 | >= 0.996 | >= 0.999 | >= 0.992 | 0.69-0.82 | 0.44-0.52 |
+
+- Three heads do most of the work. Decoder L1 H3 is recall (and the one-fact step that reads a related shown experiment). Decoder L1 H2 is needed for everything inferred. Encoder L1 H1 alone carries nearly all of the encoder's chaining: without it 3+-fact answers fall to 0.486, close to the 0.459 with no encoder mixing at all (`28_encoder_mixing.py`).
+- How much a head's weights moved in training does not say how much it matters: encoder L2 H2 moved most (211x its start) and removing it changes almost nothing; encoder L1 H3 moved least (6x) and removing it costs 16 points on 3+-fact answers.
+- Zero-ablation feeds later layers inputs they never saw, so these are upper bounds on each head's role.
+
 ### Same architecture, two paths: the 20-hour network vs grok2, by their weights
 
 `29_weight_compare.py`: both started from the same seed-0 weights (rebuilt; grok2 is clearly closer to it than to a seed-1 start, 110 vs 131), so each run's change can be measured block by block and head by head (`output/stage_a/inside/29_weight_compare_20h_vs_grok2.txt`).
@@ -184,6 +203,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
 | `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
 | `25_attention_look.py` | Which events each question reads, three episodes (`25_attention_look.html`) |
+| `30_head_knockout.py` | Each attention head removed on its own |
 | `29_weight_compare.py` | Two trained networks compared by their weights, block and head |
 | `28_encoder_mixing.py` | Encoder event-to-event attention switched off, by layer |
 | `27_lookup_solver.py` | Hand-written lookup rules vs the network |

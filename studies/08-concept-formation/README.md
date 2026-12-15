@@ -139,6 +139,16 @@ Do the named features do what their names say? Steering (`23_feature_steering.py
 - A division of labour: with every event left as a single fact, the decoder alone still gets recall, 1-fact and 2-fact answers (0.998), so reading two events and combining them happens in the decoder. Answers that need three or more facts fall from 0.85 to 0.46 (about guessing level), so chaining beyond two facts is done by events attending to earlier events in the encoder, most of it in encoder layer 1.
 - Caveat: switching mixing off feeds later layers inputs they never saw in training, so the drops show which parts are needed, not a clean split of the work.
 
+### Same architecture, two paths: the 20-hour network vs grok2, by their weights
+
+`29_weight_compare.py`: both started from the same seed-0 weights (rebuilt; grok2 is clearly closer to it than to a seed-1 start, 110 vs 131), so each run's change can be measured block by block and head by head (`output/stage_a/inside/29_weight_compare_20h_vs_grok2.txt`).
+
+- Size: the 20-hour run's weights grew to 4.2 times the start (norm 433 vs 102; no weight decay); grok2's stayed at the start's size (94; weight decay 0.1).
+- The changes are unrelated: cosine between the two runs' changes 0.02-0.19 per block (encoder and decoder layers 0.02-0.05). The one exception is the token embeddings (0.98), but there both runs simply shrank the random start (78 -> 16 and 14): symbols mean nothing across episodes, so both learned to discount them.
+- Focus: the 20-hour run's changes use fewer directions (effective rank 39-93 per block) than grok2's (86-106, close to the maximum): a focused change against a spread-out one, as memorising many separate episodes would need.
+- Heads: in the 20-hour run the heads moved very unequally (query-key change 5x to 211x the start): a few barely changed (encoder L1 H3, decoder L1 H0 and H1), one changed most (encoder L2 H2, 211x). In grok2 every head moved about the same (3-4x): no head specialised. The only head both runs share to some degree is decoder L1 H3, the "same experiment" (recall) head (cosine 0.25 raw, 0.20 change); everything else is near 0.
+- Stone embeddings: grok2's token-to-token geometry is still mostly the random start (correlation 0.77); the 20-hour run's is reorganised (0.24) and unlike grok2's (0.14).
+
 ### A reasoner with the concept: the same task given to a language model
 
 `26_llm_subject.py`: the task in neutral words (made-up names for objects, operators and tags, redrawn per world; no task words), 3 fully shown example worlds, then 2 probe-set episodes at their last step with 24 questions (4 shown, 12 closed but not shown, 8 open). The model (a Claude Opus 5.5 subagent, no tools) says closed or open, gives the result or every possible result, and states the rules. Prompt, key, answers and score in `output/stage_a/llm_subject/`.
@@ -174,6 +184,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `17_miss_depth.py`, `18_directions.py`, `19_causal_edit.py` | Where it misses by inference length; edge alignment inside the network; causal edit (`output/stage_a/inside/`) |
 | `20_concept_dictionary.py`, `21_feature_meaning.py`, `22_where_is_the_cube.py`, `23_feature_steering.py`, `24_combination_checks.py` | Sparse autoencoder, concept dictionary, which features carry the cube, steering through the features, size control and per-episode checks (`*_2048` files: second SAE) |
 | `25_attention_look.py` | Which events each question reads, three episodes (`25_attention_look.html`) |
+| `29_weight_compare.py` | Two trained networks compared by their weights, block and head |
 | `28_encoder_mixing.py` | Encoder event-to-event attention switched off, by layer |
 | `27_lookup_solver.py` | Hand-written lookup rules vs the network |
 | `26_llm_subject.py` | The same task given to a language model in neutral words (`output/stage_a/llm_subject/`) |

@@ -1,0 +1,43 @@
+Weights: TF_long2_s0 (a) vs TF_grok2_s0 (b), both started from torch seed 0
+
+sanity: distance to the seed-0 start / to a seed-1 start: a 434.8 / 443.5, b 109.6 / 130.6
+whole network: size a 433.3, b 93.5, start 102.3; moved a 4.25, b 1.07; same way 0.148
+
+  block                            |  size a  size b   start | moved a moved b | same way | rank of change a / b
+  stone/potion/reward embeddings   |    16.2    14.2    78.5 |    0.88    0.85 |    0.980 | 18.8 / 18.8
+  event roles + event MLP          |   106.5    27.2    29.3 |    3.56    1.14 |    0.221 | 39.1 / 86.3
+  encoder layer 1                  |   157.0    35.0    24.9 |    6.27    1.32 |    0.053 | 73.7 / 104.8
+  encoder layer 2                  |   167.3    36.2    24.9 |    6.69    1.33 |    0.053 | 83.7 / 106.3
+  encoder layer 3                  |   204.1    36.7    24.9 |    8.18    1.34 |    0.039 | 78.3 / 106.4
+  question MLP                     |    99.4    27.1    11.3 |    8.66    2.43 |    0.156 | 41.6 / 105.2
+  decoder layer 1                  |   180.8    33.6    24.9 |    7.17    1.19 |    0.037 | 93.0 / 105.4
+  decoder layer 2                  |   189.8    35.8    24.9 |    7.54    1.23 |    0.016 | 87.7 / 106.2
+  read-out MLP                     |    57.4    27.9    14.6 |    3.83    1.60 |    0.187 | 52.2 / 74.2
+
+Per head: cosine between the two runs (match = query-key matrix, carry = value-output matrix);
+  raw = the trained matrices; change = trained minus start. 'moved' = |change| / |start| for a and b
+  head       | match raw    change | carry raw    change | moved match a / b
+  enc L1 H0  |     0.020     0.014 |    -0.001    -0.012 | 41.57 / 4.07
+  enc L1 H1  |    -0.005    -0.008 |    -0.005    -0.003 | 62.75 / 4.04
+  enc L1 H2  |     0.036     0.031 |     0.016     0.011 | 65.84 / 4.25
+  enc L1 H3  |     0.026     0.043 |    -0.005    -0.003 | 5.71 / 4.27
+  enc L2 H0  |     0.005     0.002 |    -0.010    -0.005 | 67.69 / 4.09
+  enc L2 H1  |    -0.013    -0.009 |    -0.011    -0.002 | 53.34 / 4.15
+  enc L2 H2  |     0.002     0.004 |     0.032     0.065 | 210.77 / 4.04
+  enc L2 H3  |     0.002     0.004 |    -0.028    -0.021 | 39.17 / 4.13
+  enc L3 H0  |     0.013     0.012 |     0.029     0.021 | 44.99 / 4.00
+  enc L3 H1  |     0.036     0.038 |    -0.004    -0.002 | 37.73 / 3.92
+  enc L3 H2  |     0.021     0.024 |     0.031     0.035 | 92.06 / 4.07
+  enc L3 H3  |     0.019     0.018 |     0.011     0.026 | 67.16 / 4.02
+  dec L1 H0  |     0.008     0.007 |     0.060     0.010 | 7.56 / 3.26
+  dec L1 H1  |     0.029     0.028 |     0.079     0.010 | 5.36 / 3.19
+  dec L1 H2  |     0.089     0.079 |     0.042    -0.004 | 39.07 / 3.40
+  dec L1 H3  |     0.248     0.203 |     0.024     0.015 | 16.18 / 3.57
+  dec L2 H0  |     0.026     0.026 |     0.011     0.009 | 16.91 / 3.34
+  dec L2 H1  |     0.053     0.042 |     0.120     0.044 | 7.80 / 3.35
+  dec L2 H2  |     0.079     0.061 |     0.086     0.019 | 16.58 / 3.50
+  dec L2 H3  |     0.031     0.026 |     0.017    -0.009 | 10.11 / 3.33
+
+Embedding geometry: correlation of token-to-token cosine tables (off-diagonal)
+  stone          a vs b 0.138 | a vs start 0.242 | b vs start 0.772 | mean |cos| a 0.088, b 0.044, start 0.072
+  potion         a vs b 0.372 | a vs start 0.319 | b vs start 0.599 | mean |cos| a 0.110, b 0.107, start 0.067

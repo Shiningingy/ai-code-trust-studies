@@ -1,0 +1,20 @@
+{
+ "k": 16,
+ "seed": 3,
+ "epochs": 60,
+ "bs": 64,
+ "lr": 0.001,
+ "d": 64,
+ "eval_every": 1,
+ "threads": 3,
+ "max_minutes": 60.0,
+ "dm_alchemy_src": "E:\\alchemy-s07f\\dm_alchemy_src",
+ "val_file": "E:\\alchemy-s07f\\released\\heldout_val.json",
+ "ckpt_dir": "E:\\alchemy-s07f\\ckpt\\partial",
+ "tag": "",
+ "partial": true,
+ "n_params": 1606734,
+ "torch": "2.15.0+cpu",
+ "train_episodes": 16452,
+ "val_episodes": 1980
+}

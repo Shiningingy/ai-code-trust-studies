@@ -1,0 +1,123 @@
+K8_s3 ep   0   0.0m loss 0.000 | train 0.051 | val 0.049 (shown 0.055 qh 0.059 ah 0.041) rew-right 0.05/0.08/0.06 | eff 7.96 distinct {'3': 495, '4': 479, '5': 852, '6': 113, '7': 41}
+    partial: app 0.040 | visible right 0.099 | inferable right 0.144 abstain 0.364 wrong 0.492 | unknowable abstain 0.238 guessed 0.762
+K8_s3 ep   1   0.2m loss 1.668 | train 0.229 | val 0.235 (shown 0.233 qh 0.226 ah 0.247) rew-right 0.75/0.39/1.00 | eff 7.02 distinct {'1': 113, '2': 640, '3': 1001, '4': 222, '5': 4}
+    partial: app 0.234 | visible right 0.644 | inferable right 0.577 abstain 0.049 wrong 0.375 | unknowable abstain 0.594 guessed 0.406
+K8_s3 ep   2   0.4m loss 0.750 | train 0.758 | val 0.749 (shown 0.736 qh 0.738 ah 0.780) rew-right 0.84/0.70/1.00 | eff 6.82 distinct {'2': 4, '3': 433, '4': 596, '5': 629, '6': 276, '7': 42}
+    partial: app 0.741 | visible right 0.782 | inferable right 0.639 abstain 0.052 wrong 0.309 | unknowable abstain 0.545 guessed 0.455
+K8_s3 ep   3   0.6m loss 0.263 | train 0.998 | val 0.998 (shown 0.997 qh 0.999 ah 0.999) rew-right 1.00/0.98/1.00 | eff 7.14 distinct {'3': 238, '4': 297, '5': 1193, '6': 216, '7': 36}
+    partial: app 0.995 | visible right 0.894 | inferable right 0.783 abstain 0.068 wrong 0.149 | unknowable abstain 0.789 guessed 0.211
+K8_s3 ep   4   0.8m loss 0.095 | train 0.998 | val 0.997 (shown 0.996 qh 0.997 ah 1.000) rew-right 1.00/0.99/1.00 | eff 7.29 distinct {'3': 40, '4': 478, '5': 1153, '6': 271, '7': 38}
+    partial: app 0.996 | visible right 0.942 | inferable right 0.866 abstain 0.050 wrong 0.084 | unknowable abstain 0.736 guessed 0.264
+K8_s3 ep   5   1.0m loss 0.069 | train 0.997 | val 0.998 (shown 0.998 qh 0.999 ah 0.998) rew-right 1.00/1.00/1.00 | eff 7.44 distinct {'3': 142, '4': 178, '5': 1108, '6': 534, '7': 17, '8': 1}
+    partial: app 0.995 | visible right 0.927 | inferable right 0.827 abstain 0.116 wrong 0.057 | unknowable abstain 0.943 guessed 0.057
+K8_s3 ep   6   1.2m loss 0.059 | train 0.998 | val 0.998 (shown 0.999 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.41 distinct {'3': 78, '4': 151, '5': 1229, '6': 480, '7': 42}
+    partial: app 0.995 | visible right 0.957 | inferable right 0.874 abstain 0.051 wrong 0.075 | unknowable abstain 0.793 guessed 0.207
+K8_s3 ep   7   1.3m loss 0.053 | train 0.999 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.38 distinct {'3': 26, '4': 282, '5': 1027, '6': 528, '7': 117}
+    partial: app 0.995 | visible right 0.981 | inferable right 0.934 abstain 0.022 wrong 0.044 | unknowable abstain 0.828 guessed 0.172
+K8_s3 ep   8   1.5m loss 0.044 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.53 distinct {'3': 1, '4': 354, '5': 835, '6': 634, '7': 154, '8': 2}
+    partial: app 0.995 | visible right 0.978 | inferable right 0.926 abstain 0.045 wrong 0.029 | unknowable abstain 0.918 guessed 0.082
+K8_s3 ep   9   1.6m loss 0.038 | train 0.998 | val 0.998 (shown 0.996 qh 0.998 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.50 distinct {'4': 314, '5': 872, '6': 690, '7': 104}
+    partial: app 0.996 | visible right 0.978 | inferable right 0.925 abstain 0.047 wrong 0.028 | unknowable abstain 0.895 guessed 0.105
+K8_s3 ep  10   1.8m loss 0.031 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 0.999) rew-right 1.00/1.00/1.00 | eff 7.71 distinct {'3': 1, '4': 164, '5': 1057, '6': 643, '7': 113, '8': 2}
+    partial: app 0.997 | visible right 0.990 | inferable right 0.941 abstain 0.044 wrong 0.015 | unknowable abstain 0.949 guessed 0.051
+K8_s3 ep  11   1.9m loss 0.023 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.61 distinct {'3': 3, '4': 237, '5': 848, '6': 761, '7': 129, '8': 2}
+    partial: app 0.996 | visible right 0.990 | inferable right 0.970 abstain 0.018 wrong 0.012 | unknowable abstain 0.949 guessed 0.051
+K8_s3 ep  12   2.0m loss 0.024 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.59 distinct {'3': 136, '4': 109, '5': 910, '6': 732, '7': 93}
+    partial: app 0.998 | visible right 0.996 | inferable right 0.968 abstain 0.023 wrong 0.009 | unknowable abstain 0.955 guessed 0.045
+K8_s3 ep  13   2.2m loss 0.025 | train 0.999 | val 0.999 (shown 0.999 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.59 distinct {'4': 124, '5': 1162, '6': 548, '7': 146}
+    partial: app 0.998 | visible right 0.991 | inferable right 0.956 abstain 0.016 wrong 0.028 | unknowable abstain 0.896 guessed 0.104
+K8_s3 ep  14   2.3m loss 0.020 | train 0.997 | val 0.998 (shown 0.998 qh 0.997 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.53 distinct {'4': 266, '5': 992, '6': 676, '7': 46}
+    partial: app 0.995 | visible right 0.994 | inferable right 0.969 abstain 0.017 wrong 0.014 | unknowable abstain 0.924 guessed 0.076
+K8_s3 ep  15   2.5m loss 0.014 | train 0.997 | val 0.998 (shown 1.000 qh 0.999 ah 0.993) rew-right 1.00/1.00/1.00 | eff 7.60 distinct {'3': 137, '4': 110, '5': 1034, '6': 657, '7': 42}
+    partial: app 0.999 | visible right 0.994 | inferable right 0.985 abstain 0.010 wrong 0.005 | unknowable abstain 0.977 guessed 0.023
+K8_s3 ep  16   2.6m loss 0.017 | train 0.998 | val 0.998 (shown 0.998 qh 1.000 ah 0.999) rew-right 1.00/1.00/1.00 | eff 7.66 distinct {'4': 51, '5': 934, '6': 855, '7': 138, '8': 2}
+    partial: app 0.997 | visible right 0.991 | inferable right 0.976 abstain 0.014 wrong 0.011 | unknowable abstain 0.961 guessed 0.039
+K8_s3 ep  17   2.7m loss 0.016 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.61 distinct {'4': 84, '5': 900, '6': 824, '7': 170, '8': 2}
+    partial: app 0.998 | visible right 0.993 | inferable right 0.972 abstain 0.016 wrong 0.012 | unknowable abstain 0.967 guessed 0.033
+K8_s3 ep  18   2.9m loss 0.019 | train 0.999 | val 0.999 (shown 0.998 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.60 distinct {'4': 288, '5': 908, '6': 661, '7': 122, '8': 1}
+    partial: app 0.998 | visible right 0.995 | inferable right 0.976 abstain 0.012 wrong 0.012 | unknowable abstain 0.969 guessed 0.031
+K8_s3 ep  19   3.0m loss 0.011 | train 0.997 | val 0.997 (shown 0.997 qh 0.998 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.76 distinct {'4': 15, '5': 921, '6': 705, '7': 331, '8': 8}
+    partial: app 0.991 | visible right 0.992 | inferable right 0.964 abstain 0.024 wrong 0.012 | unknowable abstain 0.957 guessed 0.043
+K8_s3 ep  20   3.1m loss 0.020 | train 0.998 | val 0.998 (shown 0.998 qh 0.998 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.54 distinct {'3': 144, '4': 236, '5': 627, '6': 831, '7': 139, '8': 3}
+    partial: app 0.995 | visible right 0.995 | inferable right 0.986 abstain 0.009 wrong 0.006 | unknowable abstain 0.980 guessed 0.020
+K8_s3 ep  21   3.3m loss 0.009 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.64 distinct {'3': 167, '4': 88, '5': 685, '6': 989, '7': 49, '8': 2}
+    partial: app 0.998 | visible right 0.997 | inferable right 0.982 abstain 0.016 wrong 0.002 | unknowable abstain 0.992 guessed 0.008
+K8_s3 ep  22   3.4m loss 0.008 | train 0.989 | val 0.989 (shown 0.992 qh 0.989 ah 0.986) rew-right 1.00/0.99/1.00 | eff 7.64 distinct {'3': 138, '4': 103, '5': 772, '6': 889, '7': 71, '8': 7}
+    partial: app 0.988 | visible right 0.987 | inferable right 0.965 abstain 0.026 wrong 0.009 | unknowable abstain 0.990 guessed 0.010
+K8_s3 ep  23   3.5m loss 0.016 | train 0.999 | val 0.999 (shown 0.998 qh 0.999 ah 0.999) rew-right 1.00/1.00/1.00 | eff 7.69 distinct {'3': 137, '4': 61, '5': 675, '6': 1022, '7': 84, '8': 1}
+    partial: app 0.997 | visible right 1.000 | inferable right 0.993 abstain 0.004 wrong 0.004 | unknowable abstain 0.979 guessed 0.021
+K8_s3 ep  24   3.7m loss 0.007 | train 0.999 | val 0.999 (shown 0.999 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.69 distinct {'3': 2, '4': 89, '5': 796, '6': 933, '7': 159, '8': 1}
+    partial: app 0.998 | visible right 0.996 | inferable right 0.978 abstain 0.011 wrong 0.011 | unknowable abstain 0.992 guessed 0.008
+K8_s3 ep  25   3.8m loss 0.011 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.69 distinct {'3': 2, '4': 88, '5': 649, '6': 1097, '7': 140, '8': 4}
+    partial: app 0.998 | visible right 0.999 | inferable right 0.999 abstain 0.001 wrong 0.000 | unknowable abstain 0.984 guessed 0.016
+K8_s3 ep  26   4.0m loss 0.012 | train 0.999 | val 0.999 (shown 1.000 qh 1.000 ah 0.998) rew-right 1.00/1.00/1.00 | eff 7.68 distinct {'3': 137, '4': 164, '5': 274, '6': 1204, '7': 200, '8': 1}
+    partial: app 0.996 | visible right 0.997 | inferable right 0.987 abstain 0.004 wrong 0.009 | unknowable abstain 0.996 guessed 0.004
+K8_s3 ep  27   4.1m loss 0.010 | train 0.996 | val 0.997 (shown 0.997 qh 0.997 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.68 distinct {'4': 84, '5': 825, '6': 725, '7': 344, '8': 2}
+    partial: app 0.993 | visible right 0.989 | inferable right 0.986 abstain 0.004 wrong 0.010 | unknowable abstain 0.957 guessed 0.043
+K8_s3 ep  28   4.2m loss 0.015 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.68 distinct {'3': 3, '4': 169, '5': 759, '6': 644, '7': 405}
+    partial: app 0.998 | visible right 0.995 | inferable right 0.983 abstain 0.009 wrong 0.009 | unknowable abstain 0.982 guessed 0.018
+K8_s3 ep  29   4.4m loss 0.009 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.70 distinct {'3': 135, '4': 167, '5': 346, '6': 1131, '7': 200, '8': 1}
+    partial: app 1.000 | visible right 0.997 | inferable right 0.987 abstain 0.012 wrong 0.001 | unknowable abstain 0.994 guessed 0.006
+K8_s3 ep  30   4.5m loss 0.006 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.60 distinct {'3': 135, '4': 25, '5': 570, '6': 1069, '7': 181}
+    partial: app 0.999 | visible right 0.998 | inferable right 0.990 abstain 0.009 wrong 0.001 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  31   4.7m loss 0.002 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.58 distinct {'3': 1, '4': 194, '5': 679, '6': 942, '7': 164}
+    partial: app 1.000 | visible right 1.000 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 0.998 guessed 0.002
+K8_s3 ep  32   4.8m loss 0.008 | train 0.999 | val 0.999 (shown 0.999 qh 1.000 ah 0.999) rew-right 1.00/1.00/1.00 | eff 7.70 distinct {'3': 2, '4': 215, '5': 410, '6': 907, '7': 443, '8': 3}
+    partial: app 0.997 | visible right 0.991 | inferable right 0.970 abstain 0.010 wrong 0.020 | unknowable abstain 0.963 guessed 0.037
+K8_s3 ep  33   4.9m loss 0.018 | train 0.998 | val 0.999 (shown 0.999 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.70 distinct {'4': 168, '5': 584, '6': 895, '7': 333}
+    partial: app 0.996 | visible right 0.993 | inferable right 0.975 abstain 0.012 wrong 0.013 | unknowable abstain 0.980 guessed 0.020
+K8_s3 ep  34   5.1m loss 0.008 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.71 distinct {'4': 84, '5': 516, '6': 1053, '7': 322, '8': 5}
+    partial: app 0.999 | visible right 1.000 | inferable right 0.988 abstain 0.011 wrong 0.001 | unknowable abstain 0.998 guessed 0.002
+K8_s3 ep  35   5.2m loss 0.007 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.65 distinct {'3': 135, '4': 22, '5': 802, '6': 677, '7': 343, '8': 1}
+    partial: app 0.999 | visible right 0.997 | inferable right 0.994 abstain 0.000 wrong 0.006 | unknowable abstain 0.977 guessed 0.023
+K8_s3 ep  36   5.3m loss 0.003 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.66 distinct {'3': 137, '4': 82, '5': 819, '6': 781, '7': 161}
+    partial: app 1.000 | visible right 0.999 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 0.998 guessed 0.002
+K8_s3 ep  37   5.5m loss 0.006 | train 0.997 | val 0.998 (shown 0.996 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.65 distinct {'4': 291, '5': 680, '6': 918, '7': 62, '8': 29}
+    partial: app 0.995 | visible right 0.994 | inferable right 0.978 abstain 0.014 wrong 0.008 | unknowable abstain 0.969 guessed 0.031
+K8_s3 ep  38   5.6m loss 0.009 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.68 distinct {'4': 282, '5': 490, '6': 974, '7': 229, '8': 5}
+    partial: app 0.999 | visible right 1.000 | inferable right 0.998 abstain 0.000 wrong 0.002 | unknowable abstain 0.990 guessed 0.010
+K8_s3 ep  39   5.8m loss 0.010 | train 0.999 | val 0.999 (shown 0.998 qh 0.998 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.66 distinct {'3': 1, '4': 373, '5': 475, '6': 1030, '7': 101}
+    partial: app 0.997 | visible right 0.988 | inferable right 0.958 abstain 0.009 wrong 0.033 | unknowable abstain 0.977 guessed 0.023
+K8_s3 ep  40   5.9m loss 0.011 | train 0.999 | val 0.999 (shown 1.000 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.73 distinct {'4': 62, '5': 504, '6': 1104, '7': 304, '8': 6}
+    partial: app 0.996 | visible right 0.995 | inferable right 0.982 abstain 0.014 wrong 0.004 | unknowable abstain 0.982 guessed 0.018
+K8_s3 ep  41   6.0m loss 0.003 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.69 distinct {'4': 273, '5': 578, '6': 957, '7': 168, '8': 4}
+    partial: app 1.000 | visible right 1.000 | inferable right 0.998 abstain 0.002 wrong 0.000 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  42   6.2m loss 0.007 | train 0.999 | val 0.998 (shown 0.996 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.70 distinct {'3': 1, '4': 79, '5': 511, '6': 1242, '7': 133, '8': 14}
+    partial: app 0.997 | visible right 0.995 | inferable right 0.989 abstain 0.006 wrong 0.004 | unknowable abstain 0.994 guessed 0.006
+K8_s3 ep  43   6.3m loss 0.007 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.73 distinct {'4': 52, '5': 637, '6': 891, '7': 396, '8': 4}
+    partial: app 0.999 | visible right 0.994 | inferable right 0.986 abstain 0.000 wrong 0.014 | unknowable abstain 0.973 guessed 0.027
+K8_s3 ep  44   6.5m loss 0.006 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.62 distinct {'4': 92, '5': 973, '6': 784, '7': 129, '8': 2}
+    partial: app 1.000 | visible right 0.999 | inferable right 0.996 abstain 0.004 wrong 0.001 | unknowable abstain 0.996 guessed 0.004
+K8_s3 ep  45   6.6m loss 0.004 | train 0.998 | val 0.996 (shown 0.996 qh 0.998 ah 0.998) rew-right 1.00/1.00/1.00 | eff 7.64 distinct {'4': 139, '5': 416, '6': 1240, '7': 180, '8': 5}
+    partial: app 0.993 | visible right 0.999 | inferable right 0.996 abstain 0.000 wrong 0.004 | unknowable abstain 0.992 guessed 0.008
+K8_s3 ep  46   6.7m loss 0.010 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.70 distinct {'4': 86, '5': 685, '6': 946, '7': 247, '8': 16}
+    partial: app 0.999 | visible right 0.999 | inferable right 0.996 abstain 0.000 wrong 0.004 | unknowable abstain 0.982 guessed 0.018
+K8_s3 ep  47   6.9m loss 0.014 | train 1.000 | val 0.999 (shown 0.999 qh 0.999 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.73 distinct {'4': 220, '5': 536, '6': 961, '7': 260, '8': 3}
+    partial: app 0.999 | visible right 0.995 | inferable right 0.991 abstain 0.007 wrong 0.002 | unknowable abstain 0.990 guessed 0.010
+K8_s3 ep  48   7.0m loss 0.002 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.71 distinct {'4': 11, '5': 658, '6': 876, '7': 433, '8': 2}
+    partial: app 0.999 | visible right 1.000 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  49   7.1m loss 0.002 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.71 distinct {'4': 223, '5': 486, '6': 769, '7': 501, '8': 1}
+    partial: app 0.999 | visible right 1.000 | inferable right 0.999 abstain 0.000 wrong 0.001 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  50   7.3m loss 0.002 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.69 distinct {'3': 1, '4': 59, '5': 590, '6': 1065, '7': 265}
+    partial: app 0.999 | visible right 1.000 | inferable right 0.999 abstain 0.000 wrong 0.001 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  51   7.4m loss 0.001 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.73 distinct {'4': 101, '5': 881, '6': 931, '7': 66, '8': 1}
+    partial: app 1.000 | visible right 1.000 | inferable right 0.999 abstain 0.001 wrong 0.000 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  52   7.5m loss 0.014 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.74 distinct {'4': 236, '5': 481, '6': 891, '7': 371, '8': 1}
+    partial: app 0.998 | visible right 0.997 | inferable right 0.981 abstain 0.003 wrong 0.016 | unknowable abstain 0.977 guessed 0.023
+K8_s3 ep  53   7.7m loss 0.005 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.73 distinct {'4': 50, '5': 580, '6': 910, '7': 438, '8': 2}
+    partial: app 0.999 | visible right 0.998 | inferable right 0.997 abstain 0.001 wrong 0.002 | unknowable abstain 0.996 guessed 0.004
+K8_s3 ep  54   7.8m loss 0.006 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.76 distinct {'4': 12, '5': 639, '6': 1015, '7': 313, '8': 1}
+    partial: app 0.999 | visible right 1.000 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 0.994 guessed 0.006
+K8_s3 ep  55   8.0m loss 0.003 | train 0.999 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.77 distinct {'4': 46, '5': 319, '6': 1080, '7': 535}
+    partial: app 0.998 | visible right 1.000 | inferable right 0.997 abstain 0.000 wrong 0.003 | unknowable abstain 0.994 guessed 0.006
+K8_s3 ep  56   8.1m loss 0.003 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.77 distinct {'4': 83, '5': 388, '6': 907, '7': 600, '8': 2}
+    partial: app 1.000 | visible right 1.000 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  57   8.2m loss 0.000 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.77 distinct {'4': 79, '5': 381, '6': 983, '7': 492, '8': 45}
+    partial: app 1.000 | visible right 1.000 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  58   8.4m loss 0.001 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.71 distinct {'4': 76, '5': 253, '6': 1084, '7': 561, '8': 6}
+    partial: app 1.000 | visible right 1.000 | inferable right 0.999 abstain 0.000 wrong 0.001 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  59   8.5m loss 0.000 | train 1.000 | val 1.000 (shown 1.000 qh 1.000 ah 1.000) rew-right 1.00/1.00/1.00 | eff 7.74 distinct {'4': 49, '5': 264, '6': 1017, '7': 647, '8': 3}
+    partial: app 1.000 | visible right 1.000 | inferable right 1.000 abstain 0.000 wrong 0.000 | unknowable abstain 1.000 guessed 0.000
+K8_s3 ep  60   8.7m loss 0.010 | train 0.988 | val 0.987 (shown 0.987 qh 0.995 ah 0.983) rew-right 0.99/0.99/1.00 | eff 7.74 distinct {'4': 75, '5': 530, '6': 1143, '7': 231, '8': 1}
+    partial: app 0.983 | visible right 0.977 | inferable right 0.953 abstain 0.020 wrong 0.027 | unknowable abstain 0.875 guessed 0.125
+K8_s3 done: completed val app_exact 0.9871

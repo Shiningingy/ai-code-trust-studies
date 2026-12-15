@@ -1,0 +1,854 @@
+{
+ "app_exact": 0.9995580808080808,
+ "by_condition": {
+  "shown": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "query-hidden": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "all-hidden": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "partial": {
+   "n": 3960,
+   "app_exact": 0.9982323232323232,
+   "rew_right": 0.9941919191919192,
+   "rew_wrong": 0.0012626262626262627,
+   "rew_abstain": 0.004545454545454545
+  }
+ },
+ "paper_pair_app_exact": 0.9996212121212121,
+ "partial_by_kind": {
+  "visible": {
+   "n": 2057,
+   "rew_right": 0.9990277102576568,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0009722897423432182
+  },
+  "inferable": {
+   "n": 1391,
+   "rew_right": 0.98705966930266,
+   "rew_wrong": 0.0014378145219266715,
+   "rew_abstain": 0.011502516175413372
+  },
+  "unknowable": {
+   "n": 512,
+   "rew_right": 0.994140625,
+   "rew_wrong": 0.005859375,
+   "rew_abstain": 0.0
+  }
+ },
+ "participation": {
+  "usage_share": [
+   0.0974,
+   0.0608,
+   0.0922,
+   0.0487,
+   0.0342,
+   0.0368,
+   0.0212,
+   0.0473,
+   0.0832,
+   0.0448,
+   0.0393,
+   0.0567,
+   0.0702,
+   0.1584,
+   0.0557,
+   0.053
+  ],
+  "effective_nodes_overall": 14.268632271822577,
+  "effective_nodes_per_episode_mean": 13.336188316345215,
+  "distinct_nodes_for_8_stones": {
+   "4": 53,
+   "5": 633,
+   "6": 771,
+   "7": 488,
+   "8": 35
+  },
+  "pointer_hits_answer_node": 0.1726641414141414
+ },
+ "stopped": "completed",
+ "minutes": 11.35,
+ "ablation": [
+  {
+   "node": 0,
+   "usage_share": 0.0974,
+   "val_app_exact": 0.9416035353535354,
+   "drop": 0.05795454545454548,
+   "by_condition": {
+    "shown": 0.95,
+    "query-hidden": 0.9489898989898989,
+    "all-hidden": 0.9275252525252525,
+    "partial": 0.9398989898989899
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9922216820612543,
+     "rew_wrong": 0.00583373845405931,
+     "rew_abstain": 0.0019445794846864365
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9654924514737598,
+     "rew_wrong": 0.013659237958303379,
+     "rew_abstain": 0.020848310567936738
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.984375,
+     "rew_wrong": 0.015625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 1,
+   "usage_share": 0.0608,
+   "val_app_exact": 0.9745580808080808,
+   "drop": 0.025000000000000022,
+   "by_condition": {
+    "shown": 0.9871212121212121,
+    "query-hidden": 0.9835858585858586,
+    "all-hidden": 0.9502525252525252,
+    "partial": 0.9772727272727273
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.986387943607195,
+     "rew_wrong": 0.00583373845405931,
+     "rew_abstain": 0.007778317938745746
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9805895039539899,
+     "rew_wrong": 0.008626887131560028,
+     "rew_abstain": 0.010783608914450037
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.98828125,
+     "rew_wrong": 0.01171875,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 2,
+   "usage_share": 0.0922,
+   "val_app_exact": 0.8921085858585859,
+   "drop": 0.10744949494949496,
+   "by_condition": {
+    "shown": 0.902020202020202,
+    "query-hidden": 0.9075757575757576,
+    "all-hidden": 0.8613636363636363,
+    "partial": 0.8974747474747474
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9907632474477395,
+     "rew_wrong": 0.007778317938745746,
+     "rew_abstain": 0.0014584346135148275
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9237958303378864,
+     "rew_wrong": 0.04601006470165349,
+     "rew_abstain": 0.0301941049604601
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.962890625,
+     "rew_wrong": 0.037109375,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 3,
+   "usage_share": 0.0487,
+   "val_app_exact": 0.9768308080808081,
+   "drop": 0.022727272727272707,
+   "by_condition": {
+    "shown": 0.9762626262626263,
+    "query-hidden": 0.977020202020202,
+    "all-hidden": 0.979040404040404,
+    "partial": 0.975
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9956246961594555,
+     "rew_wrong": 0.0004861448711716091,
+     "rew_abstain": 0.003889158969372873
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9849029475197699,
+     "rew_wrong": 0.004313443565780014,
+     "rew_abstain": 0.010783608914450037
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.986328125,
+     "rew_wrong": 0.013671875,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 4,
+   "usage_share": 0.0342,
+   "val_app_exact": 0.9994949494949495,
+   "drop": 6.313131313129272e-05,
+   "by_condition": {
+    "shown": 1.0,
+    "query-hidden": 1.0,
+    "all-hidden": 1.0,
+    "partial": 0.997979797979798
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9985415653864852,
+     "rew_wrong": 0.0014584346135148275,
+     "rew_abstain": 0.0
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9762760603882099,
+     "rew_wrong": 0.0050323508267433505,
+     "rew_abstain": 0.018691588785046728
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.982421875,
+     "rew_wrong": 0.017578125,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 5,
+   "usage_share": 0.0368,
+   "val_app_exact": 0.9945075757575758,
+   "drop": 0.005050505050505083,
+   "by_condition": {
+    "shown": 0.997979797979798,
+    "query-hidden": 0.9977272727272727,
+    "all-hidden": 0.9878787878787879,
+    "partial": 0.9944444444444445
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9679144385026738,
+     "rew_wrong": 0.023821098687408847,
+     "rew_abstain": 0.008264462809917356
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9360172537742631,
+     "rew_wrong": 0.0503235082674335,
+     "rew_abstain": 0.013659237958303379
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.958984375,
+     "rew_wrong": 0.041015625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 6,
+   "usage_share": 0.0212,
+   "val_app_exact": 0.9994949494949495,
+   "drop": 6.313131313129272e-05,
+   "by_condition": {
+    "shown": 1.0,
+    "query-hidden": 1.0,
+    "all-hidden": 1.0,
+    "partial": 0.997979797979798
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9990277102576568,
+     "rew_wrong": 0.0004861448711716091,
+     "rew_abstain": 0.0004861448711716091
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9884974838245866,
+     "rew_wrong": 0.0014378145219266715,
+     "rew_abstain": 0.010064701653486701
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.986328125,
+     "rew_wrong": 0.013671875,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 7,
+   "usage_share": 0.0473,
+   "val_app_exact": 0.9838383838383838,
+   "drop": 0.015719696969696995,
+   "by_condition": {
+    "shown": 0.9757575757575757,
+    "query-hidden": 0.9755050505050505,
+    "all-hidden": 1.0,
+    "partial": 0.9840909090909091
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9786096256684492,
+     "rew_wrong": 0.0106951871657754,
+     "rew_abstain": 0.0106951871657754
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9539899352983465,
+     "rew_wrong": 0.01509705248023005,
+     "rew_abstain": 0.030913012221423435
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.990234375,
+     "rew_wrong": 0.009765625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 8,
+   "usage_share": 0.0832,
+   "val_app_exact": 0.9450757575757576,
+   "drop": 0.05448232323232327,
+   "by_condition": {
+    "shown": 0.9285353535353535,
+    "query-hidden": 0.9292929292929293,
+    "all-hidden": 0.9808080808080808,
+    "partial": 0.9416666666666667
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9674282936315022,
+     "rew_wrong": 0.015556635877491492,
+     "rew_abstain": 0.01701507049100632
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.97411933860532,
+     "rew_wrong": 0.012940330697340043,
+     "rew_abstain": 0.012940330697340043
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.982421875,
+     "rew_wrong": 0.017578125,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 9,
+   "usage_share": 0.0448,
+   "val_app_exact": 0.9981060606060606,
+   "drop": 0.0014520202020202877,
+   "by_condition": {
+    "shown": 0.9987373737373737,
+    "query-hidden": 0.9984848484848485,
+    "all-hidden": 0.9994949494949495,
+    "partial": 0.9957070707070707
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9980554205153136,
+     "rew_wrong": 0.0004861448711716091,
+     "rew_abstain": 0.0014584346135148275
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9841840402588066,
+     "rew_wrong": 0.002875629043853343,
+     "rew_abstain": 0.012940330697340043
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.984375,
+     "rew_wrong": 0.015625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 10,
+   "usage_share": 0.0393,
+   "val_app_exact": 0.9994949494949495,
+   "drop": 6.313131313129272e-05,
+   "by_condition": {
+    "shown": 1.0,
+    "query-hidden": 1.0,
+    "all-hidden": 1.0,
+    "partial": 0.997979797979798
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9990277102576568,
+     "rew_wrong": 0.0,
+     "rew_abstain": 0.0009722897423432182
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9640546369518332,
+     "rew_wrong": 0.009345794392523364,
+     "rew_abstain": 0.026599568655643422
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.978515625,
+     "rew_wrong": 0.021484375,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 11,
+   "usage_share": 0.0567,
+   "val_app_exact": 0.9777146464646465,
+   "drop": 0.021843434343434387,
+   "by_condition": {
+    "shown": 0.9757575757575757,
+    "query-hidden": 0.9747474747474747,
+    "all-hidden": 0.9914141414141414,
+    "partial": 0.968939393939394
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9883325230918814,
+     "rew_wrong": 0.008750607681088965,
+     "rew_abstain": 0.002916869227029655
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9554277498202732,
+     "rew_wrong": 0.03235082674335011,
+     "rew_abstain": 0.012221423436376708
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.978515625,
+     "rew_wrong": 0.021484375,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 12,
+   "usage_share": 0.0702,
+   "val_app_exact": 0.9954545454545455,
+   "drop": 0.004103535353535359,
+   "by_condition": {
+    "shown": 0.9946969696969697,
+    "query-hidden": 0.9964646464646465,
+    "all-hidden": 0.9997474747474747,
+    "partial": 0.990909090909091
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9693728731161886,
+     "rew_wrong": 0.025765678172095283,
+     "rew_abstain": 0.004861448711716091
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9662113587347232,
+     "rew_wrong": 0.018691588785046728,
+     "rew_abstain": 0.01509705248023005
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.9765625,
+     "rew_wrong": 0.0234375,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 13,
+   "usage_share": 0.1584,
+   "val_app_exact": 0.8385732323232323,
+   "drop": 0.1609848484848485,
+   "by_condition": {
+    "shown": 0.8717171717171717,
+    "query-hidden": 0.8676767676767677,
+    "all-hidden": 0.7636363636363637,
+    "partial": 0.8512626262626263
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9377734564900341,
+     "rew_wrong": 0.049586776859504134,
+     "rew_abstain": 0.012639766650461837
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9194823867721064,
+     "rew_wrong": 0.05176132278936017,
+     "rew_abstain": 0.02875629043853343
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.921875,
+     "rew_wrong": 0.078125,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 14,
+   "usage_share": 0.0557,
+   "val_app_exact": 0.9453914141414141,
+   "drop": 0.054166666666666696,
+   "by_condition": {
+    "shown": 0.9792929292929293,
+    "query-hidden": 0.976010101010101,
+    "all-hidden": 0.8679292929292929,
+    "partial": 0.9583333333333334
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9868740884783666,
+     "rew_wrong": 0.008750607681088965,
+     "rew_abstain": 0.004375303840544483
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9575844716031632,
+     "rew_wrong": 0.01509705248023005,
+     "rew_abstain": 0.027318475916606758
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.990234375,
+     "rew_wrong": 0.009765625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 15,
+   "usage_share": 0.053,
+   "val_app_exact": 0.9815025252525252,
+   "drop": 0.018055555555555602,
+   "by_condition": {
+    "shown": 0.9921717171717171,
+    "query-hidden": 0.9934343434343434,
+    "all-hidden": 0.9588383838383838,
+    "partial": 0.9815656565656565
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.980068060281964,
+     "rew_wrong": 0.010209042294603793,
+     "rew_abstain": 0.009722897423432183
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9849029475197699,
+     "rew_wrong": 0.005751258087706686,
+     "rew_abstain": 0.009345794392523364
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.96875,
+     "rew_wrong": 0.03125,
+     "rew_abstain": 0.0
+    }
+   }
+  }
+ ],
+ "control_scrambled_moves": {
+  "what": "support end stones permuted across moves (val)",
+  "app_exact": 0.29684343434343435,
+  "by_condition": {
+   "shown": 0.30808080808080807,
+   "query-hidden": 0.3055555555555556,
+   "all-hidden": 0.2878787878787879,
+   "partial": 0.28585858585858587
+  }
+ },
+ "node_by_reward_level_shown": [
+  [
+   15,
+   210,
+   81,
+   30
+  ],
+  [
+   33,
+   165,
+   126,
+   45
+  ],
+  [
+   0,
+   282,
+   285,
+   102
+  ],
+  [
+   0,
+   0,
+   33,
+   0
+  ],
+  [
+   51,
+   0,
+   0,
+   0
+  ],
+  [
+   24,
+   0,
+   36,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   24,
+   93,
+   114,
+   36
+  ],
+  [
+   99,
+   96,
+   222,
+   87
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   18,
+   66,
+   45,
+   39
+  ],
+  [
+   0,
+   114,
+   33,
+   3
+  ],
+  [
+   132,
+   345,
+   429,
+   132
+  ],
+  [
+   15,
+   96,
+   42,
+   3
+  ],
+  [
+   84,
+   18,
+   39,
+   18
+  ]
+ ],
+ "latent_corner_by_node_shown": {
+  "(-1, -1, -1)": [
+   15,
+   33,
+   0,
+   0,
+   51,
+   24,
+   0,
+   24,
+   99,
+   0,
+   0,
+   18,
+   0,
+   132,
+   15,
+   84
+  ],
+  "(1, -1, -1)": [
+   111,
+   51,
+   96,
+   0,
+   0,
+   0,
+   0,
+   15,
+   30,
+   0,
+   0,
+   15,
+   36,
+   117,
+   6,
+   18
+  ],
+  "(-1, 1, -1)": [
+   21,
+   69,
+   93,
+   0,
+   0,
+   0,
+   0,
+   63,
+   27,
+   0,
+   0,
+   36,
+   48,
+   108,
+   30,
+   0
+  ],
+  "(1, 1, -1)": [
+   36,
+   42,
+   96,
+   0,
+   0,
+   0,
+   0,
+   30,
+   63,
+   0,
+   0,
+   18,
+   18,
+   150,
+   27,
+   15
+  ],
+  "(-1, -1, 1)": [
+   78,
+   45,
+   93,
+   0,
+   0,
+   0,
+   0,
+   15,
+   39,
+   0,
+   0,
+   15,
+   30,
+   120,
+   60,
+   0
+  ],
+  "(1, -1, 1)": [
+   27,
+   51,
+   75,
+   0,
+   0,
+   18,
+   0,
+   48,
+   78,
+   0,
+   0,
+   12,
+   15,
+   132,
+   15,
+   24
+  ],
+  "(-1, 1, 1)": [
+   18,
+   33,
+   114,
+   33,
+   0,
+   18,
+   0,
+   36,
+   81,
+   0,
+   0,
+   15,
+   0,
+   147,
+   0,
+   0
+  ],
+  "(1, 1, 1)": [
+   30,
+   45,
+   102,
+   0,
+   0,
+   0,
+   0,
+   36,
+   87,
+   0,
+   0,
+   39,
+   3,
+   132,
+   3,
+   18
+  ]
+ }
+}

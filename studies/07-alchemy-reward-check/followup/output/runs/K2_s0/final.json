@@ -1,0 +1,122 @@
+{
+ "app_exact": 0.25,
+ "by_condition": {
+  "shown": {
+   "n": 3960,
+   "app_exact": 0.25,
+   "rew_right": 0.8191919191919191,
+   "rew_wrong": 0.1808080808080808,
+   "rew_abstain": 0.0
+  },
+  "query-hidden": {
+   "n": 3960,
+   "app_exact": 0.25,
+   "rew_right": 0.8207070707070707,
+   "rew_wrong": 0.17929292929292928,
+   "rew_abstain": 0.0
+  },
+  "all-hidden": {
+   "n": 3960,
+   "app_exact": 0.25,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  }
+ },
+ "paper_pair_app_exact": 0.25,
+ "participation": {
+  "usage_share": [
+   0.5093,
+   0.4907
+  ],
+  "effective_nodes_overall": 1.9996566202512365,
+  "effective_nodes_per_episode_mean": 1.9480844736099243,
+  "distinct_nodes_for_8_stones": {
+   "2": 1485
+  },
+  "pointer_hits_answer_node": 0.8909090909090909
+ },
+ "stopped": "completed",
+ "minutes": 2.79,
+ "ablation": [
+  {
+   "node": 0,
+   "usage_share": 0.5093,
+   "val_app_exact": 0.125,
+   "drop": 0.125,
+   "by_condition": {
+    "shown": 0.125,
+    "query-hidden": 0.125,
+    "all-hidden": 0.125
+   }
+  },
+  {
+   "node": 1,
+   "usage_share": 0.4907,
+   "val_app_exact": 0.09318181818181819,
+   "drop": 0.1568181818181818,
+   "by_condition": {
+    "shown": 0.09318181818181819,
+    "query-hidden": 0.09318181818181819,
+    "all-hidden": 0.09318181818181819
+   }
+  }
+ ],
+ "control_scrambled_moves": {
+  "what": "support end stones permuted across moves (val)",
+  "app_exact": 0.15774410774410774,
+  "by_condition": {
+   "shown": 0.1558080808080808,
+   "query-hidden": 0.1621212121212121,
+   "all-hidden": 0.1553030303030303
+  }
+ },
+ "node_by_reward_level_shown": [
+  [
+   270,
+   711,
+   696,
+   255
+  ],
+  [
+   225,
+   774,
+   789,
+   240
+  ]
+ ],
+ "latent_corner_by_node_shown": {
+  "(-1, -1, -1)": [
+   270,
+   225
+  ],
+  "(1, -1, -1)": [
+   207,
+   288
+  ],
+  "(-1, 1, -1)": [
+   264,
+   231
+  ],
+  "(1, 1, -1)": [
+   213,
+   282
+  ],
+  "(-1, -1, 1)": [
+   240,
+   255
+  ],
+  "(1, -1, 1)": [
+   249,
+   246
+  ],
+  "(-1, 1, 1)": [
+   234,
+   261
+  ],
+  "(1, 1, 1)": [
+   255,
+   240
+  ]
+ }
+}

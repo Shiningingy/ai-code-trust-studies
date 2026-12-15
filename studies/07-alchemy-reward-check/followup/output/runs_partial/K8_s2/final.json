@@ -1,0 +1,477 @@
+{
+ "app_exact": 1.0,
+ "by_condition": {
+  "shown": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "query-hidden": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "all-hidden": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "partial": {
+   "n": 3960,
+   "app_exact": 1.0,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  }
+ },
+ "paper_pair_app_exact": 1.0,
+ "partial_by_kind": {
+  "visible": {
+   "n": 2057,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "inferable": {
+   "n": 1391,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  },
+  "unknowable": {
+   "n": 512,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  }
+ },
+ "participation": {
+  "usage_share": [
+   0.1317,
+   0.142,
+   0.1618,
+   0.0294,
+   0.1189,
+   0.1243,
+   0.0995,
+   0.1924
+  ],
+  "effective_nodes_overall": 7.401225466449511,
+  "effective_nodes_per_episode_mean": 6.917829513549805,
+  "distinct_nodes_for_8_stones": {
+   "4": 308,
+   "5": 1424,
+   "6": 246,
+   "7": 2
+  },
+  "pointer_hits_answer_node": 0.26003787878787876
+ },
+ "stopped": "completed",
+ "minutes": 8.71,
+ "ablation": [
+  {
+   "node": 0,
+   "usage_share": 0.1317,
+   "val_app_exact": 0.7034722222222223,
+   "drop": 0.2965277777777777,
+   "by_condition": {
+    "shown": 0.7164141414141414,
+    "query-hidden": 0.7113636363636363,
+    "all-hidden": 0.675,
+    "partial": 0.7111111111111111
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9227029654837141,
+     "rew_wrong": 0.06319883325230918,
+     "rew_abstain": 0.014098201263976665
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.8684399712437095,
+     "rew_wrong": 0.09561466570812366,
+     "rew_abstain": 0.035945363048166784
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.8203125,
+     "rew_wrong": 0.1796875,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 1,
+   "usage_share": 0.142,
+   "val_app_exact": 0.7015782828282828,
+   "drop": 0.29842171717171717,
+   "by_condition": {
+    "shown": 0.7093434343434344,
+    "query-hidden": 0.7111111111111111,
+    "all-hidden": 0.6724747474747474,
+    "partial": 0.7133838383838383
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9090909090909091,
+     "rew_wrong": 0.0743801652892562,
+     "rew_abstain": 0.01652892561983471
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9137311286843998,
+     "rew_wrong": 0.07117181883537024,
+     "rew_abstain": 0.01509705248023005
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.91015625,
+     "rew_wrong": 0.08984375,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 2,
+   "usage_share": 0.1618,
+   "val_app_exact": 0.7650252525252526,
+   "drop": 0.23497474747474745,
+   "by_condition": {
+    "shown": 0.7704545454545455,
+    "query-hidden": 0.7638888888888888,
+    "all-hidden": 0.7585858585858586,
+    "partial": 0.7671717171717172
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9698590179873602,
+     "rew_wrong": 0.02333495381623724,
+     "rew_abstain": 0.006806028196402528
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9640546369518332,
+     "rew_wrong": 0.03163191948238677,
+     "rew_abstain": 0.004313443565780014
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.927734375,
+     "rew_wrong": 0.072265625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 3,
+   "usage_share": 0.0294,
+   "val_app_exact": 0.9999368686868687,
+   "drop": 6.313131313129272e-05,
+   "by_condition": {
+    "shown": 1.0,
+    "query-hidden": 1.0,
+    "all-hidden": 1.0,
+    "partial": 0.9997474747474747
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.7963052989790957,
+     "rew_wrong": 0.1750121536217793,
+     "rew_abstain": 0.02868254739912494
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.7728253055355859,
+     "rew_wrong": 0.19482386772106397,
+     "rew_abstain": 0.03235082674335011
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.828125,
+     "rew_wrong": 0.171875,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 4,
+   "usage_share": 0.1189,
+   "val_app_exact": 0.6727272727272727,
+   "drop": 0.32727272727272727,
+   "by_condition": {
+    "shown": 0.6777777777777778,
+    "query-hidden": 0.6752525252525252,
+    "all-hidden": 0.6659090909090909,
+    "partial": 0.671969696969697
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9149246475449684,
+     "rew_wrong": 0.07049100631988332,
+     "rew_abstain": 0.014584346135148274
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.8957584471603163,
+     "rew_wrong": 0.0905823148813803,
+     "rew_abstain": 0.013659237958303379
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.912109375,
+     "rew_wrong": 0.087890625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 5,
+   "usage_share": 0.1243,
+   "val_app_exact": 0.6306818181818182,
+   "drop": 0.36931818181818177,
+   "by_condition": {
+    "shown": 0.6313131313131313,
+    "query-hidden": 0.6313131313131313,
+    "all-hidden": 0.6305555555555555,
+    "partial": 0.6295454545454545
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9805542051531356,
+     "rew_wrong": 0.01652892561983471,
+     "rew_abstain": 0.002916869227029655
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9683680805176133,
+     "rew_wrong": 0.026599568655643422,
+     "rew_abstain": 0.0050323508267433505
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.951171875,
+     "rew_wrong": 0.048828125,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 6,
+   "usage_share": 0.0995,
+   "val_app_exact": 0.9065656565656566,
+   "drop": 0.09343434343434343,
+   "by_condition": {
+    "shown": 0.9093434343434343,
+    "query-hidden": 0.9090909090909091,
+    "all-hidden": 0.9002525252525253,
+    "partial": 0.9075757575757576
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.9965969859017987,
+     "rew_wrong": 0.003403014098201264,
+     "rew_abstain": 0.0
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.9964054636951833,
+     "rew_wrong": 0.002875629043853343,
+     "rew_abstain": 0.0007189072609633358
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.99609375,
+     "rew_wrong": 0.00390625,
+     "rew_abstain": 0.0
+    }
+   }
+  },
+  {
+   "node": 7,
+   "usage_share": 0.1924,
+   "val_app_exact": 0.47481060606060604,
+   "drop": 0.5251893939393939,
+   "by_condition": {
+    "shown": 0.49318181818181817,
+    "query-hidden": 0.4936868686868687,
+    "all-hidden": 0.42424242424242425,
+    "partial": 0.48813131313131314
+   },
+   "partial_by_kind": {
+    "visible": {
+     "n": 2057,
+     "rew_right": 0.7311618862421001,
+     "rew_wrong": 0.2396694214876033,
+     "rew_abstain": 0.02916869227029655
+    },
+    "inferable": {
+     "n": 1391,
+     "rew_right": 0.7426312005751258,
+     "rew_wrong": 0.21998562185478074,
+     "rew_abstain": 0.037383177570093455
+    },
+    "unknowable": {
+     "n": 512,
+     "rew_right": 0.755859375,
+     "rew_wrong": 0.244140625,
+     "rew_abstain": 0.0
+    }
+   }
+  }
+ ],
+ "control_scrambled_moves": {
+  "what": "support end stones permuted across moves (val)",
+  "app_exact": 0.29715909090909093,
+  "by_condition": {
+   "shown": 0.2957070707070707,
+   "query-hidden": 0.2952020202020202,
+   "all-hidden": 0.3015151515151515,
+   "partial": 0.2962121212121212
+  }
+ },
+ "node_by_reward_level_shown": [
+  [
+   114,
+   234,
+   198,
+   114
+  ],
+  [
+   108,
+   264,
+   246,
+   99
+  ],
+  [
+   39,
+   336,
+   342,
+   27
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   36,
+   117,
+   99,
+   54
+  ],
+  [
+   36,
+   117,
+   165,
+   45
+  ],
+  [
+   48,
+   78,
+   93,
+   69
+  ],
+  [
+   114,
+   339,
+   342,
+   87
+  ]
+ ],
+ "latent_corner_by_node_shown": {
+  "(-1, -1, -1)": [
+   114,
+   108,
+   39,
+   0,
+   36,
+   36,
+   48,
+   114
+  ],
+  "(1, -1, -1)": [
+   66,
+   138,
+   81,
+   0,
+   48,
+   51,
+   18,
+   93
+  ],
+  "(-1, 1, -1)": [
+   84,
+   69,
+   123,
+   0,
+   36,
+   30,
+   36,
+   117
+  ],
+  "(1, 1, -1)": [
+   57,
+   93,
+   117,
+   0,
+   30,
+   54,
+   33,
+   111
+  ],
+  "(-1, -1, 1)": [
+   84,
+   57,
+   132,
+   0,
+   33,
+   36,
+   24,
+   129
+  ],
+  "(1, -1, 1)": [
+   63,
+   66,
+   111,
+   0,
+   36,
+   69,
+   27,
+   123
+  ],
+  "(-1, 1, 1)": [
+   78,
+   87,
+   114,
+   0,
+   33,
+   42,
+   33,
+   108
+  ],
+  "(1, 1, 1)": [
+   114,
+   99,
+   27,
+   0,
+   54,
+   45,
+   69,
+   87
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "app_exact": 0.7335016835016835,
+ "by_condition": {
+  "shown": {
+   "n": 3960,
+   "app_exact": 0.7313131313131314,
+   "rew_right": 0.8628787878787879,
+   "rew_wrong": 0.13712121212121212,
+   "rew_abstain": 0.0
+  },
+  "query-hidden": {
+   "n": 3960,
+   "app_exact": 0.7313131313131314,
+   "rew_right": 0.8628787878787879,
+   "rew_wrong": 0.13712121212121212,
+   "rew_abstain": 0.0
+  },
+  "all-hidden": {
+   "n": 3960,
+   "app_exact": 0.7378787878787879,
+   "rew_right": 1.0,
+   "rew_wrong": 0.0,
+   "rew_abstain": 0.0
+  }
+ },
+ "paper_pair_app_exact": 0.7106060606060606,
+ "participation": {
+  "usage_share": [
+   0.539,
+   0.461
+  ],
+  "effective_nodes_overall": 1.9939048503503558,
+  "effective_nodes_per_episode_mean": 1.9719703197479248,
+  "distinct_nodes_for_8_stones": {
+   "2": 1485
+  },
+  "pointer_hits_answer_node": 0.8637205387205387
+ },
+ "stopped": "completed",
+ "minutes": 3.05,
+ "ablation": [
+  {
+   "node": 0,
+   "usage_share": 0.539,
+   "val_app_exact": 0.02727272727272727,
+   "drop": 0.7062289562289563,
+   "by_condition": {
+    "shown": 0.02727272727272727,
+    "query-hidden": 0.02727272727272727,
+    "all-hidden": 0.02727272727272727
+   }
+  },
+  {
+   "node": 1,
+   "usage_share": 0.461,
+   "val_app_exact": 0.0601010101010101,
+   "drop": 0.6734006734006734,
+   "by_condition": {
+    "shown": 0.06060606060606061,
+    "query-hidden": 0.06060606060606061,
+    "all-hidden": 0.05909090909090909
+   }
+  }
+ ],
+ "control_scrambled_moves": {
+  "what": "support end stones permuted across moves (val)",
+  "app_exact": 0.26910774410774413,
+  "by_condition": {
+   "shown": 0.277020202020202,
+   "query-hidden": 0.27070707070707073,
+   "all-hidden": 0.2595959595959596
+  }
+ },
+ "node_by_reward_level_shown": [
+  [
+   270,
+   798,
+   774,
+   264
+  ],
+  [
+   225,
+   687,
+   711,
+   231
+  ]
+ ],
+ "latent_corner_by_node_shown": {
+  "(-1, -1, -1)": [
+   270,
+   225
+  ],
+  "(1, -1, -1)": [
+   261,
+   234
+  ],
+  "(-1, 1, -1)": [
+   282,
+   213
+  ],
+  "(1, 1, -1)": [
+   252,
+   243
+  ],
+  "(-1, -1, 1)": [
+   255,
+   240
+  ],
+  "(1, -1, 1)": [
+   273,
+   222
+  ],
+  "(-1, 1, 1)": [
+   249,
+   246
+  ],
+  "(1, 1, 1)": [
+   264,
+   231
+  ]
+ }
+}

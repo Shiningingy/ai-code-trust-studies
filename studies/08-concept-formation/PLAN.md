@@ -231,6 +231,35 @@ Recorded so the thread can be picked up later. "Zili Luo:" marks his own points;
 
 **What the chaining head selects, 2026-12-14 night** (his go-ahead before sleeping; `31_what_heads_select.py`): encoder L1 H1 attends from each experiment to earlier experiments with the same potion (3.2x moved, 4.0x stayed) and to nothing else, so each event carries a profile of its potion; H0 links an event to the event that produced its start stone; H2 to the same stone; H3 is diffuse. The circuit so far: events gather same-potion and same-stone history (encoder L1), questions read the matching event (decoder L1 H3, recall) and the same-potion events (decoder L1 H2). Open: what H3's diffuse attention carries; whether the potion profile can be read out of the event states (e.g. "this potion moves stones along one axis").
 
+## Discussion notes, 2026-12-17: a childhood before Alchemy
+
+Recorded by Claude from Zili Luo's own words (idea note `E:\ideas\study-08-next-idea-20261217.md`; prior-work map `E:\ideas\study-08-prior-work-20261217.md`).
+
+**His idea.**
+- Backprop is passive. The weights change because of an outside error between prediction and truth, not because the model itself realised anything.
+- Human learning is active, "shoot the arrow first, then draw the target". A rough grounded anchor comes first, and meaning grows around it.
+- New knowledge first takes a fast, clumsy bridge through existing pathways (L2 -> L1 -> concept). Later it widens into direct, broad integration (L2 <-> concept).
+- An infant is "always training": no epochs and no optimizer. It goes through exposure -> speaking -> asking -> learning.
+- The learning rule should change too. Genes build a first rule (and the first weights). Experience then polishes the rule, so each person ends up with a different mind (some are better at logic, others at spatial imagination).
+- On Alchemy, the task itself is small; the difficulty is what surrounds it. An infant has already seen cubes and has learned space and a world model every second of its life. For an ML model, concepts are isolated knowledge.
+
+**Claude's notes.**
+- "Passive", stated precisely: the update is computed outside the model's own processing, and the forward pass has no say in what changes. SEAL lets the model choose its training data, but the change is still an outside gradient step.
+- "Everything changes" needs a fixed level somewhere, or it regresses forever (a rule changes the rule that changes the rule...). Self-referential weight matrices (Irie et al. 2022) stop the regress at one matrix. Brains stop it at biochemistry. So: genes fix the architecture and the starting point, and experience changes everything above that. In neuroscience this is "metaplasticity". Individual differences from different starting weights are a fair analogy, not a claim about people.
+- Study 08 already shows the isolation. The 20-hour network rebuilds the cube in every episode: axis subspaces are not shared across episodes (0.069 against a wrong cube's 0.056), and all-48-right flattens at about 0.40. The language-model subject, which arrives with a "childhood" of cubes, 3-bit codes and opposite pairs, named the cube from three examples (24/24).
+- Prior work (from the map; all checked except where marked): Constant, Pulvermüller & Tomasello 2023 found that a word-meaning link forms in 1-10 events when conceptual knowledge already exists, against 40-100 without it. Hill et al. 2021 combine fast and slow word learning in a grounded agent. The clearest gap found is that no one learner goes listen -> speak -> ask under one lifelong rule.
+
+**Proposed step: give the network a childhood.**
+- Childhood world: objects with 3 *visible* binary properties, and actions that each flip one property. Exposure and prediction only, with no Alchemy task. Then train on symbolic Alchemy as now, where the properties are hidden behind arbitrary symbols. Mapping an arbitrary symbol onto the childhood frame is the L2 -> L1 -> concept bridge, as an experiment.
+- Conditions:
+  - **cold:** no childhood. TF_long_s0 can serve if its settings match.
+  - **cube childhood:** as above.
+  - **wrong childhood:** same size, but not cube-shaped (for example a ring of 8 states). This rules out "any warm-up helps".
+- What would count as a yes: in the cube-childhood run, the axis subspaces are shared across episodes (clearly above 0.069; `24_combination_checks.py`). All-48-right also passes 0.40, or reaches it sooner (`14_cube_tests.py`). Edge alignment is in `18_directions.py`.
+- Cost: 2 new runs, each a few hours of childhood plus about 10 h of Alchemy on CPU. The only new code is the childhood world and its data generator.
+- The study's question would shift from "does the cube form from scratch?" to "is a cube from childhood reused?" That decision is his. He also wants a separate discussion of the architecture (stage b gate, a learning rule that changes) before anything is built. The changing rule comes after the childhood test, so that one result is not mixing two causes.
+- Status: recorded only. No new training until he says go.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

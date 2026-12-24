@@ -260,6 +260,30 @@ Recorded by Claude from Zili Luo's own words (idea note `E:\ideas\study-08-next-
 - The study's question would shift from "does the cube form from scratch?" to "is a cube from childhood reused?" That decision is his. He also wants a separate discussion of the architecture (stage b gate, a learning rule that changes) before anything is built. The changing rule comes after the childhood test, so that one result is not mixing two causes.
 - Status: recorded only. No new training until he says go.
 
+## Discussion notes, 2026-12-24: the hub handoff, taken step by step
+
+Recorded by Claude from Zili Luo's own words. Source: `E:\ideas\AGENT_EXPERIMENT_HANDOFF.md`, his rough plan after the reading list. It proposes streams (geometry, Alchemy) feeding a shared hub of concept cells, non-backprop learning, wake-sleep replay, and Forward / Flip / Empty-cell tests.
+
+**His decisions:**
+- Keep it small. Run on this CPU machine. The RTX 4060 laptop is usually busy, and moving data there is a hassle.
+- The direction stands. The handoff's problems are known; it is a rough idea.
+- Start with the brain-area idea (stage (c) above) and move step by step, not one large build.
+
+**Claude's review points (to settle one at a time):**
+- Too many changes at once. Forward Convergence should first run with backprop only.
+- Stream B in the handoff uses stone appearances. Study 08 uses arbitrary symbols. With appearances the cube is close to given (Study 07: 8 distinct appearances, consistent feature changes per potion, reward linear in features).
+- Working out what each action does is the hard core. TEM transfers structure only because actions keep their meaning; Alchemy redraws its potions every episode.
+- The tetrahedron (K4) can also be built from three commuting self-inverse actions, so the commutativity probe passes it too. Separating it needs "a then b = the third action". A cone is not a graph.
+- "0% forgetting while frozen" cannot fail.
+- The handoff's framing of the grokking runs and SAEs needs correcting (fresh-data backprop did generalise; the SAE found a cube code).
+- Prior work to check before designing the reuse-or-recruit rule: latent cause inference (Gershman, Blei & Niv 2010) and graph schemas (Guntupalli et al. 2023). Both named from memory, unchecked.
+
+**Later the same day, his further decisions:**
+- The architecture should explore something other than the transformer. Attention worked before, but there are alternatives.
+- Concept cells modelled on hippocampal concept cells. The Study 08 SAE gave too many features to name. Instead: group by co-appearance with the input, and say what each cell is for. Claude's suggestion is to build a small bank of sparse cells (winner-take-all) into the network, so that naming means reading each cell's firing against the input. Caution: forced cells will always hold something, so the Empty-Cell control and causal tests are still needed. Open: does a cell stand for a whole structure, a role inside it, or both? He deferred this.
+- **Order (his):** first prove the proposed architecture is trainable, then add components one by one, proving each works. Start with the part that replaces attention, following how people learn: fast mapping first, then relating it to what is already known, then scaling concepts with ongoing experience. "Shallow at the beginning, deeper with exposure to more information."
+- Claude's link to existing results: the 20-hour network already learned shallow before deep. 1-2-fact answers were exact by 90 min, and 3+-fact chaining grew slowly over 20 h (`17_miss_depth.py`).
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

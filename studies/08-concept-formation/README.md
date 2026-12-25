@@ -296,6 +296,19 @@ Rule-fixed, not shown (`06_accuracy.py`): fw-hebb 0.671 / 0.675, fw-delta 0.677 
 
 Depth = number of reads gives chaining. With 3 reads the memory beats the transformer at the same step count with 64% of its parameters, and its answers start to form the cube in about half the steps the transformer needed. The size control is step 1c.
 
+### Step 1c: reads or size? (2026-12-25)
+
+`step1c_size.ps1`: one read followed by 4 feed-forward blocks (the size of 3 reads: 584,452 vs 584,580 parameters), and 4 reads. Seeds 0 and 1, 20,000 steps. Details in [AUTONOMOUS_LOG.md](AUTONOMOUS_LOG.md), entry 6.
+
+| | 1 read | 1 read + 4 FF blocks | 3 reads | 4 reads |
+|---|---|---|---|---|
+| parameters | 0.39M | 0.58M | 0.58M | 0.68M |
+| determined accuracy | 0.789 / 0.788 | 0.795 / 0.795 | 0.858 / 0.850 | 0.855 / 0.856 |
+| 3+ facts | 0.516 / 0.516 | 0.528 / 0.533 | 0.689 / 0.667 | 0.681 / 0.685 |
+| cube graph, late steps | 0.004 / 0.004 | 0.002 / 0.002 | 0.139 / 0.095 | 0.102 / 0.115 |
+
+The gain comes from reading the memory again, not from size: at equal size, one read stays at the 1-read level, with no cube and no square rule. A 4th read adds nothing at 20,000 steps. Step 1d (running) trains the 3-read memory to 100,000 steps.
+
 ## Related work
 
 This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dynamics of Transformers in Learning Latent Structure" ([arXiv 2511.19328](https://arxiv.org/abs/2511.19328)): a small transformer trained on Alchemy learns recall before structure, in stages. Study 07 in this repository checked that paper's released data and the data question behind its reward ablation (no model run). That paper's evidence is behavioural (accuracy and test-time ablations); it does not look for the structure inside the model, which is what this study does. Other differences: symbols carry no meaning across episodes, a recurrent (spreading-activation) network is compared with attention, and answers are scored against an exact oracle split into certain and open cases. Further related work is listed in [PLAN.md](PLAN.md).
@@ -310,6 +323,8 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `model.py`, `model_tf.py` | Spreading-activation network; attention network |
 | `model_fw.py` | Fast-weight memory (Hebbian or delta write, 1+ reads), brain-area plan step 1 |
 | `32_fw_stall_check.py` | Why some memory-model seeds stall: inside the trained and untrained networks |
+| `33_world_violation.py` | Square (commutativity) test in worlds that keep Alchemy's surface statistics but break the cube |
+| `AUTONOMOUS_LOG.md` | Steps Claude ran on its own: step, why, what ran, result, what it means |
 | `03_train.py` | Training on true outcomes and comparison with the oracle |
 | `04_recall_check.py`, `06_accuracy.py` | Recall and accuracy split by what the oracle can know |
 | `07_fixed_world_check.py` | Sanity check: one fixed chemistry is learned in about a minute |

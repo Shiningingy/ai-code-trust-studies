@@ -88,6 +88,41 @@ Recall stays 0.97-1.00 in every world for every network. Lookup does not depend 
   3. **The deeper memory applies the square rule more, and more locally, than any transformer.** In broken worlds it answers the cube completion 0.33-0.39 of the time (20-hour transformer 0.26-0.32, 20k-step transformer 0.21-0.26), and it overrides a shown undo as often as the 20-hour transformer does. Its recall also drops a little in broken worlds (0.94-0.96), so the cube rule leaks into lookup. This is a cube prior learned after 20,000 steps. Whether it is a shared frame or rebuilt each episode is not tested yet.
   4. **Open: reads or size?** 3 reads also means more parameters. Step 1c (running) is the control: 1 read plus 4 feed-forward blocks, with the same parameter count (584,452 vs 584,580), and 4 reads.
 
+## Entry 6: step 1c, reads or size? (2026-12-25 early morning)
+
+- **Step:** two new networks, seeds 0 and 1, 20,000 steps, easy start, same settings as step 1b. (a) `fw-delta-h1-f4`: one read, then 4 feed-forward blocks instead of 1 (584,452 parameters, against 584,580 for 3 reads). (b) `fw-delta-h4`: 4 reads (683,908).
+- **Why:** entry 5 left this open. 3 reads also means more parameters, so the gain could come from size. (a) has the size of 3 reads but reads once. (b) asks whether more reads keep helping.
+- **Ran:** `step1c_size.ps1` (new option `ff_blocks` in `model_fw.py`, token `f<k>`), then `06_accuracy.py`, `17_miss_depth.py`, `14_cube_tests.py` and `33_world_violation.py` (2,000 episodes per kind). Outputs `output/stage_a/step1/*_1c.txt` and `14_cube_L1c_*.txt`.
+- **Result** (seed 0 / seed 1; the 1-read and 3-read columns are from entries 2 and 5):
+
+| | 1 read | 1 read + 4 FF blocks | 3 reads | 4 reads |
+|---|---|---|---|---|
+| parameters | 0.39M | 0.58M | 0.58M | 0.68M |
+| determined accuracy | 0.789 / 0.788 | 0.795 / 0.795 | 0.858 / 0.850 | 0.855 / 0.856 |
+| 2 facts | 0.974 / 0.966 | 0.989 / 0.980 | 0.995 / 0.996 | 0.994 / 0.995 |
+| 3+ facts | 0.516 / 0.516 | 0.528 / 0.533 | 0.689 / 0.667 | 0.681 / 0.685 |
+| cube graph, late steps (test 14) | 0.004 / 0.004 | 0.002 / 0.002 | 0.139 / 0.095 | 0.102 / 0.115 |
+| all 48 right, late steps | 0.000 | 0.000 / 0.000 | 0.046 / 0.026 | 0.043 / 0.026 |
+| square in real cubes (test 33) | 0.53 / 0.54 | 0.52 / 0.56 | 0.92 / 0.91 | 0.94 / 0.92 |
+| broken worlds, clean: says C (range) | 0.13-0.15 | 0.13-0.16 | 0.33-0.37 | 0.35-0.38 |
+| broken worlds, undo shown: truth (range) | 0.75-0.84 | 0.79-0.83 | 0.51-0.58 | 0.47-0.61 |
+| recall in broken worlds (range) | | 0.955-0.969 | 0.94-0.96 | 0.944-0.952 |
+| minutes for 20,000 steps (4 runs sharing the GPU) | | 48 | 65 | 72 |
+
+  Training curves of 3 and 4 reads overlap step for step (determined accuracy at 2,000 / 6,000 / 10,000 / 14,000 steps, seed 0: 3 reads 0.777 / 0.822 / 0.835 / 0.845, 4 reads 0.778 / 0.821 / 0.835 / 0.843). The 1-read + 4 FF network flattens early (0.742 / 0.777 / 0.785 / 0.789).
+
+- **What it means:**
+  1. **Reads, not size.** With the parameter count of 3 reads but only one read, the network behaves like the 1-read memory on every measure: chaining 0.53, no cube, no square rule. The extra blocks buy a little on 2-fact questions (0.98-0.99 vs 0.97) and nothing past that. Chaining needs the network to go back to the memory with what it got from the last read. More processing of one read's result does not replace that.
+  2. **3 reads are enough for now.** A 4th read adds nothing at 20,000 steps and costs about 10% more time. Whether it pays off later in training was not tested. Step 1d uses 3 reads.
+  3. **The cube prior comes with the reads too.** Both the cube completion in broken worlds (0.35-0.38) and overriding a shown undo appear only in the networks that read more than once. So for this memory, "going back to the memory" is what makes both the chaining and the cube-shaped bias.
+  4. For the brain-area plan: this fits his order "shallow at the beginning, deeper with exposure" in one sense: depth here is repeated retrieval, not a bigger network. A human analogy (recalling, then recalling again from what came back) is Claude's reading, not tested.
+
+## Entry 7: step 1d, a long 3-read run (started 2026-12-25 ~01:20)
+
+- **Step:** continue both 3-read networks (`L1b_fw_delta_h3_s0/s1`, 20,000 steps) for 80,000 more steps (100,000 in all), with fresh training episodes (data seeds 100 and 101), plain queries, a snapshot every 30 minutes.
+- **Why:** entry 5 found that the 3-read memory forms the cube in about half the steps the transformer needed. The 20-hour transformer (`TF_long2_s0`) is the best cube-former so far (late steps: cube graph 0.50, all 48 right 0.40; 3+ facts 0.85). Does the memory get there, and in how many steps? This is still step 1 (backprop, no new design), so no open design decision is touched.
+- **Ran:** `step1d_long_h3.ps1` (running). At the end it scores both networks with 06, 17, 14 and 33. Results are not in yet.
+
 ---
 
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
@@ -95,4 +130,5 @@ Recall stays 0.97-1.00 in every world for every network. Lookup does not depend 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?
 2. **Cube test on behaviour** (handoff M2, Level 0/1/2): is the world implied by a network's 48 answers a cube, and the right one? Memory vs transformer.
 3. **Commutativity probe + topology violation** (handoff M2.1, also the start of M0's negative-control worlds). Episodes from worlds that keep Alchemy's surface statistics (each stone moved by 3 potions, each potion moving 4 stones, every move undone by its partner) but are not cubes. A network that learned the cube rule should answer with the cube completion and be wrong there. A pure lookup network should not care. Only new probe episodes are needed, no training.
+3a. Added after entry 5: **step 1c** (reads or size?, a control the step 1b result called for) and **step 1d** (a long 3-read run, the same model trained longer). Neither adds a new design.
 4. Then stop and write up. The handoff's open design decisions (Section 4: the non-backprop rule, the 3-D geometry stream, the free-energy reuse rule) shape the research direction. Its own text says to settle them with him, so I'll propose defaults but not build them alone.

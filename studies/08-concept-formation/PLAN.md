@@ -303,6 +303,11 @@ Recorded by Claude from Zili Luo's own words. Source: `E:\ideas\AGENT_EXPERIMENT
 - Easy start (`--repeat-frac 0.5 --easy-steps 500`) fixes it: seed 1 recall 0.98-0.99, determined accuracy 0.73-0.74 at 1,500 steps. A smaller learning rate does not.
 - Same lesson as the spreading network in stage (a): binding needs an early signal. Easy start is the default for memory models from here on. Claude's reading, for Zili Luo to accept or refuse: this is a small version of the 12-17 childhood idea, a short period of easy repeats before the real task.
 
+**Longer runs, 20,000 steps, seeds 0 and 1, all with easy start** (README, "Longer runs"):
+- The fix holds; seed 1 trains like seed 0.
+- The memory models flatten at about 0.79 determined accuracy. The transformer keeps climbing to 0.82 and leads on 3+ facts (0.58 vs 0.50-0.52) and 2 facts (0.99-1.00 vs 0.97). The early memory lead reversed after about 10,000 steps.
+- One read cannot chain. Next is step 1b, 2-3 reads (`fw-delta-h2`, `fw-delta-h3`), which also narrows the parameter gap (0.39M → 0.49M+ vs 0.92M).
+
 **JEPA-style objective, option for step 2 (his interest, 2026-12-24):**
 - JEPA (LeCun 2022; I-JEPA, V-JEPA 2, LeJEPA) predicts in feature space rather than predicting tokens. A frozen encoder then carries small task models.
 - V-JEPA 2's recipe matches the childhood plan: long exposure with no task, then a little action data on frozen features (Claude, from memory, to be checked by the reading list).

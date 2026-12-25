@@ -256,6 +256,33 @@ The starting weights decide it. In 7 seeds, one never escapes in 4,500 steps and
 
 Easy start = `--repeat-frac 0.5 --easy-steps 500`: for the first 500 steps half the questions repeat an experiment already shown (true outcomes only), then plain questions. It removes the stall and lands at or above the best plain seeds at the same step count. A smaller learning rate only slows the stuck phase down. Same lesson as the spreading network (PLAN.md, stage a): the binding route gets no clear signal until something makes recall pay early. Recommended default for the memory models from here on.
 
+### Longer runs: 20,000 steps (2026-12-24)
+
+`step1_long.ps1`: fw-hebb, fw-delta and tf, seeds 0 and 1, 20,000 steps each on the RX 9070 XT, all six with the easy start. Six side by side took 27 min (tf) to 39 min (fw).
+
+Determined accuracy on the probe set during training (seed 0 / seed 1):
+
+| Step | fw-hebb | fw-delta | tf |
+|---|---|---|---|
+| 4,000 | 0.763 / 0.759 | 0.761 / 0.755 | 0.753 / 0.750 |
+| 10,000 | 0.779 / 0.779 | 0.776 / 0.778 | 0.781 / 0.791 |
+| 20,000 | 0.786 / 0.788 | 0.789 / 0.788 | 0.816 / 0.818 |
+
+By how many shown facts fix the answer at 20,000 steps (`17_miss_depth.py`, seed 0 / seed 1):
+
+| Run | Recall | 1 fact | 2 facts | 3+ facts | + rewards |
+|---|---|---|---|---|---|
+| fw-hebb | 0.999 / 0.998 | 1.000 / 1.000 | 0.967 / 0.977 | 0.504 / 0.511 | 0.418 / 0.401 |
+| fw-delta | 0.998 / 0.996 | 0.999 / 1.000 | 0.974 / 0.966 | 0.516 / 0.516 | 0.400 / 0.409 |
+| tf | 1.000 / 1.000 | 1.000 / 1.000 | 0.994 / 0.999 | 0.579 / 0.582 | 0.424 / 0.445 |
+
+Rule-fixed, not shown (`06_accuracy.py`): fw-hebb 0.671 / 0.675, fw-delta 0.677 / 0.677, tf 0.718 / 0.721.
+
+- The easy start holds over a long run: seed 1 trains like seed 0 for all three networks.
+- **The transformer pulls ahead after about 10,000 steps.** The memory models led slightly up to about 6,000 steps, then flatten (0.786-0.789, gaining about 0.002 per 2,000 steps at the end), while the transformer still climbs (0.816-0.818). The small memory lead on 3+ facts at 4,500 steps has reversed: 3+ facts now tf 0.58 vs memory 0.50-0.52, and 2 facts 0.99-1.00 vs 0.97.
+- Reading: one read gives recall and one-step answers but cannot chain. The transformer has several layers to compose facts in. The flattening memory curves point to a depth limit rather than too little training. That is what step 1b (2-3 reads) tests. A confound: the one-read memory has 0.39M parameters against the transformer's 0.92M.
+- Hebbian vs delta: still no consistent difference.
+
 ## Related work
 
 This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dynamics of Transformers in Learning Latent Structure" ([arXiv 2511.19328](https://arxiv.org/abs/2511.19328)): a small transformer trained on Alchemy learns recall before structure, in stages. Study 07 in this repository checked that paper's released data and the data question behind its reward ablation (no model run). That paper's evidence is behavioural (accuracy and test-time ablations); it does not look for the structure inside the model, which is what this study does. Other differences: symbols carry no meaning across episodes, a recurrent (spreading-activation) network is compared with attention, and answers are scored against an exact oracle split into certain and open cases. Further related work is listed in [PLAN.md](PLAN.md).

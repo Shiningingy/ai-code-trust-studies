@@ -297,6 +297,12 @@ Recorded by Claude from Zili Luo's own words. Source: `E:\ideas\AGENT_EXPERIMENT
 - Seed 1 fails to start for both memory rules, reproduced on the GPU. Next: diagnose the stuck start, then longer runs (GPU) and 2-3 reads (step 1b).
 - GPU in use from now on: `E:\rocm-gpu\.venv`, `--device cuda:1`, with step budgets (`--batches`) instead of minutes.
 
+**Seed-1 stall diagnosed and fixed, 2026-12-24 night** (details in README, "Why seed 1 stalls"):
+- The stuck network uses its memory, but only as "the answer is one of this episode's stones" (0.93 of the probability there, 0.33 on the right stone). It never binds stone + potion to result.
+- Starting weights, not episode order, decide it (swap test). 1 of 7 seeds never escapes, 1 escapes late.
+- Easy start (`--repeat-frac 0.5 --easy-steps 500`) fixes it: seed 1 recall 0.98-0.99, determined accuracy 0.73-0.74 at 1,500 steps. A smaller learning rate does not.
+- Same lesson as the spreading network in stage (a): binding needs an early signal. Easy start is the default for memory models from here on. Claude's reading, for Zili Luo to accept or refuse: this is a small version of the 12-17 childhood idea, a short period of easy repeats before the real task.
+
 **JEPA-style objective, option for step 2 (his interest, 2026-12-24):**
 - JEPA (LeCun 2022; I-JEPA, V-JEPA 2, LeJEPA) predicts in feature space rather than predicting tokens. A frozen encoder then carries small task models.
 - V-JEPA 2's recipe matches the childhood plan: long exposure with no task, then a little action data on frozen features (Claude, from memory, to be checked by the reading list).

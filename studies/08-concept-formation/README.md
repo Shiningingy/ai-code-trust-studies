@@ -226,8 +226,35 @@ By how many shown facts fix the answer (`17_miss_depth.py`, seeds 0 / 2):
 - **Gate passed for seeds 0 and 2.** Recall 0.99-1.00, as attention does. The spreading-activation network got 0.51 here. One-fact answers are exact, and two-fact answers are 0.90-0.96, about where the transformer is at this budget.
 - Three or more facts: all three networks sit near guessing (0.41-0.47) after about 4,500 steps. The 20-hour transformer reached 0.85 on 3+ facts, so these runs are early. The memory models are 1-6 points ahead of the transformer on 3+ facts in both seeds, but that is small and needs longer runs before it means anything.
 - Hebbian vs delta: no consistent difference yet.
-- **Seed 1 fails to start for both memory models.** They stay exactly at the "nothing happens" guess. The GPU rerun with 4,500 steps follows the same curve as the CPU run (0.568 throughout), so it is the starting weights, not the slowdown. The transformer with seed 1 learns normally. Not yet diagnosed: likely candidates are a read path too weak at initialisation to escape the "stays" answer (small `wo`, unit-norm keys), or a learning-rate issue. One in three seeds failing is a reliability problem for this design.
+- **Seed 1 fails to start for both memory models.** They stay exactly at the "nothing happens" guess. The GPU rerun with 4,500 steps follows the same curve as the CPU run (0.568 throughout), so it is the starting weights, not the slowdown. The transformer with seed 1 learns normally. Diagnosed and fixed below.
 - CPU vs GPU: seed 2's three runs together took 6-8 min for 4,500 steps on the RX 9070 XT, against about 30 min for a similar count on the CPU (about 4-5x per run).
+
+### Why seed 1 stalls, and the fix (2026-12-24)
+
+**Inside the stuck network** (`32_fw_stall_check.py`, one batch of 256 fresh episodes): the memory is not dead. Write strength (about 0.5), key separation (mean |cosine| between two events' keys 0.18-0.29) and read size match the good runs. Wiping the memory raises the stuck network's loss by 0.37, against 0.66-0.70 in seeds 0 and 2, so it does use the memory. But on recall questions (this exact stone + potion already shown) it puts 0.93 of its probability on stones that appeared in the episode and only 0.33 on the right one (seeds 0 and 2: 0.96-0.97; transformer 0.98). It learned "the answer is one of this episode's stones" and never bound a stone + potion to its result. Both write rules fall into the same shortcut. At initialisation the three seeds look alike on every measure.
+
+**Starting weights or episode order?** (`step1_stall_swap.ps1`, fw-delta, 1,500 steps, GPU; determined accuracy at step 1,500):
+
+| Run | Determined acc | Recall (`06_accuracy.py`) |
+|---|---|---|
+| seed-1 weights, seed-0 episodes | 0.569 (stuck) | 0.509 |
+| seed-0 weights, seed-1 episodes | 0.718 | 0.956 |
+| seeds 3 / 4 / 5 | 0.730 / 0.720 / 0.723 | not scored |
+| seed 6 (stuck at step 500, escapes by 1,000) | 0.705 | 0.955 |
+
+The starting weights decide it. In 7 seeds, one never escapes in 4,500 steps and one escapes late.
+
+**Fixes** (`step1_stall_fix.ps1`, 1,500 steps, same probe set):
+
+| Run | Determined acc | Recall | Rule-fixed, not shown |
+|---|---|---|---|
+| easy start, fw-delta seed 1 | 0.733 | 0.979 | 0.605 |
+| easy start, fw-hebb seed 1 | 0.738 | 0.988 | 0.608 |
+| easy start, fw-delta seed 6 | 0.734 | 0.977 | 0.605 |
+| learning rate 3e-4, fw-delta seed 1 | 0.653 | 0.851 | 0.561 |
+| learning rate 3e-4, fw-delta seed 6 | 0.667 | not scored | not scored |
+
+Easy start = `--repeat-frac 0.5 --easy-steps 500`: for the first 500 steps half the questions repeat an experiment already shown (true outcomes only), then plain questions. It removes the stall and lands at or above the best plain seeds at the same step count. A smaller learning rate only slows the stuck phase down. Same lesson as the spreading network (PLAN.md, stage a): the binding route gets no clear signal until something makes recall pay early. Recommended default for the memory models from here on.
 
 ## Related work
 
@@ -242,6 +269,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `data.py` | Episodes with arbitrary symbols |
 | `model.py`, `model_tf.py` | Spreading-activation network; attention network |
 | `model_fw.py` | Fast-weight memory (Hebbian or delta write, 1+ reads), brain-area plan step 1 |
+| `32_fw_stall_check.py` | Why some memory-model seeds stall: inside the trained and untrained networks |
 | `03_train.py` | Training on true outcomes and comparison with the oracle |
 | `04_recall_check.py`, `06_accuracy.py` | Recall and accuracy split by what the oracle can know |
 | `07_fixed_world_check.py` | Sanity check: one fixed chemistry is learned in about a minute |

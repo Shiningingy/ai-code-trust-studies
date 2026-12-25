@@ -114,6 +114,8 @@ def main():
                     help="> 0: a fixed training set of this many batches, cycled in shuffled order every epoch (grokking setup)")
     pa.add_argument("--max-exp", type=int, default=D.MAX_EXP, help="training episodes only; the probe set keeps 20")
     pa.add_argument("--repeat-frac", type=float, default=0.0, help="share of training queries repeating a shown experiment")
+    pa.add_argument("--easy-steps", type=int, default=0,
+                    help="> 0: --repeat-frac applies only to the first this many batches, then plain queries (an easy start)")
     pa.add_argument("--init-from", default=None,
                     help="continue from these weights (a .pt state dict); its <name>_opt.pt optimiser state is loaded too if present")
     pa.add_argument("--trace-every", type=int, default=0,
@@ -228,7 +230,8 @@ def main():
                 order = list(rng.permutation(len(fixed)))
             bt = fixed[order.pop()]
         else:
-            bt = {k: torch.from_numpy(v).to(dev) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=args.repeat_frac).items()}
+            rf = args.repeat_frac if not args.easy_steps or it < args.easy_steps else 0.0
+            bt = {k: torch.from_numpy(v).to(dev) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=rf).items()}
         logits = model(bt)["logits"]                         # (B, T+1, Q, POOL)
         mask = bt["valid"].unsqueeze(-1).expand_as(bt["qy"])
         loss = F.cross_entropy(logits[mask], bt["qy"][mask])

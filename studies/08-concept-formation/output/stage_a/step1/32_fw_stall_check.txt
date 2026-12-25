@@ -1,0 +1,43 @@
+fast-memory stall check, one batch of 256 fresh episodes (rng 4242)
+
+Untrained starting weights (torch.manual_seed(s) then build, as 03_train.py does):
+network                      beta  key_cos  read/q   loss loss_no_mem mem_gain
+init seed 0                 0.526    0.206   0.946  5.432       5.381   -0.050
+init seed 1                 0.490    0.208   0.879  4.932       4.845   -0.088
+init seed 2                 0.527    0.209   0.930  5.176       5.240    0.064
+
+Trained (4,500 steps or 30 min):
+network                      beta  key_cos  read/q   loss loss_no_mem mem_gain
+S1_fw_delta_s0              0.488    0.184   1.008  1.615       2.276    0.661
+S1_fw_delta_s2              0.449    0.183   1.194  1.576       2.274    0.697
+S1_fw_delta_s1g             0.541    0.215   1.184  1.890       2.265    0.375
+S1_fw_hebb_s0               0.562    0.271   1.357  1.591       2.273    0.683
+S1_fw_hebb_s2               0.530    0.282   1.688  1.573       2.269    0.695
+S1_fw_hebb_s1g              0.505    0.289   1.707  1.897       2.264    0.367
+
+Share of the first gradient's size (squared norm) per part, untrained:
+part         seed 0   seed 1   seed 2
+role          0.005    0.004    0.004
+stone         0.001    0.001    0.001
+potion        0.000    0.000    0.000
+reward        0.000    0.000    0.000
+ev_mlp        0.001    0.000    0.000
+wk            0.009    0.007    0.007
+wv            0.009    0.008    0.008
+wb            0.000    0.000    0.001
+q_mlp         0.325    0.405    0.347
+ln            0.000    0.000    0.000
+wq            0.007    0.007    0.007
+wo            0.028    0.025    0.028
+ff            0.203    0.173    0.227
+out           0.411    0.371    0.371
+
+Where the probability goes on RECALL questions (this exact stone + potion was already shown):
+network                     correct  ep_stones    q_stone        n
+S1_fw_delta_s0                0.962      0.996      0.484     2035
+S1_fw_delta_s2                0.971      0.996      0.483     2035
+S1_fw_delta_s1g               0.331      0.935      0.501     2035
+S1_fw_hebb_s1g                0.331      0.931      0.503     2035
+S1_tf_s1g                     0.983      0.996      0.490     2035
+  correct = mass on the shown result; ep_stones = mass on any stone that appeared in the episode;
+  q_stone = mass on the question's own stone ("nothing happens")

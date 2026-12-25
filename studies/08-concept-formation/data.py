@@ -70,7 +70,7 @@ def encode(ep):
     return typ, a, b, c
 
 
-def batch(rng, n, n_query=4, max_exp=MAX_EXP, repeat_frac=0.0, fixed=None):
+def batch(rng, n, n_query=4, max_exp=MAX_EXP, repeat_frac=0.0, fixed=None, return_eps=False):
     """A training batch. Events padded to the longest episode; a query block after every
     event step (and one before the first event, step 0).
     repeat_frac: share of queries (once an experiment has been shown) that repeat one of
@@ -106,7 +106,8 @@ def batch(rng, n, n_query=4, max_exp=MAX_EXP, repeat_frac=0.0, fixed=None):
         qp[i] = ep["pt"][p]
         out = np.vectorize(lambda s_, p_: orc.outcome(ep["sigma"], ep["pmap"], s_, p_))(s, p)
         qy[i] = ep["st"][out]
-    return {"typ": typ, "a": a, "b": b, "c": c, "qs": qs, "qp": qp, "qy": qy, "valid": valid}
+    out = {"typ": typ, "a": a, "b": b, "c": c, "qs": qs, "qp": qp, "qy": qy, "valid": valid}
+    return (out, eps) if return_eps else out
 
 
 def probe_set(W, rng, n, max_exp=MAX_EXP):

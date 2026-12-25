@@ -24,6 +24,7 @@ import torch
 import torch.nn.functional as F
 
 import data as D
+import explain_data as XD
 import oracle as orc
 from model_tf import build
 
@@ -128,6 +129,8 @@ def main():
     pa.add_argument("--device", default="cpu", help="cpu, or cuda:1 for the RX 9070 XT (cuda:0 is the integrated GPU)")
     pa.add_argument("--batches", type=int, default=0,
                     help="> 0: stop after this many training batches (a step budget, fair across hardware); --minutes still caps the time")
+    pa.add_argument("--aux-weight", type=float, default=1.0, help="step 2a: weight of the translator loss (cn models)")
+    pa.add_argument("--tr-episodes", type=int, default=32, help="step 2a: episodes per batch given explanation targets")
     pa.add_argument("--data-seed", type=int, default=None,
                     help="seed for the training episodes (default = --seed); give a new one when continuing, or old episodes repeat")
     args = pa.parse_args()
@@ -167,7 +170,7 @@ def main():
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1)
     log = open(os.path.join(run_dir, "metrics.jsonl"), "w")
     rng = np.random.default_rng(args.seed if args.data_seed is None else args.data_seed)
-    t0, it, run_loss = time.time(), 0, []
+    t0, it, run_loss, aux_hist = time.time(), 0, [], []
 
     def group_of(name):
         parts = name.split(".")
@@ -206,11 +209,15 @@ def main():
         c = calibration(model, eps, labels, pbt)
         row = {"batch": it, "minutes": round((time.time() - t0) / 60, 1),
                "train_loss": float(np.mean(run_loss[-200:])) if run_loss else None, "calib": c}
+        if aux_hist:
+            row["aux_loss"] = float(np.mean(aux_hist[-200:]))
         log.write(json.dumps(row) + "\n")
         log.flush()
         torch.save(model.state_dict(), os.path.join(args.cache_dir, tag + ".pt"))   # kept current, so a crash loses little
         torch.save(opt.state_dict(), os.path.join(args.cache_dir, tag + "_opt.pt"))  # so the run can be continued exactly
         bs = {b["steps"]: b for b in c["by_step"]}
+        if aux_hist:
+            print("  translator loss %.3f" % row["aux_loss"], flush=True)
         print("batch %6d %5.1fm loss %.3f | TV %.3f | determined acc %.3f top %.3f | open top %.3f (oracle %.3f) overconf %.3f"
               % (it, row["minutes"], row["train_loss"] or 0, c["tv_mean"], c["determined"]["acc"],
                  c["determined"]["top"], c["open"]["top"], c["open"]["oracle_top"], c["open"]["overconfident"]),
@@ -231,10 +238,19 @@ def main():
             bt = fixed[order.pop()]
         else:
             rf = args.repeat_frac if not args.easy_steps or it < args.easy_steps else 0.0
-            bt = {k: torch.from_numpy(v).to(dev) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=rf).items()}
-        logits = model(bt)["logits"]                         # (B, T+1, Q, POOL)
+            nb, bt_eps = D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=rf, return_eps=True)
+            if getattr(model, "translator", False) and args.aux_weight > 0:   # step 2a: explanation targets
+                nb.update(XD.batch(bt_eps, rng, n_ep=args.tr_episodes))
+            bt = {k: torch.from_numpy(v).to(dev) for k, v in nb.items()}
+        out = model(bt)
+        logits = out["logits"]                               # (B, T+1, Q, POOL)
         mask = bt["valid"].unsqueeze(-1).expand_as(bt["qy"])
         loss = F.cross_entropy(logits[mask], bt["qy"][mask])
+        if hasattr(model, "aux_loss") and args.aux_weight > 0:
+            aux = model.aux_loss(bt, out)
+            if aux is not None:
+                aux_hist.append(aux.item())
+                loss = loss + args.aux_weight * aux
         opt.zero_grad()
         loss.backward()
         if tr is not None:                                       # raw gradient, before Grokfast and clipping

@@ -180,6 +180,16 @@ Recall stays 0.97-1.00 in every world for every network. Lookup does not depend 
 
 ---
 
+## Entry 8: step 2a, concept first + explaining translator (his go, 2026-12-25 morning)
+
+This step was chosen by him, not autonomously: "go ahead" on Claude's step-2a proposal, with the translator written as a grammar he described. Design: [STEP2_CONCEPT_DESIGN.md](STEP2_CONCEPT_DESIGN.md).
+
+- **Step 2a-0, no training:** `derive.py`, a rule engine that writes proofs in his grammar, and `34_derivation_coverage.py`, a check on the probe set. Output `output/stage_a/step2/34_derivation_coverage.txt`.
+  - Every derived answer is the truth, and every proof passes the checker (1.000). Nothing is derived where the oracle is unsure.
+  - Coverage with the 7 first rules: 33% of certain, not-shown answers. Adding SIDE and PAIR raises it to 41%, 39% within 12 lines.
+  - Meaning: most of what the oracle is sure of (about 60%) comes from ruling out whole worlds, not from a short local chain. The translator can therefore only explain a minority of certain answers. The rest get "NOPROOF".
+- **Step 2a, training (running):** `step2a_concept.ps1`. `cn` (concept + translator) and `cn-notr` (concept only), seeds 0 and 1, 20,000 steps, easy start. Parameters: `cn` 1.47M, `cn-notr` 1.05M, against 0.58M for the 3-read memory. The slot attention blocks add size, and step 1c found that size alone does not help. Evaluation at the end: 06, 17, 14, 33 on the direct answers; `36_explain_eval.py` on the explanations, with the edit test and the symbol-free check.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

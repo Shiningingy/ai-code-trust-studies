@@ -85,5 +85,8 @@ def build(arch, n_nodes=32, d=None, rounds=2):
         from model_fw import FastMem, parse_arch
         rule, hops, blocks = parse_arch(arch)
         return FastMem(d=d or 128, rule=rule, hops=hops, ff_blocks=blocks)
+    if arch == "cn" or arch.startswith("cn-"):       # step 2a: concept first + translator (model_concept.py)
+        from model_concept import ConceptNet, parse_arch as cn_arch
+        return ConceptNet(d=d or 128, **cn_arch(arch))
     from model import SpreadNet
     return SpreadNet(n_nodes, d or 64, rounds)

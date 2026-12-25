@@ -1,0 +1,79 @@
+Derivation grammar coverage on the probe set (300 episodes, questions after events 1+)
+
+questions the oracle is certain of, not shown: 45558
+  reached by the rules:          0.411
+  reached with a proof <= 12 lines: 0.386   (the rest become ELIM)
+  derived answer = truth:        1.000 of reached (must be 1.000)
+  proof passes the checker:      1.000 of reached (must be 1.000)
+  derived where the oracle is unsure: 0 (must be 0)
+
+by events shown:  n  reached  proof<=12
+    1-3     713  0.868  0.868
+    4-6    2256  0.637  0.637
+    7-9    5311  0.434  0.432
+  10-12    9245  0.323  0.308
+  13-16   13636  0.345  0.319
+  17-28   14397  0.464  0.420
+
+proof length (lines): 2: 9846, 4: 3338, 5: 1491, 6: 615, 7: 748, 8: 469, 9: 269, 10: 317, 11: 209, 12: 285, >=13: 1154
+rule use in proofs: SEEN 49439, STAYS 13846, UNDO 5387, PSTAY 1961, SQUARE 4798, CNT_S 883, CNT_P 0, SIDE 4342, PAIR 1657
+
+examples (episode stone/potion indices):
+  episode 0 after 9 events, question ? p5 s1
+      p0,s7 -> s1   (SEEN)
+      p0,s2 -> s6   (SEEN)
+      p5,s6 -> s2   (SEEN)
+      p5,s1 -> s7   (UNDO)
+  episode 0 after 9 events, question ? p5 s7
+      p0,s7 -> s1   (SEEN)
+      p0,s2 -> s6   (SEEN)
+      p5,s6 -> s2   (SEEN)
+      p5,s7 -> s7   (PSTAY)
+  episode 0 after 10 events, question ? p0 s0
+      p5,s6 -> s2   (SEEN)
+      p0,s3 -> s4   (SEEN)
+      p0,s2 -> s6   (SEEN)
+      p3,s3 -> s5   (SEEN)
+      p0,s7 -> s1   (SEEN)
+      p5,s2 -> s2   (STAYS)
+      p5,s3 -> s3   (PSTAY)
+      p5,s7 -> s7   (PSTAY)
+      p5,s1 -> s7   (UNDO)
+      p5,s4 -> s3   (UNDO)
+      p5,s5 -> s5   (SIDE)
+      p5,s0 -> s5   (PAIR)
+      p0,s0 -> s0   (PSTAY)
+  episode 0 after 10 events, question ? p3 s0
+      p3,s3 -> s5   (SEEN)
+      p5,s6 -> s2   (SEEN)
+      p0,s3 -> s4   (SEEN)
+      p0,s2 -> s6   (SEEN)
+      p0,s7 -> s1   (SEEN)
+      p3,s5 -> s5   (STAYS)
+      p5,s2 -> s2   (STAYS)
+      p5,s3 -> s3   (PSTAY)
+      p5,s7 -> s7   (PSTAY)
+      p5,s1 -> s7   (UNDO)
+      p5,s4 -> s3   (UNDO)
+      p5,s5 -> s5   (SIDE)
+      p5,s0 -> s5   (PAIR)
+      p0,s5 -> s0   (UNDO)
+      p3,s0 -> s0   (SIDE)
+  episode 0 after 10 events, question ? p5 s0
+      p5,s6 -> s2   (SEEN)
+      p0,s3 -> s4   (SEEN)
+      p0,s2 -> s6   (SEEN)
+      p3,s3 -> s5   (SEEN)
+      p0,s7 -> s1   (SEEN)
+      p5,s2 -> s2   (STAYS)
+      p5,s3 -> s3   (PSTAY)
+      p5,s7 -> s7   (PSTAY)
+      p5,s1 -> s7   (UNDO)
+      p5,s4 -> s3   (UNDO)
+      p5,s5 -> s5   (SIDE)
+      p5,s0 -> s5   (PAIR)
+  episode 0 after 10 events, question ? p5 s1
+      p0,s7 -> s1   (SEEN)
+      p0,s2 -> s6   (SEEN)
+      p5,s6 -> s2   (SEEN)
+      p5,s1 -> s7   (UNDO)

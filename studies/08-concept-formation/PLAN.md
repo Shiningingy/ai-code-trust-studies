@@ -317,6 +317,15 @@ Recorded by Claude from Zili Luo's own words. Source: `E:\ideas\AGENT_EXPERIMENT
   - JEPA's usual advantage, ignoring unpredictable detail, hardly applies to clean symbols.
 - Use: compare childhood with answer prediction against childhood with latent prediction, in step 2. Not before step 1 is read. He wants to read the original papers first (reading list, Part C).
 
+## Discussion notes, 2026-12-25: concept first, then an explaining translator
+
+- **His framing:** "we can't do everything on our own". Small checks of combinations of existing methods, across fields, are a better first step than proposing something entirely new at once. He accepts that step 1 uses existing parts (fast weights: Schlag et al. 2021, Ba et al. 2016; reads as hops: Sukhbaatar et al. 2015) trained by backprop.
+- **His next step:** "concept filling". Form a new concept first, then translate it into language as a whole, unlike next-token prediction. Claude's recommendation, which he accepted: do it now in a small form, before the concept cells. The pathway (episode → concept → translation) is what the concept cells will later fill. In Alchemy, "concept" (the chemistry) and "language" (symbols redrawn every episode) separate cleanly. Correction recorded: our networks were already not next-token predictors; the real change is one shared, question-free concept that every answer comes from.
+- **The translator, in his words:** it should not behave like an LLM that produces good language. It should roughly describe the concept in a form a person can understand and check. It could reuse a grammar, e.g. for "? p s": `p1,s1 -> s2 + p2,s2 -> s3 --> p,s -> s3`, a reasonable account of its thinking.
+- **Built from this** (design: STEP2_CONCEPT_DESIGN.md): a grammar of lines `stone potion outcome RULE`, a rule engine (`derive.py`) whose proofs are checked sound on the probe set (they cover 39% of the certain answers within 12 lines), and a concept network (`model_concept.py`) with a direct answer head and the grammar translator.
+- **Limit Claude flagged:** the translator imitates the rule engine's proofs, so a valid explanation shows the concept supports that derivation, not that the network thinks that way (the chain-of-thought faithfulness problem). An edit test addresses it in part.
+- JEPA-style filling (2b) comes after 2a. He will read about JEPA collapse while 2a runs.
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

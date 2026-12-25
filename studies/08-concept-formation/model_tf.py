@@ -83,7 +83,7 @@ def build(arch, n_nodes=32, d=None, rounds=2):
         return EvTransformer(d=d or 128)
     if arch.startswith("fw-"):                       # step 1 of the brain-area plan (model_fw.py)
         from model_fw import FastMem, parse_arch
-        rule, hops = parse_arch(arch)
-        return FastMem(d=d or 128, rule=rule, hops=hops)
+        rule, hops, blocks = parse_arch(arch)
+        return FastMem(d=d or 128, rule=rule, hops=hops, ff_blocks=blocks)
     from model import SpreadNet
     return SpreadNet(n_nodes, d or 64, rounds)

@@ -1,0 +1,30 @@
+World-violation test, 2000 episodes per kind (10-20 experiments, no rewards), questions after the last event
+factorisations available: cube graph non-commuting 3, other graph 29610
+
+  cube                        square questions  1938; cube completion wrong     0, of which clean (no undo shown)     0 (truth = 'stays' in 0)
+  cube graph, non-commuting   square questions   979; cube completion wrong   834, of which clean (no undo shown)   731 (truth = 'stays' in 505)
+  other graph                 square questions  1011; cube completion wrong   921, of which clean (no undo shown)   784 (truth = 'stays' in 504)
+
+network                  world                        recall  sq right | violations, clean: n C tr st | violations, undo shown: n C tr st
+L1b_fw_delta_h2_s0       cube                          0.998     0.888 | -                          | -                         
+L1b_fw_delta_h2_s0       cube graph, non-commuting     0.941     0.703 |  731 0.384 0.294 0.256     |  103 0.291 0.485 0.029    
+L1b_fw_delta_h2_s0       other graph                   0.947     0.800 |  784 0.367 0.273 0.212     |  137 0.248 0.547 0.029    
+
+L1b_fw_delta_h2_s1       cube                          0.998     0.906 | -                          | -                         
+L1b_fw_delta_h2_s1       cube graph, non-commuting     0.951     0.710 |  731 0.394 0.291 0.228     |  103 0.252 0.495 0.039    
+L1b_fw_delta_h2_s1       other graph                   0.955     0.822 |  784 0.344 0.276 0.213     |  137 0.219 0.613 0.015    
+
+L1b_fw_delta_h3_s0       cube                          0.999     0.924 | -                          | -                         
+L1b_fw_delta_h3_s0       cube graph, non-commuting     0.947     0.724 |  731 0.371 0.279 0.233     |  103 0.252 0.505 0.058    
+L1b_fw_delta_h3_s0       other graph                   0.948     0.756 |  784 0.355 0.263 0.188     |  137 0.204 0.577 0.015    
+
+L1b_fw_delta_h3_s1       cube                          0.998     0.907 | -                          | -                         
+L1b_fw_delta_h3_s1       cube graph, non-commuting     0.954     0.731 |  731 0.358 0.276 0.213     |  103 0.233 0.563 0.029    
+L1b_fw_delta_h3_s1       other graph                   0.956     0.778 |  784 0.330 0.258 0.186     |  137 0.241 0.562 0.015    
+
+recall    shown experiments asked again (lookup)
+sq right  square questions where the cube completion C is also the truth: share answered C
+violations  square questions where C is wrong: n, then the share answering C (cube rule applied),
+            the truth (tr), or 'stays' (st, the question's own stone). 'Clean' = the reverse move into D
+            by p1's partner was not shown, so only the square bears on the answer; 'undo shown' = lookup
+            of that reverse move gives the truth

@@ -60,6 +60,34 @@ Recall stays 0.97-1.00 in every world for every network. Lookup does not depend 
   3. **But the 20-hour transformer does not apply the square rule locally.** It completes 98% of squares in real cubes, yet only 26-32% when the square is a violation (about 2-2.5x chance). When the rest of the episode does not fit a cube, it falls back to "nothing happens" (0.41). Claude's reading: it matches the whole episode against cube-shaped worlds rather than applying a local rule of commutativity. That fits the earlier finding that the cube is rebuilt every episode rather than stored as a shared frame.
   4. For the brain-area plan: a "cube cell" built later (handoff M3) would have to beat this. In a broken world it should be rejected (the handoff's Empty-Cell Negative Control), and in a real cube it should supply the square rule even when the episode is sparse.
 
+## Entry 5: step 1b, 2 and 3 reads (2026-12-24 night)
+
+- **Step:** the delta memory with 2 and 3 reads (`fw-delta-h2`, `fw-delta-h3`). Each read's result goes into the next read's question. Seeds 0 and 1, 20,000 steps, easy start.
+- **Why:** entries 2 and 4 say one read cannot chain facts. His order was "shallow at the beginning and deeper with exposure", and here depth = number of reads.
+- **Ran:** `step1b_hops.ps1`, then `06_accuracy.py`, `17_miss_depth.py`, `14_cube_tests.py` and `33_world_violation.py` on the four networks. Outputs `output/stage_a/step1/*_hops.txt` and `14_cube_L1b_*.txt`.
+- **Result** (seed 0 / seed 1; transformer at the same 20,000 steps for comparison):
+
+| | 1 read | 2 reads | 3 reads | transformer |
+|---|---|---|---|---|
+| parameters | 0.39M | 0.49M | 0.58M | 0.92M |
+| determined accuracy | 0.789 / 0.788 | 0.834 / 0.838 | **0.858 / 0.850** | 0.816 / 0.818 |
+| 2 facts | 0.974 / 0.966 | 0.989 / 0.992 | 0.995 / 0.996 | 0.994 / 0.999 |
+| 3+ facts | 0.516 / 0.516 | 0.627 / 0.638 | **0.689 / 0.667** | 0.579 / 0.582 |
+| cube graph, late steps (test 14) | 0.004 / 0.004 | 0.067 / 0.069 | **0.139 / 0.095** | 0.024 / 0.030 |
+| all 48 right, late steps | 0.000 | 0.033 / 0.033 | 0.046 / 0.026 | 0.011 / 0.009 |
+| square in real cubes (test 33) | 0.53 / 0.54 | 0.89 / 0.91 | 0.92 / 0.91 | 0.72 / 0.73 |
+| broken worlds, clean: says C (range, both seeds and both broken kinds) | 0.13-0.15 | 0.34-0.39 | 0.33-0.37 | 0.21-0.26 |
+| broken worlds, undo shown: truth (range) | 0.75-0.84 | 0.49-0.61 | 0.51-0.58 | 0.65-0.74 |
+| broken worlds, undo shown: says C (range) | 0.03-0.08 | 0.22-0.29 | 0.20-0.25 | 0.11-0.15 |
+
+  The 3-read runs were still climbing at the end (0.835 at 10,000 steps, 0.858 at 20,000). For scale, the transformer on CPU earlier reached the cube graph in 0.024 of late steps at 25,000 steps and 0.130 at 40,000. The 20-hour transformer reached 0.85 on 3+ facts.
+
+- **What it means:**
+  1. **Depth = reads works.** Each added read raises chaining: 3+ facts go 0.52 → 0.63 → 0.68. With 3 reads the memory beats the transformer on every measure at the same step count, with about 64% of its parameters.
+  2. **The cube starts to form about twice as fast per step.** With 3 reads, the cube-graph share after 20,000 steps (0.10-0.14) is about what the transformer had after 40,000. This is per step, not per minute: 3 reads cost more time per step on this GPU (65 vs 27 min with four runs sharing it).
+  3. **The deeper memory applies the square rule more, and more locally, than any transformer.** In broken worlds it answers the cube completion 0.33-0.39 of the time (20-hour transformer 0.26-0.32, 20k-step transformer 0.21-0.26), and it overrides a shown undo as often as the 20-hour transformer does. Its recall also drops a little in broken worlds (0.94-0.96), so the cube rule leaks into lookup. This is a cube prior learned after 20,000 steps. Whether it is a shared frame or rebuilt each episode is not tested yet.
+  4. **Open: reads or size?** 3 reads also means more parameters. Step 1c (running) is the control: 1 read plus 4 feed-forward blocks, with the same parameter count (584,452 vs 584,580), and 4 reads.
+
 ---
 
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)

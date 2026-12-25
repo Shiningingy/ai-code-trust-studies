@@ -31,7 +31,7 @@ from data import EV_EXP, EV_PAD, POTION_POOL, REWARD_POOL, STONE_POOL
 
 
 class FastMem(nn.Module):
-    def __init__(self, d=128, heads=4, rule="delta", hops=1, ff=256):
+    def __init__(self, d=128, heads=4, rule="delta", hops=1, ff=256, ff_blocks=1):
         super().__init__()
         assert rule in ("delta", "hebb")
         self.d, self.H, self.rule, self.hops = d, heads, rule, hops
@@ -53,6 +53,12 @@ class FastMem(nn.Module):
         self.wo = nn.ModuleList([nn.Linear(heads * self.dv, d) for _ in range(hops)])
         self.ff = nn.ModuleList([nn.Sequential(nn.LayerNorm(d), nn.Linear(d, ff), nn.GELU(), nn.Linear(ff, d))
                                  for _ in range(hops)])
+        # extra feed-forward blocks after each read (size control for step 1b: depth of processing
+        # without more reads). Only created when ff_blocks > 1, so older checkpoints still load.
+        self.ff_blocks = ff_blocks
+        if ff_blocks > 1:
+            self.ff_extra = nn.ModuleList([nn.Sequential(nn.LayerNorm(d), nn.Linear(d, ff), nn.GELU(), nn.Linear(ff, d))
+                                           for _ in range(hops * (ff_blocks - 1))])
         self.out = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d), nn.GELU(), nn.Linear(d, d))
 
     def embed_event(self, typ, a, b, c):
@@ -72,6 +78,8 @@ class FastMem(nn.Module):
             reads.append(r)
             x = x + self.wo[h](r)
             x = x + self.ff[h](x)
+            for j in range(self.ff_blocks - 1):
+                x = x + self.ff_extra[h * (self.ff_blocks - 1) + j](x)
         return x, reads
 
     def forward(self, bt, keep_states=False):
@@ -103,8 +111,16 @@ class FastMem(nn.Module):
 
 
 def parse_arch(arch):
-    """'fw-delta' / 'fw-hebb', optionally with '-h<hops>' (e.g. 'fw-delta-h2')."""
+    """'fw-delta' / 'fw-hebb', optionally with '-h<hops>' (e.g. 'fw-delta-h2') and '-f<blocks>'
+    (feed-forward blocks per read, default 1; e.g. 'fw-delta-h1-f3')."""
     parts = arch.split("-")
     rule = parts[1]
-    hops = int(parts[2][1:]) if len(parts) > 2 else 1
-    return rule, hops
+    hops, blocks = 1, 1
+    for p in parts[2:]:
+        if p[0] == "h":
+            hops = int(p[1:])
+        elif p[0] == "f":
+            blocks = int(p[1:])
+        else:
+            raise ValueError(arch)
+    return rule, hops, blocks

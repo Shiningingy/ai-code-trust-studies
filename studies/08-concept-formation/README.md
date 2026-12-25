@@ -283,6 +283,19 @@ Rule-fixed, not shown (`06_accuracy.py`): fw-hebb 0.671 / 0.675, fw-delta 0.677 
 - Reading: one read gives recall and one-step answers but cannot chain. The transformer has several layers to compose facts in. The flattening memory curves point to a depth limit rather than too little training. That is what step 1b (2-3 reads) tests. A confound: the one-read memory has 0.39M parameters against the transformer's 0.92M.
 - Hebbian vs delta: still no consistent difference.
 
+### Step 1b: more reads (2026-12-24 night)
+
+`step1b_hops.ps1`: the delta memory with 2 and 3 reads, seeds 0 and 1, 20,000 steps, easy start. Full table, the square test in cube-breaking worlds (`33_world_violation.py`) and the reading are in [AUTONOMOUS_LOG.md](AUTONOMOUS_LOG.md), entries 4-5. In short (seed 0 / seed 1):
+
+| | 1 read | 2 reads | 3 reads | transformer |
+|---|---|---|---|---|
+| parameters | 0.39M | 0.49M | 0.58M | 0.92M |
+| determined accuracy | 0.789 / 0.788 | 0.834 / 0.838 | 0.858 / 0.850 | 0.816 / 0.818 |
+| 3+ facts | 0.516 / 0.516 | 0.627 / 0.638 | 0.689 / 0.667 | 0.579 / 0.582 |
+| cube graph, late steps (`14_cube_tests.py`) | 0.004 / 0.004 | 0.067 / 0.069 | 0.139 / 0.095 | 0.024 / 0.030 |
+
+Depth = number of reads gives chaining. With 3 reads the memory beats the transformer at the same step count with 64% of its parameters, and its answers start to form the cube in about half the steps the transformer needed. The size control is step 1c.
+
 ## Related work
 
 This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dynamics of Transformers in Learning Latent Structure" ([arXiv 2511.19328](https://arxiv.org/abs/2511.19328)): a small transformer trained on Alchemy learns recall before structure, in stages. Study 07 in this repository checked that paper's released data and the data question behind its reward ablation (no model run). That paper's evidence is behavioural (accuracy and test-time ablations); it does not look for the structure inside the model, which is what this study does. Other differences: symbols carry no meaning across episodes, a recurrent (spreading-activation) network is compared with attention, and answers are scored against an exact oracle split into certain and open cases. Further related work is listed in [PLAN.md](PLAN.md).

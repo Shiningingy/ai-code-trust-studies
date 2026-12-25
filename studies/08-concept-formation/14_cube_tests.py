@@ -38,6 +38,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", default=r"E:\alchemy-s08\TF_s0.pt")
 ap.add_argument("--probe", default=r"E:\alchemy-s08\probe_300.pkl")
 ap.add_argument("--out", default=None)
+ap.add_argument("--arch", default="tf", help="tf, or fw-delta / fw-hebb[-h<hops>]; test 2 runs for tf only")
 args = ap.parse_args()
 torch.set_num_threads(8)
 
@@ -82,7 +83,7 @@ def cube_props(nxt):
 
 
 # ---------- 1. implied world ----------
-m = build("tf")
+m = build(args.arch)
 m.load_state_dict(torch.load(args.ckpt, map_location="cpu"))
 m.eval()
 with torch.no_grad():
@@ -180,12 +181,17 @@ for who, r in rows.items():
             lines.append("  %-8s %6d  %s  %12.3f" % (b, x["n"], "  ".join("%20.3f" % (x[k] / x["n"]) for k in props), x["all 48 right"] / x["n"]))
     lines.append("")
 
-torch.manual_seed(0)
-untrained = build("tf")
-raw, h_tr = encoder_states(m)
-_, h_un = encoder_states(untrained)
-lines += ["2. GEOMETRY OF MEMORY: mean cosine distance between vectors (higher = further apart)", ""]
-for name, st in (("raw events (before any processing)", raw), ("attention, trained", h_tr), ("attention, untrained", h_un)):
+geo = []
+if args.arch == "tf":
+    torch.manual_seed(0)
+    untrained = build("tf")
+    raw, h_tr = encoder_states(m)
+    _, h_un = encoder_states(untrained)
+    lines += ["2. GEOMETRY OF MEMORY: mean cosine distance between vectors (higher = further apart)", ""]
+    geo = (("raw events (before any processing)", raw), ("attention, trained", h_tr), ("attention, untrained", h_un))
+else:
+    lines += ["2. GEOMETRY OF MEMORY: skipped (the fast-weight memory keeps no processed per-event states)", ""]
+for name, st in geo:
     g = geometry(st)
     lines.append(name)
     lines.append("  %-8s | stones 1 / 2 / 3 axes apart | Spearman rho | potions same axis / different axis" % "events")

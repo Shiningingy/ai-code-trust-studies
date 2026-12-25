@@ -1,0 +1,70 @@
+# Study 08: log of steps run while Zili Luo was away
+
+Started 2026-12-24. His instruction: "you can do experiments follow the AGENT_EXPERIMENT_HANDOFF.md freely, but leave a trace like what's the step, why, and what's the result, what does it mean."
+
+Each entry has the same five parts: **Step**, **Why**, **Ran**, **Result**, **What it means**. Full tables are in README.md and output files are named under each entry. Choices made without him are marked "Claude's choice" so he can refuse them. Commits are local only; nothing is pushed.
+
+Where this sits in the handoff (`E:\ideas\AGENT_EXPERIMENT_HANDOFF.md`): the step-1 fast-weight memory is the "active episodic memory" of the handoff's Section 3, wake phase only, with backprop training its slow weights. That makes it the handoff's M0 "backprop thermometer" for the memory part, not yet a non-backprop learner.
+
+---
+
+## Entry 1: seed-1 stall diagnosed (2026-12-24, before he left)
+
+- **Step:** find out why the memory models with seed 1 never learned recall.
+- **Why:** a design that fails one start in three makes every later comparison unreliable.
+- **Ran:** `32_fw_stall_check.py` (inside check), `step1_stall_swap.ps1` (weights vs episode order, 6 runs), `step1_stall_fix.ps1` (easy start vs lower learning rate, 5 runs).
+- **Result:** the stuck network answers "one of this episode's stones" and never binds stone + potion to result. The starting weights decide it (1 of 7 seeds stuck, 1 late). The easy start (`--repeat-frac 0.5 --easy-steps 500`) fixes it: seed-1 recall 0.98-0.99.
+- **What it means:** binding needs an early signal, the same lesson as the spreading network in stage (a). The easy start is now the default for memory models.
+
+## Entry 2: 20,000-step runs (2026-12-24)
+
+- **Step:** train the 1-read memories (Hebbian, delta) and the transformer for 20,000 steps, seeds 0 and 1.
+- **Why:** at 4,500 steps all three were near guessing on answers needing 3+ facts. Do the memories keep their small early lead with more training?
+- **Ran:** `step1_long.ps1`.
+- **Result:** the memories flatten at about 0.79 determined accuracy. The transformer reaches 0.82, with 3+ facts 0.58 vs 0.50-0.52 and 2 facts 0.99-1.00 vs 0.97.
+- **What it means:** one read cannot chain facts. This points to depth (number of reads) as the missing piece, which is step 1b.
+
+## Entry 3: cube test on behaviour, 20,000-step networks (2026-12-24 night)
+
+- **Step:** `14_cube_tests.py` test 1 (now with `--arch`). After every event, take a network's answers to all 48 questions as an implied world. Is that world a cube (each stone moved by 3 potions, each potion moving 4, every move undone, the cube graph), and is it the right one?
+- **Why:** the handoff's M2 asks which level a network is at: shortcuts (0), lookup graph (1) or cube (2). This is the existing behavioural test, run on the memory models for the first time.
+- **Ran:** on the six `L1_*` networks. Outputs `output/stage_a/step1/14_cube_L1_*.txt`. Test 2 (memory geometry) is transformer-only and was skipped for the memories.
+- **Result** (late steps, 17-28 events; share of steps whose answers form the cube graph / all 48 right): memories 0.002-0.004 / 0.000, transformer 0.024-0.030 / 0.009-0.011. For reference, the transformer earlier reached 0.024 after 2 hours on CPU and 0.501 / 0.399 after 20 hours. The oracle's most likely world is 0.961 / 0.866.
+- **What it means:** at 20,000 steps no network has built the whole cube; this test cannot separate them yet. It needs either far longer runs (the transformer took about 10 hours to reach 50%) or a more local test. Entry 4 is that local test.
+
+## Entry 4: square test in worlds that break the cube (2026-12-24 night)
+
+- **Step:** new script `33_world_violation.py` (handoff M2.1, commutativity probe + topology-violation stress test, also the first of M0's negative-control worlds). No training. Probe episodes come from three kinds of world, all with Alchemy's surface statistics: each stone moved by 3 potions, each potion moving 4 stones, every move undone by its partner.
+  - **cube:** the real one, as the control.
+  - **cube graph, non-commuting:** the moves still join the stones into a cube, but the potion pairs split its edges differently, so "potion 1 then 2" and "2 then 1" need not meet.
+  - **other graph:** 3 random disjoint pairings, giving a 3-regular graph that is not a cube.
+
+  Square question: shown A -p1-> B, B -p2-> C, A -p2-> D, then ask D + p1. The cube rule says C. In the broken worlds C is usually wrong. A network answering C there is applying the cube rule.
+- **Why:** test 1 needs the whole cube at once. Squares are the cube's smallest piece (commutativity), so they show a partial cube rule much earlier. In the broken worlds, applying the cube rule is a mistake, which separates "uses the cube rule" from "looks facts up".
+- **Ran:** 2,000 episodes per kind (10-20 experiments, no rewards), on the 20-hour transformer `TF_long2_s0` and the six `L1_*` networks. Output `output/stage_a/step1/33_world_violation_L1.txt`. Violations are split in two:
+  - **clean:** only the square bears on the answer.
+  - **undo shown:** the reverse move into D by p1's partner was shown, so lookup of that undo gives the truth.
+
+| Network | Cube worlds: square answered C (= truth) | Broken worlds, clean: answers C | Broken worlds, undo shown: answers truth / C |
+|---|---|---|---|
+| transformer, 20 hours | 0.982 | 0.26-0.32 | 0.43-0.52 / 0.20-0.23 |
+| transformer, 20k steps (2 seeds) | 0.72-0.73 | 0.21-0.26 | 0.65-0.74 / 0.11-0.15 |
+| memory delta, 20k (2 seeds) | 0.53-0.54 | 0.13-0.15 | 0.75-0.84 / 0.03-0.08 |
+| memory Hebbian, 20k (2 seeds) | 0.51 | 0.09-0.15 | 0.77-0.86 / 0.01-0.06 |
+
+Recall stays 0.97-1.00 in every world for every network. Lookup does not depend on the world. Answering C by chance would be about 1/8 = 0.125. In clean violations the truth is "nothing happens" in about 2/3 of cases, so the "truth" share there mostly measures a default and is not shown.
+
+- **What it means:**
+  1. **The memory models show no square rule.** In broken worlds they answer the cube completion at chance level (0.09-0.15), and they follow a shown undo 75-86% of the time. That is lookup plus the undo rule, Level 0/1 in the handoff's terms. It fits entry 2: one read cannot combine three facts.
+  2. **The transformers carry a cube prior that competes with direct evidence.** Even when the undo is shown, the 20-hour transformer gives the truth only 43-52% of the time and the cube completion 20-23%. The 20k-step transformer gives the truth 65-74%. More cube training means more often overriding a fact it was shown.
+  3. **But the 20-hour transformer does not apply the square rule locally.** It completes 98% of squares in real cubes, yet only 26-32% when the square is a violation (about 2-2.5x chance). When the rest of the episode does not fit a cube, it falls back to "nothing happens" (0.41). Claude's reading: it matches the whole episode against cube-shaped worlds rather than applying a local rule of commutativity. That fits the earlier finding that the cube is rebuilt every episode rather than stored as a shared frame.
+  4. For the brain-area plan: a "cube cell" built later (handoff M3) would have to beat this. In a broken world it should be rejected (the handoff's Empty-Cell Negative Control), and in a real cube it should supply the square rule even when the episode is sparse.
+
+---
+
+## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
+
+1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?
+2. **Cube test on behaviour** (handoff M2, Level 0/1/2): is the world implied by a network's 48 answers a cube, and the right one? Memory vs transformer.
+3. **Commutativity probe + topology violation** (handoff M2.1, also the start of M0's negative-control worlds). Episodes from worlds that keep Alchemy's surface statistics (each stone moved by 3 potions, each potion moving 4 stones, every move undone by its partner) but are not cubes. A network that learned the cube rule should answer with the cube completion and be wrong there. A pure lookup network should not care. Only new probe episodes are needed, no training.
+4. Then stop and write up. The handoff's open design decisions (Section 4: the non-backprop rule, the 3-D geometry stream, the free-energy reuse rule) shape the research direction. Its own text says to settle them with him, so I'll propose defaults but not build them alone.

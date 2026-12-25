@@ -1,0 +1,18 @@
+World-violation test, 2000 episodes per kind (10-20 experiments, no rewards), questions after the last event
+factorisations available: cube graph non-commuting 3, other graph 29610
+
+  cube                        square questions  1938; cube completion wrong     0, of which clean (no undo shown)     0 (truth = 'stays' in 0)
+  cube graph, non-commuting   square questions   979; cube completion wrong   834, of which clean (no undo shown)   731 (truth = 'stays' in 505)
+  other graph                 square questions  1011; cube completion wrong   921, of which clean (no undo shown)   784 (truth = 'stays' in 504)
+
+network                  world                        recall  sq right | violations, clean: n C tr st | violations, undo shown: n C tr st
+TF_long_s0_m0420         cube                          1.000     0.964 | -                          | -                         
+TF_long_s0_m0420         cube graph, non-commuting     0.990     0.676 |  731 0.306 0.379 0.358     |  103 0.243 0.476 0.136    
+TF_long_s0_m0420         other graph                   0.991     0.589 |  784 0.260 0.379 0.361     |  137 0.175 0.511 0.117    
+
+recall    shown experiments asked again (lookup)
+sq right  square questions where the cube completion C is also the truth: share answered C
+violations  square questions where C is wrong: n, then the share answering C (cube rule applied),
+            the truth (tr), or 'stays' (st, the question's own stone). 'Clean' = the reverse move into D
+            by p1's partner was not shown, so only the square bears on the answer; 'undo shown' = lookup
+            of that reverse move gives the truth

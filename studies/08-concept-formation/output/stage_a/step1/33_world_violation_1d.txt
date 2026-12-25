@@ -1,0 +1,22 @@
+World-violation test, 2000 episodes per kind (10-20 experiments, no rewards), questions after the last event
+factorisations available: cube graph non-commuting 3, other graph 29610
+
+  cube                        square questions  1938; cube completion wrong     0, of which clean (no undo shown)     0 (truth = 'stays' in 0)
+  cube graph, non-commuting   square questions   979; cube completion wrong   834, of which clean (no undo shown)   731 (truth = 'stays' in 505)
+  other graph                 square questions  1011; cube completion wrong   921, of which clean (no undo shown)   784 (truth = 'stays' in 504)
+
+network                  world                        recall  sq right | violations, clean: n C tr st | violations, undo shown: n C tr st
+L1d_fw_delta_h3_s0       cube                          1.000     0.979 | -                          | -                         
+L1d_fw_delta_h3_s0       cube graph, non-commuting     0.936     0.793 |  731 0.382 0.320 0.271     |  103 0.223 0.612 0.058    
+L1d_fw_delta_h3_s0       other graph                   0.937     0.789 |  784 0.342 0.290 0.240     |  137 0.219 0.555 0.015    
+
+L1d_fw_delta_h3_s1       cube                          1.000     0.965 | -                          | -                         
+L1d_fw_delta_h3_s1       cube graph, non-commuting     0.939     0.786 |  731 0.404 0.294 0.244     |  103 0.243 0.534 0.029    
+L1d_fw_delta_h3_s1       other graph                   0.941     0.822 |  784 0.349 0.283 0.231     |  137 0.226 0.540 0.000    
+
+recall    shown experiments asked again (lookup)
+sq right  square questions where the cube completion C is also the truth: share answered C
+violations  square questions where C is wrong: n, then the share answering C (cube rule applied),
+            the truth (tr), or 'stays' (st, the question's own stone). 'Clean' = the reverse move into D
+            by p1's partner was not shown, so only the square bears on the answer; 'undo shown' = lookup
+            of that reverse move gives the truth

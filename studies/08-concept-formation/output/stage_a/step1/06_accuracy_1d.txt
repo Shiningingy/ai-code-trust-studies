@@ -1,0 +1,10 @@
+Accuracy on the held-out probe set (300 episodes, 48 questions after every event; 196368 questions)
+
+                           n   share |   oracle  'nothing'
+certain, recall        24739   12.6% |    1.000      0.509
+certain, inferred      45558   23.2% |    1.000      0.603
+unsure                126071   64.2% |    0.493      0.461
+all                   196368  100.0% |    0.675      0.500
+
+L1d_fw_delta_h3_s0.pt:  certain, recall 1.000  certain, inferred 0.841  unsure 0.474  all 0.625
+L1d_fw_delta_h3_s1.pt:  certain, recall 1.000  certain, inferred 0.828  unsure 0.471  all 0.620

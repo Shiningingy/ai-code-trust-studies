@@ -307,7 +307,21 @@ Depth = number of reads gives chaining. With 3 reads the memory beats the transf
 | 3+ facts | 0.516 / 0.516 | 0.528 / 0.533 | 0.689 / 0.667 | 0.681 / 0.685 |
 | cube graph, late steps | 0.004 / 0.004 | 0.002 / 0.002 | 0.139 / 0.095 | 0.102 / 0.115 |
 
-The gain comes from reading the memory again, not from size: at equal size, one read stays at the 1-read level, with no cube and no square rule. A 4th read adds nothing at 20,000 steps. Step 1d (running) trains the 3-read memory to 100,000 steps.
+The gain comes from reading the memory again, not from size: at equal size, one read stays at the 1-read level, with no cube and no square rule. A 4th read adds nothing at 20,000 steps.
+
+### Step 1d: the 3-read memory trained to 100,000 steps (2026-12-25)
+
+`step1d_long_h3.ps1`: both 3-read networks continued from 20,000 to 100,000 steps on fresh episodes. They are compared with the transformer's 7-hour snapshot (about 98,000 steps). Details in [AUTONOMOUS_LOG.md](AUTONOMOUS_LOG.md), entry 7, with a summary at the top of that file.
+
+| | 3-read memory (seed 0 / 1) | transformer, ~98k steps |
+|---|---|---|
+| determined accuracy | 0.897 / 0.889 | 0.898 |
+| 3+ facts | 0.786 / 0.766 | 0.793 |
+| cube graph, late steps | 0.356 / 0.249 | 0.334 |
+| all 48 right, late steps | 0.180 / 0.148 | 0.219 |
+| recall in cube-breaking worlds | 0.94 | 0.99 |
+
+The memory's lead was a head start: ahead up to about 40,000 steps, level from about 65,000, level at 100,000, with 64% of the parameters. It applies the square rule more in cube-breaking worlds and lets it leak into recall; the transformer keeps the two apart.
 
 ## Related work
 

@@ -6,6 +6,30 @@ Each entry has the same five parts: **Step**, **Why**, **Ran**, **Result**, **Wh
 
 Where this sits in the handoff (`E:\ideas\AGENT_EXPERIMENT_HANDOFF.md`): the step-1 fast-weight memory is the "active episodic memory" of the handoff's Section 3, wake phase only, with backprop training its slow weights. That makes it the handoff's M0 "backprop thermometer" for the memory part, not yet a non-backprop learner.
 
+## Where things stand (written 2026-12-25 morning, after entry 7; autonomous runs stopped here)
+
+**What was found, in five lines**
+
+1. A fast-weight memory (write each event into a per-episode matrix, read it back with a question) can replace attention on symbolic Alchemy. With one read it does lookup and the undo rule, and it cannot chain facts (entries 1-2).
+2. Reading the memory again with what came back gives chaining. 3 reads beat the transformer early with 64% of its parameters (entry 5). The gain is from the reads, not the size (entry 6).
+3. Trained longer, the two end up level: at about 100,000 steps both are at about 0.89-0.90 determined accuracy and 0.77-0.79 on 3+ facts, with the cube graph in 0.25-0.36 of late steps (entry 7). The memory's lead was a head start.
+4. They get there with different habits. In worlds that keep Alchemy's surface statistics but are not cubes, the memory applies the square rule more and lets it leak into lookup. The transformer keeps lookup apart and matches the whole episode (entries 4, 5, 7).
+5. Neither builds the full cube by 100,000 steps of backprop at this size (all 48 right in 0.15-0.22 of late steps; the oracle 0.87; the 20-hour transformer 0.40).
+
+**Step 1 of the brain-area plan is done.** His aim for it was to show that the new part is trainable. It is, as well as attention per step and with fewer parameters.
+
+**Defaults proposed for the handoff's Section 4.** Claude's proposals, not built. Section 4 says to settle these with him.
+
+| Decision | Proposed default | Why |
+|---|---|---|
+| 1. Environment | Keep the study's own generator (`data.py`), the handoff's option A. Add its ring and 2x4 grid controls next to the cube-breaking worlds of `33_world_violation.py` | It already gives full control. 33 already covers worlds that look like Alchemy but are not cubes |
+| 2. 3-D geometry stream | Walks on cube, tetrahedron and cone written in the same event format as Alchemy episodes (node tokens redrawn per walk, edge labels as actions) | The memory then reads both streams the same way, and topology is comparable without coordinates (the handoff's pitfall) |
+| 3. First non-backprop rule | Predictive coding on the 3-read memory's slow weights, one rule only | Under known conditions it approximates backprop, so the current runs are a direct thermometer, and any gap can be put down to the rule |
+| 4. Free-energy reuse | Postpone until concept cells exist. Then soft competition first, winner-take-all later | Nothing to route yet |
+| 5. Working memory | The delta fast-weight memory with 3 reads, as built and tested here | Step 1 measured it. It is the handoff's baseline option (an associative matrix) |
+
+**What Claude could still run without a design decision** (not started, his call): the handoff's M0 task splits from Saha et al. (missing transitions, composition, decomposition) on both networks, to see whether the memory changes the composition-decomposition asymmetry; and a second seed of the transformer trained to 100,000 steps (only one exists), to settle the order in entry 7.
+
 ---
 
 ## Entry 1: seed-1 stall diagnosed (2026-12-24, before he left)
@@ -121,7 +145,38 @@ Recall stays 0.97-1.00 in every world for every network. Lookup does not depend 
 
 - **Step:** continue both 3-read networks (`L1b_fw_delta_h3_s0/s1`, 20,000 steps) for 80,000 more steps (100,000 in all), with fresh training episodes (data seeds 100 and 101), plain queries, a snapshot every 30 minutes.
 - **Why:** entry 5 found that the 3-read memory forms the cube in about half the steps the transformer needed. The 20-hour transformer (`TF_long2_s0`) is the best cube-former so far (late steps: cube graph 0.50, all 48 right 0.40; 3+ facts 0.85). Does the memory get there, and in how many steps? This is still step 1 (backprop, no new design), so no open design decision is touched.
-- **Ran:** `step1d_long_h3.ps1` (running). At the end it scores both networks with 06, 17, 14 and 33. Results are not in yet.
+- **Ran:** `step1d_long_h3.ps1`, 234 minutes for both runs together on the GPU (finished 05:16). Then 06, 17, 14 and 33 on both networks, and 14 on their 60, 120 and 180-minute snapshots. For a fair comparison at the same step count, the same tests ran on the transformer's 7-hour CPU snapshot `TF_long_s0_m0420` (about 98,000 steps; the 20-hour transformer continued from that run). Outputs `output/stage_a/step1/*_1d.txt`, `14_cube_L1d_*.txt`, `*_TF_m0420.txt`, `14_cube_TF_long_s0_m0420.txt`.
+- **Result** (memory seed 0 / seed 1 at 100,000 steps; one transformer at about 98,000):
+
+| | 3-read memory | transformer | 20-hour transformer (for scale) |
+|---|---|---|---|
+| parameters | 0.58M | 0.92M | 0.92M |
+| determined accuracy (training log) | 0.897 / 0.889 | 0.898 | 0.922 |
+| certain, inferred (06) | 0.841 / 0.828 | 0.843 | |
+| 3+ facts | 0.786 / 0.766 | 0.793 | 0.85 |
+| cube graph, late steps | 0.356 / 0.249 | 0.334 | 0.501 |
+| all 48 right, late steps | 0.180 / 0.148 | 0.219 | 0.399 |
+| square in real cubes | 0.98 / 0.97 | 0.96 | 0.98 |
+| broken worlds, clean: says C (range) | 0.34-0.40 | 0.26-0.31 | 0.26-0.32 |
+| broken worlds, clean: says "stays" (range) | 0.23-0.27 | 0.36 | |
+| broken worlds, undo shown: truth (range) | 0.53-0.61 | 0.48-0.51 | 0.43-0.52 |
+| recall in broken worlds | 0.94 | 0.99 | 0.99 |
+
+  Cube graph at late steps along the way (total steps; memory seed 0 / seed 1 vs transformer):
+
+| steps | memory | transformer |
+|---|---|---|
+| 20,000 | 0.139 / 0.095 | 0.024-0.030 (20k-step runs) |
+| about 40,000 | 0.236 / 0.171 | 0.130 |
+| about 61,000-70,000 | 0.284 / 0.171 | 0.289 (70,000) |
+| about 81,000 | 0.310 / 0.221 | |
+| about 98,000-100,000 | 0.356 / 0.249 | 0.334 |
+
+- **What it means:**
+  1. **The memory's lead is a head start, not a better end point.** It is ahead up to about 40,000 steps (cube graph 0.17-0.24 vs 0.13). By about 65,000 steps the two are level, and at 100,000 they are level on every accuracy measure. The transformer is slightly ahead on fully right worlds (0.22 vs 0.15-0.18). The memory gets there with 64% of the parameters, so as a replacement for attention it is as good per step but not better.
+  2. **The two seeds drift apart.** Seed 1 trails seed 0 on the cube (0.25 vs 0.36) at equal accuracy, so with one transformer seed the order between the two kinds is not settled. Two numbers within 0.1 here should be read as level.
+  3. **Same score, different habits.** In broken worlds the memory applies the square rule more (0.34-0.40 vs 0.26-0.31), falls back to "stays" less, and loses some recall (0.94 vs 0.99). The transformer keeps lookup apart from the rule. Claude's reading: in the memory the cube rule lives in the same reads that do lookup, so it leaks into them. The transformer keeps them in separate parts, as found in its circuit (recall head vs inference head).
+  4. **For the brain-area plan, step 1's goal is met:** his first aim was to show the new part is trainable. A fast-weight memory with 3 reads replaces attention and trains as well per step, with fewer parameters. Neither kind gets near the oracle's full cube (0.15-0.22 all right vs 0.87) by 100,000 steps of backprop at this size. The handoff's open design questions (Section 4) are the next lever, and they are his to settle.
 
 ---
 

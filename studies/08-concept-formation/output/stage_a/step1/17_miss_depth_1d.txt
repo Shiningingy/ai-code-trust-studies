@@ -1,0 +1,26 @@
+Where does the network miss? (probe set, 300 episodes, 196368 questions)
+
+questions per label: shown 24739, inferred, 1 fact 9846, inferred, 2 facts 6590, inferred, 3+ facts 25428, inferred, + rewards 3694, open 126071
+
+L1d_fw_delta_h3_s0.pt
+  label                      n     acc   conf    loss       share of   share of extra
+                                                       inferred miss   loss vs oracle
+  shown                  24739   1.000  0.999   0.001                           0.000
+  inferred, 1 fact        9846   1.000  1.000   0.000          0.000            0.000
+  inferred, 2 facts       6590   0.999  0.994   0.008          0.001            0.001
+  inferred, 3+ facts     25428   0.786  0.734   0.606          0.749            0.172
+  inferred, + rewards     3694   0.510  0.501   1.326          0.250            0.055
+  open                  126071   0.474  0.483   2.003                           0.772
+  mean extra loss per question over the oracle: 0.456
+
+L1d_fw_delta_h3_s1.pt
+  label                      n     acc   conf    loss       share of   share of extra
+                                                       inferred miss   loss vs oracle
+  shown                  24739   1.000  1.000   0.000                           0.000
+  inferred, 1 fact        9846   0.999  1.000   0.002          0.001            0.000
+  inferred, 2 facts       6590   0.998  0.993   0.009          0.001            0.001
+  inferred, 3+ facts     25428   0.766  0.709   0.663          0.759            0.183
+  inferred, + rewards     3694   0.494  0.506   1.383          0.239            0.056
+  open                  126071   0.471  0.486   2.010                           0.760
+  mean extra loss per question over the oracle: 0.468
+

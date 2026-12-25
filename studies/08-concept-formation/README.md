@@ -194,6 +194,41 @@ What the encoder layer-1 heads select (`31_what_heads_select.py`; every experime
 - Leak check (`output/stage_a/llm_subject/isolated/`): three fresh runs of the same model in an empty folder with no tools, no project files and a plain system prompt, each asked at the end whether the puzzle reminds it of any benchmark, game or paper. All three: 24/24 again, the cube named, and no recognition ("None specifically ... loosely like ARC-style rule induction"). A separate fresh run asked directly about DeepMind's Alchemy described its cube chemistry correctly. So the model knows Alchemy, but the neutral wording did not call it up, as far as its own report goes (a self-report cannot rule out an unnoticed influence).
 - So a reasoner that has the concept names the cube from three examples and then uses it as a tool, exactly; the network, after 20 hours, answers most questions but never builds that tool. Caveats: one model, one prompt, two test worlds; the model may know cube-shaped puzzles from its training, which is the point of the comparison rather than a flaw, but it means this does not show learning from scratch.
 
+## Brain-area plan, step 1: a fast-mapping memory in place of attention (2026-12-24)
+
+Zili Luo's order after the reading list (PLAN.md, "Discussion notes, 2026-12-24"): prove each new part trainable before adding the next, starting with fast mapping. `model_fw.py` writes every event once into a fixed-size fast-weight memory (cleared each episode). A question reads the memory, not the event history. Two write rules: Hebbian (`M += beta v k^T`) and delta (`M += beta (v - M k) k^T`), one read. Same event embedding, question interface, data and probe set as the transformer. 0.39M parameters (transformer 0.92M).
+
+Runs (`03_train.py --arch fw-hebb | fw-delta | tf`):
+- Seed 0: 30 min on CPU, the three side by side.
+- Seed 2: 4,500 steps each on the RX 9070 XT (`--device cuda:1 --batches 4500`), side by side.
+- Seed 1: 30 min on CPU, but other load slowed the runs unequally (fw 2,355-2,581 steps, tf 3,679). Rerun on the GPU with 4,500 steps.
+
+Steps reached: seed 0 fw-hebb 4,384 / fw-delta 3,979 / tf 4,779; seed 2 4,500 each. Outputs in `output/stage_a/step1/`.
+
+Accuracy on the probe set (`06_accuracy.py`):
+
+| Run | Recall (shown) | Rule-fixed, not shown | Open |
+|---|---|---|---|
+| fw-hebb s0 / s2 | 0.998 / 0.996 | 0.617 / 0.644 | 0.461 / 0.463 |
+| fw-delta s0 / s2 | 0.991 / 0.996 | 0.635 / 0.651 | 0.461 / 0.463 |
+| tf s0 / s2 | 0.997 / 0.998 | 0.626 / 0.612 | 0.460 / 0.459 |
+| fw-hebb, fw-delta s1 (CPU and GPU rerun) | 0.509 | 0.60 | 0.461 |
+| "nothing happens" guess | 0.509 | 0.603 | 0.461 |
+
+By how many shown facts fix the answer (`17_miss_depth.py`, seeds 0 / 2):
+
+| Run | 1 fact | 2 facts | 3+ facts | + rewards |
+|---|---|---|---|---|
+| fw-hebb | 1.000 / 1.000 | 0.900 / 0.940 | 0.426 / 0.463 | 0.404 / 0.412 |
+| fw-delta | 0.999 / 1.000 | 0.946 / 0.962 | 0.446 / 0.473 | 0.413 / 0.385 |
+| tf | 1.000 / 1.000 | 0.951 / 0.923 | 0.431 / 0.414 | 0.389 / 0.381 |
+
+- **Gate passed for seeds 0 and 2.** Recall 0.99-1.00, as attention does. The spreading-activation network got 0.51 here. One-fact answers are exact, and two-fact answers are 0.90-0.96, about where the transformer is at this budget.
+- Three or more facts: all three networks sit near guessing (0.41-0.47) after about 4,500 steps. The 20-hour transformer reached 0.85 on 3+ facts, so these runs are early. The memory models are 1-6 points ahead of the transformer on 3+ facts in both seeds, but that is small and needs longer runs before it means anything.
+- Hebbian vs delta: no consistent difference yet.
+- **Seed 1 fails to start for both memory models.** They stay exactly at the "nothing happens" guess. The GPU rerun with 4,500 steps follows the same curve as the CPU run (0.568 throughout), so it is the starting weights, not the slowdown. The transformer with seed 1 learns normally. Not yet diagnosed: likely candidates are a read path too weak at initialisation to escape the "stays" answer (small `wo`, unit-norm keys), or a learning-rate issue. One in three seeds failing is a reliability problem for this design.
+- CPU vs GPU: seed 2's three runs together took 6-8 min for 4,500 steps on the RX 9070 XT, against about 30 min for a similar count on the CPU (about 4-5x per run).
+
 ## Related work
 
 This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dynamics of Transformers in Learning Latent Structure" ([arXiv 2511.19328](https://arxiv.org/abs/2511.19328)): a small transformer trained on Alchemy learns recall before structure, in stages. Study 07 in this repository checked that paper's released data and the data question behind its reward ablation (no model run). That paper's evidence is behavioural (accuracy and test-time ablations); it does not look for the structure inside the model, which is what this study does. Other differences: symbols carry no meaning across episodes, a recurrent (spreading-activation) network is compared with attention, and answers are scored against an exact oracle split into certain and open cases. Further related work is listed in [PLAN.md](PLAN.md).
@@ -206,6 +241,7 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `02_how_many_experiments.py` | Experiments needed before the structure is known (random order 11.9, greedy 8.2) |
 | `data.py` | Episodes with arbitrary symbols |
 | `model.py`, `model_tf.py` | Spreading-activation network; attention network |
+| `model_fw.py` | Fast-weight memory (Hebbian or delta write, 1+ reads), brain-area plan step 1 |
 | `03_train.py` | Training on true outcomes and comparison with the oracle |
 | `04_recall_check.py`, `06_accuracy.py` | Recall and accuracy split by what the oracle can know |
 | `07_fixed_world_check.py` | Sanity check: one fixed chemistry is learned in about a minute |

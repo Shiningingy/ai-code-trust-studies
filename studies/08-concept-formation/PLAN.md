@@ -284,6 +284,28 @@ Recorded by Claude from Zili Luo's own words. Source: `E:\ideas\AGENT_EXPERIMENT
 - **Order (his):** first prove the proposed architecture is trainable, then add components one by one, proving each works. Start with the part that replaces attention, following how people learn: fast mapping first, then relating it to what is already known, then scaling concepts with ongoing experience. "Shallow at the beginning, deeper with exposure to more information."
 - Claude's link to existing results: the 20-hour network already learned shallow before deep. 1-2-fact answers were exact by 90 min, and 3+-fact chaining grew slowly over 20 h (`17_miss_depth.py`).
 
+**Step 1 started 2026-12-24:** `model_fw.py`, a fast-weight memory in place of attention.
+- Write rules: Hebbian and delta. Reads ("hops") are a setting.
+- Runs: 3 seeds x {fw-hebb, fw-delta, tf}, 30 min each, run side by side per seed (`E:\alchemy-s08\step1_runner.ps1`, logs `E:\alchemy-s08\S1_*.log`).
+- Gate: recall about 1.0 and 1-2-fact answers well above guessing. 3+ facts are not expected with one read.
+- Note: fw has 0.39M parameters, tf 0.92M.
+- He also wants attention kept as an option: attention modified, or combined with the memory.
+
+**Step 1 results, 2026-12-24 evening** (full table in README):
+- Gate passed for seeds 0 and 2: recall 0.99-1.00, 1 fact exact, 2 facts 0.90-0.96, matching the transformer at the same budget (about 4,500 steps).
+- 3+ facts near guessing for all three networks at this budget.
+- Seed 1 fails to start for both memory rules, reproduced on the GPU. Next: diagnose the stuck start, then longer runs (GPU) and 2-3 reads (step 1b).
+- GPU in use from now on: `E:\rocm-gpu\.venv`, `--device cuda:1`, with step budgets (`--batches`) instead of minutes.
+
+**JEPA-style objective, option for step 2 (his interest, 2026-12-24):**
+- JEPA (LeCun 2022; I-JEPA, V-JEPA 2, LeJEPA) predicts in feature space rather than predicting tokens. A frozen encoder then carries small task models.
+- V-JEPA 2's recipe matches the childhood plan: long exposure with no task, then a little action data on frozen features (Claude, from memory, to be checked by the reading list).
+- The hook for Study 08: the 20-hour network's cube shows in its answers but barely in its memory geometry (stone vectors 0.42 cube-like), because the loss only scores answer tokens. A latent-prediction loss (state of A + potion p -> state of the result stone) asks the internal state itself to predict, which a cube coordinate does best.
+- Limits:
+  - Symbols are arbitrary, so the targets must be a stone's in-episode state, which makes the anti-collapse regularizer essential.
+  - JEPA's usual advantage, ignoring unpredictable detail, hardly applies to clean symbols.
+- Use: compare childhood with answer prediction against childhood with latent prediction, in step 2. Not before step 1 is read. He wants to read the original papers first (reading list, Part C).
+
 ## First steps when started
 
 1. Oracle for arbitrary symbols; measure its cost per episode.

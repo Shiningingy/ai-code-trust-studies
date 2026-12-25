@@ -61,12 +61,13 @@ class EvTransformer(nn.Module):
         Q = bt["qs"].shape[-1]
         e = self.embed_event(bt["typ"], bt["a"], bt["b"], bt["c"])                 # (B, T, d)
         x = torch.cat([self.start.view(1, 1, -1).expand(B, 1, -1), e], 1)          # (B, T+1, d)
-        causal = torch.triu(torch.ones(T + 1, T + 1, dtype=torch.bool), 1)         # True = blocked
+        dev = x.device
+        causal = torch.triu(torch.ones(T + 1, T + 1, dtype=torch.bool, device=dev), 1)  # True = blocked
         h = self.enc(x, mask=causal)                                               # pads sit after the real events, so never seen
         q = self.q_mlp(torch.cat([self.stone(bt["qs"]), self.potion(bt["qp"])], -1))  # (B, T+1, Q, d)
         q = q.reshape(B, (T + 1) * Q, self.d)
-        step = torch.arange(T + 1).repeat_interleave(Q)                            # step of each query
-        qmask = torch.arange(T + 1).view(1, -1) > step.view(-1, 1)                 # query at t sees 0..t
+        step = torch.arange(T + 1, device=dev).repeat_interleave(Q)                # step of each query
+        qmask = torch.arange(T + 1, device=dev).view(1, -1) > step.view(-1, 1)     # query at t sees 0..t
         for blk in self.dec:
             q = blk(q, h, qmask)
         logits = torch.einsum("bnd,sd->bns", self.out(q), self.stone.weight)
@@ -80,5 +81,9 @@ def build(arch, n_nodes=32, d=None, rounds=2):
     """One place to construct either network, used by training and every check script."""
     if arch == "tf":
         return EvTransformer(d=d or 128)
+    if arch.startswith("fw-"):                       # step 1 of the brain-area plan (model_fw.py)
+        from model_fw import FastMem, parse_arch
+        rule, hops = parse_arch(arch)
+        return FastMem(d=d or 128, rule=rule, hops=hops)
     from model import SpreadNet
     return SpreadNet(n_nodes, d or 64, rounds)

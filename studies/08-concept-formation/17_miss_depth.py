@@ -36,6 +36,7 @@ train = importlib.import_module("03_train")
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--ckpt", action="append", required=True)
+ap.add_argument("--arch", action="append", default=None, help="one per --ckpt; default tf")
 ap.add_argument("--probe", default=r"E:\alchemy-s08\probe_300.pkl")
 ap.add_argument("--out", default=None)
 args = ap.parse_args()
@@ -123,8 +124,8 @@ lines = ["Where does the network miss? (probe set, %d episodes, %d questions)" %
          "questions per label: " + ", ".join("%s %d" % (n, (K == k).sum()) for k, n in KINDS), ""]
 
 bt = train.probe_tensors(eps)
-for ck in args.ckpt:
-    model = build("tf")
+for ck, arch in zip(args.ckpt, args.arch or ["tf"] * len(args.ckpt)):
+    model = build(arch)
     model.load_state_dict(torch.load(ck, map_location="cpu"))
     model.eval()
     with torch.no_grad():

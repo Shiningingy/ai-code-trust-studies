@@ -51,7 +51,7 @@ def probe_tensors(eps):
 @torch.no_grad()
 def calibration(model, eps, labels, bt):
     model.eval()
-    probs = model(bt)["logits"].softmax(-1).numpy()         # (n, T+1, 48, POOL)
+    probs = model(bt)["logits"].softmax(-1).cpu().numpy()   # (n, T+1, 48, POOL)
     model.train()
     rows = []
     for i, ep in enumerate(eps):
@@ -95,7 +95,8 @@ def calibration(model, eps, labels, bt):
 def main():
     pa = argparse.ArgumentParser()
     pa.add_argument("--nodes", type=int, default=32)
-    pa.add_argument("--arch", choices=("spread", "tf"), default="spread", help="tf = attention positive control (model_tf.py)")
+    pa.add_argument("--arch", default="spread",
+                    help="spread | tf (attention positive control, model_tf.py) | fw-delta / fw-hebb [-h<hops>] (fast memory, model_fw.py)")
     pa.add_argument("--d", type=int, default=None, help="default 64 (spread), 128 (tf)")
     pa.add_argument("--rounds", type=int, default=2)
     pa.add_argument("--bs", type=int, default=128)
@@ -122,6 +123,9 @@ def main():
                     help="> 0: Grokfast (Lee et al. 2024, arXiv 2405.20233): add lambda x an EMA of past gradients "
                          "to each gradient, amplifying the slow part; typical alpha 0.98")
     pa.add_argument("--grokfast-lambda", type=float, default=2.0)
+    pa.add_argument("--device", default="cpu", help="cpu, or cuda:1 for the RX 9070 XT (cuda:0 is the integrated GPU)")
+    pa.add_argument("--batches", type=int, default=0,
+                    help="> 0: stop after this many training batches (a step budget, fair across hardware); --minutes still caps the time")
     pa.add_argument("--data-seed", type=int, default=None,
                     help="seed for the training episodes (default = --seed); give a new one when continuing, or old episodes repeat")
     args = pa.parse_args()
@@ -142,9 +146,10 @@ def main():
         del W
         pickle.dump((eps, labels), open(cache, "wb"))
         print("probe set built in %.0f s" % (time.time() - t0), flush=True)
-    pbt = probe_tensors(eps)
+    dev = torch.device(args.device)
+    pbt = {k: v.to(dev) for k, v in probe_tensors(eps).items()}
 
-    model = build(args.arch, args.nodes, args.d, args.rounds)
+    model = build(args.arch, args.nodes, args.d, args.rounds).to(dev)
     if args.weight_decay > 0:
         opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     else:
@@ -212,18 +217,18 @@ def main():
 
     fixed, order = None, []
     if args.fixed_batches:
-        fixed = [{k: torch.from_numpy(v) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp,
-                                                              repeat_frac=args.repeat_frac).items()}
+        fixed = [{k: torch.from_numpy(v).to(dev) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp,
+                                                                      repeat_frac=args.repeat_frac).items()}
                  for _ in range(args.fixed_batches)]
         print("fixed training set: %d batches, %d episodes" % (len(fixed), len(fixed) * args.bs), flush=True)
     evaluate()
-    while (time.time() - t0) / 60 < args.minutes:
+    while (time.time() - t0) / 60 < args.minutes and not (args.batches and it >= args.batches):
         if fixed is not None:
             if not order:
                 order = list(rng.permutation(len(fixed)))
             bt = fixed[order.pop()]
         else:
-            bt = {k: torch.from_numpy(v) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=args.repeat_frac).items()}
+            bt = {k: torch.from_numpy(v).to(dev) for k, v in D.batch(rng, args.bs, max_exp=args.max_exp, repeat_frac=args.repeat_frac).items()}
         logits = model(bt)["logits"]                         # (B, T+1, Q, POOL)
         mask = bt["valid"].unsqueeze(-1).expand_as(bt["qy"])
         loss = F.cross_entropy(logits[mask], bt["qy"][mask])

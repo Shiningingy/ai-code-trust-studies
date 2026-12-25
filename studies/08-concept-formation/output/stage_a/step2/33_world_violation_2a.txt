@@ -1,0 +1,30 @@
+World-violation test, 2000 episodes per kind (10-20 experiments, no rewards), questions after the last event
+factorisations available: cube graph non-commuting 3, other graph 29610
+
+  cube                        square questions  1938; cube completion wrong     0, of which clean (no undo shown)     0 (truth = 'stays' in 0)
+  cube graph, non-commuting   square questions   979; cube completion wrong   834, of which clean (no undo shown)   731 (truth = 'stays' in 505)
+  other graph                 square questions  1011; cube completion wrong   921, of which clean (no undo shown)   784 (truth = 'stays' in 504)
+
+network                  world                        recall  sq right | violations, clean: n C tr st | violations, undo shown: n C tr st
+S2a_cn_s0                cube                          0.504     0.000 | -                          | -                         
+S2a_cn_s0                cube graph, non-commuting     0.500     0.000 |  731 0.000 0.689 0.999     |  103 0.000 0.000 1.000    
+S2a_cn_s0                other graph                   0.503     0.000 |  784 0.000 0.642 0.999     |  137 0.000 0.000 1.000    
+
+S2a_cnnotr_s0            cube                          0.985     0.965 | -                          | -                         
+S2a_cnnotr_s0            cube graph, non-commuting     0.873     0.738 |  731 0.402 0.304 0.286     |  103 0.252 0.369 0.146    
+S2a_cnnotr_s0            other graph                   0.873     0.644 |  784 0.307 0.335 0.284     |  137 0.255 0.423 0.080    
+
+S2a_cn_s1                cube                          0.986     0.946 | -                          | -                         
+S2a_cn_s1                cube graph, non-commuting     0.913     0.800 |  731 0.390 0.308 0.276     |  103 0.301 0.388 0.078    
+S2a_cn_s1                other graph                   0.914     0.767 |  784 0.329 0.304 0.246     |  137 0.255 0.401 0.036    
+
+S2a_cnnotr_s1            cube                          0.994     0.986 | -                          | -                         
+S2a_cnnotr_s1            cube graph, non-commuting     0.876     0.800 |  731 0.350 0.335 0.293     |  103 0.282 0.369 0.087    
+S2a_cnnotr_s1            other graph                   0.872     0.689 |  784 0.320 0.297 0.246     |  137 0.248 0.416 0.051    
+
+recall    shown experiments asked again (lookup)
+sq right  square questions where the cube completion C is also the truth: share answered C
+violations  square questions where C is wrong: n, then the share answering C (cube rule applied),
+            the truth (tr), or 'stays' (st, the question's own stone). 'Clean' = the reverse move into D
+            by p1's partner was not shown, so only the square bears on the answer; 'undo shown' = lookup
+            of that reverse move gives the truth

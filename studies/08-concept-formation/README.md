@@ -323,6 +323,20 @@ The gain comes from reading the memory again, not from size: at equal size, one 
 
 The memory's lead was a head start: ahead up to about 40,000 steps, level from about 65,000, level at 100,000, with 64% of the parameters. It applies the square rule more in cube-breaking worlds and lets it leak into recall; the transformer keeps the two apart.
 
+### Step 2a: concept first, then an explaining translator (2026-12-25)
+
+His idea: form a concept first, then put it into words as a whole; the words need only be a rough grammar a person can check, e.g. `? p,s -> p1,s1 -> s2 ; p2,s2 -> s3 => s3`. Design: [STEP2_CONCEPT_DESIGN.md](STEP2_CONCEPT_DESIGN.md). Eight concept slots read the fast-weight memory without seeing the question; a direct answer head and a grammar translator both see only the concept and the question. The translator is trained on proofs from a rule engine (`derive.py`), which can explain 39% of the oracle's certain, not-shown answers in 12 lines or fewer. Seeds 0 and 1, 20,000 steps. Details in [AUTONOMOUS_LOG.md](AUTONOMOUS_LOG.md), entry 8.
+
+| | 3-read memory, 20k | concept only, 20k | concept + translator, 20k | 3-read memory, 100k |
+|---|---|---|---|---|
+| parameters | 0.58M | 1.05M | 1.47M | 0.58M |
+| 3+ facts | 0.689 / 0.667 | 0.792 / 0.831 | 0.376 (stuck) / 0.719 | 0.786 / 0.766 |
+| cube graph, late steps | 0.139 / 0.095 | 0.434 / 0.521 | 0.000 / 0.200 | 0.356 / 0.249 |
+| all 48 right, late steps | 0.046 / 0.026 | 0.302 / 0.406 | 0.000 / 0.087 | 0.180 / 0.148 |
+| recall in cube-breaking worlds | 0.95 | 0.87 | 0.50 / 0.91 | 0.94 |
+
+The question-free concept reaches at 20,000 steps more than the memory or the transformer reached at 100,000, at the cost of some exact recall where a shown fact breaks the cube. More parameters is a confound still to control. The translator hurts: in seed 0 the answer head stuck at step 2,000; in seed 1 it trained but stayed behind. Its explanations (seed 1) are valid for 94% of lookups and 64% of rule-reachable answers, nearly always the rule engine's exact proof, and it says "no short account" for 98% of open questions. Faithfulness is partial: removing a cited experiment changes the answer 9% of the time, an uncited one 0.2%. In all four networks the concept still mostly encodes the episode's symbols, not a symbol-free cube.
+
 ## Related work
 
 This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dynamics of Transformers in Learning Latent Structure" ([arXiv 2511.19328](https://arxiv.org/abs/2511.19328)): a small transformer trained on Alchemy learns recall before structure, in stages. Study 07 in this repository checked that paper's released data and the data question behind its reward ablation (no model run). That paper's evidence is behavioural (accuracy and test-time ablations); it does not look for the structure inside the model, which is what this study does. Other differences: symbols carry no meaning across episodes, a recurrent (spreading-activation) network is compared with attention, and answers are scored against an exact oracle split into certain and open cases. Further related work is listed in [PLAN.md](PLAN.md).
@@ -338,6 +352,10 @@ This study grew out of Saha, Aminmansour and Fyshe, "Understanding the Staged Dy
 | `model_fw.py` | Fast-weight memory (Hebbian or delta write, 1+ reads), brain-area plan step 1 |
 | `32_fw_stall_check.py` | Why some memory-model seeds stall: inside the trained and untrained networks |
 | `33_world_violation.py` | Square (commutativity) test in worlds that keep Alchemy's surface statistics but break the cube |
+| `model_concept.py` | Step 2a: concept slots over the fast-weight memory, direct answer head, grammar translator |
+| `derive.py`, `34_derivation_coverage.py` | Rule engine that writes proofs in the explanation grammar; its coverage and soundness on the probe set |
+| `explain_data.py`, `36_explain_eval.py`, `37_symbol_free.py` | Translator training targets; explanation validity, edit test, symbol-free check |
+| `STEP2_CONCEPT_DESIGN.md` | Step 2a design |
 | `AUTONOMOUS_LOG.md` | Steps Claude ran on its own: step, why, what ran, result, what it means |
 | `03_train.py` | Training on true outcomes and comparison with the oracle |
 | `04_recall_check.py`, `06_accuracy.py` | Recall and accuracy split by what the oracle can know |

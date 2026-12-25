@@ -1,0 +1,12 @@
+Accuracy on the held-out probe set (300 episodes, 48 questions after every event; 196368 questions)
+
+                           n   share |   oracle  'nothing'
+certain, recall        24739   12.6% |    1.000      0.509
+certain, inferred      45558   23.2% |    1.000      0.603
+unsure                126071   64.2% |    0.493      0.461
+all                   196368  100.0% |    0.675      0.500
+
+S2a_cn_s0.pt:  certain, recall 0.509  certain, inferred 0.603  unsure 0.461  all 0.500
+S2a_cnnotr_s0.pt:  certain, recall 0.986  certain, inferred 0.842  unsure 0.472  all 0.623
+S2a_cn_s1.pt:  certain, recall 0.992  certain, inferred 0.797  unsure 0.470  all 0.611
+S2a_cnnotr_s1.pt:  certain, recall 0.995  certain, inferred 0.864  unsure 0.473  all 0.630

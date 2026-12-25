@@ -1,0 +1,39 @@
+Translator explanations: E:\alchemy-s08\S2a_cn_s0.pt (cn), probe set 300 episodes
+
+  group        n |  proof NOPROOF malformed |  valid =rules  lines | concl ok = direct
+  shown     1500 |  0.956   0.041     0.003 |  0.790  0.730  0.705 |   0.833   0.525
+  reached   1500 |  0.956   0.037     0.007 |  0.497  0.497  0.575 |   0.715   0.815
+  elim      1500 |  0.717   0.271     0.012 |  0.000  0.000  0.275 |   0.371   0.765
+  open      1500 |  0.224   0.775     0.001 |  0.000  0.000  0.276 |   0.899   0.937
+
+  proof / NOPROOF / malformed: share of what it writes; valid, =rules, lines: among proofs written
+  (valid = every line follows and the last line answers the question; =rules = identical to the rule
+  engine's proof; lines = share of single lines that follow); concl ok: conclusion is the truth (open:
+  a possible outcome); = direct: conclusion equals the direct answer head's top answer
+
+Examples:
+  [shown] ? p3,s5  ->  p3,s5 -> s5 (SEEN)  =>  s5   (truth s5)
+  [shown] ? p1,s3  ->  p1,s3 -> s3 (SEEN)  =>  s3   (truth s3)
+  [shown] ? p5,s3  ->  p5,s7 -> s2 (SEEN) ; p3,s2 -> s4 (SEEN) ; p3,s7 -> s6 (SEEN) ; p5,s6 -> s7 (SEEN) ; p3,s6 -> s7 (SEEN) ; p3,s7 -> s6 (SQUARE) ; p5,s3 -> s3 (PSTAY)  =>  s3   (truth s4)
+  [shown] ? p2,s5  ->  p2,s5 -> s4 (SEEN)  =>  s4   (truth s4)
+  [reached] ? p5,s0  ->  p5,s2 -> s0 (SEEN) ; p5,s0 -> s0 (STAYS)  =>  s0   (truth s0)
+  [reached] ? p3,s6  ->  p3,s6 -> s6 (SEEN)  =>  s6   (truth s6)
+  [reached] ? p2,s1  ->  p2,s0 -> s1 (SEEN) ; p2,s1 -> s1 (STAYS)  =>  s1   (truth s1)
+  [reached] ? p4,s2  ->  p4,s1 -> s2 (SEEN) ; p4,s2 -> s2 (STAYS)  =>  s2   (truth s7)
+  [elim] ? p4,s0  ->  no short account; answer s0   (truth s0)
+  [elim] ? p1,s7  ->  no short account; answer s2   (truth s2)
+  [elim] ? p1,s4  ->  p1,s7 -> s7 (SEEN) ; p1,s7 -> s7 (SEEN) ; p1,s7 -> s7 (SEEN) ; p1,s7 -> s7 (SEEN) ; p1,s7 -> s7 (SEEN) ; p1,s7 -> s7 (SEEN) ; p1,s7 -> s7 (STAYS) ; p1,s7 -> s7 (STAYS) ; p1,s7 -> s7 (STAYS) ; p1,s7 -> s7 (STAYS) ; p1,s4 -> s7 (PAIR) ; p1,s4 -> s7 (SQUARE)  =>  s7   (truth s6)
+  [elim] ? p5,s1  ->  p5,s3 -> s1 (SEEN) ; p5,s1 -> s1 (STAYS)  =>  s1   (truth s1)
+  [open] ? p4,s1  ->  no short account; answer s1   (truth s0)
+  [open] ? p3,s5  ->  p3,s2 -> s2 (SEEN) ; p2,s2 -> s2 (SEEN) ; p2,s5 -> s2 (SEEN) ; p2,s2 -> s2 (SEEN) ; p3,s2 -> s2 (SEEN) ; p3,s2 -> s2 (STAYS) ; p3,s2 -> s2 (PSTAY) ; p3,s2 -> s2 (PSTAY) ; p3,s2 -> s2 (STAYS) ; p3,s2 -> s2 (STAYS) ; p3,s5 -> s5 (SIDE)  =>  s5   (truth s3)
+
+Edit test on 600 valid explanations of reached questions (remove one shown experiment, rerun):
+  removed      n |  changed | oracle still sure | changed when still sure |  changed when unsure
+  cited      600 |    0.000 |          0.387 |                  0.000 |                0.000
+  uncited    582 |    0.000 |          0.993 |                  0.000 |                0.000
+
+Symbol-free concept (200 worlds, 12-20 experiments, concept after the last event; centred cosine):
+  same world, redrawn symbols:      0.019
+  other world, same symbols:        0.405
+  other world, other symbols:       -0.007
+  (if z were free of the symbols, the first would be highest; if it is mostly the symbols, the second)

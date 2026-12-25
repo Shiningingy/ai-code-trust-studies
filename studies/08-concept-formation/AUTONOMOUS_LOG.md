@@ -188,7 +188,39 @@ This step was chosen by him, not autonomously: "go ahead" on Claude's step-2a pr
   - Every derived answer is the truth, and every proof passes the checker (1.000). Nothing is derived where the oracle is unsure.
   - Coverage with the 7 first rules: 33% of certain, not-shown answers. Adding SIDE and PAIR raises it to 41%, 39% within 12 lines.
   - Meaning: most of what the oracle is sure of (about 60%) comes from ruling out whole worlds, not from a short local chain. The translator can therefore only explain a minority of certain answers. The rest get "NOPROOF".
-- **Step 2a, training (running):** `step2a_concept.ps1`. `cn` (concept + translator) and `cn-notr` (concept only), seeds 0 and 1, 20,000 steps, easy start. Parameters: `cn` 1.47M, `cn-notr` 1.05M, against 0.58M for the 3-read memory. The slot attention blocks add size, and step 1c found that size alone does not help. Evaluation at the end: 06, 17, 14, 33 on the direct answers; `36_explain_eval.py` on the explanations, with the edit test and the symbol-free check.
+- **Step 2a, training (done 10:30, about 110 min per run, four at once on the GPU):** `step2a_concept.ps1`. `cn` (concept + translator) and `cn-notr` (concept only), seeds 0 and 1, 20,000 steps, easy start. Parameters: `cn` 1.47M, `cn-notr` 1.05M, against 0.58M for the 3-read memory. The slot attention blocks add size, and step 1c found that size alone does not help. Evaluation at the end: 06, 17, 14, 33 on the direct answers; `36_explain_eval.py` on the explanations, with the edit test and the symbol-free check. Added afterwards: `37_symbol_free.py`, the same symbol-free check on all four networks (36 runs only on networks with a translator).
+
+**Result.** Outputs in `output/stage_a/step2/` (`06_accuracy_2a`, `17_miss_depth_2a`, `14_cube_S2a_*`, `33_world_violation_2a`, `36_explain_S2a_cn_s*`, `37_symbol_free_2a`). All at 20,000 steps; the 3-read memory at 20,000 steps (step 1b) and at 100,000 (step 1d) for comparison.
+
+| | 3-read memory, 20k | concept only (`cn-notr`), 20k | concept + translator (`cn`), 20k | 3-read memory, 100k | transformer, ~98k |
+|---|---|---|---|---|---|
+| certain, inferred (06) | 0.782 / 0.769 | **0.842 / 0.864** | 0.603 (stuck) / 0.797 | 0.841 / 0.828 | 0.843 |
+| 3+ facts (17) | 0.689 / 0.667 | **0.792 / 0.831** | 0.376 (stuck) / 0.719 | 0.786 / 0.766 | 0.793 |
+| cube graph, 17-28 events (14) | 0.139 / 0.095 | **0.434 / 0.521** | 0.000 / 0.200 | 0.356 / 0.249 | 0.334 |
+| all 48 right, 17-28 events | 0.046 / 0.026 | **0.302 / 0.406** | 0.000 / 0.087 | 0.180 / 0.148 | 0.219 |
+| recall in cube-breaking worlds (33) | 0.95 | 0.87 | 0.50 (stuck) / 0.91 | 0.94 | 0.99 |
+| square rule in real cubes | 0.92 / 0.91 | 0.97 / 0.99 | 0.00 / 0.95 | 0.98 / 0.97 | 0.96 |
+
+1. **The question-free concept helps a lot.** With the memory read by 8 slots that never see the question, the network reaches at 20,000 steps what the 3-read memory and the transformer reached at 100,000. Its implied world is more often the cube (0.43 / 0.52), and all 48 answers are right more often (0.30 / 0.41). Both seeds agree.
+2. **The price is exact recall in worlds that break the cube** (0.87 vs 0.95). The concept is a summary that assumes the cube, so a shown fact that contradicts it is sometimes overwritten by the cube completion.
+3. **The translator hurts the answers.** Seed 0: the direct answer head stuck at step 2,000 on a fixed, roughly 50/50 answer and never moved (determined accuracy 0.569 for 18,000 steps), while its translator kept learning (loss 0.50 → 0.27). Seed 1 trained but stayed behind the concept-only runs: cube 0.20 vs 0.43-0.52. Learning to write the rule engine's proofs competes with forming the concept rather than helping it.
+4. **Explanations (seed 1, the run whose answer head works):**
+
+| question group | writes a proof | proof valid | identical to the engine's | conclusion right | agrees with direct answer |
+|---|---|---|---|---|---|
+| shown (lookup) | 0.99 | 0.94 | 0.91 | 0.95 | 0.95 |
+| reached by the rules | 0.86 | 0.64 | 0.64 | 0.82 | 0.82 |
+| certain, rules can't reach | 0.23 (else "no short account") | 0.00 | 0.00 | 0.46 | 0.53 |
+| open (oracle unsure) | 0.02 (else "no short account") | 0.00 | 0.00 | 0.93 possible | 0.90 |
+
+   Valid proofs are almost always the engine's exact proof: copying, as expected. It mostly knows when it has no short account (77% for the unreachable certain answers, 98% for open questions). An example of a valid 2-step account: `? p3,s6 -> p3,s5 -> s5 (SEEN) ; p4,s5 -> s6 (SEEN) ; p1,s6 -> s5 (SEEN) ; p3,s6 -> s6 (SIDE) => s6`. A typical failure: right-looking lines with wrong premises, e.g. `? p1,s4 -> p1,s1 -> s0 (SEEN) ; p1,s0 -> s0 (STAYS) => s0` (truth s6).
+5. **Edit test (seed 1):** removing an experiment the explanation cites changes the direct answer 9.3% of the time; removing one it does not cite changes it 0.2% of the time. So the cited facts matter about 40 times more than the uncited ones, but the answer usually survives losing one, even when the oracle is no longer sure (changes 7.6% then). The network has other routes to the same answer: other facts and the cube prior. (Seed 0's 0.000 only reflects its stuck answer head.)
+6. **Symbol-free check: the concept is still mostly the symbols, in all four networks.** Centred cosine, flat slots: same world with redrawn symbols 0.01, another world with the same symbols 0.25-0.41. Slot averages: 0.04-0.11 vs 0.62-0.76. The concept-only runs are slightly less tied to symbols than the translator runs (0.09-0.11 vs 0.04-0.05 for the same world), a small difference.
+
+**What it means.**
+- "Concept first" is a real gain in this setting: summarising the episode before seeing the question gives better answers and more of the cube, sooner. **Caveat:** the concept network also has more parameters (1.05M vs 0.58M) and a 2-layer answer head. Step 1c showed that feed-forward size alone does not help, but this is a different kind of size. The clean control is the same answer head reading the memory *with* the question (no bottleneck), at equal size. That is the next run I would make.
+- The concept is a summary of *this episode's symbols*, not a symbol-free cube. The structure shows in what it does with the symbols. A symbol-free code would need a split like TEM's (structure apart from sensory identity); nothing here forces one.
+- The translator is understandable and mostly honest about when it has no account, but explaining by imitation costs accuracy, and its explanations are only partly faithful (cited facts matter more, not decisively). Options: train the translator on a frozen concept (no competition, a pure read-out test), or give it a small weight.
 
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 

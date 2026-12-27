@@ -284,6 +284,12 @@ At initialisation every cosine is within 0.03 of zero.
 - Limits: measured at the start and the end only (no checkpoint near step 2,000, where seed 0 stuck); near-orthogonal gradients can still compete for the same capacity, which a cosine does not show.
 - His proposed z.detach() control is in effect step 2c's concept monitor (frozen concept-only base, readout trained alone): accuracy stays at the concept-only level, explanations a little weaker than co-trained (shown valid 0.88-0.90 vs 0.94, reached 0.55-0.56 vs 0.64). The split-token control (NOPROOF_CERTAIN vs NOPROOF_OPEN) is not run.
 
+**The space of concepts (his question, 2026-12-27: can the aggregated world be manipulated; are parts always dependent?).** `46_concept_space.py`, concept-only networks, 3000 worlds of 12+ experiments, concept after the last event. Seeds 0 / 1 alike.
+- Dimensions: 90% of the variance needs 420 / 439 of the 1024 numbers (effective dimensions 244 / 258); the largest component holds 2%. Each slot uses about 77 of its 128. No few large knobs.
+- Dependence: one slot from the other 7 (ridge, held-out R^2) 0.16-0.29; from the best single other slot 0.05-0.14. Slots are mostly independent, each a different view, yet any 7 suffice for the answers (41/42): the redundancy is in what the answer head can recover, not in the vectors.
+- Editing by arithmetic: z(B) + [z(swap two symbols in A) - z(A)], A and B sharing symbols. On questions where B and swapped-B differ: stone swap 0.20 / 0.21 become swapped-B (controls: other swap 0.07, no edit 0.02-0.03), potion swap 0.13 / 0.13 (other swap 0.09). The added delta also breaks B's own answers (0.89-0.91 kept without edit, 0.52-0.54 with).
+- Meaning: the world is stored entangled with the symbols, not as separate knobs. A whole concept transplants (43), a local edit by addition mostly does not. Paths to make it editable: find feature directions from outside (SAE or labelled probes; 46c says they are at best partly linear), or force a structure/identity split in the architecture (TEM-like, or per-slot query matrices).
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

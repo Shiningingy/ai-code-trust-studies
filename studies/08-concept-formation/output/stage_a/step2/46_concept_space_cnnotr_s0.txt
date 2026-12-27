@@ -1,0 +1,33 @@
+The space of concepts: E:/alchemy-s08/S2a_cnnotr_s0.pt
+
+a. PCA of the concept (1024 numbers) over 3000 worlds
+   components for 50% / 80% / 90% / 95% / 99% of the variance: 104 / 274 / 420 / 552 / 790
+   share of the first 10 components: 0.020 0.018 0.016 0.014 0.013 0.013 0.011 0.010 0.009 0.008
+   participation ratio (effective dimensions): 243.9
+   slot 0 alone: 90% of its variance in 78 of 128 dimensions
+   slot 1 alone: 90% of its variance in 79 of 128 dimensions
+   slot 2 alone: 90% of its variance in 76 of 128 dimensions
+   slot 3 alone: 90% of its variance in 77 of 128 dimensions
+   slot 4 alone: 90% of its variance in 77 of 128 dimensions
+   slot 5 alone: 90% of its variance in 77 of 128 dimensions
+   slot 6 alone: 90% of its variance in 78 of 128 dimensions
+   slot 7 alone: 90% of its variance in 77 of 128 dimensions
+
+b. Predicting one slot from the others (ridge regression, held-out R^2; 1 = fully determined)
+   slot 0: from the other 7  0.242   from the best single other slot  0.088
+   slot 1: from the other 7  0.228   from the best single other slot  0.086
+   slot 2: from the other 7  0.236   from the best single other slot  0.143
+   slot 3: from the other 7  0.288   from the best single other slot  0.117
+   slot 4: from the other 7  0.238   from the best single other slot  0.088
+   slot 5: from the other 7  0.218   from the best single other slot  0.116
+   slot 6: from the other 7  0.226   from the best single other slot  0.098
+   slot 7: from the other 7  0.230   from the best single other slot  0.082
+
+c. Editing by arithmetic: z(B) + [z(swap A) - z(A)]. Questions where B and swap-B differ (400 world pairs)
+   swap of  delta           = swapped B  = B unchanged
+   stone    edit                  0.200          0.536
+   stone    other swap            0.071          0.602
+   stone    no edit               0.025          0.886
+   potion   edit                  0.128          0.382
+   potion   other swap            0.092          0.565
+   potion   no edit               0.033          0.902

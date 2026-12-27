@@ -268,6 +268,22 @@ Inside the slots (both seeds alike):
 - Not shown yet: that the monitor's lines describe how the head actually computes. That needs the SAE + joint ablation step (planned next): turn off features and check that answer and account change together. 42 warns that single-feature ablations may show little, given the redundancy.
 - The concept is a complete, transplantable world model, written in this episode's symbols. It is a mixture spread over all slots, as in his "noisy concept cells" idea, so it can't be read slot by slot.
 
+**Hypothesis check (his, 2026-12-27): do the translator and the answer head fight on z over the NOPROOF questions?** The claim: the 61% of certain answers the rules can't reach share the NOPROOF token with open questions, so on those the translator pushes z toward "open" while the answer head pushes toward one answer. `45_grad_conflict.py` measures it directly: per question, the cosine between the two losses' gradients on that question's z, at initialisation and trained.
+
+| cosine, trained s0 / s1 | 1st token (proof vs NOPROOF) | answer token after EQ | all tokens |
+|---|---|---|---|
+| shown | -0.01 / 0.13 | 0.00 / 0.02 | 0.01 / 0.19 |
+| reached | 0.01 / 0.05 | 0.00 / 0.04 | 0.01 / 0.06 |
+| elim (certain, rules can't reach) | -0.00 / **-0.09** | 0.05 / 0.18 | 0.04 / 0.10 |
+| open | -0.02 / **-0.08** | 0.21 / 0.42 | 0.19 / 0.41 |
+
+At initialisation every cosine is within 0.03 of zero.
+- The premise is half right: NOPROOF is shared by elim and open. But the target continues `EQ <true answer>` for both, the same answer the head is trained on, and that part of the gradient points the same way as the head's (0.18-0.42 in seed 1).
+- The proof-vs-NOPROOF decision itself does pull slightly against the head on exactly elim and open in seed 1 (-0.09, -0.08), the direction the hypothesis predicts, but weakly; in seed 0 it is zero.
+- It does not explain seed 0: its head failed on shown questions too (0.509), where no NOPROOF is involved, and its concept held the shown facts (the translator wrote them; 38).
+- Limits: measured at the start and the end only (no checkpoint near step 2,000, where seed 0 stuck); near-orthogonal gradients can still compete for the same capacity, which a cosine does not show.
+- His proposed z.detach() control is in effect step 2c's concept monitor (frozen concept-only base, readout trained alone): accuracy stays at the concept-only level, explanations a little weaker than co-trained (shown valid 0.88-0.90 vs 0.94, reached 0.55-0.56 vs 0.64). The split-token control (NOPROOF_CERTAIN vs NOPROOF_OPEN) is not run.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

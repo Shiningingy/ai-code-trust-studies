@@ -1,0 +1,14 @@
+Gradient on z: cosine between the answer head's loss and the translator's loss (mean over questions)
+
+  at initialisation (torch seed 0)
+    group    |  1st tok   answer      all | share of questions with cosine < 0 (all tokens)
+    shown    |    0.014    0.007    0.025 | 0.35
+    reached  |    0.017    0.005    0.019 | 0.37
+    elim     |    0.019    0.016    0.013 | 0.41
+    open     |    0.030    0.009    0.014 | 0.39
+  trained: E:/alchemy-s08/S2a_cn_s0.pt
+    group    |  1st tok   answer      all | share of questions with cosine < 0 (all tokens)
+    shown    |   -0.006   -0.000    0.009 | 0.51
+    reached  |    0.011   -0.002    0.006 | 0.46
+    elim     |   -0.003    0.049    0.037 | 0.43
+    open     |   -0.018    0.212    0.188 | 0.26

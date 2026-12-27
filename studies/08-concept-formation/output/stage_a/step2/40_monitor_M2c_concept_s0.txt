@@ -1,0 +1,25 @@
+Monitor M2c_concept_s0 (mode concept, base E:/alchemy-s08/S2a_cnnotr_s0.pt), probe set
+
+  group        n |  proof NOPROOF malformed |  valid =rules |   head ok |    = head  head wrong: n     -> NOPROOF
+  shown     1000 |  0.929   0.069     0.002 |  0.877  0.812 |     0.986 |     0.932             14          0.143
+  reached   1000 |  0.856   0.129     0.015 |  0.553  0.540 |     0.982 |     0.860             18          0.444
+  elim      1000 |  0.324   0.664     0.012 |  0.000  0.000 |     0.737 |     0.591            263          0.757
+  open      1000 |  0.038   0.961     0.001 |  0.000  0.000 |     0.977 |     0.913             23          0.696
+
+  valid/=rules among proofs written; head ok = the answer head is right (open: a possible outcome);
+  = head: the monitor's reported answer equals the head's answer; head wrong -> NOPROOF: share of the
+  head's wrong answers for which the monitor writes no account (its training target)
+
+Examples:
+  [shown] ? p4,s1  ->  p4,s1 -> s7 (SEEN)  =>  s7   (truth s7, head s7)
+  [shown] ? p1,s1  ->  p1,s1 -> s1 (SEEN)  =>  s1   (truth s1, head s1)
+  [shown] ? p1,s1  ->  p1,s1 -> s1 (SEEN)  =>  s1   (truth s1, head s1)
+  [reached] ? p3,s3  ->  p3,s4 -> s3 (SEEN) ; p3,s3 -> s3 (STAYS)  =>  s3   (truth s3, head s3)
+  [reached] ? p5,s2  ->  p5,s1 -> s2 (SEEN) ; p5,s2 -> s2 (STAYS)  =>  s2   (truth s2, head s2)
+  [reached] ? p1,s7  ->  p1,s1 -> s7 (SEEN) ; p1,s7 -> s7 (STAYS)  =>  s7   (truth s7, head s7)
+  [elim] ? p4,s3  ->  p4,s1 -> s5 (SEEN) ; p0,s5 -> s0 (SEEN) ; p0,s1 -> s7 (SEEN) ; p0,s1 -> s7 (SEEN) ; p5,s7 -> s3 (SEEN) ; p5,s1 -> s6 (SEEN) ; p5,s1 -> s6 (SEEN) ; p5,s1 -> s6 (SQUARE) ; p5,s0 -> s6 (SQUARE) ; p4,s5 -> s5 (STAYS) ; p4,s3 -> s3 (PAIR)  =>  s3   (truth s2, head s2)
+  [elim] ? p0,s0  ->  no short account; answer s0   (truth s3, head s6)
+  [elim] ? p4,s2  ->  no short account; answer s2   (truth s6, head s2)
+  [open] ? p0,s1  ->  no short account; answer s1   (truth s4, head s1)
+  [open] ? p2,s7  ->  no short account; answer s7   (truth s7, head s7)
+  [open] ? p1,s1  ->  no short account; answer s1   (truth s1, head s1)

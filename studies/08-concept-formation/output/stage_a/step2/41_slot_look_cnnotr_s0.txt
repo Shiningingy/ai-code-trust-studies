@@ -1,0 +1,66 @@
+Inside the concept slots: E:/alchemy-s08/S2a_cnnotr_s0.pt
+
+1. What each slot reads (after the last event; episodes with 6+ events). Read share relative to an even
+   spread: 1.00 = average, >1 = this slot reads such events more. Approximate: share of |key . query|;
+   the delta rule partly overwrites old events, which this ignores.
+   round 1    last   2nd   3rd   4th   5th   6th  | moved  stayed
+   slot 0    1.26  0.96  1.24  1.24  1.25  1.18  |  0.94   1.03
+   slot 1    1.18  1.08  1.11  1.17  1.24  1.31  |  0.86   1.08
+   slot 2    1.15  1.14  1.21  1.12  1.23  1.23  |  0.79   1.12
+   slot 3    1.14  1.09  1.16  1.24  1.31  1.22  |  0.91   1.05
+   slot 4    1.20  1.14  1.14  1.04  1.30  1.10  |  0.99   1.01
+   slot 5    1.20  1.13  1.14  1.14  1.24  1.23  |  0.88   1.07
+   slot 6    1.18  1.05  1.24  1.17  1.22  1.16  |  0.96   1.02
+   slot 7    1.24  1.37  0.98  1.25  1.14  1.11  |  0.96   1.02
+   round 2    last   2nd   3rd   4th   5th   6th  | moved  stayed
+   slot 0    1.21  1.15  1.27  1.12  1.25  1.21  |  0.83   1.10
+   slot 1    1.13  1.15  1.10  1.21  1.28  1.28  |  0.83   1.09
+   slot 2    1.23  1.16  1.22  1.23  1.22  1.13  |  0.83   1.10
+   slot 3    1.19  1.17  1.20  1.23  1.08  1.21  |  0.81   1.11
+   slot 4    1.16  1.18  1.23  1.23  1.27  1.11  |  0.87   1.07
+   slot 5    1.25  1.24  1.11  1.17  1.19  1.15  |  0.78   1.12
+   slot 6    1.13  1.16  1.19  1.17  1.18  1.22  |  0.82   1.10
+   slot 7    1.13  1.20  1.15  1.23  1.11  1.28  |  0.86   1.08
+   round 3    last   2nd   3rd   4th   5th   6th  | moved  stayed
+   slot 0    1.06  1.18  1.17  1.29  1.21  1.26  |  0.96   1.02
+   slot 1    1.12  1.26  1.19  1.23  1.23  1.21  |  0.94   1.03
+   slot 2    1.18  1.23  1.22  1.30  1.14  1.14  |  0.86   1.08
+   slot 3    1.09  1.15  1.28  1.22  1.17  1.20  |  0.96   1.02
+   slot 4    1.16  1.22  1.20  1.29  1.18  1.22  |  0.95   1.03
+   slot 5    1.15  1.09  1.22  1.23  1.25  1.26  |  0.95   1.03
+   slot 6    1.06  1.24  1.26  1.27  1.17  1.26  |  0.95   1.03
+   slot 7    1.12  1.12  1.30  1.17  1.20  1.23  |  0.94   1.03
+
+2. Which slots the answer head reads (cross-attention share, mean over heads), per question group
+   group      layer   slot0 slot1 slot2 slot3 slot4 slot5 slot6 slot7
+   shown      1        0.16  0.10  0.08  0.09  0.16  0.11  0.14  0.15
+   shown      2        0.14  0.11  0.11  0.12  0.14  0.13  0.13  0.13
+   reached    1        0.13  0.10  0.12  0.11  0.13  0.13  0.13  0.14
+   reached    2        0.13  0.11  0.13  0.12  0.13  0.13  0.13  0.13
+   elim       1        0.14  0.10  0.12  0.10  0.14  0.14  0.14  0.12
+   elim       2        0.13  0.12  0.12  0.12  0.13  0.13  0.13  0.13
+   open       1        0.19  0.07  0.07  0.06  0.16  0.12  0.17  0.17
+   open       2        0.16  0.09  0.09  0.10  0.15  0.11  0.15  0.16
+
+3. Knock-out: one slot replaced by its mean over the probe set; answer accuracy per group (open: possible)
+                 shown  reached     elim     open
+   none          0.986    0.979    0.754    0.965
+   slot 0        0.905    0.944    0.704    0.959
+   slot 1        0.930    0.941    0.714    0.958
+   slot 2        0.954    0.957    0.737    0.963
+   slot 3        0.940    0.949    0.734    0.960
+   slot 4        0.892    0.932    0.700    0.958
+   slot 5        0.928    0.939    0.711    0.959
+   slot 6        0.916    0.938    0.704    0.958
+   slot 7        0.914    0.926    0.700    0.957
+
+4. Cosine between slots (after the last event, mean over episodes)
+          slot0 slot1 slot2 slot3 slot4 slot5 slot6 slot7
+   slot 0  1.00  0.20  0.18  0.12  0.16  0.20  0.21  0.16
+   slot 1  0.20  1.00  0.29  0.21  0.17  0.26  0.18  0.20
+   slot 2  0.18  0.29  1.00  0.30  0.21  0.30  0.24  0.25
+   slot 3  0.12  0.21  0.30  1.00  0.11  0.20  0.18  0.13
+   slot 4  0.16  0.17  0.21  0.11  1.00  0.18  0.20  0.16
+   slot 5  0.20  0.26  0.30  0.20  0.18  1.00  0.19  0.20
+   slot 6  0.21  0.18  0.24  0.18  0.20  0.19  1.00  0.23
+   slot 7  0.16  0.20  0.25  0.13  0.16  0.20  0.23  1.00

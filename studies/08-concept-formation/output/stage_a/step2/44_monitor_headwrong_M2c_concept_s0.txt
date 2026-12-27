@@ -1,0 +1,4 @@
+Monitor M2c_concept_s0 (mode concept): questions with a rule proof, head wrong vs head right (whole probe set)
+  head            n |   proof NOPROOF malformed |    = head   proof is valid
+  wrong         673 |   0.712   0.279     0.009 |     0.379            0.248
+  right         600 |   0.905   0.088     0.007 |     0.918            0.779

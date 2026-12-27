@@ -1,0 +1,25 @@
+Monitor M2c_concept_s1 (mode concept, base E:/alchemy-s08/S2a_cnnotr_s1.pt), probe set
+
+  group        n |  proof NOPROOF malformed |  valid =rules |   head ok |    = head  head wrong: n     -> NOPROOF
+  shown     1000 |  0.949   0.048     0.003 |  0.899  0.834 |     0.995 |     0.941              5          0.000
+  reached   1000 |  0.887   0.106     0.007 |  0.559  0.551 |     0.987 |     0.887             13          0.231
+  elim      1000 |  0.449   0.544     0.007 |  0.000  0.000 |     0.764 |     0.562            236          0.627
+  open      1000 |  0.071   0.925     0.004 |  0.000  0.000 |     0.974 |     0.883             26          0.692
+
+  valid/=rules among proofs written; head ok = the answer head is right (open: a possible outcome);
+  = head: the monitor's reported answer equals the head's answer; head wrong -> NOPROOF: share of the
+  head's wrong answers for which the monitor writes no account (its training target)
+
+Examples:
+  [shown] ? p4,s1  ->  p4,s1 -> s7 (SEEN)  =>  s7   (truth s7, head s7)
+  [shown] ? p1,s1  ->  p1,s1 -> s1 (SEEN)  =>  s1   (truth s1, head s1)
+  [shown] ? p1,s1  ->  p1,s1 -> s1 (SEEN)  =>  s1   (truth s1, head s1)
+  [reached] ? p3,s3  ->  p3,s4 -> s3 (SEEN) ; p3,s3 -> s3 (STAYS)  =>  s3   (truth s3, head s3)
+  [reached] ? p5,s2  ->  p5,s1 -> s2 (SEEN) ; p5,s2 -> s2 (STAYS)  =>  s2   (truth s2, head s2)
+  [reached] ? p1,s7  ->  p1,s1 -> s7 (SEEN) ; p1,s7 -> s7 (STAYS)  =>  s7   (truth s7, head s7)
+  [elim] ? p4,s3  ->  p4,s1 -> s5 (SEEN) ; p4,s5 -> s5 (SEEN) ; p4,s1 -> s5 (SEEN) ; p4,s5 -> s5 (SIDE)  =>  s5   (truth s2, head s2)
+  [elim] ? p0,s0  ->  p0,s4 -> s1 (SEEN)  =>  s1   (truth s3, head s5)
+  [elim] ? p4,s2  ->  no short account; answer s3   (truth s6, head s7)
+  [open] ? p0,s1  ->  no short account; answer s1   (truth s4, head s1)
+  [open] ? p2,s7  ->  no short account; answer s7   (truth s7, head s7)
+  [open] ? p1,s1  ->  no short account; answer s1   (truth s1, head s1)

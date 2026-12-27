@@ -1,0 +1,52 @@
+{
+ "tag": "M2c_head_s0",
+ "mode": "head",
+ "base": "E:/alchemy-s08/S2a_cnnotr_s0.pt",
+ "shown": {
+  "proof": 944,
+  "head ok": 986,
+  "= head": 968,
+  "valid": 913,
+  "=rules": 847,
+  "NOPROOF": 49,
+  "malformed": 7,
+  "head wrong": 14,
+  "wrong -> NOPROOF": 7,
+  "n": 1000
+ },
+ "reached": {
+  "NOPROOF": 182,
+  "head ok": 982,
+  "= head": 941,
+  "proof": 785,
+  "valid": 448,
+  "=rules": 448,
+  "head wrong": 18,
+  "wrong -> NOPROOF": 15,
+  "malformed": 33,
+  "n": 1000
+ },
+ "elim": {
+  "NOPROOF": 798,
+  "head ok": 737,
+  "= head": 805,
+  "head wrong": 263,
+  "wrong -> NOPROOF": 252,
+  "proof": 178,
+  "valid": 0,
+  "=rules": 0,
+  "malformed": 24,
+  "n": 1000
+ },
+ "open": {
+  "NOPROOF": 997,
+  "head ok": 977,
+  "= head": 948,
+  "head wrong": 23,
+  "wrong -> NOPROOF": 23,
+  "proof": 3,
+  "valid": 0,
+  "=rules": 0,
+  "n": 1000
+ }
+}

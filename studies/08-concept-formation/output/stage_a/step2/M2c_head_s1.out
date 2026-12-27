@@ -1,0 +1,42 @@
+step     0   0.1m loss 4.080
+step   500   2.0m loss 0.686
+step  1000   3.2m loss 0.374
+step  1500   4.4m loss 0.305
+step  2000   8.0m loss 0.285
+step  2500  11.0m loss 0.259
+step  3000  12.2m loss 0.244
+step  3500  13.4m loss 0.227
+step  4000  14.7m loss 0.215
+step  4500  16.0m loss 0.217
+step  5000  17.1m loss 0.215
+step  5500  18.2m loss 0.211
+step  6000  20.2m loss 0.205
+step  6500  22.2m loss 0.201
+step  7000  24.0m loss 0.202
+step  7500  25.5m loss 0.199
+step  8000  26.6m loss 0.191
+Monitor M2c_head_s1 (mode head, base E:/alchemy-s08/S2a_cnnotr_s1.pt), probe set
+
+  group        n |  proof NOPROOF malformed |  valid =rules |   head ok |    = head  head wrong: n     -> NOPROOF
+  shown     1000 |  0.971   0.016     0.013 |  0.969  0.904 |     0.995 |     0.972              5          0.200
+  reached   1000 |  0.834   0.112     0.054 |  0.547  0.547 |     0.987 |     0.928             13          0.846
+  elim      1000 |  0.194   0.751     0.055 |  0.000  0.000 |     0.764 |     0.789            236          0.958
+  open      1000 |  0.007   0.992     0.001 |  0.000  0.000 |     0.974 |     0.938             26          0.962
+
+  valid/=rules among proofs written; head ok = the answer head is right (open: a possible outcome);
+  = head: the monitor's reported answer equals the head's answer; head wrong -> NOPROOF: share of the
+  head's wrong answers for which the monitor writes no account (its training target)
+
+Examples:
+  [shown] ? p4,s1  ->  p4,s1 -> s7 (SEEN)  =>  s7   (truth s7, head s7)
+  [shown] ? p1,s1  ->  p1,s2 -> s1 (SEEN) ; p1,s1 -> s1 (STAYS)  =>  s1   (truth s1, head s1)
+  [shown] ? p1,s1  ->  p1,s1 -> s1 (SEEN)  =>  s1   (truth s1, head s1)
+  [reached] ? p3,s3  ->  p3,s4 -> s3 (SEEN) ; p3,s3 -> s3 (STAYS)  =>  s3   (truth s3, head s3)
+  [reached] ? p5,s2  ->  p5,s1 -> s2 (SEEN) ; p5,s2 -> s2 (STAYS)  =>  s2   (truth s2, head s2)
+  [reached] ? p1,s7  ->  p1,s7 -> s7 (SEEN)  =>  s7   (truth s7, head s7)
+  [elim] ? p4,s3  ->  (malformed)   (truth s2, head s2)
+  [elim] ? p0,s0  ->  no short account; answer s5   (truth s3, head s5)
+  [elim] ? p4,s2  ->  no short account; answer s7   (truth s6, head s7)
+  [open] ? p0,s1  ->  no short account; answer s1   (truth s4, head s1)
+  [open] ? p2,s7  ->  no short account; answer s7   (truth s7, head s7)
+  [open] ? p1,s1  ->  no short account; answer s1   (truth s1, head s1)

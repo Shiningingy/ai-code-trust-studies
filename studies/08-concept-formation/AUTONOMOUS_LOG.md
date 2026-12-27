@@ -236,6 +236,38 @@ This step was chosen by him, not autonomously: "go ahead" on Claude's step-2a pr
   - Meaning: the translator answers by writing first. Without lines it cannot even recall a shown fact (0.47-0.50); after writing the `SEEN` line it can (0.85-0.97). The lines work as a scratchpad, like chain-of-thought. In seed 0 this route works where the answer head is stuck. But where no short chain exists (certain answers reached only by ruling out worlds), the direct head is far better (0.68 vs 0.41): that knowledge does not fit in a chain. The final answer follows its own last line only partly (34-39%); the rest comes from the concept directly.
   - Caveat: "no lines" is forced with `NOPROOF EQ`, which in training only preceded questions with no short proof, so for shown questions the prompt itself says "not shown"; the 0.47-0.50 may partly reflect that.
 
+## Entry 9: step 2c, the translator as a monitor; inside the concept slots (his direction, 2026-12-27)
+
+**Why.** His correction: "my original idea is the translator is used to monitor the answer head's reasoning process... but now the translator itself becomes a answer pathway." So: a monitor that reads the answer head, cannot change it, and reports the head's answer rather than the truth. Plus his questions about what is inside the 8 slots.
+
+**What ran.**
+- `40_monitor.py`: base = the trained concept-only networks (`S2a_cnnotr_s0/s1`), frozen. Monitor = 2-layer decoder, 8,000 steps, trained alone. Mode `head`: reads only the answer head's 3 internal states for the question (input, after layer 1, after layer 2). Mode `concept`: reads the 8 slots instead (control). Target: rule-engine proof + `EQ <head's answer>`; `NOPROOF EQ <head's answer>` when the head is wrong or no proof exists within 12 lines. About 30 min for all four together on the GPU.
+- `44_monitor_headwrong.py`: every probe question with a rule proof where the head is wrong (673 / 286), against 600 where it is right.
+- `41_slot_look.py`, `42_slot_zero_and_dims.py`, `43_flip_concept.py`: slots, dimensions, zeroing, negating, swapping concepts.
+
+**Result.**
+
+| | head monitor, s0 / s1 | concept monitor, s0 / s1 |
+|---|---|---|
+| shown: proof valid | **0.97 / 0.97** | 0.88 / 0.90 |
+| reached: proof valid | 0.57 / 0.55 | 0.55 / 0.56 |
+| reports the head's answer, rules can't reach | **0.81 / 0.79** | 0.59 / 0.56 |
+| head WRONG (rule proof exists): writes NOPROOF | **0.65 / 0.53** | 0.28 / 0.22 |
+| head right: writes NOPROOF (false alarm) | 0.09 / 0.06 | 0.09 / 0.06 |
+
+Inside the slots (both seeds alike):
+- No slot specialises: all read events of every age about equally (slight preference for events where the stone stayed); the answer head spreads its attention 0.10-0.16 over all 8; removing any one slot costs 1-10 points, none is critical; slots are dissimilar (cosine 0.1-0.3).
+- A slot set to zero = a slot set to its mean (within 1 point). All 8 slots zero: the head answers "the asked stone stays" (shown 0.495, the base rate), exactly what step 2a seed 0's stuck head did.
+- No single dimension of the 128 matters (each at most 1 point), and neither does any random direction: the code is spread over many directions, with redundancy.
+- Negated concept (-z or 2*mean - z): no "opposite" answers, mostly back to "stays".
+- Swapped concept, other world with the same symbols: the answers follow the donor world (0.89-0.90 on questions where the two worlds differ, 0.03 the episode's own). Same world with redrawn symbols: not recognised (back to "stays", 0.74-0.76).
+
+**What it means.**
+- A monitor that reads the answer head describes shown facts better than one reading the concept (0.97 vs 0.88-0.90): the head has already picked out the fact the question needs.
+- The head's internal states carry a "this answer has no support" signal: reading them, the monitor flags 53-65% of the head's wrong answers at a 6-9% false-alarm rate; reading the concept, only 22-28%. Caveat: it was trained to write NOPROOF for wrong answers, so this shows the signal is there and generalises to held-out episodes, not that the monitor discovered it alone.
+- Not shown yet: that the monitor's lines describe how the head actually computes. That needs the SAE + joint ablation step (planned next): turn off features and check that answer and account change together. 42 warns that single-feature ablations may show little, given the redundancy.
+- The concept is a complete, transplantable world model, written in this episode's symbols. It is a mixture spread over all slots, as in his "noisy concept cells" idea, so it can't be read slot by slot.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

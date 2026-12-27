@@ -1,0 +1,15 @@
+Flipping the concept: E:/alchemy-s08/S2a_cnnotr_s1.pt
+
+a. Negated concept: answer accuracy (open: a possible outcome) / share answering 'the asked stone stays'
+   group                  normal                 -z         2*mean - z
+   shown           0.996 / 0.495      0.441 / 0.681      0.455 / 0.812
+   reached         0.990 / 0.833      0.689 / 0.744      0.718 / 0.805
+   elim            0.779 / 0.513      0.393 / 0.671      0.413 / 0.808
+   open            0.958 / 0.898      0.789 / 0.782      0.874 / 0.904
+
+b. Another world's concept, e1's 48 questions (300 worlds, after the last event). Counted on the
+   questions where e1's and e3's worlds give different outcomes:
+   concept used                   = e1's truth   = e3's truth        'stays'     all 48: = e1
+   own concept                           0.906          0.023          0.372            0.922
+   other world, same symbols             0.026          0.902          0.371            0.300
+   same world, new symbols               0.264          0.262          0.735            0.374

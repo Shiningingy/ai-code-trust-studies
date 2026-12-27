@@ -1,0 +1,14 @@
+E:/alchemy-s08/S2a_cn_s0.pt
+  group        n |  direct    free immediate given proof | given edit: follows line / truth
+  shown      800 |   0.517   0.849     0.499           - | -
+  reached    800 |   0.845   0.723     0.744       1.000 | 0.339 / 0.661
+  elim       800 |   0.459   0.347     0.434           - | -
+  open       800 |   0.931   0.897     0.926           - | -
+  (open: share of answers that are a possible outcome)
+E:/alchemy-s08/S2a_cn_s1.pt
+  group        n |  direct    free immediate given proof | given edit: follows line / truth
+  shown      800 |   0.991   0.968     0.471           - | -
+  reached    800 |   0.964   0.849     0.661       0.999 | 0.390 / 0.606
+  elim       800 |   0.675   0.414     0.435           - | -
+  open       800 |   0.958   0.926     0.929           - | -
+  (open: share of answers that are a possible outcome)

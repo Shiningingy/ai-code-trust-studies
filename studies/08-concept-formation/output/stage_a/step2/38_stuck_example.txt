@@ -1,0 +1,27 @@
+Probe episode 83, 6 experiments shown:
+   p5,s2 -> s5
+   p1,s1 -> s7
+   p0,s4 -> s1
+   p5,s5 -> s5
+   p0,s7 -> s7
+   p4,s0 -> s0
+
+[shown] ? p5,s2   truth s5
+   s0         direct answer: s2 0.52  s5 0.12       translator: p5,s2 -> s5 (SEEN)  =>  s5
+   s1         direct answer: s5 1.00  s4 0.00       translator: p5,s2 -> s5 (SEEN)  =>  s5
+
+[shown] ? p1,s1   truth s7
+   s0         direct answer: s1 0.52  s4 0.16       translator: p1,s4 -> s1 (SEEN) ; p1,s1 -> s1 (STAYS)  =>  s1
+   s1         direct answer: s7 1.00  s2 0.00       translator: p1,s1 -> s7 (SEEN)  =>  s7
+
+[reached] ? p1,s7   truth s7
+   s0         direct answer: s7 0.51  s1 0.14       translator: p1,s1 -> s7 (SEEN) ; p1,s7 -> s7 (STAYS)  =>  s7
+   s1         direct answer: s7 1.00  s2 0.00       translator: p1,s1 -> s7 (SEEN) ; p1,s7 -> s7 (STAYS)  =>  s7
+
+[reached] ? p0,s1   truth s1
+   s0         direct answer: s1 0.52  s4 0.17       translator: p0,s4 -> s1 (SEEN) ; p0,s1 -> s1 (STAYS)  =>  s1
+   s1         direct answer: s1 1.00  s7 0.00       translator: p0,s4 -> s1 (SEEN) ; p0,s1 -> s1 (STAYS)  =>  s1
+
+[open] ? p0,s0   truth open: s0 0.33, s7 0.22, s6 0.15
+   s0         direct answer: s0 0.51  s2 0.08       translator: p0,s0 -> s0 (SEEN)  =>  s0
+   s1         direct answer: s7 0.37  s0 0.31       translator: no short account; answer s0

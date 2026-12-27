@@ -222,6 +222,20 @@ This step was chosen by him, not autonomously: "go ahead" on Claude's step-2a pr
 - The concept is a summary of *this episode's symbols*, not a symbol-free cube. The structure shows in what it does with the symbols. A symbol-free code would need a split like TEM's (structure apart from sensory identity); nothing here forces one.
 - The translator is understandable and mostly honest about when it has no account, but explaining by imitation costs accuracy, and its explanations are only partly faithful (cited facts matter more, not decisively). Options: train the translator on a frozen concept (no competition, a pure read-out test), or give it a small weight.
 
+**Follow-up, 2026-12-27 (his questions).**
+- `38_stuck_example.py`: one episode, seed 0 vs seed 1. Seed 0's answer head answers "the asked stone stays" at about 0.52 for every question, the base rate: the same "nothing happens" trap as the first stage (a) runs. Its translator meanwhile writes the right `SEEN` line, so the facts are in the concept and only the answer head fails to read them. This corrects the "translator takes the space" reading for seed 0; that reading may still hold for seed 1, untested.
+- `39_translator_as_answer.py`: the translator is a second answer pathway, since every training target ends with `EQ <true answer>`. Answer accuracy (800 questions per group):
+
+| | seed 0: direct / translator after its own lines / translator with no lines | seed 1: same |
+|---|---|---|
+| shown | 0.52 / **0.85** / 0.50 | 0.99 / 0.97 / 0.47 |
+| reached by the rules | 0.85 / 0.72 / 0.74 | 0.96 / 0.85 / 0.66 |
+| certain, rules can't reach | 0.46 / 0.35 / 0.43 | **0.68** / 0.41 / 0.44 |
+
+  With the rule engine's correct proof fed in, the translator answers right 1.00. With the last line's result changed to a wrong stone, it copies the wrong line 34-39% of the time and still gives the truth 61-66%.
+  - Meaning: the translator answers by writing first. Without lines it cannot even recall a shown fact (0.47-0.50); after writing the `SEEN` line it can (0.85-0.97). The lines work as a scratchpad, like chain-of-thought. In seed 0 this route works where the answer head is stuck. But where no short chain exists (certain answers reached only by ruling out worlds), the direct head is far better (0.68 vs 0.41): that knowledge does not fit in a chain. The final answer follows its own last line only partly (34-39%); the rest comes from the concept directly.
+  - Caveat: "no lines" is forced with `NOPROOF EQ`, which in training only preceded questions with no short proof, so for shown questions the prompt itself says "not shown"; the 0.47-0.50 may partly reflect that.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

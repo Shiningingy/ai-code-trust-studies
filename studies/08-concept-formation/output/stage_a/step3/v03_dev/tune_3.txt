@@ -1,0 +1,11 @@
+dev baselines: shown stays 0.495, votes 0.897 | reverse err votes 0.000 (stays 0)
+hebb (v0.2)              gain 0.459 rate 0.050 | shown: evoked 0.634 pred 0.824 | reverse err: evoked 0.015 pred 0.031 | 8s
+hebb shared              gain 0.465 rate 0.050 | shown: evoked 0.493 pred 0.603 | reverse err: evoked 0.035 pred 0.032 | 6s
+delta pos bkc0.00        gain 0.643 rate 0.051 | shown: evoked 0.061 pred 0.897 | reverse err: evoked 0.049 pred 0.038 | 6s
+delta pos bkc0.00 shared gain 0.630 rate 0.050 | shown: evoked 0.393 pred 0.402 | reverse err: evoked 0.009 pred 0.069 | 6s
+delta pos bkc0.40        gain 0.643 rate 0.051 | shown: evoked 0.117 pred 0.810 | reverse err: evoked 0.044 pred 0.000 | 6s
+delta pos bkc0.40 shared gain 0.623 rate 0.050 | shown: evoked 0.422 pred 0.698 | reverse err: evoked 0.012 pred 0.000 | 6s
+delta pos bkc0.60        gain 0.622 rate 0.051 | shown: evoked 0.105 pred 0.926 | reverse err: evoked 0.049 pred 0.000 | 6s
+delta pos bkc0.60 shared gain 0.622 rate 0.050 | shown: evoked 0.429 pred 0.741 | reverse err: evoked 0.012 pred 0.001 | 6s
+delta pos bkc0.75        gain 0.643 rate 0.051 | shown: evoked 0.059 pred 0.952 | reverse err: evoked 0.044 pred 0.001 | 6s
+delta pos bkc0.75 shared gain 0.630 rate 0.050 | shown: evoked 0.395 pred 0.612 | reverse err: evoked 0.007 pred 0.037 | 6s

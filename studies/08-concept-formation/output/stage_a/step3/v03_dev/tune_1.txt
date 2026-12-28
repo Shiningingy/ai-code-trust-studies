@@ -1,0 +1,10 @@
+hebb (v0.2)              gain 0.459 rate 0.050 | shown: evoked 0.634 pred 0.824 | reverse err: evoked 0.015 pred 0.031 | 8s
+hebb shared              gain 0.465 rate 0.050 | shown: evoked 0.493 pred 0.603 | reverse err: evoked 0.035 pred 0.032 | 6s
+delta g0.2 eta0.5        gain 0.626 rate 0.051 | shown: evoked 0.056 pred 0.669 | reverse err: evoked 0.044 pred 0.054 | 6s
+delta g0.2 eta1.0        gain 0.626 rate 0.051 | shown: evoked 0.049 pred 0.560 | reverse err: evoked 0.035 pred 0.081 | 6s
+delta g0.5 eta0.5        gain 0.620 rate 0.050 | shown: evoked 0.054 pred 0.669 | reverse err: evoked 0.051 pred 0.054 | 6s
+delta g0.5 eta1.0        gain 0.618 rate 0.051 | shown: evoked 0.057 pred 0.560 | reverse err: evoked 0.037 pred 0.081 | 6s
+delta g1.0 eta0.5        gain 0.620 rate 0.049 | shown: evoked 0.080 pred 0.669 | reverse err: evoked 0.035 pred 0.054 | 6s
+delta g1.0 eta1.0        gain 0.621 rate 0.049 | shown: evoked 0.095 pred 0.560 | reverse err: evoked 0.043 pred 0.081 | 6s
+delta shared g0.2 eta1   gain 0.624 rate 0.051 | shown: evoked 0.415 pred 0.327 | reverse err: evoked 0.006 pred 0.106 | 6s
+delta shared g0.5 eta1   gain 0.645 rate 0.051 | shown: evoked 0.402 pred 0.327 | reverse err: evoked 0.007 pred 0.106 | 6s

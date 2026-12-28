@@ -40,6 +40,25 @@ dentate-gyrus-like expansion layer between the input and the reservoir (PLAN.md,
 Defaults chosen on development episodes (not the probe), 2026-12-28 01:10-01:25, by recall of shown facts
 with no trained readout; the sweep and the reasons are in AUTONOMOUS_LOG entry 12. The cfg 'kc' in
 48_reservoir.py also turns the reservoir's own fast Hebb off: with it on, recall fell from 0.60 to 0.27.
+
+Step 3 v0.3 (2026-12-28 afternoon; AUTONOMOUS_LOG entry 13), two switches, off by default (v0.2 unchanged):
+  kc_rule="delta": a directed prediction-error rule for Wk instead of the trace Hebb. Learning happens only
+        at a slot onset (a cell starts to receive sensory input it did not receive the round before: the
+        first round of each token in the sequential schedule). pre = the KC trace before this round (earlier
+        slots only, so the rule has a direction); target = which E cells now receive input (1/0);
+        prediction = Wk . pre; dWk = eta_d * (target - prediction) x pre / |pre|^2 (normalised: eta_d = 1
+        stores the slot in one step, like one-shot BTSP). The error sits on the cell's input, not its spike
+        (a dendritic / plateau teaching signal). A cue whose outcome is already predicted learns nothing
+        (blocking), so pure-stone KCs should stop acting as votes. kc_gate does not apply to this rule.
+  shared_id=True: the outcome role uses the stone role's input cells and PN channel: one code per stone
+        token, roles told apart only by order (his polysemy point). KC wiring is unchanged, so the 24
+        outcome channels stay silent.
+  kc_err="pos": the error only on cells that now receive input (potentiation toward the target, no
+        depression elsewhere; still blocking: an outcome already predicted learns nothing). "full": all E cells.
+  beta_kc: decay of the KC trace (0 = the reservoir's beta, as in v0.2); shorter = less carry-over from
+        the previous event into the next slot's prediction.
+  run() with questions also returns "pred": Wk . (KC trace at the end of the question's last token slot),
+        what the network expects to come next.
 """
 import numpy as np
 import torch
@@ -50,7 +69,8 @@ DEFAULT = dict(grid=8, refractory=2, set_dev=40, fast_hebb=True, sequential=True
                k_in=12, tok_rounds=2, rest_rounds=2, q_rest=3, alpha=0.8, theta=1.0, beta=0.85,
                leak_tanh=0.5, eta_f=0.05, decay_f=0.01, wf_max=1.0, rate_target=0.05, hebb_all=False,
                kc=False, n_kc=2000, k_claw=6, kc_frac=0.02, kc_theta=0.5, apl=True, pn_decay=0.5,
-               eta_k=0.05, decay_k=0.002, wk_max=0.3, gain_kc=0.2, kc_gate=True, rec_scale=1.0)
+               eta_k=0.05, decay_k=0.002, wk_max=0.3, gain_kc=0.2, kc_gate=True, rec_scale=1.0,
+               kc_rule="hebb", eta_d=1.0, shared_id=False, kc_err="full", beta_kc=0.0)
 
 # input roles: stone in an experiment / potion / outcome stone / reward token
 ROLE_SIZES = [STONE_POOL, POTION_POOL, STONE_POOL, REWARD_POOL]
@@ -115,7 +135,10 @@ class Reservoir:
         self.rng = rng
         self.P = sum(ROLE_SIZES)
         self.role_off = np.cumsum([0] + ROLE_SIZES[:-1])
-        if c["kc"]:                             # v0.2: PN -> KC expansion, fixed random claws
+        if c["shared_id"]:                      # v0.3: one code per stone token for both the stone and outcome roles
+            self.in_cells[2] = self.in_cells[0]                # drawn above as before, so the rng stream is unchanged
+            self.role_off[2] = self.role_off[0]
+        if c["kc"]:                           # v0.2: PN -> KC expansion, fixed random claws
             krng = np.random.default_rng(seed + 7919)          # own stream: the reservoir wiring above is unchanged
             Wkc = np.zeros((c["n_kc"], self.P), np.float32)
             for j in range(c["n_kc"]):
@@ -219,6 +242,8 @@ class Reservoir:
             st["pn"] = torch.zeros(*shape, self.P, device=self.dev)
             st["kc"] = torch.zeros(*shape, self.c["n_kc"], device=self.dev)
             st["kctr"] = torch.zeros(*shape, self.c["n_kc"], device=self.dev)
+            if self.c["kc_rule"] == "delta":
+                st["u"] = z.clone()             # last round's sensory input, to find slot onsets
         return st
 
     def kc_step(self, st, ch):
@@ -231,7 +256,7 @@ class Reservoir:
             kc = ((drive >= kth) & (drive > c["kc_theta"])).float()
         else:
             kc = (drive > c["kc_theta"]).float()
-        return pn, kc, st["kctr"] * c["beta"] + kc
+        return pn, kc, st["kctr"] * (c["beta_kc"] or c["beta"]) + kc     # beta_kc 0: the reservoir's beta
 
     def step(self, st, u, W, Wf=None, learn=False, ch=None, Wk=None):
         """One round. st: state dict of (..., N); u: input (..., N); Wf: (B, N, N) fast weights or None.
@@ -270,7 +295,19 @@ class Reservoir:
             Wf.mul_(1 - c["decay_f"]).add_(dW).clamp_(lo, c["wf_max"])
         if kcs is not None:
             new["pn"], new["kc"], new["kctr"] = kcs
-            if learn and Wk is not None:        # post: reservoir activity now; pre: KC trace (this round included)
+            if c["kc_rule"] == "delta":
+                new["u"] = u
+                if learn and Wk is not None:    # v0.3: directed prediction error, at slot onsets only
+                    tgt = self.kc_tgt[:, 0]                                     # (N,) E cells
+                    inp = (u > 0).float() * tgt                                 # target: E cells with input now
+                    onset = ((u > 0) & ~(st["u"] > 0)).any(-1).float()          # (B,) a new token started
+                    pre = st["kctr"]                                            # KC trace of earlier rounds only
+                    pred = torch.einsum("bij,bj->bi", Wk, pre)
+                    err = (inp - pred) * (inp if c["kc_err"] == "pos" else tgt)   # pos: only cells with input now
+                    scl = c["eta_d"] * onset / (pre * pre).sum(-1).clamp(min=1e-6)
+                    Wk.mul_(1 - c["decay_k"]).add_(scl[:, None, None] * err[:, :, None] * pre[:, None, :])
+                    Wk.clamp_(0.0, c["wk_max"])
+            elif learn and Wk is not None:      # post: reservoir activity now; pre: KC trace (this round included)
                 post = new["s"] * (u > 0).float() if c["kc_gate"] else new["s"]   # kc_gate: only cells with sensory input now
                 dK = c["eta_k"] * post[:, :, None] * kcs[2][:, None, :] * self.kc_tgt
                 Wk.mul_(1 - c["decay_k"]).add_(dK).clamp_(0.0, c["wk_max"])
@@ -320,6 +357,8 @@ class Reservoir:
                 if qc is not None:
                     ch = torch.tensor(np.stack([[qc[i][q][t] for q in range(Q)] for i in range(B)]), device=self.dev)
                 qst = self.step(qst, u, W, Wf, learn=False, ch=ch, Wk=Wk)
+                if c["kc"] and t == Lq - c["q_rest"] - 1:       # v0.3: end of the question's last token slot
+                    out["pred"] = torch.einsum("bij,bqj->bqi", Wk, qst["kctr"])   # what the network expects next
             out["evoked"] = qst["tr"]
         return out
 

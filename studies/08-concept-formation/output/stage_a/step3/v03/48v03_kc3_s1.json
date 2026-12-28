@@ -1,0 +1,89 @@
+{
+ "cfg": "kc3",
+ "set": [],
+ "seed": 1,
+ "summary": {
+  "recall (untrained)": {
+   "shown": 0.11027568922305764,
+   "inferred": 0.0550302571860817,
+   "open": 0.03655641715461307
+  },
+  "recall: prediction": {
+   "shown": 0.9298245614035088,
+   "inferred": 0.1684947049924357,
+   "open": 0.11647412565279316
+  },
+  "baseline: votes": {
+   "shown": 0.8940207662012173,
+   "inferred": 0.2757186081694402,
+   "open": 0.5649628105712929
+  },
+  "baseline: last outcome": {
+   "shown": 0.19369853204439672,
+   "inferred": 0.11535552193645991,
+   "open": 0.23516379173919924
+  }
+ },
+ "calibration": {
+  "gain": 0.5745,
+  "rate": 0.0499,
+  "off_target": false
+ },
+ "cfg_full": {
+  "grid": 8,
+  "refractory": 2,
+  "set_dev": 40,
+  "fast_hebb": false,
+  "sequential": true,
+  "lif": true,
+  "inhib": true,
+  "k_in": 12,
+  "tok_rounds": 2,
+  "rest_rounds": 2,
+  "q_rest": 3,
+  "alpha": 0.8,
+  "theta": 1.0,
+  "beta": 0.85,
+  "leak_tanh": 0.5,
+  "eta_f": 0.05,
+  "decay_f": 0.01,
+  "wf_max": 1.0,
+  "rate_target": 0.05,
+  "hebb_all": false,
+  "kc": true,
+  "n_kc": 2000,
+  "k_claw": 6,
+  "kc_frac": 0.02,
+  "kc_theta": 0.5,
+  "apl": true,
+  "pn_decay": 0.5,
+  "eta_k": 0.05,
+  "decay_k": 0.002,
+  "wk_max": 0.3,
+  "gain_kc": 0.2,
+  "kc_gate": true,
+  "rec_scale": 1.0,
+  "kc_rule": "delta",
+  "eta_d": 1.0,
+  "shared_id": false,
+  "kc_err": "pos",
+  "beta_kc": 0.6
+ },
+ "rate_probe": 0.05347790134436533,
+ "kc_rate_probe": 0.01995675802598356,
+ "calibration_after_dev": {
+  "gain": 0.3338,
+  "rate": 0.0501,
+  "off_target": false
+ },
+ "head_loss": {},
+ "gain_concept_nats": null,
+ "gain_evoked_nats": null,
+ "reverse_errors": {
+  "recall (untrained)": 0.04442825928623452,
+  "recall: prediction": 0.0,
+  "baseline: votes": 0.0,
+  "baseline: last outcome": 0.12308812818645302
+ },
+ "no_heads": true
+}

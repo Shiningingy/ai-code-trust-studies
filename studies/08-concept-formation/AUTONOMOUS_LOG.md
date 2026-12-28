@@ -564,3 +564,26 @@ No answer leak, no bug in the delta rule, the onset detection (checked: 3 onsets
 - **Cross-event learning:** at each stone onset the previous event's trace (x0.36) learns "previous outcome -> next stone"; with shared codes that lands on the readout cells; episode order is random, so it is noise, likely part of the shared-code gap. *Noted;* a trace reset at event boundaries (a theta-cycle-like boundary) is a possible next switch.
 - **Clamp at 0 cuts "full" error's depression**, so full vs pos partly measures the clamp. *Noted* (docstring).
 - **Tuning provenance:** tune_1..3 came from earlier run lists. *Done:* `v03_dev/README.md` lists each.
+
+### v0.3 probe results (2026-12-28 evening; `run_v03_2026-12-28.sh`, `output/stage_a/step3/v03/summary.txt`)
+
+300 probe episodes, untrained readouts, mean (range) over seeds 0-2 where 3 seeds. Probe baselines: votes 0.894 shown / 0.276 inferred; stays 0.508 / 0.559.
+
+| config | seeds | prediction: shown | prediction: inferred | reverse err |
+|---|---|---|---|---|
+| kc (v0.2 Hebb), role-split | 3 | 0.836 (0.831-0.839) | 0.171 | 0.016 |
+| kc (Hebb), shared | 3 | 0.600 (0.595-0.606) | **0.246** | 0.043 |
+| **kc3 (delta), role-split** | 3 | **0.930** (0.927-0.932) | 0.169 | 0.000 |
+| **kc3, shared** | 3 | **0.750** (0.747-0.752) | 0.152 | 0.001 |
+| kc3, 1 claw, role-split | 3 | 0.954 (0.952-0.956) | 0.180 | 0.008 |
+| kc3, 1 claw, shared | 3 | 0.439 (0.434-0.443) | 0.099 | 0.092 |
+| kc3, error on all cells | 1 | 0.537 | 0.164 | 0.000 |
+| kc3, eta_d 0 | 1 | 0.042 | 0.049 | |
+| kc3, beta_kc 0.75 | 1 | 0.950 | 0.172 | 0.000 |
+| Hebb, beta_kc 0.6 | 1 | 0.787 | 0.153 | 0.000 |
+
+- **The dev findings hold on the probe, tightly across seeds.** The directed prediction-error rule stores shown facts better than the trace Hebb (+0.09 role-split, +0.15 shared) and beats the no-binding votes baseline with role-split codes (0.930 vs 0.894). The memory is entirely in Wk (eta 0 -> chance).
+- **Conjunction is needed exactly when a token has one code for every role:** 1 claw is best with role-split codes (0.954) and collapses with shared codes (0.439, with the most reverse errors, 0.092). With separate role channels, binding is not needed for shown facts in Alchemy; with one code per token, the combination (with order carried by trace strength) is what tells stone from outcome.
+- **Inferred facts stay below "stays" in every config (0.10-0.25).** No rule is learned; v0.3 is a better episode store, not a concept. The one outlier, Hebb with shared codes at 0.246 inferred, is close to votes' 0.276 and is probably a bag-of-tokens vote across roles (links between tokens that co-occurred in any role); not analysed.
+- **Trained heads still learn nothing** (kc3 and kc3-shared seed 0: every head answers "stays"; information gain over the seen-tokens control -0.41 / -0.39 nats concept, -0.33 / -0.32 evoked; heads stop at step 50-350). The untrained prediction row is the readout of record for this store.
+- Shared-code gap (0.75 vs 0.93): the review's cross-event finding (the previous event's trace learns "previous outcome -> next stone", landing on the readout cells when codes are shared) is the first suspect. Next step below.

@@ -1,0 +1,32 @@
+Step 3 v0 reservoir: cfg kc3 shared_id=True, 512 cells, seed 0
+switches: refractory=2, set_dev=40, fast_hebb=False, sequential=True, lif=True, inhib=True
+v0.2 kc layer: n_kc=2000, k_claw=6, kc_frac=0.02, kc_theta=0.5, apl=True, pn_decay=0.5, eta_k=0.05, decay_k=0.002, wk_max=0.3, gain_kc=0.2, kc_gate=True, rec_scale=1.0, kc_rule=delta, eta_d=1.0, kc_err=pos, beta_kc=0.6, shared_id=True
+calibration: {'gain': 0.6023, 'rate': 0.05, 'off_target': False}
+development: 40 batches; mean co-activity first 0.0144 last 0.1448; recalibrated {'gain': 0.3061, 'rate': 0.0498, 'off_target': False}
+linear readout of the evoked state: 48000 training questions, loss 2.113
+head on concept:                    test loss 2.1894 (stopped at step 350)
+head on seen tokens:                test loss 1.8009 (stopped at step 750)
+head on question only:              test loss 2.2629 (stopped at step 4000)
+head on evoked:                     test loss 2.3406 (stopped at step 50)
+head on seen tokens (evoked set):   test loss 2.0218 (stopped at step 100)
+information gain over the seen-tokens control (nats per question, test split): concept -0.3885, evoked -0.3189
+(seen tokens vs question only: 0.4620 nats; at most about 0.595 without facts)
+
+probe (300 episodes, after the last event, all 48 questions; open = agreement with the oracle's most likely answer)
+readout                   shown inferred     open
+linear evoked             0.466    0.482    0.755
+head: evoked              0.508    0.559    0.817
+head: concept             0.508    0.559    0.817
+head: seen tokens         0.508    0.559    0.817
+head: question only       0.508    0.559    0.817
+recall (untrained)        0.387    0.405    0.716
+recall: prediction        0.752    0.151    0.065
+baseline: votes           0.894    0.276    0.565
+baseline: last outcome    0.194    0.115    0.235
+always 'stays'            0.508    0.559    0.817
+NOTE: shared_id on: 'recall (untrained)' (evoked) mostly echoes the asked stone; not valid here
+NOTE: 'recall: prediction' uses no reservoir state (KC-only memory); compare with votes
+reverse errors (question (A, B) after a shown (X, B) -> A; truth A; share answering X; 1373 cases): linear evoked 0.020, head: evoked 0.000, head: concept 0.000, head: seen tokens 0.000, head: question only 0.000, recall (untrained) 0.011, recall: prediction 0.001, baseline: votes 0.000, baseline: last outcome 0.123
+mean firing rate on the probe (active rounds): 0.0463
+mean KC firing on the probe (active rounds): 0.0199
+time 10.1 min

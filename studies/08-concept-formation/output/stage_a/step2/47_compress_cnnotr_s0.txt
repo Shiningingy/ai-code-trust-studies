@@ -1,0 +1,21 @@
+Collapsing the concept: E:/alchemy-s08/S2a_cnnotr_s0.pt
+fit 3000 worlds, test 1000 worlds, episodes of 1-20 experiments, no rewards
+questions: shown 10467, inferred 18965, open 18568
+bits revealed about the world per episode: mean 15.1, median 18.2 (of 22.2)
+
+shown / inferred = right vs truth; open = same as uncompressed; all = same as uncompressed
+     k | PCA top k: shown inferred open all | random k: shown inferred open all 
+  full | 0.985  0.900  1.000  1.000
+     4 | 0.499  0.566  0.854  0.673         | 0.499  0.566  0.854  0.673        
+     8 | 0.499  0.566  0.854  0.673         | 0.499  0.566  0.854  0.673        
+    16 | 0.499  0.565  0.854  0.673         | 0.499  0.566  0.854  0.673        
+    32 | 0.497  0.562  0.854  0.671         | 0.499  0.566  0.854  0.673        
+    64 | 0.512  0.561  0.853  0.674         | 0.499  0.566  0.854  0.673        
+    96 | 0.562  0.585  0.855  0.695         | 0.499  0.566  0.854  0.673        
+   128 | 0.632  0.625  0.860  0.730         | 0.499  0.566  0.854  0.673        
+   192 | 0.785  0.737  0.877  0.817         | 0.499  0.566  0.854  0.673        
+   256 | 0.879  0.812  0.895  0.878         | 0.502  0.566  0.854  0.674        
+   400 | 0.947  0.865  0.925  0.930         | 0.587  0.587  0.854  0.701        
+   512 | 0.964  0.883  0.946  0.952         | 0.723  0.642  0.857  0.754        
+   768 | 0.983  0.898  0.977  0.982         | 0.930  0.819  0.891  0.888        
+mean only (k=0): 0.499  0.566  0.854  0.673

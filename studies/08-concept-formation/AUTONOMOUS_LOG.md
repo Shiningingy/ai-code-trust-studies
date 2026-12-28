@@ -290,6 +290,24 @@ At initialisation every cosine is within 0.03 of zero.
 - Editing by arithmetic: z(B) + [z(swap two symbols in A) - z(A)], A and B sharing symbols. On questions where B and swapped-B differ: stone swap 0.20 / 0.21 become swapped-B (controls: other swap 0.07, no edit 0.02-0.03), potion swap 0.13 / 0.13 (other swap 0.09). The added delta also breaks B's own answers (0.89-0.91 kept without edit, 0.52-0.54 with).
 - Meaning: the world is stored entangled with the symbols, not as separate knobs. A whole concept transplants (43), a local edit by addition mostly does not. Paths to make it editable: find feature directions from outside (SAE or labelled probes; 46c says they are at best partly linear), or force a structure/identity split in the architecture (TEM-like, or per-slot query matrices).
 
+### Collapsing the concept (2026-12-27, script 47)
+
+His question: "can we somehow collapse the dimension? as seems even if we only using totally 400 dims its totally enough." Frozen cn-notr; PCA fitted on the concepts of 3000 worlds, then 1000 other worlds with z replaced by its projection onto the top k components (or a random k-dimensional subspace), fed to the unchanged answer head. Shown / inferred scored against truth; open questions scored as agreement with the uncompressed answer. Output `47_compress_cnnotr_s0/s1.txt`.
+
+| k (of 1024) | shown s0 / s1 | inferred s0 / s1 | same as uncompressed, all |
+|---|---|---|---|
+| full | 0.985 / 0.993 | 0.900 / 0.921 | 1 |
+| 400 | 0.947 / 0.970 | 0.865 / 0.889 | 0.93 |
+| 256 | 0.879 / 0.909 | 0.812 / 0.841 | 0.88 |
+| 128 | 0.63 | 0.63 | 0.72-0.73 |
+| 64 or fewer | 0.50 (fallback "stays") | 0.56 | 0.67 |
+| random 400 | 0.59 | 0.59 | 0.70 |
+
+- About 400 directions keep most of it (3-4 points lost); 256 loses about 10.
+- The top 64 components alone carry nothing the head can use: answers equal those of the mean concept. There is no small summary core; the information is spread over hundreds of directions.
+- The PCA directions matter: a random subspace of the same size keeps far less.
+- An episode reveals on average 15.1 bits about the world (median 18.2, of 22.2), plus the symbol binding. The content is small; the trained code is wide. This is a linear, after-the-fact compression of a code that was never asked to be small; whether a code forced small during learning (or a non-linear compression) works is not tested.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

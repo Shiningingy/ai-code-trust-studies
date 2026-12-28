@@ -1,0 +1,13 @@
+batch      0   0.0m loss 0.000 | TV 0.756 | determined acc 0.021 top 0.719 | open top 0.819 (oracle 0.501) overconf 0.417
+batch   2000  91.9m loss 1.950 | TV 0.376 | determined acc 0.569 top 0.509 | open top 0.509 (oracle 0.501) overconf 0.000
+batch   4000 101.1m loss 1.942 | TV 0.377 | determined acc 0.568 top 0.496 | open top 0.505 (oracle 0.501) overconf 0.000
+batch   6000 110.3m loss 1.938 | TV 0.376 | determined acc 0.568 top 0.498 | open top 0.500 (oracle 0.501) overconf 0.000
+batch   8000 119.0m loss 1.932 | TV 0.377 | determined acc 0.569 top 0.492 | open top 0.500 (oracle 0.501) overconf 0.000
+batch  10000 127.6m loss 1.930 | TV 0.375 | determined acc 0.569 top 0.503 | open top 0.510 (oracle 0.501) overconf 0.000
+batch  12000 136.3m loss 1.929 | TV 0.372 | determined acc 0.569 top 0.505 | open top 0.507 (oracle 0.501) overconf 0.000
+batch  14000 144.9m loss 1.926 | TV 0.375 | determined acc 0.568 top 0.496 | open top 0.500 (oracle 0.501) overconf 0.000
+batch  16000 154.0m loss 1.921 | TV 0.374 | determined acc 0.569 top 0.497 | open top 0.503 (oracle 0.501) overconf 0.000
+batch  18000 167.0m loss 1.920 | TV 0.372 | determined acc 0.568 top 0.503 | open top 0.503 (oracle 0.501) overconf 0.000
+batch  20000 178.0m loss 1.916 | TV 0.374 | determined acc 0.568 top 0.494 | open top 0.498 (oracle 0.501) overconf 0.000
+batch  20000 178.0m loss 1.916 | TV 0.374 | determined acc 0.568 top 0.494 | open top 0.498 (oracle 0.501) overconf 0.000
+done S2d_b8_s1

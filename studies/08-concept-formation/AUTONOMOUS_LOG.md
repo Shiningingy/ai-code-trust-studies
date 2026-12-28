@@ -340,6 +340,8 @@ Determined accuracy on the probe (all steps, as in the training logs), after 20,
 - 128 numbers is far above the 54.7-bit content, yet b16 never leaves the "stays" answer. So this looks like an optimisation failure (stuck at the trivial solution), not a measured capacity limit; seed 0 only. Seed 1 runs overnight.
 - Not yet tested: whether b16 / b8 learn when started wide and narrowed during training (a consolidation schedule), or with a noise / binary capacity limit. Open for his decision.
 
+**Seed 1 (2026-12-28 01:35, overnight queue; slowed by GPU sharing, about 178 min):** all four runs, b32 included, stay flat at the "stays" level for all 20,000 batches (determined acc 0.568-0.569; loss 1.84-1.93). On seed 0, b32 left that level after batch 4000 and reached 0.851. So at 256 numbers, whether the network ever leaves the trivial answer depends on the seed; at 128 and below it never did on two seeds. This strengthens the reading that the limit is optimisation (escaping the "stays" solution), not capacity, and supports trying "wide first, then narrow". Caveat: GPU contention changes only speed, not the batches seen.
+
 ## Entry 11, 2026-12-27: step 3 v0, a reservoir with biology built in
 
 **Why.** His proposal (PLAN.md, discussion notes 2026-12-27): an echo state network with five biological features at once: refractory period, changing W (SET), sequential input, spiking ("wave-like") cells, suppressing cells. Agreed design: every feature is a switch, run leave-one-out; the reservoir is the concept area and other areas read it.

@@ -65,3 +65,5 @@ His words: "i still think we are lacking of something that i cant precisely expr
 3. **No objects with properties:** a stone is not a thing with coordinates; it is a token whose relations are mixed into z (46: the world is entangled with the symbols).
 4. **All learning of structure happens across episodes, by backprop:** within an episode only facts are stored; the network cannot learn a new kind of rule while it plays.
 5. **It does not choose its experiments:** a child probes; this network is shown random experiments.
+
+His reply (2026-12-27): "i think its all this kind of things, its not just a single aspect... brain itself is a very complex system, dispite disabling some of it(injury) will not disable the whole brain. and a small model itself cannot expose to everything." His proposed first move: form the concept without the output part, then mount readouts (see PLAN.md, discussion notes 2026-12-27).

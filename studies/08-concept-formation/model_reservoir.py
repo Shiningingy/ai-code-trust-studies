@@ -60,6 +60,8 @@ Step 3 v0.3 (2026-12-28 afternoon; AUTONOMOUS_LOG entry 13), two switches, off b
   kc_reset_gap=n (0 = off): after n silent rounds (no sensory input), the PN and KC traces are cleared
         before the next round: an event boundary, like the start of a new theta cycle. Then nothing from
         the previous event predicts the next one (review finding: "previous outcome -> next stone").
+        The boundary is given by the schedule (the rest rounds are the only silent rounds), not found by
+        the network.
   run() with questions also returns "pred": Wk . (KC trace at the end of the question's last token slot),
         what the network expects to come next.
   Review (2026-12-28): with kc_rule=delta neither the learning (target = input, pre = KC trace) nor "pred"
@@ -144,6 +146,8 @@ class Reservoir:
         self.role_off = np.cumsum([0] + ROLE_SIZES[:-1])
         if c["kc_rule"] == "delta" and not c["sequential"]:   # review 2026-12-28: onsets undefined when all tokens arrive at once
             raise ValueError("kc_rule='delta' needs sequential=True")
+        if c["kc_reset_gap"] and c["rest_rounds"] < c["kc_reset_gap"]:   # review: else it silently never fires
+            raise ValueError("kc_reset_gap needs rest_rounds >= kc_reset_gap")
         if c["shared_id"]:                      # v0.3: one code per stone token for both the stone and outcome roles
             self.in_cells[2] = self.in_cells[0]                # drawn above as before, so the rng stream is unchanged
             self.role_off[2] = self.role_off[0]

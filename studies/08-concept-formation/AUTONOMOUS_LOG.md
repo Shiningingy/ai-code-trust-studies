@@ -587,3 +587,25 @@ No answer leak, no bug in the delta rule, the onset detection (checked: 3 onsets
 - **Inferred facts stay below "stays" in every config (0.10-0.25).** No rule is learned; v0.3 is a better episode store, not a concept. The one outlier, Hebb with shared codes at 0.246 inferred, is close to votes' 0.276 and is probably a bag-of-tokens vote across roles (links between tokens that co-occurred in any role); not analysed.
 - **Trained heads still learn nothing** (kc3 and kc3-shared seed 0: every head answers "stays"; information gain over the seen-tokens control -0.41 / -0.39 nats concept, -0.33 / -0.32 evoked; heads stop at step 50-350). The untrained prediction row is the readout of record for this store.
 - Shared-code gap (0.75 vs 0.93): the review's cross-event finding (the previous event's trace learns "previous outcome -> next stone", landing on the readout cells when codes are shared) is the first suspect. Next step below.
+
+### v0.3 event-boundary reset (`kc_reset_gap`; dev, `v03_dev/tune_5.txt`), and a correction
+
+His theta-cycle idea taken one step further: an event is a unit; after 2 silent rounds the PN and KC traces are cleared (like the start of a new theta cycle), so nothing from one event predicts the next. Dev recall of shown facts, prediction readout (dev votes 0.897, stays 0.495):
+
+| setting | role-split | shared |
+|---|---|---|
+| kc3 (no reset) | 0.926 | 0.741 |
+| kc3 + reset | 0.919 | **0.922** |
+| kc3 + reset, beta_kc 0.75 | 0.959 | 0.962 |
+| kc3 + reset, beta_kc 0.85 | 0.963 | 0.964 (reverse err 0.03) |
+| kc3 + reset, 1 claw | 0.953 | **0.955** |
+| Hebb + reset | 0.860 | 0.617 |
+
+- **Correction of the earlier reading** ("conjunction is needed exactly when a token has one code for every role", dev table and probe table above): that gap came from **carry-over between events**, not from shared codes as such. Without a boundary, the outcome slot's KCs were part of the cue at the next event's stone onset, so "s7 as an outcome" became a cue like "s7 as a stone". With the boundary, an outcome is only ever a target, never a cue: **order and direction alone separate the roles**, and single-token KCs suffice even with one code per token. This supports his sequence / theta point more directly than the conjunction story did. The earlier entries are left as written; this note supersedes their reading.
+- Binding (conjunction) is still not needed for shown facts in Alchemy with this rule: a probe of questions that need binding (votes ties or misleads) is still to be built.
+- Hebb does not benefit with shared codes (0.617): its undirected trace still mixes roles inside the event.
+- Waiting for the blind review of the reset code before probe runs.
+
+### Blind review of the reset (2026-12-28 evening)
+
+No bug or leak; dev numbers reproduced exactly; defaults unchanged (diff 0). The reviewer's ablations (`v03_dev/rv_reset.py`, `rv_err.py`, copied from its scratch folder): the gain comes from episode learning, not the readout (reset only in the question phase: 0.741, no change; reset only in the episode: 0.921; only blocking the delta update at boundary onsets: 0.907). Without the reset, 77% of shared-code errors are exactly the stone of the event that followed an event ending in the asked stone; with it 33% (near chance): the carry-over explanation holds. Further points: the 0.955-0.964 rows cannot be ranked (SE about 0.006, one seed); 1-claw at 0.955 means shown recall does not show binding (agreed, see the correction above); the reset depends on rest_rounds >= gap (*done:* the model now raises an error otherwise) and uses a boundary given by the schedule, not found by the network (*noted* in the docstring).

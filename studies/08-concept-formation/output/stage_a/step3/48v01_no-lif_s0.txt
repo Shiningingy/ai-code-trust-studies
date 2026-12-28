@@ -1,0 +1,25 @@
+Step 3 v0 reservoir: cfg no-lif , 512 cells, seed 0
+switches: refractory=2, set_dev=40, fast_hebb=True, sequential=True, lif=False, inhib=True
+calibration: {'gain': 0.9}
+linear readout of the evoked state: 48000 training questions, loss 2.073
+head on concept:                    test loss 2.1789 (stopped at step 2000)
+head on seen tokens:                test loss 1.8037 (stopped at step 650)
+head on question only:              test loss 2.2633 (stopped at step 3750)
+head on evoked:                     test loss 2.2989 (stopped at step 50)
+head on seen tokens (evoked set):   test loss 1.9917 (stopped at step 50)
+information gain over the seen-tokens control (nats per question, test split): concept -0.3751, evoked -0.3072
+(seen tokens vs question only: 0.4596 nats; at most about 0.595 without facts)
+
+probe (300 episodes, after the last event, all 48 questions; open = agreement with the oracle's most likely answer)
+readout                   shown inferred     open
+linear evoked             0.507    0.544    0.815
+head: evoked              0.508    0.559    0.817
+head: concept             0.539    0.557    0.816
+head: seen tokens         0.508    0.559    0.817
+head: question only       0.508    0.559    0.817
+recall (untrained)        0.071    0.051    0.047
+baseline: votes           0.894    0.276    0.565
+baseline: last outcome    0.194    0.115    0.235
+always 'stays'            0.508    0.559    0.817
+rate cells (tanh)
+time 5.5 min

@@ -1,0 +1,23 @@
+batch      0   0.0m loss 0.000 | TV 0.766 | determined acc 0.018 top 0.730 | open top 0.823 (oracle 0.501) overconf 0.458
+batch   1000   4.7m loss 1.872 | TV 0.341 | determined acc 0.647 top 0.567 | open top 0.488 (oracle 0.501) overconf 0.000
+batch   2000   9.1m loss 1.719 | TV 0.285 | determined acc 0.699 top 0.653 | open top 0.491 (oracle 0.501) overconf 0.001
+batch   3000  13.5m loss 1.658 | TV 0.259 | determined acc 0.731 top 0.693 | open top 0.496 (oracle 0.501) overconf 0.001
+batch   4000  17.9m loss 1.593 | TV 0.229 | determined acc 0.767 top 0.753 | open top 0.503 (oracle 0.501) overconf 0.003
+batch   5000  22.3m loss 1.548 | TV 0.215 | determined acc 0.789 top 0.770 | open top 0.501 (oracle 0.501) overconf 0.002
+batch   6000  26.6m loss 1.512 | TV 0.198 | determined acc 0.812 top 0.796 | open top 0.497 (oracle 0.501) overconf 0.003
+batch   7000  31.0m loss 1.492 | TV 0.193 | determined acc 0.830 top 0.806 | open top 0.508 (oracle 0.501) overconf 0.003
+batch   8000  35.3m loss 1.467 | TV 0.184 | determined acc 0.841 top 0.815 | open top 0.496 (oracle 0.501) overconf 0.002
+batch   9000  39.7m loss 1.457 | TV 0.178 | determined acc 0.850 top 0.823 | open top 0.493 (oracle 0.501) overconf 0.003
+batch  10000  44.1m loss 1.442 | TV 0.171 | determined acc 0.862 top 0.830 | open top 0.490 (oracle 0.501) overconf 0.003
+batch  11000  48.5m loss 1.431 | TV 0.165 | determined acc 0.870 top 0.841 | open top 0.488 (oracle 0.501) overconf 0.003
+batch  12000  52.9m loss 1.429 | TV 0.162 | determined acc 0.873 top 0.847 | open top 0.497 (oracle 0.501) overconf 0.003
+batch  13000  57.3m loss 1.413 | TV 0.155 | determined acc 0.880 top 0.860 | open top 0.491 (oracle 0.501) overconf 0.004
+batch  14000  61.7m loss 1.413 | TV 0.158 | determined acc 0.877 top 0.856 | open top 0.497 (oracle 0.501) overconf 0.004
+batch  15000  66.1m loss 1.408 | TV 0.153 | determined acc 0.887 top 0.863 | open top 0.497 (oracle 0.501) overconf 0.004
+batch  16000  70.4m loss 1.402 | TV 0.147 | determined acc 0.887 top 0.870 | open top 0.497 (oracle 0.501) overconf 0.005
+batch  17000  74.8m loss 1.392 | TV 0.147 | determined acc 0.890 top 0.873 | open top 0.495 (oracle 0.501) overconf 0.005
+batch  18000  79.2m loss 1.393 | TV 0.146 | determined acc 0.892 top 0.871 | open top 0.486 (oracle 0.501) overconf 0.005
+batch  19000  83.6m loss 1.394 | TV 0.144 | determined acc 0.895 top 0.877 | open top 0.497 (oracle 0.501) overconf 0.006
+batch  20000  88.0m loss 1.391 | TV 0.145 | determined acc 0.895 top 0.870 | open top 0.490 (oracle 0.501) overconf 0.004
+batch  20000  88.0m loss 1.391 | TV 0.145 | determined acc 0.895 top 0.870 | open top 0.490 (oracle 0.501) overconf 0.004
+done S2e_curve_s0

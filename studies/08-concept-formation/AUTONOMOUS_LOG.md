@@ -387,6 +387,31 @@ His rule since 12-27: new study code gets a blind reviewer before its numbers co
 - Two stale v0 jobs (grid 10, tok 4) were stopped: they ran the old code and starved the step 2d seed-1 training on the GPU.
 - Queue: `run_v01_after_2026-12-28.sh` (memory-curve run, then 49 and the v0.1 leave-one-out, seed 0).
 
+### His memory curve, seed 0 (2026-12-28 03:35; `49_memory_curve.py`, `output/stage_a/step2/49_memory_curve_s0.txt`)
+
+cn-notr retrained (`S2e_curve_s0`, final determined acc 0.895, same as step 2a), 19 log-spaced snapshots. Test: 600 worlds; PCA fitted on 2000 others. PR = participation ratio (effective number of dimensions the concept uses).
+
+| batch | shown | inferred | PCA90 | PR | uses z |
+|---|---|---|---|---|---|
+| 50-200 | 0.51-0.54 | 0.47-0.50 | 23-53 | 26-34 | 0.17-0.19 |
+| 500 | **0.757** | 0.412 | 165 | **118** | 0.25 |
+| 750 | 0.635 | **0.539** | 161 | **80** | 0.08 |
+| 1000-2000 | 0.73-0.84 | 0.54-0.57 | 165-198 | 97-118 | 0.12-0.18 |
+| 6000 | 0.961 | 0.754 | 334 | **183** (peak) | 0.30 |
+| 10000-17500 | 0.976-0.985 | 0.84-0.89 | 378-399 | 178 -> **158** | 0.32-0.33 |
+| 20000 | 0.988 | 0.892 | 398 | 170 | 0.33 |
+
+- **Something like his predicted shape appears, once, early:** by batch 500 shown facts climb (0.76) while inferred facts fall below chance-level guessing (0.41) and PR jumps to 118 (memorising). At 750 shown drops to 0.64, inferred rises to 0.54 and PR falls to 80: a dip in size together with a switch from shown to inferred, like going from memory to a local rule (U-shaped: shown accuracy goes down while the rule appears).
+- Later, PR rises to 183 at batch 6000 and falls to 158 by 17,500 while inferred accuracy keeps climbing (0.75 -> 0.89): the concept gets smaller while it generalises better, his "decrease to a spot when the global rule is found". The last point rises a little (170): his "increase for outliers", or noise; one seed, one point.
+- PCA90 (directions for 90% of variance) only grows (to 398), so the shrinking is in how evenly variance spreads (PR), not in the number of directions touched. keep@k shrinks over training: the late concept spreads answers across more directions, so cutting to 64-128 directions hurts more late than early.
+- Caveats: one seed; single snapshots (no averaging); "uses z" is low at 750 (the head answers like the mean concept more often), so part of that dip may be the head, not the concept. Worth a second seed before reading it as a law.
+
+### Step 3 v0.1 leave-one-out, seed 0 (2026-12-28 ~03:30, after the review fixes)
+
+All eight configs (base, full, each switch off): every trained head answers exactly "stays" (shown 0.508, inferred 0.559, open 0.817) except no-lif's concept head (0.539 shown). Information gain over the seen-tokens control is **negative** everywhere (concept -0.32 to -0.41, evoked -0.29 to -0.34 nats): the reservoir state helps less than knowing which stone tokens were shown. Recall (untrained) at chance (0.04-0.07) except no-refractory 0.129 shown. Calibration on target in all LIF configs.
+
+- **Reading:** with the reservoir's own fast Hebb as the only memory, no config holds a usable fact, so leave-one-out has nothing to remove; the switches cannot be ranked from this. Consistent with the v0.2 development finding that the reservoir's fast E->E Hebb spreads activity and wipes the facts. Seed 1 of the same eight is in the v0.2 queue (low value now; kept, cheap).
+
 ## Entry 12, 2026-12-28 night: step 3 v0.2, a mushroom-body layer (his fly-brain question; "you can arrange those tonight")
 
 **Why.** His question (PLAN.md, 2026-12-28): build input -> cell connections so that each concept cell stores something different, taking the fruit fly's brain as the reference; is the reservoir the central concept hub? Claude's answer: in the fly, input -> Kenyon cell (KC) wiring is random and fixed, and each KC becomes different because it samples a unique combination of inputs; global inhibition (APL) keeps about 5% active; learning happens only at KC -> output synapses. A KC that samples (stone A, potion B, outcome C) detects that fact, which is the binding v0 lacked. The reservoir with fast Hebb is closer to hippocampal CA3 (one episode's store) than to a cortical hub; the KC layer is the dentate-gyrus / mushroom-body part.

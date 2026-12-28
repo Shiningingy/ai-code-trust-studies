@@ -10,6 +10,7 @@ Switches, one per biological point (cfg keys), so each can be turned off alone:
   1 refractory  n rounds a cell cannot fire after it fired (LIF only; 0 = off)
   2 set_dev     a development phase before any readout: slow Hebbian change of E->E weights, then
                 prune the weakest and regrow at random (SET), with synaptic scaling. 0 = off.
+                Spiking cells only (skipped for tanh cells, where co-activity is signed).
      fast_hebb  within-episode Hebbian change of E->E synapses (the facts of this episode; like the
                 fast memory M of step 1). Reset every episode. Not one of his five; needed for memory.
   3 sequential  tokens of an event arrive one after another (else all three at once)
@@ -140,6 +141,7 @@ class Reservoir:
         if c["lif"]:
             v = st["v"] * c["alpha"] + rec + self.gain_in * u
             can = st["ref"] <= 0 if c["refractory"] > 0 else torch.ones_like(v, dtype=torch.bool)
+            v = torch.where(can, v, torch.zeros_like(v))       # review fix: no integration while refractory
             spk = ((v > c["theta"]) & can).float()
             v = torch.where(spk > 0, torch.zeros_like(v), v).clamp(min=-2.0)
             ref = torch.where(spk > 0, torch.full_like(v, c["refractory"]), (st["ref"] - 1).clamp(min=0))
@@ -174,14 +176,16 @@ class Reservoir:
         W = self.W()
         st = self.init_state((B,))
         Wf = torch.zeros(B, self.N, self.N, device=self.dev) if c["fast_hebb"] else None
-        rate, nr = 0.0, 0
+        L = torch.tensor([len(s) for s in scheds], device=self.dev)
+        rate, nr = 0.0, 0.0
         for t in range(T):
             st = self.step(st, U[t], W, Wf, learn=True)
             if c["lif"]:
-                rate += float(st["s"].mean())
-                nr += 1
+                act = (t >= T - L).float()                                     # review fix: only rounds the episode has started
+                rate += float((st["s"].mean(-1) * act).sum())
+                nr += float(act.sum())
         concept = st["tr"].clone()
-        out = {"concept": concept, "rate": rate / max(nr, 1)}
+        out = {"concept": concept, "rate": rate / max(nr, 1.0)}
         if questions is not None:
             Q = questions.shape[1]
             qst = {k: v[:, None].expand(B, Q, self.N).clone() for k, v in st.items()}
@@ -200,22 +204,28 @@ class Reservoir:
         does not run away. tanh: keep gain 0.9 (spectral radius 0.9)."""
         if not self.c["lif"]:
             return {"gain": self.gain}
-        best = None
-        for g in (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.5):
-            self.gain = g
+        # review fix: bisection on log gain (rate rises with gain), flag if far from the target
+        lo, hi = np.log(0.005), np.log(5.0)
+        tried = []
+        for _ in range(14):
+            mid = (lo + hi) / 2
+            self.gain = float(np.exp(mid))
             r = self.run(eps)["rate"]
-            score = abs(np.log((r + 1e-4) / self.c["rate_target"]))
-            if best is None or score < best[0]:
-                best = (score, g, r)
-        self.gain = best[1]
-        return {"gain": best[1], "rate": best[2]}
+            tried.append((abs(np.log((r + 1e-5) / self.c["rate_target"])), self.gain, r))
+            if r > self.c["rate_target"]:
+                hi = mid
+            else:
+                lo = mid
+        score, g, r = min(tried)
+        self.gain = g
+        return {"gain": round(g, 4), "rate": round(r, 4), "off_target": bool(r > 1.5 * self.c["rate_target"] or r < self.c["rate_target"] / 1.5)}
 
     @torch.no_grad()
     def develop(self, ep_batches, frac=0.05, eta=0.2):
         """Point 2 (slow): Hebbian change of E->E weights over many episodes, then SET (prune the
         weakest frac of plastic synapses, regrow as many at random, distance-weighted), then scale
         each cell's total incoming excitation back to what it was."""
-        if not self.c["set_dev"]:
+        if not self.c["set_dev"] or not self.c["lif"]:      # review fix: undefined for signed tanh rates; skipped
             return []
         W0 = self.W0.clone()
         m = self.ee_mask_t
@@ -267,4 +277,6 @@ class Reservoir:
                 fac = torch.where(now > 0, pos_in / now, torch.ones_like(now))
                 W.copy_(torch.where(m, W * fac, W))
             log.append(float(Cm.mean()))
+        if not self.c["hebb_all"]:
+            self.fast_mask_t = m.clone()                        # review fix: fast plasticity on the rewired synapses
         return log

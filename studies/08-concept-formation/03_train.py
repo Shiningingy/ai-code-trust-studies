@@ -111,6 +111,7 @@ def main():
     pa.add_argument("--tag", default=None)
     pa.add_argument("--weight-decay", type=float, default=0.0, help="> 0: AdamW with this decoupled weight decay")
     pa.add_argument("--snapshot-every", type=float, default=0.0, help="minutes between kept snapshots (0 = none)")
+    pa.add_argument("--snapshot-at", default="", help="comma-separated batch numbers at which to keep a snapshot (<tag>_bNNNNNN.pt)")
     pa.add_argument("--fixed-batches", type=int, default=0,
                     help="> 0: a fixed training set of this many batches, cycled in shuffled order every epoch (grokking setup)")
     pa.add_argument("--max-exp", type=int, default=D.MAX_EXP, help="training episodes only; the probe set keeps 20")
@@ -166,6 +167,7 @@ def main():
             opt.load_state_dict(torch.load(opt_path))
         print("continuing from %s (optimiser state %s)" % (args.init_from, "loaded" if os.path.exists(opt_path) else "fresh"), flush=True)
     next_snap = args.snapshot_every
+    snap_at = {int(x) for x in args.snapshot_at.split(",") if x.strip()}
     cfg = dict(vars(args), n_params=sum(p.numel() for p in model.parameters()), torch=torch.__version__)
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1)
     log = open(os.path.join(run_dir, "metrics.jsonl"), "w")
@@ -283,6 +285,8 @@ def main():
         if args.snapshot_every and (time.time() - t0) / 60 >= next_snap:
             torch.save(model.state_dict(), os.path.join(args.cache_dir, "%s_m%04d.pt" % (tag, round(next_snap))))
             next_snap += args.snapshot_every
+        if it in snap_at:
+            torch.save(model.state_dict(), os.path.join(args.cache_dir, "%s_b%06d.pt" % (tag, it)))
     final = evaluate()
     json.dump(final, open(os.path.join(run_dir, "calibration.json"), "w"), indent=1)
     torch.save(model.state_dict(), os.path.join(args.cache_dir, tag + ".pt"))

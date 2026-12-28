@@ -10,7 +10,10 @@ snapshot, on the same worlds:
     directions, k = 64 / 128 / 256 / 400
 Prediction (his): space rises, then falls when the rule is found, then rises a little.
 
-usage: python 49_memory_curve.py --glob "E:/alchemy-s08/S2e_curve_s0_m*.pt" --out output/stage_a/step2/49_memory_curve_s0.txt
+Review fix (2026-12-27): early snapshots answer "stays" whatever the concept holds, so keep@k is also counted
+only on answers that differ from those of the mean concept (k = 0); snapshots are batch-based (_bNNNNNN).
+
+usage: python 49_memory_curve.py --glob "E:/alchemy-s08/S2e_curve_s0_b*.pt" --out output/stage_a/step2/49_memory_curve_s0.txt
 """
 import argparse
 import glob
@@ -87,17 +90,17 @@ def answers(m, Z, eps_):
     return np.concatenate(res)
 
 
-files = sorted(glob.glob(args.glob), key=lambda f: int(re.search(r"_m(\d+)\.pt$", f).group(1)))
+files = sorted(glob.glob(args.glob), key=lambda f: int(re.search(r"_[bm](\d+)\.pt$", f).group(1)))
 KS = (64, 128, 256, 400)
 lines = ["His memory curve: %d snapshots of %s" % (len(files), args.glob),
          "test %d worlds (shown %d, inferred %d, open %d questions); PCA fitted on %d other worlds" % (
              len(test), (group == 0).sum(), (group == 1).sum(), (group == 2).sum(), len(fit)),
          "",
-         "%6s | %6s %8s | %6s %6s | %s" % ("min", "shown", "inferred", "PCA90", "PR",
-                                          "  ".join("keep@%d" % k for k in KS))]
+         "%7s | %6s %8s | %6s %6s | %8s | %s" % ("batch", "shown", "inferred", "PCA90", "PR", "uses z",
+                                          "  ".join("keep@%d (of differing)" % k for k in KS))]
 rows = []
 for f in files:
-    mins = int(re.search(r"_m(\d+)\.pt$", f).group(1))
+    mins = int(re.search(r"_[bm](\d+)\.pt$", f).group(1))
     m = build("cn-notr")
     m.load_state_dict(torch.load(f, map_location="cpu"))
     m.eval()
@@ -113,16 +116,21 @@ for f in files:
     full = answers(m, Zt, test)
     acc = [(full[group == g] == truth[group == g]).mean() for g in (0, 1)]
     Xt = Zt.reshape(n, -1) - mu
-    keep = []
+    mean_ans = answers(m, mu.expand(n, -1).reshape(n, K, d), test)
+    differ = full != mean_ans                                                # answers that depend on the concept
+    keep, keep_d = [], []
     for k in KS:
         P = V[:, :k]
-        keep.append((answers(m, (mu + (Xt @ P) @ P.t()).view(n, K, d), test) == full).mean())
-    rows.append(dict(min=mins, shown=acc[0], inferred=acc[1], pca90=pca90, pr=pr, keep=keep))
-    lines.append("%6d | %6.3f %8.3f | %6d %6.1f | %s" % (mins, acc[0], acc[1], pca90, pr,
-                                                       "  ".join("%7.3f" % v for v in keep)))
+        a = answers(m, (mu + (Xt @ P) @ P.t()).view(n, K, d), test)
+        keep.append((a == full).mean())
+        keep_d.append((a[differ] == full[differ]).mean() if differ.any() else float("nan"))
+    rows.append(dict(batch=mins, shown=acc[0], inferred=acc[1], pca90=pca90, pr=pr, uses_z=differ.mean(),
+                     keep=keep, keep_differing=keep_d))
+    lines.append("%7d | %6.3f %8.3f | %6d %6.1f | %8.3f | %s" % (mins, acc[0], acc[1], pca90, pr, differ.mean(),
+                                                       "  ".join("%7.3f" % v for v in keep_d)))
     print(lines[-1], flush=True)
 lines += ["", "PCA90 = components for 90% of the concept's variance (of 1024); PR = participation ratio;",
-          "keep@k = share of answers unchanged when the concept is cut to its top k PCA directions.",
-          "Minutes map to batches through the run's log (S2e_curve_s0.log)."]
+          "uses z = share of answers that differ from the mean concept's answers (how much the head uses the concept);",
+          "keep@k = among those answers, share unchanged when the concept is cut to its top k PCA directions."]
 open(args.out, "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))

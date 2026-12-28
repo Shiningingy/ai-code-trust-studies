@@ -308,6 +308,23 @@ His question: "can we somehow collapse the dimension? as seems even if we only u
 - The PCA directions matter: a random subspace of the same size keeps far less.
 - An episode reveals on average 15.1 bits about the world (median 18.2, of 22.2), plus the symbol binding. The content is small; the trained code is wide. This is a linear, after-the-fact compression of a code that was never asked to be small; whether a code forced small during learning (or a non-linear compression) works is not tested.
 
+## Entry 10, 2026-12-27: step 2d, a tight concept
+
+**Why.** Script 47 showed the trained concept spreads over about 400 of its 1024 directions while an episode reveals only about 15 bits about the world. His direction: make the concept tight from the start, "so the model need to figure out a way to do the consolidation, where the consolidation does not greatly affect the result? or make it fit as more cases as possible with limited memory available", by analogy with the small capacity of human working memory (Miller's 7 +- 2; later estimates near 4 chunks, Cowan 2001, cited from memory).
+
+**What.** The concept-only network (cn-notr) unchanged except one step: each of the 8 slots is squeezed to b numbers by a linear map and expanded back before the answer head (`model_concept.py`, arch `cn-notr-b<b>`). The answer head can use at most 8 x b numbers. Same training as step 2a's cn-notr: 20,000 batches of 128, lr 1e-3, repeat-frac 0.5, easy-steps 500, RX 9070 XT, 4 runs in parallel.
+
+| Run | Numbers per slot | Concept total | vs cn-notr (1024) |
+|---|---|---|---|
+| S2d_b32 | 32 | 256 | 1/4 |
+| S2d_b16 | 16 | 128 | 1/8 |
+| S2d_b8 | 8 | 64 | 1/16 |
+| S2d_b4 | 4 | 32 | 1/32 |
+
+Seed 0 first, seed 1 after. Planned measures, the same as before so the rows compare: accuracy groups (14_cube_tests), symbol binding (37, 43), concept space (46), and per-slot roles (41). The question is not only how much accuracy a tight concept costs, but whether being forced small makes the concept more structured: fewer directions per fact, slots that specialise, less binding to the symbols.
+
+**Limit, stated before the results.** Width is not capacity: one real number can in principle hold many bits. If even b = 4 matches the wide network, the next control adds noise to the squeezed numbers (a precision limit, as in resource models of working memory) before reading anything into it.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

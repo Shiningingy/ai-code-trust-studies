@@ -42,7 +42,7 @@ class Block(nn.Module):
 
 
 class ConceptNet(nn.Module):
-    def __init__(self, d=128, heads=4, slots=8, rounds=3, ans_layers=2, dec_layers=2, translator=True):
+    def __init__(self, d=128, heads=4, slots=8, rounds=3, ans_layers=2, dec_layers=2, translator=True, bottleneck=0):
         super().__init__()
         self.d, self.H, self.K, self.R = d, heads, slots, rounds
         self.dk = self.dv = d // heads
@@ -60,6 +60,12 @@ class ConceptNet(nn.Module):
         self.s_wq = nn.ModuleList([nn.Linear(d, heads * self.dk, bias=False) for _ in range(rounds)])
         self.s_wo = nn.ModuleList([nn.Linear(heads * self.dv, d) for _ in range(rounds)])
         self.s_blk = nn.ModuleList([Block(d, heads, self_attn=True, cross=False) for _ in range(rounds)])
+        # step 2d (2026-12-27): a tight concept. Each slot is squeezed to `bottleneck` numbers and expanded
+        # back; the heads see only the expansion, so the concept holds at most K x bottleneck numbers.
+        self.bottleneck = bottleneck
+        if bottleneck:
+            self.b_down = nn.Linear(d, bottleneck)
+            self.b_up = nn.Linear(bottleneck, d)
         # direct answer head
         self.q_mlp = nn.Sequential(nn.Linear(2 * d, 2 * d), nn.GELU(), nn.Linear(2 * d, d))
         self.a_blk = nn.ModuleList([Block(d, heads, self_attn=False, cross=True) for _ in range(ans_layers)])
@@ -89,6 +95,8 @@ class ConceptNet(nn.Module):
             rd = torch.einsum("bhvk,bqhk->bqhv", M, q).reshape(B, self.K, self.H * self.dv)
             z = z + self.s_wo[r](rd)
             z = self.s_blk[r](z)
+        if self.bottleneck:
+            z = self.b_up(self.b_down(z))
         return z
 
     def forward(self, bt):
@@ -164,7 +172,8 @@ class ConceptNet(nn.Module):
 
 
 def parse_arch(arch):
-    """'cn' (concept + translator) or 'cn-notr' (concept only); optional '-k<slots>' '-r<rounds>'."""
+    """'cn' (concept + translator) or 'cn-notr' (concept only); optional '-k<slots>' '-r<rounds>'
+    '-b<numbers per slot>' (step 2d bottleneck)."""
     parts = arch.split("-")
     kw = {"translator": True}
     for p in parts[1:]:
@@ -174,6 +183,8 @@ def parse_arch(arch):
             kw["slots"] = int(p[1:])
         elif p[0] == "r":
             kw["rounds"] = int(p[1:])
+        elif p[0] == "b":
+            kw["bottleneck"] = int(p[1:])
         else:
             raise ValueError(arch)
     return kw

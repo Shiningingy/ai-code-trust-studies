@@ -385,6 +385,50 @@ His rule since 12-27: new study code gets a blind reviewer before its numbers co
 - Two stale v0 jobs (grid 10, tok 4) were stopped: they ran the old code and starved the step 2d seed-1 training on the GPU.
 - Queue: `run_v01_after_2026-12-28.sh` (memory-curve run, then 49 and the v0.1 leave-one-out, seed 0).
 
+## Entry 12, 2026-12-28 night: step 3 v0.2, a mushroom-body layer (his fly-brain question; "you can arrange those tonight")
+
+**Why.** His question (PLAN.md, 2026-12-28): build input -> cell connections so that each concept cell stores something different, taking the fruit fly's brain as the reference; is the reservoir the central concept hub? Claude's answer: in the fly, input -> Kenyon cell (KC) wiring is random and fixed, and each KC becomes different because it samples a unique combination of inputs; global inhibition (APL) keeps about 5% active; learning happens only at KC -> output synapses. A KC that samples (stone A, potion B, outcome C) detects that fact, which is the binding v0 lacked. The reservoir with fast Hebb is closer to hippocampal CA3 (one episode's store) than to a cortical hub; the KC layer is the dentate-gyrus / mushroom-body part.
+
+**What.** Switch `kc` in `model_reservoir.py` (off by default; with it off the code is bit-identical to v0.1, checked on the lif, tanh, no-sequential and no-inhib paths including calibration and development). PN channel per (role, token) with a trace; 2000 KCs with 6 random claws and fixed random weights; APL as k-WTA (2%); fast Hebbian KC -> excitatory-cell weights, zero each episode, learning gated by sensory input to the post cell. `48_reservoir.py`: cfg `kc` (reservoir fast Hebb off); new probe row **recall (untrained)**: no readout is trained, the answer is the stone token whose outcome-role input cells carry the most evoked trace. It asks whether the network itself re-activates the remembered outcome.
+
+**Choosing the defaults (development episodes, never the probe; recall of shown facts, untrained readout, seed 0, 512 cells, no development phase):**
+
+| Setting | recall, shown |
+|---|---|
+| v0.1 full (reservoir fast Hebb, no KC) | 0.080 |
+| first KC try (KC input gain 1, 5% active, plain Hebb) | 0.178; rate off target even at the lowest recurrent gain |
+| idealised KC memory alone (no reservoir: KC trace x outcome token) | 0.78 (6 claws), 0.72 (1 claw), 0.81 (2% active) |
+| KC gain 0.2, 2% active, gated, reservoir fast Hebb **on** | 0.267 |
+| same, reservoir fast Hebb **off** (the default) | 0.598; 0.638 after calibration; seed 1 0.585 |
+| default, 1 claw (no conjunction) | 0.558 |
+| default, learning not gated | 0.202 |
+| default, 5% active | 0.400 |
+| default, no APL | 0.316 |
+| default, no recurrence | **0.705** |
+| default, KC learning off | 0.112 |
+
+- The KC code itself can hold an episode's facts (0.78). Through the reservoir most of it was lost; three causes found: KC input too strong (every candidate outcome cell fires and saturates; spikes carry no grade), the reservoir's own fast Hebb (activity spreads: 0.60 -> 0.27), and ungated Hebb (every firing cell gets linked).
+- **Conjunction adds little for shown facts** (1 claw 0.56 vs 6 claws 0.60): within one Alchemy episode, stone and potion votes separately already pick the outcome most of the time. Sparseness (APL, 2%) and gating matter more.
+- **Recurrence still costs recall** (0.705 without vs 0.598 with). For shown facts the reservoir adds noise; whether it adds anything for inferred facts is what the trained heads will show.
+- Smoke test of the whole script at 216 cells, probe: recall (untrained) shown 0.677, inferred 0.163, always "stays" 0.508 / 0.559. First v0-family readout above "stays" on shown facts. Expected: nothing here can infer unshown facts.
+- Gating is a design choice: plasticity only where the post cell gets sensory input now (like entorhinal plateau potentials in CA1, or dopamine-gated KC -> MBON plasticity). The ungated control is in the queue.
+
+**Queue (`run_v02_after_2026-12-28.sh`, after the v0.1 queue):** cfg kc seeds 0, 1, 2; 1 claw seeds 0 and 1; one change each: ungated, no APL, 5% active, KC learning off, reservoir fast Hebb on, no recurrence, no development; then v0.1 seed 1 (eight configs).
+
+### Code review of v0.2 (2026-12-28 night, reviewer subagent, read only)
+
+- **Correct:** kc off is bit-identical to v0.1 (no new random draws; rec_scale x 1.0 changes no float); shapes of the question phase; right-alignment; no learning during questions; no label leak.
+- **Fixed before any probe run:**
+  1. The recall row was biased toward the last outcome (the question starts from the end-of-episode trace and PN trace). Now the trace evoked by a blank question (same carry-over, no input) is subtracted.
+  2. Input cells overlap across roles: the question's own stone and potion cells could drive outcome-role cells. Those cells are now left out. Ties break by a fixed tiny noise, not toward token 0.
+  3. "Above stays" does not show binding. Added two symbolic baselines: **votes** (the outcome seen most with the asked stone token plus with the asked potion token, no binding) and **last outcome**. The main comparison for the conjunction is `kc_claw1`, now with seeds 0 and 1.
+  4. Seed 0 was the tuning seed: added seed 2 of cfg kc. The sweep scripts are now in `output/stage_a/step3/v02_dev/`. The JSON now saves the full cfg, firing rates, and calibration after development.
+- Smoke test after the fixes (216 cells, probe; numbers not of record): kc recall shown 0.747 (was 0.677 with the bias); full recall 0.042 (chance, 1/24: v0.1 has no memory path, so the row now measures recall); votes 0.894 shown, 0.276 inferred; last outcome 0.194.
+- **Not fixed, read with these in mind:** `rec_scale` between 0 and 1 is undone by calibration; only 0 does anything, and then the firing rate is not matched (read rec0's `off_target` and rate). The KC trace decays with the reservoir's `beta`, so the previous event's KCs (about 0.27) get linked to this event's outcome, and a beta sweep would change two things. Every kc leave-one-out row starts from a tuned optimum, so drops look larger than they would be from an untuned start; kc and full differ in two settings and only kc was tuned. The concept head cannot see the KC memory (Wk), so expect no concept-head gain for kc; only the evoked head and the recall row can show it.
+- **What the votes baseline says already:** for shown facts, separate stone and potion votes are almost a lookup table (0.894). So in Alchemy shown facts do not need conjunction; binding should matter for inferred facts, which no v0.x mechanism can produce.
+
+**Next (Allen's decision):** `V1_TEM_DESIGN.md`, structure apart from symbols (TEM-style), three build options; recommendation option 2 with option 1 as a check.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

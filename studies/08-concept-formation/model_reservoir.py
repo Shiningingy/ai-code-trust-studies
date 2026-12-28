@@ -19,6 +19,27 @@ Switches, one per biological point (cfg keys), so each can be turned off alone:
                 reach, surround suppression), Dale's law, connection probability falling with distance.
                 Off: one random sparse signed matrix with no types and no space (classic ESN).
 Baseline (classic ESN): all off.
+
+Step 3 v0.2 (2026-12-28), switch kc (off by default, so v0.1 runs are unchanged): a mushroom-body /
+dentate-gyrus-like expansion layer between the input and the reservoir (PLAN.md, his fly-brain question).
+  PN    one channel per (role, token), 72 in all, with a short trace (pn_decay) so that the tokens of one
+        event overlap in time even when they arrive one after another (like persistent PN activity).
+  KC    n_kc cells; each takes k_claw random PN channels with fixed random weights (never trained). A KC
+        whose claws match several tokens of one event is a detector of that conjunction (e.g. stone A +
+        potion B + outcome C), which is the binding the v0 reservoir lacked.
+  APL   global inhibition: only the kc_frac most driven KCs fire (k-WTA), and only above kc_theta.
+        Switch apl=False: every KC above kc_theta fires (dense code).
+  KC -> reservoir E cells: fast Hebbian weights Wk, zero at the start of every episode (eta_k, decay_k,
+        wk_max), used but not changed during a question. A question (A, B) re-activates the KCs that
+        contain A and B; through Wk they drive the cells that fired with them during the event, among
+        them the outcome's input cells. No role is singled out: every KC -> E pair is plastic.
+  kc_gate (default on): a KC -> E synapse changes only while that E cell gets sensory input in the same
+        round (like plasticity gated by a strong teaching input: entorhinal plateaus in CA1, dopamine at
+        the fly's MBONs). Off: plain Hebbian on all firing cells.
+  rec_scale: multiplies the recurrent weights (0 = no recurrence; a control, not biology).
+Defaults chosen on development episodes (not the probe), 2026-12-28 01:10-01:25, by recall of shown facts
+with no trained readout; the sweep and the reasons are in AUTONOMOUS_LOG entry 12. The cfg 'kc' in
+48_reservoir.py also turns the reservoir's own fast Hebb off: with it on, recall fell from 0.60 to 0.27.
 """
 import numpy as np
 import torch
@@ -27,7 +48,9 @@ from data import EV_EXP, POTION_POOL, REWARD_POOL, STONE_POOL
 
 DEFAULT = dict(grid=8, refractory=2, set_dev=40, fast_hebb=True, sequential=True, lif=True, inhib=True,
                k_in=12, tok_rounds=2, rest_rounds=2, q_rest=3, alpha=0.8, theta=1.0, beta=0.85,
-               leak_tanh=0.5, eta_f=0.05, decay_f=0.01, wf_max=1.0, rate_target=0.05, hebb_all=False)
+               leak_tanh=0.5, eta_f=0.05, decay_f=0.01, wf_max=1.0, rate_target=0.05, hebb_all=False,
+               kc=False, n_kc=2000, k_claw=6, kc_frac=0.02, kc_theta=0.5, apl=True, pn_decay=0.5,
+               eta_k=0.05, decay_k=0.002, wk_max=0.3, gain_kc=0.2, kc_gate=True, rec_scale=1.0)
 
 # input roles: stone in an experiment / potion / outcome stone / reward token
 ROLE_SIZES = [STONE_POOL, POTION_POOL, STONE_POOL, REWARD_POOL]
@@ -90,11 +113,24 @@ class Reservoir:
         cand = np.where(typ == E)[0] if c["inhib"] else np.arange(N)
         self.in_cells = [[rng.choice(cand, c["k_in"], replace=False) for _ in range(n)] for n in ROLE_SIZES]
         self.rng = rng
+        self.P = sum(ROLE_SIZES)
+        self.role_off = np.cumsum([0] + ROLE_SIZES[:-1])
+        if c["kc"]:                             # v0.2: PN -> KC expansion, fixed random claws
+            krng = np.random.default_rng(seed + 7919)          # own stream: the reservoir wiring above is unchanged
+            Wkc = np.zeros((c["n_kc"], self.P), np.float32)
+            for j in range(c["n_kc"]):
+                ch = krng.choice(self.P, c["k_claw"], replace=False)
+                Wkc[j, ch] = krng.gamma(2.0, 0.5, c["k_claw"])
+            self.Wkc = torch.tensor(Wkc, device=self.dev)
+            self.k_act = max(1, int(round(c["kc_frac"] * c["n_kc"])))
+            tgt = (typ == E) if c["inhib"] else np.ones(N, bool)
+            self.kc_tgt = torch.tensor(tgt.astype(np.float32), device=self.dev)[:, None]   # (N, 1): KC -> E only
 
     # ---- input schedules ----
     def _vec(self, role, tok):
         v = np.zeros(self.N, np.float32)
-        v[self.in_cells[role][int(tok)]] = 1.0
+        if int(tok) >= 0:                       # tok -1: a blank question (no input), the recall row's baseline
+            v[self.in_cells[role][int(tok)]] = 1.0
         return v
 
     def schedule(self, ep):
@@ -124,13 +160,82 @@ class Reservoir:
             r = [a + b] * c["tok_rounds"]
         return r + [np.zeros(self.N, np.float32)] * c["q_rest"]
 
+    # ---- v0.2: PN channel schedules, same rounds as schedule() / q_schedule() ----
+    def _chan(self, role, tok):
+        v = np.zeros(self.P, np.float32)
+        if int(tok) >= 0:
+            v[self.role_off[role] + int(tok)] = 1.0
+        return v
+
+    def chan_schedule(self, ep):
+        c, rounds = self.c, []
+        for kind, s, p in ep["events"]:
+            if kind == EV_EXP:
+                from oracle import outcome
+                toks = [(0, ep["st"][s]), (1, ep["pt"][p]), (2, ep["st"][outcome(ep["sigma"], ep["pmap"], s, p)])]
+            else:
+                from oracle import level
+                toks = [(0, ep["st"][s]), (3, ep["rt"][level(ep["sigma"], s)])]
+            if c["sequential"]:
+                for r, t in toks:
+                    rounds += [self._chan(r, t)] * c["tok_rounds"]
+            else:
+                rounds += [sum(self._chan(r, t) for r, t in toks)] * c["tok_rounds"]
+            rounds += [np.zeros(self.P, np.float32)] * c["rest_rounds"]
+        return rounds
+
+    def q_chan_schedule(self, stone_tok, potion_tok):
+        c = self.c
+        a, b = self._chan(0, stone_tok), self._chan(1, potion_tok)
+        r = [a] * c["tok_rounds"] + [b] * c["tok_rounds"] if c["sequential"] else [a + b] * c["tok_rounds"]
+        return r + [np.zeros(self.P, np.float32)] * c["q_rest"]
+
+    def _inputs(self, eps):
+        """Right-aligned inputs (T, B, N) for the reservoir and, with kc on, (T, B, P) PN channels."""
+        scheds = [self.schedule(e) for e in eps]
+        B = len(eps)
+        T = max(1, max(len(s) for s in scheds))
+        U = np.zeros((T, B, self.N), np.float32)
+        for i, s in enumerate(scheds):
+            if s:
+                U[T - len(s):, i] = np.stack(s)
+        CH = None
+        if self.c["kc"]:
+            CH = np.zeros((T, B, self.P), np.float32)
+            for i, e in enumerate(eps):
+                s = self.chan_schedule(e)
+                assert len(s) == len(scheds[i])
+                if s:
+                    CH[T - len(s):, i] = np.stack(s)
+            CH = torch.tensor(CH, device=self.dev)
+        L = torch.tensor([len(s) for s in scheds], device=self.dev)
+        return torch.tensor(U, device=self.dev), CH, L, T
+
     # ---- dynamics ----
     def init_state(self, shape):
         z = torch.zeros(*shape, self.N, device=self.dev)
-        return {"v": z.clone(), "ref": z.clone(), "tr": z.clone(), "s": z.clone()}
+        st = {"v": z.clone(), "ref": z.clone(), "tr": z.clone(), "s": z.clone()}
+        if self.c["kc"]:
+            st["pn"] = torch.zeros(*shape, self.P, device=self.dev)
+            st["kc"] = torch.zeros(*shape, self.c["n_kc"], device=self.dev)
+            st["kctr"] = torch.zeros(*shape, self.c["n_kc"], device=self.dev)
+        return st
 
-    def step(self, st, u, W, Wf=None, learn=False):
-        """One round. st: state dict of (..., N); u: input (..., N); Wf: (B, N, N) fast weights or None."""
+    def kc_step(self, st, ch):
+        """PN trace -> KC drive -> APL (k-WTA) -> KC spikes and trace. Returns (pn, kc, kctr)."""
+        c = self.c
+        pn = st["pn"] * c["pn_decay"] + ch
+        drive = pn @ self.Wkc.t()
+        if c["apl"]:
+            kth = drive.topk(self.k_act, dim=-1).values[..., -1:]
+            kc = ((drive >= kth) & (drive > c["kc_theta"])).float()
+        else:
+            kc = (drive > c["kc_theta"]).float()
+        return pn, kc, st["kctr"] * c["beta"] + kc
+
+    def step(self, st, u, W, Wf=None, learn=False, ch=None, Wk=None):
+        """One round. st: state dict of (..., N); u: input (..., N); Wf: (B, N, N) fast weights or None.
+        v0.2: ch (..., P) PN channels and Wk (B, N, n_kc) fast KC -> reservoir weights (kc on)."""
         c = self.c
         rec = st["s"] @ W.t()
         if Wf is not None:
@@ -138,6 +243,14 @@ class Reservoir:
                 rec = rec + torch.einsum("bij,bj->bi", Wf, st["s"])
             else:
                 rec = rec + torch.einsum("bij,bqj->bqi", Wf, st["s"])
+        kcs = None
+        if c["kc"]:
+            kcs = self.kc_step(st, ch)          # feedforward: the KC code of this round's input
+            if Wk is not None:
+                if kcs[1].dim() == 2:
+                    rec = rec + c["gain_kc"] * torch.einsum("bij,bj->bi", Wk, kcs[1])
+                else:
+                    rec = rec + c["gain_kc"] * torch.einsum("bij,bqj->bqi", Wk, kcs[1])
         if c["lif"]:
             v = st["v"] * c["alpha"] + rec + self.gain_in * u
             can = st["ref"] <= 0 if c["refractory"] > 0 else torch.ones_like(v, dtype=torch.bool)
@@ -155,10 +268,21 @@ class Reservoir:
             dW = c["eta_f"] * post[:, :, None] * pre[:, None, :] * self.fast_mask_t
             lo = 0.0 if c["lif"] else -c["wf_max"]
             Wf.mul_(1 - c["decay_f"]).add_(dW).clamp_(lo, c["wf_max"])
+        if kcs is not None:
+            new["pn"], new["kc"], new["kctr"] = kcs
+            if learn and Wk is not None:        # post: reservoir activity now; pre: KC trace (this round included)
+                post = new["s"] * (u > 0).float() if c["kc_gate"] else new["s"]   # kc_gate: only cells with sensory input now
+                dK = c["eta_k"] * post[:, :, None] * kcs[2][:, None, :] * self.kc_tgt
+                Wk.mul_(1 - c["decay_k"]).add_(dK).clamp_(0.0, c["wk_max"])
         return new
 
+    def new_Wk(self, B):
+        if not self.c["kc"]:
+            return None
+        return torch.zeros(B, self.N, self.c["n_kc"], device=self.dev)
+
     def W(self):
-        return self.W0 * self.gain
+        return self.W0 * self.gain * self.c["rec_scale"]
 
     @torch.no_grad()
     def run(self, eps, questions=None, return_rate=False):
@@ -166,34 +290,36 @@ class Reservoir:
         Returns the concept trace (B, N) before the question and, with questions, the evoked
         trace (B, Q, N) after each question."""
         B, c = len(eps), self.c
-        scheds = [self.schedule(e) for e in eps]
-        T = max(1, max(len(s) for s in scheds))
-        U = np.zeros((T, B, self.N), np.float32)
-        for i, s in enumerate(scheds):                                         # right-aligned: all end together
-            if s:
-                U[T - len(s):, i] = np.stack(s)
-        U = torch.tensor(U, device=self.dev)
+        U, CH, L, T = self._inputs(eps)                                        # right-aligned: all end together
         W = self.W()
         st = self.init_state((B,))
         Wf = torch.zeros(B, self.N, self.N, device=self.dev) if c["fast_hebb"] else None
-        L = torch.tensor([len(s) for s in scheds], device=self.dev)
-        rate, nr = 0.0, 0.0
+        Wk = self.new_Wk(B)
+        rate, nr, krate = 0.0, 0.0, 0.0
         for t in range(T):
-            st = self.step(st, U[t], W, Wf, learn=True)
+            st = self.step(st, U[t], W, Wf, learn=True, ch=None if CH is None else CH[t], Wk=Wk)
+            act = (t >= T - L).float()                                         # review fix: only rounds the episode has started
             if c["lif"]:
-                act = (t >= T - L).float()                                     # review fix: only rounds the episode has started
                 rate += float((st["s"].mean(-1) * act).sum())
-                nr += float(act.sum())
+            if c["kc"]:
+                krate += float((st["kc"].mean(-1) * act).sum())
+            nr += float(act.sum())
         concept = st["tr"].clone()
         out = {"concept": concept, "rate": rate / max(nr, 1.0)}
+        if c["kc"]:
+            out["kc_rate"] = krate / max(nr, 1.0)
         if questions is not None:
             Q = questions.shape[1]
-            qst = {k: v[:, None].expand(B, Q, self.N).clone() for k, v in st.items()}
+            qst = {k: v[:, None].expand(B, Q, v.shape[-1]).clone() for k, v in st.items()}
             qs = [[self.q_schedule(*questions[i, q]) for q in range(Q)] for i in range(B)]
+            qc = [[self.q_chan_schedule(*questions[i, q]) for q in range(Q)] for i in range(B)] if c["kc"] else None
             Lq = len(qs[0][0])
             for t in range(Lq):
                 u = torch.tensor(np.stack([[qs[i][q][t] for q in range(Q)] for i in range(B)]), device=self.dev)
-                qst = self.step(qst, u, W, Wf, learn=False)
+                ch = None
+                if qc is not None:
+                    ch = torch.tensor(np.stack([[qc[i][q][t] for q in range(Q)] for i in range(B)]), device=self.dev)
+                qst = self.step(qst, u, W, Wf, learn=False, ch=ch, Wk=Wk)
             out["evoked"] = qst["tr"]
         return out
 
@@ -233,19 +359,14 @@ class Reservoir:
         log = []
         for eps in ep_batches:
             B, c = len(eps), self.c
-            scheds = [self.schedule(e) for e in eps]
-            T = max(len(s) for s in scheds)
-            U = np.zeros((T, B, self.N), np.float32)
-            for i, s in enumerate(scheds):
-                if s:
-                    U[T - len(s):, i] = np.stack(s)
-            U = torch.tensor(U, device=self.dev)
+            U, CH, _, T = self._inputs(eps)
             st = self.init_state((B,))
             Wf = torch.zeros(B, self.N, self.N, device=self.dev) if c["fast_hebb"] else None
+            Wk = self.new_Wk(B)
             C = torch.zeros(self.N, self.N, device=self.dev)
             for t in range(T):
                 prev_tr = st["tr"]
-                st = self.step(st, U[t], self.W(), Wf, learn=True)
+                st = self.step(st, U[t], self.W(), Wf, learn=True, ch=None if CH is None else CH[t], Wk=Wk)
                 C += (st["s"].t() @ prev_tr) / B
             C = C / T
             Cm = C[m]

@@ -10,6 +10,17 @@ linear readout (area 3). AUTONOMOUS_LOG entry 11.
 
 configs: base (classic ESN: everything off), full (everything on), no-<switch> (full minus one):
   no-refractory no-set_dev no-fast_hebb no-sequential no-lif no-inhib
+  kc: full plus the v0.2 mushroom-body layer, reservoir fast Hebb off (model_reservoir.py); vary it with
+      --set, e.g. k_claw=1 apl=False kc_gate=False eta_k=0.0 fast_hebb=True rec_scale=0.0
+
+v0.2 also adds the row "recall (untrained)": no readout is trained; the answer is the stone token whose
+outcome-role input cells carry the most evoked trace after the question. It asks whether the reservoir
+itself re-activates the remembered outcome. Review fixes (2026-12-28): the trace evoked by a blank
+question (no input; same carry-over from the end of the episode) is subtracted, so a last-outcome bias
+cancels; cells that are also input cells of the question's own stone or potion are left out; ties break
+by a fixed tiny noise, not toward token 0. Two symbolic baselines need no binding: "votes" (the outcome
+seen most often with the asked stone token, plus with the asked potion token; none -> stays) and "last
+outcome" (the outcome of the last experiment).
 
 usage: python 48_reservoir.py --cfg full --device cuda:1 --out output/stage_a/step3/48_full_s0.txt
 """
@@ -49,6 +60,8 @@ if args.cfg == "base":
     cfg = MR.baseline_cfg()
 elif args.cfg == "full":
     cfg = dict(MR.DEFAULT)
+elif args.cfg == "kc":
+    cfg = dict(MR.DEFAULT, kc=True, fast_hebb=False)      # the KC memory replaces the reservoir's fast Hebb
 elif args.cfg.startswith("no-") and args.cfg[3:] in SW:
     cfg = dict(MR.DEFAULT)
     cfg[args.cfg[3:]] = 0 if args.cfg[3:] in ("refractory", "set_dev") else False
@@ -61,6 +74,10 @@ for kv in args.set:
 R = MR.Reservoir(cfg, args.device, args.seed)
 log = ["Step 3 v0 reservoir: cfg %s %s, %d cells, seed %d" % (args.cfg, " ".join(args.set), R.N, args.seed),
        "switches: " + ", ".join("%s=%s" % (k, cfg[k]) for k in SW)]
+if cfg["kc"]:
+    log.append("v0.2 kc layer: " + ", ".join("%s=%s" % (k, cfg[k]) for k in
+               ("n_kc", "k_claw", "kc_frac", "kc_theta", "apl", "pn_decay", "eta_k", "decay_k", "wk_max", "gain_kc",
+                "kc_gate", "rec_scale")))
 
 
 def episodes(n):
@@ -221,15 +238,52 @@ log.append("(seen tokens vs question only: %.4f nats; at most about 0.595 withou
 
 # ---- probe ----
 peps, plabels = pickle.load(open(args.probe, "rb"))
-names = ["linear evoked", "head: evoked", "head: concept", "head: seen tokens", "head: question only"]
+names = ["linear evoked", "head: evoked", "head: concept", "head: seen tokens", "head: question only",
+         "recall (untrained)", "baseline: votes", "baseline: last outcome"]
+OUTC = torch.tensor(np.stack([R.in_cells[2][t] for t in range(D.STONE_POOL)]), device=dev)   # (24, k_in)
+TIE = torch.tensor(np.random.default_rng(4242).random(D.STONE_POOL) * 1e-6, dtype=torch.float32, device=dev)
+
+
+def recall_pred(evq, null, toks_):
+    """evq (B, Q, N) evoked, null (B, N) blank-question evoked, toks_ (B, Q, 2) -> (B, Q) stone tokens."""
+    diff = evq - null[:, None]
+    keep = torch.ones_like(diff)
+    for i in range(toks_.shape[0]):
+        for q in range(toks_.shape[1]):
+            keep[i, q, R.in_cells[0][int(toks_[i, q, 0])]] = 0
+            keep[i, q, R.in_cells[1][int(toks_[i, q, 1])]] = 0
+    num = (diff * keep)[:, :, OUTC].sum(-1)                                    # (B, Q, 24)
+    den = keep[:, :, OUTC].sum(-1).clamp(min=1)
+    return (num / den + TIE).argmax(-1)
+
+
+def symbolic_preds(e):
+    """(48,) stone tokens for the two baselines that need no binding."""
+    from oracle import outcome
+    exps = [(int(e["st"][s]), int(e["pt"][p]), int(e["st"][outcome(e["sigma"], e["pmap"], s, p)]))
+            for k, s, p in e["events"] if k == D.EV_EXP]
+    votes, last = np.zeros(48, np.int64), np.zeros(48, np.int64)
+    for x in range(48):
+        A, B = int(e["st"][x // 6]), int(e["pt"][x % 6])
+        cnt = np.zeros(D.STONE_POOL)
+        for sa, pb, o in exps:
+            cnt[o] += (sa == A) + (pb == B)
+        best = np.flatnonzero(cnt == cnt.max())
+        votes[x] = A if (cnt.max() == 0 or A in best) else int(best[0])
+        last[x] = exps[-1][2] if exps else A
+    return votes, last
 res = {n: {g: [0, 0] for g in ("shown", "inferred", "open")} for n in names}
 stays = {g: [0, 0] for g in ("shown", "inferred", "open")}
-rates = []
+rates, krates = [], []
 for a in range(0, len(peps), args.bs):
     ch = peps[a:a + args.bs]
     toks = np.stack([[[e["st"][x // 6], e["pt"][x % 6]] for x in range(48)] for e in ch])
-    out = R.run(ch, toks)
+    toks49 = np.concatenate([toks, np.full((len(ch), 1, 2), -1, toks.dtype)], 1)   # + one blank question
+    out = R.run(ch, toks49)
+    null_ev = out["evoked"][:, 48]
+    out["evoked"] = out["evoked"][:, :48]
     rates.append(out["rate"])
+    krates.append(out.get("kc_rate", 0.0))
     qs = torch.tensor(toks[:, :, 0], device=dev)
     qp = torch.tensor(toks[:, :, 1], device=dev)
     with torch.no_grad():
@@ -240,8 +294,12 @@ for a in range(0, len(peps), args.bs):
                  "head: evoked": heads["evoked"](ev, qs, qp).argmax(-1),
                  "head: concept": heads["concept"](c, qs, qp).argmax(-1),
                  "head: seen tokens": heads["seen tokens"](sn, qs, qp).argmax(-1),
-                 "head: question only": heads["question only"](torch.zeros(len(ch), 1, device=dev), qs, qp).argmax(-1)}
+                 "head: question only": heads["question only"](torch.zeros(len(ch), 1, device=dev), qs, qp).argmax(-1),
+                 "recall (untrained)": recall_pred(out["evoked"].to(dev), null_ev.to(dev), toks)}
         preds = {k: v.cpu().numpy() for k, v in preds.items()}
+        sym = [symbolic_preds(e) for e in ch]
+        preds["baseline: votes"] = np.stack([v for v, _ in sym])
+        preds["baseline: last outcome"] = np.stack([l for _, l in sym])
     for j, e in enumerate(ch):
         lab = plabels[a + j][-1]["outcome"]
         shown = {s * 6 + p for k, s, p in e["events"] if k == D.EV_EXP}
@@ -261,9 +319,13 @@ for n in names:
     log.append("%-22s %8.3f %8.3f %8.3f" % (n, summary[n]["shown"], summary[n]["inferred"], summary[n]["open"]))
 log.append("%-22s %8.3f %8.3f %8.3f" % ("always 'stays'", *(stays[g][0] / stays[g][1] for g in ("shown", "inferred", "open"))))
 log.append("mean firing rate on the probe (active rounds): %.4f" % float(np.mean(rates)) if cfg["lif"] else "rate cells (tanh)")
+if cfg["kc"]:
+    log.append("mean KC firing on the probe (active rounds): %.4f" % float(np.mean(krates)))
 log.append("time %.1f min" % ((time.time() - t0) / 60))
 open(args.out, "w").write("\n".join(log) + "\n")
 json.dump({"cfg": args.cfg, "set": args.set, "seed": args.seed, "summary": summary, "calibration": cal,
+           "cfg_full": cfg, "rate_probe": float(np.mean(rates)), "kc_rate_probe": float(np.mean(krates)),
+           "calibration_after_dev": cal2 if (cfg["set_dev"] and cfg["lif"]) else None,
            "head_loss": head_loss, "gain_concept_nats": gain_c, "gain_evoked_nats": gain_e},
           open(args.out[:-4] + ".json", "w"), indent=1)
 print("\n".join(log))

@@ -1,0 +1,16 @@
+n_kc 2000, k_act 40 (APL keeps the top 2%), claws 6, pn_decay 0.5, kc_theta 0.5
+
+active KCs per round:
+  s7+p3->s12   [40, 40, 40, 40, 40, 40, 40, 40]
+  s7+p5->s4    [40, 40, 40, 40, 40, 40, 40, 40]
+  s9+p3->s2    [40, 40, 40, 40, 40, 40, 40, 40]
+  s1+p8->s20   [40, 40, 40, 40, 40, 40, 40, 40]
+
+Jaccard overlap of the active KC sets, per round (1 = same cells, 0 = disjoint):
+    stone   stone  potion  potion outcome outcome    rest    rest
+     1.00    1.00    0.10    0.00    0.03    0.01    0.01    0.01   same stone
+     0.01    0.01    0.48    0.82    0.04    0.00    0.00    0.00   same potion
+     0.00    0.00    0.00    0.00    0.00    0.00    0.00    0.00   nothing shared
+
+KCs with a claw on stone s7: 168;  on s7 and p3: 15;  on s7 and p5: 18
+reservoir input cells for s7: as stone 12, as outcome 12, shared 0

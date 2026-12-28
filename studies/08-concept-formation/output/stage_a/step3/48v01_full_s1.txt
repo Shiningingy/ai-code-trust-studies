@@ -1,0 +1,26 @@
+Step 3 v0 reservoir: cfg full , 512 cells, seed 1
+switches: refractory=2, set_dev=40, fast_hebb=True, sequential=True, lif=True, inhib=True
+calibration: {'gain': 0.3876, 'rate': 0.0498, 'off_target': False}
+development: 40 batches; mean co-activity first 0.0224 last 0.2027; recalibrated {'gain': 0.3254, 'rate': 0.0511, 'off_target': False}
+linear readout of the evoked state: 48000 training questions, loss 2.253
+head on concept:                    test loss 2.1973 (stopped at step 550)
+head on seen tokens:                test loss 1.8087 (stopped at step 650)
+head on question only:              test loss 2.2632 (stopped at step 3650)
+head on evoked:                     test loss 2.2899 (stopped at step 50)
+head on seen tokens (evoked set):   test loss 1.9838 (stopped at step 100)
+information gain over the seen-tokens control (nats per question, test split): concept -0.3885, evoked -0.3062
+(seen tokens vs question only: 0.4545 nats; at most about 0.595 without facts)
+
+probe (300 episodes, after the last event, all 48 questions; open = agreement with the oracle's most likely answer)
+readout                   shown inferred     open
+linear evoked             0.395    0.419    0.751
+head: evoked              0.508    0.559    0.817
+head: concept             0.508    0.559    0.817
+head: seen tokens         0.508    0.559    0.817
+head: question only       0.508    0.559    0.817
+recall (untrained)        0.039    0.041    0.032
+baseline: votes           0.894    0.276    0.565
+baseline: last outcome    0.194    0.115    0.235
+always 'stays'            0.508    0.559    0.817
+mean firing rate on the probe (active rounds): 0.0594
+time 8.9 min

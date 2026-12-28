@@ -454,6 +454,31 @@ All eight configs (base, full, each switch off): every trained head answers exac
 - **Not fixed, read with these in mind:** `rec_scale` between 0 and 1 is undone by calibration; only 0 does anything, and then the firing rate is not matched (read rec0's `off_target` and rate). The KC trace decays with the reservoir's `beta`, so the previous event's KCs (about 0.27) get linked to this event's outcome, and a beta sweep would change two things. Every kc leave-one-out row starts from a tuned optimum, so drops look larger than they would be from an untuned start; kc and full differ in two settings and only kc was tuned. The concept head cannot see the KC memory (Wk), so expect no concept-head gain for kc; only the evoked head and the recall row can show it.
 - **What the votes baseline says already:** for shown facts, separate stone and potion votes are almost a lookup table (0.894). So in Alchemy shown facts do not need conjunction; binding should matter for inferred facts, which no v0.x mechanism can produce.
 
+### v0.2 results (2026-12-28, finished by 10:30; 512 cells, probe, after the review fixes)
+
+Probe reference rows (same for every run): always "stays" 0.508 shown / 0.559 inferred; **votes** (no binding) 0.894 / 0.276; last outcome 0.194 / 0.115.
+
+| Run | recall (untrained) shown | inferred | evoked head shown / inferred | gain evoked (nats) | firing |
+|---|---|---|---|---|---|
+| kc seed 0 / 1 / 2 | **0.677 / 0.670 / 0.674** | 0.16 | 0.55 / 0.48 | -0.10 to -0.16 | 0.05 |
+| 1 claw, seed 0 / 1 | 0.609 / 0.609 | 0.15 | 0.52-0.53 / 0.52 | -0.19 to -0.23 | 0.05 |
+| no recurrence | 0.753 | 0.166 | 0.574 / 0.480 | -0.11 | 0.023 (off target) |
+| no development | 0.694 | 0.161 | 0.546 / 0.490 | -0.13 | 0.05 |
+| reservoir fast Hebb on | 0.444 | 0.142 | 0.513 / 0.532 | -0.17 | 0.05 |
+| 5% KCs active | 0.299 | 0.152 | 0.508 / 0.518 | -0.13 | 0.05 |
+| no APL | 0.296 | 0.139 | 0.506 / 0.522 | -0.10 | 0.069 |
+| ungated KC learning | 0.266 | 0.138 | 0.506 / 0.523 | -0.14 | 0.05 |
+| KC learning off | 0.050 (chance) | 0.041 | = stays | -0.34 | 0.05 |
+| v0.1 configs, seed 1 (eight) | 0.03-0.13 | 0.03-0.07 | = stays | -0.29 to -0.32 | 0.05 |
+
+- **The network now remembers shown facts by itself**: 0.67 on three seeds (spread 0.007), with no trained readout; v0.1 is at chance. The memory is the KC -> cell weights (learning off -> chance).
+- **Conjunction adds a real but small amount**: 6 claws 0.67-0.68 vs 1 claw 0.61 (two seeds each, gap 0.06-0.07, much larger than the seed spread).
+- **What matters most:** sparse KC code (2% beats 5%: 0.68 vs 0.30), global inhibition (APL; without it 0.30), and gated learning (ungated 0.27). The reservoir's own fast Hebb hurts (0.44).
+- **The reservoir still costs recall**: no recurrence 0.75 vs 0.68 (firing then only 2.3%, off target, so not a clean comparison). Development (SET) costs a little (0.69 without).
+- **Still below the no-binding symbolic baseline** (votes 0.894): the network is a lossy store of facts that a lookup of separate stone and potion votes already gets.
+- **Inferred facts: 0.16 in every config**, below "stays" (0.559). Nothing in v0.x infers; as designed (V1_TEM_DESIGN.md).
+- **Trained heads do not find what the untrained readout shows.** Information gain is negative in every run (the evoked head is worse than a head that knows only which stone tokens were shown), and the evoked head is near "stays". The head early-stops at 50-100 steps (overfits); at 6000 episodes it cannot learn "which outcome group is most active relative to a blank question". So the trained head is not a fair measure of what the reservoir holds; this bears on decision 3 (readout of record).
+
 **Next (Allen's decision):** `V1_TEM_DESIGN.md`, structure apart from symbols (TEM-style), three build options; recommendation option 2 with option 1 as a check.
 
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)

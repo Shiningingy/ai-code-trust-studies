@@ -406,6 +406,24 @@ cn-notr retrained (`S2e_curve_s0`, final determined acc 0.895, same as step 2a),
 - PCA90 (directions for 90% of variance) only grows (to 398), so the shrinking is in how evenly variance spreads (PR), not in the number of directions touched. keep@k shrinks over training: the late concept spreads answers across more directions, so cutting to 64-128 directions hurts more late than early.
 - Caveats: one seed; single snapshots (no averaging); "uses z" is low at 750 (the head answers like the mean concept more often), so part of that dip may be the head, not the concept. Worth a second seed before reading it as a law.
 
+### His memory curve, seed 1 (2026-12-28 ~11:00; `output/stage_a/step2/49_memory_curve_s1.txt`)
+
+Same run with seed 1 (`S2e_curve_s1`, 21 snapshots: 400 and 600 added). Final test accuracy: shown 0.989, inferred 0.911 (seed 0: 0.988, 0.892).
+
+| batch | shown | inferred | PCA90 | PR | uses z |
+|---|---|---|---|---|---|
+| 50-200 | 0.51-0.54 | 0.47-0.50 | 24-65 | 25-39 | 0.17 |
+| 500 | **0.748** | 0.417 | 170 | **114** | 0.23 |
+| 600 | 0.592 | **0.540** | 167 | **75** | 0.06 |
+| 750-2000 | 0.63-0.83 | 0.54-0.58 | 166-198 | 77-121 | 0.08-0.17 |
+| 8000 | 0.972 | 0.816 | 352 | **186** (peak) | 0.31 |
+| 10000-17500 | 0.979-0.990 | 0.86-0.91 | 374-403 | 183 -> 178 | 0.32-0.34 |
+| 20000 | 0.989 | 0.911 | 407 | 180 | 0.34 |
+
+- **The early memorise -> rule dip replicates almost exactly.** Peak memorising at 500 (shown 0.75, inferred 0.42, PR 114) in both seeds; with the extra snapshot the switch is pinned between 500 and 600 (shown -0.16, inferred +0.12, PR 114 -> 75). Two seeds, same batch, same sizes: this is a property of the training setup, not noise. The "uses z" drop (0.23 -> 0.06) replicates too, so the caveat stands: part of the dip is the head falling back to the mean concept.
+- **The late shrink does not replicate in size.** Seed 1's PR peaks at 186 (batch 8000) and eases only to 178 while inferred climbs 0.82 -> 0.91; seed 0 went 183 -> 158. So "smaller once the global rule is found" is at most a weak tendency on this measure; the final small rise is within noise in both seeds. keep@256 at the end is 0.64 here vs 0.56 in seed 0 (the seed-1 concept is easier to compress; why is not tested).
+- **Reading for him:** the first half of his curve (memorise, then a size dip when a rule appears) is real and sharp here; the second half (late shrink to a spot) needs a better measure or a pressure toward small size (step 2d's bottleneck) to show up reliably.
+
 ### Step 3 v0.1 leave-one-out, seed 0 (2026-12-28 ~03:30, after the review fixes)
 
 All eight configs (base, full, each switch off): every trained head answers exactly "stays" (shown 0.508, inferred 0.559, open 0.817) except no-lif's concept head (0.539 shown). Information gain over the seen-tokens control is **negative** everywhere (concept -0.32 to -0.41, evoked -0.29 to -0.34 nats): the reservoir state helps less than knowing which stone tokens were shown. Recall (untrained) at chance (0.04-0.07) except no-refractory 0.129 shown. Calibration on target in all LIF configs.

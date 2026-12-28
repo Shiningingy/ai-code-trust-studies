@@ -367,6 +367,24 @@ Determined accuracy on the probe (all steps, as in the training logs), after 20,
 3. Whether the reservoir should keep the trained answer head (area 3 by gradient) as the readout of record.
 4. Push the commits since ee874cb.
 
+### Code review of steps 2d, 3 v0, 47, 49 (2026-12-27 night, reviewer subagent, read only)
+
+His rule since 12-27: new study code gets a blind reviewer before its numbers count.
+
+- **Correct:** the step 2d bottleneck (`model_concept.py`): the heads see only the squeezed concept; no code cause found for b <= 16 sticking. `47_compress_concept.py`: correct.
+- **Confirmed and fixed (commit 52d1459), so the overnight leave-one-out from v0 is void:**
+  1. The information-gain score mostly measured which stone tokens the episode had shown (up to 0.595 nats with no facts). Now reported over a control head given only the seen stone tokens.
+  2. The concept head could not see the fast weights, where the facts are stored (the trace keeps about the last 2 events). Added a head on the question-evoked state, which runs through the fast weights.
+  3. Refractoriness delayed spikes instead of suppressing them (voltage kept integrating). Now no integration while refractory.
+  4. After development, fast plasticity still used the original wiring. Now follows the rewired synapses.
+  5. Development is undefined for signed tanh rates. Now skipped for tanh cells.
+  7. Calibration counted padding rounds and used a coarse grid. Now active rounds only, bisection on log gain, off-target flag.
+  Also: standardisation sd clamped at 1e-2; early stopping every 50 steps; gains measured on a separate test split; readout data 6000 episodes.
+- **Not fixed, noted:** finding 6, `no-sequential` also removes within-event binding (the Hebbian rule links the previous round to the next); finding 8, `inhib` and `lif` off each change several things at once; fast weights (max 1) can outweigh the slow wiring after calibration. Read leave-one-out rows with these in mind.
+- `49_memory_curve.py`: added a "uses z" column and keep@k counted only on answers that differ from the mean concept's (early snapshots answer "stays" regardless); snapshots now batch-based and log-spaced (`--snapshot-at`).
+- Two stale v0 jobs (grid 10, tok 4) were stopped: they ran the old code and starved the step 2d seed-1 training on the GPU.
+- Queue: `run_v01_after_2026-12-28.sh` (memory-curve run, then 49 and the v0.1 leave-one-out, seed 0).
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

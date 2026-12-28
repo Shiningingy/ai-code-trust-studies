@@ -1,0 +1,4 @@
+round:            stone  stone potion potion outc   outc  | trace cosine at the last outcome round
+  role-split      0.01   0.01   0.42   0.93   0.15   0.01  | 0.38 (sd 0.02, 10 wirings)
+  shared          0.01   0.01   0.42   0.87   0.12   0.01  | 0.92 (sd 0.01, 10 wirings)
+  shared+phase    0.24   0.24   0.53   0.87   0.32   0.22  | 0.84 (sd 0.02, 10 wirings)

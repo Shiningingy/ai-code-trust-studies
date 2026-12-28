@@ -59,6 +59,10 @@ Step 3 v0.3 (2026-12-28 afternoon; AUTONOMOUS_LOG entry 13), two switches, off b
         the previous event into the next slot's prediction.
   run() with questions also returns "pred": Wk . (KC trace at the end of the question's last token slot),
         what the network expects to come next.
+  Review (2026-12-28): with kc_rule=delta neither the learning (target = input, pre = KC trace) nor "pred"
+        uses any reservoir state: pred is bit-identical at any reservoir gain. The delta store is a
+        PN -> KC -> Wk associative memory; the reservoir supplies only the random input-cell indices.
+        The clamp at 0 also cuts the depression of kc_err="full", so full vs pos partly measures the clamp.
 """
 import numpy as np
 import torch
@@ -135,6 +139,8 @@ class Reservoir:
         self.rng = rng
         self.P = sum(ROLE_SIZES)
         self.role_off = np.cumsum([0] + ROLE_SIZES[:-1])
+        if c["kc_rule"] == "delta" and not c["sequential"]:   # review 2026-12-28: onsets undefined when all tokens arrive at once
+            raise ValueError("kc_rule='delta' needs sequential=True")
         if c["shared_id"]:                      # v0.3: one code per stone token for both the stone and outcome roles
             self.in_cells[2] = self.in_cells[0]                # drawn above as before, so the rng stream is unchanged
             self.role_off[2] = self.role_off[0]

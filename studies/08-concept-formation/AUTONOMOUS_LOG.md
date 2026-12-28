@@ -530,3 +530,37 @@ His idea (recorded by Claude from Allen's own words): a sequence of states in th
 - `48_reservoir.py --no-heads`: skip the trained heads (they missed the stored facts in v0.2 and take most of the time); untrained readouts and baselines only.
 
 **Plan.** Equivalence check -> tune eta_d and gain_kc on development episodes (not the probe) -> blind review -> probe runs: hebb (v0.2) / delta, each with role-split and shared codes, seeds 0-2, no heads; then heads for seed 0 of the best. Then a blocking check (how much of the correct-outcome weight sits on conjunction vs pure-stone KCs, hebb vs delta).
+
+### v0.3 development results (2026-12-28 afternoon; dev episodes rng 99, seed 0, no development phase; `output/stage_a/step3/v03_dev/tune_1..4.txt`, `blocking.txt`)
+
+Untrained recall of shown facts (128 dev episodes). Dev baselines: stays 0.495, votes 0.897.
+
+| setting | role-split: evoked | role-split: prediction | shared: evoked | shared: prediction |
+|---|---|---|---|---|
+| hebb (v0.2) | 0.634 | 0.824 | 0.493 | 0.603 |
+| delta, error on all cells, eta 1 (first try) | 0.049 | 0.560 | 0.415 | 0.327 |
+| delta, error on all cells, eta 0.1 | 0.050 | 0.820 | | |
+| delta pos (error only where input), beta_kc 0.85 | 0.061 | 0.897 | 0.393 | 0.402 |
+| **delta pos, beta_kc 0.6 (chosen: cfg kc3)** | 0.105 | **0.926** | 0.429 | **0.741** |
+| delta pos, beta_kc 0.75 | 0.059 | 0.952 | 0.395 | 0.612 |
+| kc3 with 1 claw | | 0.961 | | **0.423** |
+| kc3, eta_d 0 (no learning) | | 0.038 | | 0.038 |
+| hebb, beta_kc 0.6 | 0.473 | 0.717 | 0.565 | 0.600 |
+
+- **The prediction readout** (Wk . KC trace after the question) reads the store directly; the evoked readout passes it through the reservoir. Even for v0.2's Hebb, prediction (0.824) beats evoked (0.634): the reservoir dynamics lose part of what Wk holds. With the delta rule the weights are small (one-shot normalised), so they barely drive the reservoir and the evoked readout is near chance; in kc3 the reservoir plays no part in storing or recalling (the target is the input, not spikes). So v0.3 is a KC-layer store; the reservoir is a passenger. Stated, not hidden.
+- **Why the first delta try failed:** with error on every cell, the next slot's prediction (and the next event's stone, since the KC trace carries over the rest rounds) pushes down links just learned. Error only where input arrives (`kc_err=pos`) plus a shorter KC trace (0.6) fixes most of it. The tuning chose beta_kc 0.6 as one setting for both codes (best for shared; 0.75 is better for role-split, run as a sensitivity row).
+- **Conjunction matters only with shared codes.** Role-split: 1 claw (0.961) is as good as or better than 6 (0.926): with separate role channels, single-token KCs plus an error-driven (least-squares-like) rule are enough, and beat votes. Shared codes: 1 claw falls to 0.423 vs 0.741: when a token has one code for every role, only a KC that sees a combination (with the order carried by trace strength) can tell stone from outcome. This is his polysemy point in numbers (one code per token -> meaning from combination and order).
+- **Reverse errors** (question (A, B) after a shown (X, B) -> A; answering X) are near 0 in almost all settings, including the shared Hebb (0.03); the clearest case is kc3 with 1 claw and shared codes (0.087). The bag-of-tokens worry from the order check is real in the trace but small in recall.
+- **Blocking check** (`blocking.py`; mean Wk per KC onto the correct outcome's cells, by KC kind): conjunction KCs carry 2.0x the weight of pure-stone KCs under Hebb, 3.1x under kc3; 4.2x vs 8.3x over unrelated KCs. The delta rule concentrates weight on conjunctions, but moderately; most of the total weight still sits on the many "other" KCs (including those driven during the outcome slot). Partial blocking, not a clean switch.
+- Not reviewed yet; probe runs wait for the blind review (`run_v03_2026-12-28.sh`). One probe smoke run of kc3 seed 0 was made to test the script (shown 0.932, inferred 0.168; votes 0.894); it will be rerun by the queue.
+
+### Blind review of v0.3 (2026-12-28 afternoon; subagent given the diff 1b617dc..3ff13cf, Entry 13 and the dev scripts)
+
+No answer leak, no bug in the delta rule, the onset detection (checked: 3 onsets per experiment + 2 per reward event in 64/64 episodes; padding gives pre = 0) or the timing of `pred`; probe isolation confirmed (tune.py never reads it); readout parity between tune.py and 48 confirmed; reverse-error definition correct; equivalence re-run (diff 0). Findings and what was done:
+- **The prediction row uses no reservoir state** (pred bit-identical at reservoir gain 0.05 / 0.6 / 3.0). v0.3's store is PN -> KC -> Wk; the reservoir supplies only input-cell indices. *Done:* stated in both docstrings and as a NOTE line in every kc3 output; the queue drops the no-dev and rec0 ablations (they would repeat the same number). The row is to be compared with votes, never credited to the reservoir.
+- **Evoked recall with shared codes mostly echoes the asked stone** (0.39-0.43, near stays 0.495). *Done:* NOTE line in the output; the evoked row is not valid with shared_id.
+- **Non-sequential mode undefined for delta.** *Done:* the model raises an error for kc_rule=delta with sequential=False.
+- **Null subtraction not a matched control** (blank-question prediction 0.55-0.84 vs 4.0-4.5 for a real question; dropping it moves shown accuracy by at most 0.02). *Noted.*
+- **Cross-event learning:** at each stone onset the previous event's trace (x0.36) learns "previous outcome -> next stone"; with shared codes that lands on the readout cells; episode order is random, so it is noise, likely part of the shared-code gap. *Noted;* a trace reset at event boundaries (a theta-cycle-like boundary) is a possible next switch.
+- **Clamp at 0 cuts "full" error's depression**, so full vs pos partly measures the clamp. *Noted* (docstring).
+- **Tuning provenance:** tune_1..3 came from earlier run lists. *Done:* `v03_dev/README.md` lists each.

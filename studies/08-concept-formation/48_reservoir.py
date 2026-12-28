@@ -25,7 +25,10 @@ outcome" (the outcome of the last experiment).
 v0.3 (2026-12-28 afternoon, AUTONOMOUS_LOG entry 13): cfg kc3 = kc with the directed prediction-error rule
 (kc_rule=delta, kc_err=pos, eta_d=1, beta_kc=0.6; chosen on development episodes, output/stage_a/step3/v03_dev);
 row "recall: prediction" = the same untrained readout applied to Wk . KC trace after the question (what the
-network expects next; it does not pass through the reservoir); a "reverse errors" line; --no-heads skips the
+network expects next). Review 2026-12-28: this row is reservoir-independent by construction (a KC-only
+memory: PN -> KC -> Wk); compare it with "baseline: votes", never credit it to the reservoir. With
+shared_id the evoked "recall (untrained)" row mostly echoes the asked stone (its cells are the 'stays'
+answer and get direct input), so it is not valid there; the output says so. A "reverse errors" line; --no-heads skips the
 trained heads. String keys in --set are passed as they are (kc_rule=delta).
 
 usage: python 48_reservoir.py --cfg full --device cuda:1 --out output/stage_a/step3/48_full_s0.txt
@@ -349,6 +352,10 @@ for n in names:
     summary[n] = {g: res[n][g][0] / max(res[n][g][1], 1) for g in res[n]}
     log.append("%-22s %8.3f %8.3f %8.3f" % (n, summary[n]["shown"], summary[n]["inferred"], summary[n]["open"]))
 log.append("%-22s %8.3f %8.3f %8.3f" % ("always 'stays'", *(stays[g][0] / stays[g][1] for g in ("shown", "inferred", "open"))))
+if cfg["shared_id"]:
+    log.append("NOTE: shared_id on: 'recall (untrained)' (evoked) mostly echoes the asked stone; not valid here")
+if cfg["kc"] and cfg["kc_rule"] == "delta":
+    log.append("NOTE: 'recall: prediction' uses no reservoir state (KC-only memory); compare with votes")
 revs = {n: rev[n][0] / max(rev[n][1], 1) for n in names}
 log.append("reverse errors (question (A, B) after a shown (X, B) -> A; truth A; share answering X; %d cases): %s"
            % (rev[names[0]][1], ", ".join("%s %.3f" % (n, revs[n]) for n in names)))

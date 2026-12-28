@@ -325,6 +325,48 @@ Seed 0 first, seed 1 after. Planned measures, the same as before so the rows com
 
 **Limit, stated before the results.** Width is not capacity: one real number can in principle hold many bits. If even b = 4 matches the wide network, the next control adds noise to the squeezed numbers (a precision limit, as in resource models of working memory) before reading anything into it.
 
+### Step 2d results, seed 0 (2026-12-27)
+
+Determined accuracy on the probe (all steps, as in the training logs), after 20,000 batches:
+
+| Run | Concept size | Determined acc | Course |
+|---|---|---|---|
+| cn-notr (step 2a) | 1024 | 0.893 | 0.70 at batch 2000 |
+| S2d_b32 | 256 | 0.851 | 0.57 at 2000-4000, then climbs |
+| S2d_b16 | 128 | 0.568 | flat at the "stays" level from batch 2000 to 20000 |
+| S2d_b8 | 64 | 0.568 | flat |
+| S2d_b4 | 32 | 0.569 | flat |
+
+- 128 numbers is far above the 54.7-bit content, yet b16 never leaves the "stays" answer. So this looks like an optimisation failure (stuck at the trivial solution), not a measured capacity limit; seed 0 only. Seed 1 runs overnight.
+- Not yet tested: whether b16 / b8 learn when started wide and narrowed during training (a consolidation schedule), or with a noise / binary capacity limit. Open for his decision.
+
+## Entry 11, 2026-12-27: step 3 v0, a reservoir with biology built in
+
+**Why.** His proposal (PLAN.md, discussion notes 2026-12-27): an echo state network with five biological features at once: refractory period, changing W (SET), sequential input, spiking ("wave-like") cells, suppressing cells. Agreed design: every feature is a switch, run leave-one-out; the reservoir is the concept area and other areas read it.
+
+**What.** `model_reservoir.py`, `48_reservoir.py`. 512 cells on an 8 x 8 x 8 grid. Full configuration: leaky integrate-and-fire cells with a synaptic trace, refractory 2 rounds; 80% excitatory, 10% PV (local, strong), 10% SST (wider reach), Dale's law, connection probability falling with distance; tokens one at a time (2 rounds each, 2 rest rounds per event); fast Hebbian change of E->E synapses within the episode (reset each episode); a development phase of 40 batches before any readout (slow Hebbian change, prune the weakest 5% of E->E synapses and regrow at random, synaptic scaling). Recurrent gain calibrated to about 5% firing. Baseline: classic tanh ESN with everything off. Two readouts: a linear readout of the state evoked by injecting the question (classic), and a trained answer head reading the concept (the traces before the question) plus the question's two tokens, with held-out early stopping (30,000 episodes). Probe: 300 episodes, all 48 questions, after the last event.
+
+| Readout | shown | inferred | open |
+|---|---|---|---|
+| full, linear evoked | 0.256 | 0.230 | 0.495 |
+| full, trained head | 0.508 | 0.559 | 0.817 |
+| base, linear evoked | 0.506 | 0.551 | 0.810 |
+| always "stays" | 0.508 | 0.559 | 0.817 |
+| cn-notr, for scale (shown, all steps) | about 0.99 | | |
+
+- Nothing beats "the stone stays". The base reservoir's linear readout learns exactly that (it echoes the asked stone); the full spiking reservoir's evoked state loses even that.
+- The trained head finds a little general information in the full concept (held-out loss 2.153 vs 2.263 without the concept, early stopped at step 250; it overfits after), too little to change an answer.
+- Fast plasticity on every E->E pair (not only existing synapses) made it worse (runaway, 0.155 shown).
+- Reading: in v0 the facts of the episode do not survive in a form any readout can use. Likely causes, untested: facts written by local Hebbian change on sparse random wiring between random input cell groups; the state at the end dominated by the last events; no mechanism that binds a stone token to its outcome. This was risk 2 stated before the run.
+
+**Overnight (queued, `run_overnight_2026-12-27.sh`):** step 2d seed 1; leave-one-out (base, full, each switch off) for 2 seeds, scored by the information gain in nats (more sensitive than accuracy); memory settings (fast learning rate 0.2 / 0.01, no decay, dense fast plasticity, 1000 cells, longer token presentation).
+
+**Decisions waiting for Allen (morning):**
+1. Step 2d: test "wide first, narrowed during training" (consolidation schedule) for b16 / b8, or move to a bit-counted limit (binary concept units)?
+2. Step 3: keep tuning the reservoir's memory, or give it an explicit binding mechanism (for example, a hippocampus-like fast associative store between token groups), or add area 2 (concept cells) first?
+3. Whether the reservoir should keep the trained answer head (area 3 by gradient) as the readout of record.
+4. Push the commits since ee874cb.
+
 ## Plan for the steps below (Claude's choice, in the handoff's order, one change at a time)
 
 1. **Step 1b, more reads** (running): 2 and 3 reads. Does depth give chaining?

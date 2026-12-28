@@ -57,6 +57,9 @@ Step 3 v0.3 (2026-12-28 afternoon; AUTONOMOUS_LOG entry 13), two switches, off b
         depression elsewhere; still blocking: an outcome already predicted learns nothing). "full": all E cells.
   beta_kc: decay of the KC trace (0 = the reservoir's beta, as in v0.2); shorter = less carry-over from
         the previous event into the next slot's prediction.
+  kc_reset_gap=n (0 = off): after n silent rounds (no sensory input), the PN and KC traces are cleared
+        before the next round: an event boundary, like the start of a new theta cycle. Then nothing from
+        the previous event predicts the next one (review finding: "previous outcome -> next stone").
   run() with questions also returns "pred": Wk . (KC trace at the end of the question's last token slot),
         what the network expects to come next.
   Review (2026-12-28): with kc_rule=delta neither the learning (target = input, pre = KC trace) nor "pred"
@@ -74,7 +77,7 @@ DEFAULT = dict(grid=8, refractory=2, set_dev=40, fast_hebb=True, sequential=True
                leak_tanh=0.5, eta_f=0.05, decay_f=0.01, wf_max=1.0, rate_target=0.05, hebb_all=False,
                kc=False, n_kc=2000, k_claw=6, kc_frac=0.02, kc_theta=0.5, apl=True, pn_decay=0.5,
                eta_k=0.05, decay_k=0.002, wk_max=0.3, gain_kc=0.2, kc_gate=True, rec_scale=1.0,
-               kc_rule="hebb", eta_d=1.0, shared_id=False, kc_err="full", beta_kc=0.0)
+               kc_rule="hebb", eta_d=1.0, shared_id=False, kc_err="full", beta_kc=0.0, kc_reset_gap=0)
 
 # input roles: stone in an experiment / potion / outcome stone / reward token
 ROLE_SIZES = [STONE_POOL, POTION_POOL, STONE_POOL, REWARD_POOL]
@@ -250,6 +253,8 @@ class Reservoir:
             st["kctr"] = torch.zeros(*shape, self.c["n_kc"], device=self.dev)
             if self.c["kc_rule"] == "delta":
                 st["u"] = z.clone()             # last round's sensory input, to find slot onsets
+            if self.c["kc_reset_gap"]:
+                st["quiet"] = torch.zeros(*shape, 1, device=self.dev)    # silent rounds so far
         return st
 
     def kc_step(self, st, ch):
@@ -275,6 +280,9 @@ class Reservoir:
             else:
                 rec = rec + torch.einsum("bij,bqj->bqi", Wf, st["s"])
         kcs = None
+        if c["kc"] and c["kc_reset_gap"]:       # v0.3: event boundary after kc_reset_gap silent rounds
+            keep = (st["quiet"] < c["kc_reset_gap"]).float()
+            st = dict(st, pn=st["pn"] * keep, kctr=st["kctr"] * keep)
         if c["kc"]:
             kcs = self.kc_step(st, ch)          # feedforward: the KC code of this round's input
             if Wk is not None:
@@ -301,6 +309,8 @@ class Reservoir:
             Wf.mul_(1 - c["decay_f"]).add_(dW).clamp_(lo, c["wf_max"])
         if kcs is not None:
             new["pn"], new["kc"], new["kctr"] = kcs
+            if c["kc_reset_gap"]:
+                new["quiet"] = torch.where((u > 0).any(-1, keepdim=True), torch.zeros_like(st["quiet"]), st["quiet"] + 1)
             if c["kc_rule"] == "delta":
                 new["u"] = u
                 if learn and Wk is not None:    # v0.3: directed prediction error, at slot onsets only

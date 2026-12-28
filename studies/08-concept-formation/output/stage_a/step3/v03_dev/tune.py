@@ -101,9 +101,11 @@ runs = []
 DL = dict(kc_rule="delta", kc_err="pos", eta_d=1.0, beta_kc=0.6)
 for sh in (False, True):
     t = " shared" if sh else ""
-    runs += [("v03" + t, dict(DL, shared_id=sh)), ("v03 claw1" + t, dict(DL, shared_id=sh, k_claw=1)),
-             ("v03 eta0" + t, dict(DL, shared_id=sh, eta_d=0.0)), ("v03 full-err" + t, dict(DL, shared_id=sh, kc_err="full")),
-             ("v03 hebb-bkc0.6" + t, dict(shared_id=sh, beta_kc=0.6))]
+    runs += [("v03" + t, dict(DL, shared_id=sh)), ("v03 reset2" + t, dict(DL, shared_id=sh, kc_reset_gap=2)),
+             ("v03 reset2 bkc0.75" + t, dict(DL, shared_id=sh, kc_reset_gap=2, beta_kc=0.75)),
+             ("v03 reset2 bkc0.85" + t, dict(DL, shared_id=sh, kc_reset_gap=2, beta_kc=0.0)),
+             ("v03 reset2 claw1" + t, dict(DL, shared_id=sh, kc_reset_gap=2, k_claw=1)),
+             ("hebb reset2" + t, dict(shared_id=sh, kc_reset_gap=2))]
 only = sys.argv[2:] if len(sys.argv) > 2 else None
 for name, over in runs:
     if only and not any(o in name for o in only):

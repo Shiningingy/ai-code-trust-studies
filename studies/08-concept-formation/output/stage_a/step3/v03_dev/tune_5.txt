@@ -1,0 +1,13 @@
+dev baselines: shown stays 0.495, votes 0.897 | reverse err votes 0.000 (stays 0)
+v03                      gain 0.622 rate 0.051 | shown: evoked 0.105 pred 0.926 | reverse err: evoked 0.049 pred 0.000 | 8s
+v03 reset2               gain 0.643 rate 0.051 | shown: evoked 0.108 pred 0.919 | reverse err: evoked 0.038 pred 0.000 | 6s
+v03 reset2 bkc0.75       gain 0.643 rate 0.051 | shown: evoked 0.081 pred 0.959 | reverse err: evoked 0.025 pred 0.000 | 6s
+v03 reset2 bkc0.85       gain 0.643 rate 0.051 | shown: evoked 0.084 pred 0.963 | reverse err: evoked 0.047 pred 0.031 | 6s
+v03 reset2 claw1         gain 0.626 rate 0.050 | shown: evoked 0.097 pred 0.953 | reverse err: evoked 0.041 pred 0.003 | 6s
+hebb reset2              gain 0.589 rate 0.050 | shown: evoked 0.641 pred 0.860 | reverse err: evoked 0.012 pred 0.024 | 6s
+v03 shared               gain 0.622 rate 0.050 | shown: evoked 0.429 pred 0.741 | reverse err: evoked 0.012 pred 0.001 | 6s
+v03 reset2 shared        gain 0.626 rate 0.050 | shown: evoked 0.437 pred 0.922 | reverse err: evoked 0.006 pred 0.000 | 6s
+v03 reset2 bkc0.75 shared gain 0.622 rate 0.050 | shown: evoked 0.420 pred 0.962 | reverse err: evoked 0.010 pred 0.003 | 6s
+v03 reset2 bkc0.85 shared gain 0.622 rate 0.050 | shown: evoked 0.433 pred 0.964 | reverse err: evoked 0.010 pred 0.032 | 6s
+v03 reset2 claw1 shared  gain 0.627 rate 0.050 | shown: evoked 0.432 pred 0.955 | reverse err: evoked 0.012 pred 0.003 | 6s
+hebb reset2 shared       gain 0.577 rate 0.052 | shown: evoked 0.728 pred 0.617 | reverse err: evoked 0.000 pred 0.000 | 6s

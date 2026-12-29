@@ -751,3 +751,42 @@ Checks before the run (`output/stage_a/transfer/`):
 - Leak test (`leaktest_rand3/`), 500 steps on random-table worlds: next-experiment accuracy on new pairs 0.475, at or below the 0.5 "always stays" bound, so no leak. Repeats reach 0.954, so recall is learned. On the side, random-world pre-training alone gives Alchemy shown 0.764 zero-shot: the answer interface, which is what P-random controls.
 - Timing (`timing_*.log`), 4 runs sharing the card, 1000 steps: about 2.6-3.0 min (graph 1.0 min). The whole round is estimated at about 7-7.5 h. At 1000 steps all set-like arms are alike (Alchemy shown 0.90-0.93, inferred 0.51-0.54), and none stalled.
 - Deviation from the design: P-graph lengths use the same 0.4 share of pairs, not matched on determined share (that needs a solver per family); noted for the analysis.
+
+### Round 1 results (queue 23:05-06:45, 15 jobs, exit 0; `output/stage_a/transfer/summary_round1.txt`, `forgetting.txt`)
+
+Scripts: `output/stage_a/transfer/summarise_round1.py`, `52_forgetting.py`. Mean [min-max] over seeds 0-2.
+
+Stage 1 end, zero-shot Alchemy (the model never saw an Alchemy episode; stays baseline about 0.57):
+
+| arm | shown | inferred | lookup-unclosed | UNDO | SQUARE | PAIR | ELIM | SIDE |
+|---|---|---|---|---|---|---|---|---|
+| P-random | 0.992 | 0.567 | 0.462 | 0.00 | 0.00 | 0.00 | 0.409 | 1.000 |
+| P-graph | 0.926 | 0.526 | 0.434 | 0.46 | 0.13 | 0.07 | 0.422 | 0.664 |
+| P-scramble | 0.995 | 0.574 | 0.466 | 0.05 | 0.01 | 0.01 | 0.419 | 0.975 |
+| P-cube | 0.997 | **0.684** | **0.585** | 0.52 | **0.52** | 0.26 | **0.493** | 0.975 |
+
+Stage 2 (10k Alchemy steps, no rewards, teacher questions), inferred:
+
+| arm | b100 | b1000 | b10000 | AUC (log steps) |
+|---|---|---|---|---|
+| P0 | 0.402 | 0.606 | 0.761 | 0.587 |
+| P-random | 0.566 | 0.574 | 0.706 | 0.603 |
+| P-scramble | 0.593 | 0.644 | 0.738 | 0.652 |
+| P-graph | 0.593 | 0.660 | 0.740 | 0.657 |
+| P-cube | 0.717 | 0.738 | **0.783** | **0.740** |
+
+P0 continued to 50k: 0.793 (20k), 0.833 (50k). P0 needs about 16k steps to reach P-cube's 10k level, and 5-8k for the other arms.
+
+Reading:
+1. **P-cube zero-shot is above the stays baseline, the others are not.** P-random and P-scramble at 0.567/0.574 are "always stays" plus perfect recall (SIDE/STAYS/PSTAY/CNT_S near 1, UNDO/SQUARE/PAIR near 0). P-cube answers about half the SQUARE and UNDO questions on a 3-cube it never saw (8 states, 6 actions; it saw 4 and 16 states). SQUARE separates cleanly from P-scramble (0.52 vs 0.01 zero-shot, AUC 0.69 vs 0.33), so commuting moves under set semantics carried over.
+2. **The pre-registered cube test (P-cube beats P-scramble on SIDE and ELIM) is half broken.** SIDE's answer is always "stays", so a stay-biased model gets it free: P-random has the highest SIDE (1.000 zero-shot, AUC 0.948). SIDE cannot separate the arms; a cube needs another test. ELIM passes: 0.493 vs 0.419 zero-shot, 0.628 vs 0.579 at 10k, AUC 0.579 vs 0.498, with seed ranges that do not overlap. Lookup-unclosed passes too (AUC 0.657 vs 0.545). So the claim holds at "commuting set moves plus something used on ELIM"; not yet "a cube".
+3. **Non-cube pre-training costs at the end.** At 10k, P-random (0.706), P-scramble (0.738) and P-graph (0.740) are all below P0 (0.761): an early head start becomes a deficit. P-random sits flat at 0.566 for the first 1000 steps (its stay prior is hard to leave). Only P-cube ends above P0.
+4. The ladder P0 < P-random < P-scramble < P-cube holds on AUC (P-graph about equal to P-scramble), but not on the 10k endpoint, where P0 is second.
+5. Open questions: all arms 0.45-0.46 at every point, the expected accuracy of guessing; nothing learns them, as before.
+6. Against v1.0 (cube given, soft BP 0.728): P-cube zero-shot (0.684) is below, after 10k steps (0.783) above; commit/decimation 0.972 stays far above everything learned.
+
+Forgetting (`forgetting.txt`, stage-1 vs stage-2 weights on stage-1 checks): small. P-cube's cube-rule gate does not drop (cube2 SQUARE 0.88 to 0.95, cube4 UNDO 0.44 to 0.51), apart from cube4 SIDE 0.94 to 0.82. Ring next-event on new pairs falls 0.19 to 0.03 (rings never stay; Alchemy taught "stays"). Alchemy post-training alone lifts P-random's cube2 gate (SQUARE 0 to 0.83), so cube2 rules come from any 3-cube training.
+
+Caveats: P-graph saw 29M events against 73M for the others (shorter episodes, same steps), and its worlds have stays shares 0-0.33 against 0.5. Stage-2 arms ran 10k steps only; whether P-cube keeps its lead to 50k is unknown. Stage-1 own-family next-event accuracy on new pairs is about 0.5 for every set-like arm, which is the stays share; it does not show how much inferable structure each arm learned in its own worlds (P-scramble's own-world UNDO, for example, is not measured).
+
+Possible next steps (not started; his call): a stay-controlled SIDE measure (accuracy relative to the model's stay rate on matched move questions); stage 2 for P-cube to 50k; P-scramble own-world rule accuracy; then the symbolic-language design in PLAN.md.

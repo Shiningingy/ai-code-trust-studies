@@ -1,0 +1,26 @@
+Forgetting check: stage-1 weights (pre) vs after 10k Alchemy steps (post), seed mean
+next = own-family next-event accuracy, new pairs / repeats
+  Pcube   pre  next: cube2 0.506/1.000 cube4 0.506/0.998
+  Pcube   pre  gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.57 UNDO 0.61 PSTAY 1.00 SIDE 0.97 SQUARE 0.88 CNT_S 1.00
+  Pcube   pre  gate cube4: SEEN 0.97 STAYS 0.99 UNDO 0.44 PSTAY 0.93 SQUARE 0.25 SIDE 0.94 PAIR 0.08 CNT_S 0.91
+  Pcube   post next: cube2 0.492/1.000 cube4 0.457/0.986
+  Pcube   post gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.58 UNDO 0.69 PSTAY 1.00 SIDE 1.00 SQUARE 0.95 CNT_S 1.00
+  Pcube   post gate cube4: SEEN 0.95 STAYS 0.98 UNDO 0.51 PSTAY 0.84 SQUARE 0.36 SIDE 0.82 PAIR 0.17 CNT_S 0.88
+  Pscr    pre  next: scr2 0.525/1.000 scr4 0.485/0.991
+  Pscr    pre  gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.35 UNDO 0.29 PSTAY 1.00 SIDE 0.97 SQUARE 0.04 CNT_S 0.99
+  Pscr    pre  gate cube4: SEEN 0.96 STAYS 0.99 UNDO 0.04 PSTAY 0.98 SQUARE 0.01 SIDE 0.97 PAIR 0.00 CNT_S 0.99
+  Pscr    post next: scr2 0.518/1.000 scr4 0.392/0.959
+  Pscr    post gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.60 UNDO 0.71 PSTAY 1.00 SIDE 1.00 SQUARE 0.90 CNT_S 1.00
+  Pscr    post gate cube4: SEEN 0.84 STAYS 0.96 UNDO 0.31 PSTAY 0.68 SQUARE 0.19 SIDE 0.69 PAIR 0.12 CNT_S 0.71
+  Prand   pre  next: rand2 0.511/0.998 rand4 0.495/0.990
+  Prand   pre  gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.00 UNDO 0.00 PSTAY 1.00 SIDE 1.00 SQUARE 0.00 CNT_S 1.00
+  Prand   pre  gate cube4: SEEN 0.95 STAYS 1.00 UNDO 0.00 PSTAY 0.99 SQUARE 0.00 SIDE 1.00 PAIR 0.00 CNT_S 1.00
+  Prand   post next: rand2 0.508/0.993 rand4 0.439/0.930
+  Prand   post gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.58 UNDO 0.66 PSTAY 1.00 SIDE 1.00 SQUARE 0.83 CNT_S 1.00
+  Prand   post gate cube4: SEEN 0.74 STAYS 0.95 UNDO 0.08 PSTAY 0.92 SQUARE 0.04 SIDE 0.91 PAIR 0.01 CNT_S 0.89
+  Pgraph  pre  next: grid3x3 0.323/0.999 grid3x4 0.308/0.992 ring7 0.189/1.000 ring9 0.150/1.000
+  Pgraph  pre  gate cube2: SEEN 0.99 STAYS 0.82 PAIR 0.25 UNDO 0.51 PSTAY 0.99 SIDE 0.86 SQUARE 0.25 CNT_S 0.95
+  Pgraph  pre  gate cube4: SEEN 0.66 STAYS 0.65 UNDO 0.27 PSTAY 0.54 SQUARE 0.08 SIDE 0.53 PAIR 0.02 CNT_S 0.46
+  Pgraph  post next: grid3x3 0.352/0.991 grid3x4 0.294/0.978 ring7 0.028/0.975 ring9 0.026/0.963
+  Pgraph  post gate cube2: SEEN 1.00 STAYS 1.00 PAIR 0.60 UNDO 0.67 PSTAY 1.00 SIDE 1.00 SQUARE 0.88 CNT_S 1.00
+  Pgraph  post gate cube4: SEEN 0.88 STAYS 0.86 UNDO 0.15 PSTAY 0.54 SQUARE 0.08 SIDE 0.52 PAIR 0.01 CNT_S 0.58

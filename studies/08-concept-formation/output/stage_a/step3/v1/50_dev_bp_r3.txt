@@ -1,0 +1,17 @@
+Step 3 v1.0 given-cube binder: split dev, name bp_r3, seeds [0]
+cfg {'n_axes': 3, 'rule': 'bp', 'eta': 0.6, 'excl': 1, 'sink_rounds': 20, 'replay': 3, 'noise': 0.01, 'pin': 1, 'damp': 0.5, 'eps': 0.0001, 'thr': 0.0, 'struct': 'cube'}
+groups from the oracle WITHOUT rewards (reward-only: certain only with rewards)
+questions                        shown      inferred          open   reward-only    inf: STAYS     inf: UNDO    inf: PSTAY   inf: SQUARE    inf: CNT_S     inf: SIDE     inf: PAIR     inf: ELIM
+count                             3076          5897          5001           426          1206           398           236           377            88           538            97          2957
+unnameable                           0            80            64            70             0            12             0             7             0             0             0            61
+binder seed 0                    0.759         0.603         0.587         0.270         0.686         0.704         0.568         0.748         0.409         0.587         0.515         0.552
+binder mean                      0.759         0.603         0.587         0.270         0.686         0.704         0.568         0.748         0.409         0.587         0.515         0.552
+  95% CI (episodes)        0.746-0.774   0.588-0.619   0.539-0.635   0.217-0.324   0.663-0.708   0.656-0.747   0.518-0.619   0.703-0.794   0.257-0.554   0.554-0.620   0.419-0.604   0.527-0.577
+  coverage (answered)            1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000
+baseline: votes                  0.898         0.263         0.575         0.153         0.764         0.028         0.220         0.013         0.170         0.195         0.010         0.149
+baseline: last outcome           0.196         0.109         0.199         0.085         0.168         0.090         0.076         0.095         0.023         0.091         0.134         0.096
+always 'stays'                   0.493         0.553         0.863         0.380         1.000         0.000         1.000         0.000         1.000         1.000         0.000         0.404
+consistent hard decode (share of episodes) per seed: ['0.517']
+mean entropy of seen stone columns (bits, max 3.0) per seed: ['1.19']
+mean max message change per pass (seed 0): ['0.000', '2.977', '1.700', '1.130']
+time 3.5 s

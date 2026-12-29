@@ -54,3 +54,71 @@ cannot either). Before building: a blind review of the design against this note.
 - Should g be allowed to be learned by gradient (slow, across episodes), or only by local rules?
 - His hypercube family (HYPERCUBE_FAMILY_DESIGN.md) would test whether g is really a cube code: same g
   module, 2- to 4-cubes. Run that with v1, or later?
+
+## Decisions (2026-12-28 evening; recorded by Claude from Allen's own words)
+
+1. Given cube as a check: "agreed". Option 1 runs first, as a check, not as the claim.
+2. "we can try using gradient first, as non-gradient method is still a very open area": the slow part (g,
+   the moves) may be learned by gradient across episodes. Claude's addition, not his words: the fast
+   per-episode binding stays a local rule, as in v0.3, so that a later swap of the slow gradient for a local
+   rule changes one part only.
+3. Hypercube family "later, so we need to have something work in the baseline then check if we can somehow
+   make it scale". Claude keeps the cube size a parameter in the code, so the later run is cheap.
+
+## v1.0 = option 1, concrete design (Claude, 2026-12-28; not built until the blind review)
+
+**What it asks.** With the cube and the six moves given, can a fast, local, per-episode binding learned
+from the shown events answer the *inferred* questions? The exact oracle (given structure + exact
+inference) gets 1.0 there by definition, so v1.0 measures how far a soft, local learner is from exact
+inference, and which parts it needs. If v1.0 cannot reach inferred facts, option 2 (learned moves)
+cannot either.
+
+**Parts.**
+- Structure (given, fixed): corners c in {0..7}; move k = (axis a, side d), 6 of them; T_k is the 8x8
+  0/1 matrix "set bit a to d" (oracle.outcome). Cube size n_axes is a parameter (default 3).
+- Fast binding A (8 corners x 24 stone tokens): column A[:, t] = belief over corners for stone token t.
+- Fast binding B (6 moves x 16 potion tokens): column B[:, p] = belief over moves for potion token p.
+- Both start uniform plus small random noise (seeded), which breaks the symmetry: from exact uniform
+  the updates below stay uniform. Reset every episode (fast weights only live within an episode).
+- Token code: one id per token, shared across roles (v0.3b showed a shared code works once events have
+  an order and a boundary; here each event is one update, so the boundary is built in).
+
+**Local update for one event (s, p, o)** (s, o stone tokens; p potion token), learning rate eta:
+- forward guess for o's corner: f = sum_k B[k,p] T_k A[:,s]
+- backward guess for s's corner: r = normalise(sum_k B[k,p] T_k^T A[:,o])
+- move evidence: e_k = A[:,o] . T_k A[:,s]
+- A[:,o] += eta (f - A[:,o]); A[:,s] += eta (r - A[:,s]); B[:,p] += eta (normalise(e) - B[:,p])
+Each update reads only the columns of the three tokens in the event: a delta rule towards a target
+that the structure computes. It is a mean-field message passing step, not exact inference.
+
+**Competition (switch `excl`, default on).** Eight stones fill eight corners once each, and six potions
+are six different moves. After each update, alternate normalising A over corners (per token) and over
+the tokens seen so far (per corner), a few rounds (Sinkhorn); the same for B. This is the k-WTA / lateral
+inhibition of v0.2 in another form. Off = column normalisation only. Expected to matter for the
+counting rules (derive.py CNT_S, CNT_P).
+
+**Replay (switch `replay` = number of extra passes, default 0).** Online = each event updates once, in
+arrival order, as in v0.3. Replay K = after the last event, K more passes over the stored events (the
+event store is taken as perfect; v0.3b stores shown events at 0.93-0.96). Early events are learned
+while the binding is still open, and only replay lets later events fix them. This is Allen's
+"memorise first, then consolidate" made testable: if inferred facts need replay, consolidation is
+doing the inference.
+
+**Readout (no training).** Question (s, p): q = sum_k B[k,p] T_k A[:,s]; score each stone token t seen
+in the episode by A[:,t] . q; answer = best token; the asked stone s if no token has been seen.
+Also report "stays" when q is flat (tie), so a flat answer cannot pass as knowledge.
+
+**Rewards.** Off in v1.0 (reward events skipped). Probe groups come from the oracle *with* rewards, so
+a second ceiling is reported: the oracle rerun on the same episodes without rewards (inferred facts that
+only rewards make certain are counted apart).
+
+**Measures.** Probe set probe_300.pkl, shown / inferred / open as in 48_reservoir.py, with the votes,
+last-outcome and stays baselines; plus the no-reward oracle group; plus how often the learned A is a
+consistent world (every corner one token, every observed event reproduced). Seeds 0-2 (noise only).
+
+**Runs (each a few seconds on CPU).** online vs replay 1, 3, 10; excl on/off; eta 0.3, 0.6, 1.0 on a
+dev set (make_episode, seed 7, 300 episodes) first; probe set only with the tuned eta.
+
+**Then option 2 (sketch).** The same loop with T_k replaced by learned matrices W_k on a learned g space
+(dimension a parameter), trained by gradient across episodes through the unrolled fast updates (outer
+loop slow, inner loop local). v1.0 code is written so T_k is one argument.

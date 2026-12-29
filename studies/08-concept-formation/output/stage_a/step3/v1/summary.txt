@@ -1,0 +1,21 @@
+Step 3 v1.0 (given cube, per-episode binding) on probe_300, seeds 0-2, code after the blind code review.
+Groups from the exact oracle WITHOUT rewards. Inferred ceiling (nameable answers) 0.985 (73 of 5022 unnameable).
+cons = share of episodes whose hard decode reproduces every shown event. open = expected accuracy.
+"commit" is a constraint-satisfaction solver step (greedy decimation), not a local learner; "blur" = soft
+belief propagation only (the local-learner rows).
+
+config               cons  shown  infer   open    rwd     inf 95% CI   ELIM
+delta_online        0.186  0.520  0.386  0.315  0.168   0.372-0.400  0.290
+delta_r10           0.184  0.408  0.248  0.280  0.169   0.235-0.262  0.241
+blur_online         0.394  0.713  0.579  0.335  0.218   0.560-0.597  0.507
+blur_r10            0.669  0.832  0.728  0.350  0.246   0.702-0.752  0.655
+commit              0.977  0.997  0.972  0.431  0.385   0.959-0.982  0.954
+commit_nosweep      0.474  0.886  0.780  0.399  0.356   0.750-0.809  0.673
+commit_noexcl       0.301  0.832  0.616  0.271  0.128   0.581-0.652  0.410
+commit_nopin        0.897  0.989  0.938  0.424  0.469   0.921-0.954  0.892
+commit_scrambled    0.440  0.813  0.375  0.349  0.248   0.362-0.388  0.245
+blur_scrambled      0.211  0.698  0.331  0.277  0.172   0.317-0.346  0.200
+baseline: votes            0.894  0.285  0.316  0.109
+baseline: last outcome     0.194  0.116  0.160  0.094
+always 'stays'             0.508  0.568  0.450  0.383
+(seed spread <= 0.02 everywhere; v0.3 for reference: shown 0.93, inferred 0.17, groups then with rewards)

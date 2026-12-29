@@ -1,0 +1,11 @@
+Step 3 v1.0 given-cube binder: split dev, name online, cfg {'n_axes': 3, 'eta': 0.6, 'excl': 1, 'sink_rounds': 5, 'replay': 0, 'noise': 0.01}, seeds [0]
+questions per group: shown 3076, inferred 6323, inf: no reward needed 5897, inf: needs rewards 426, open 5001
+readout                                     shown               inferred  inf: no reward needed     inf: needs rewards                   open
+binder seed 0                               0.373                  0.332                  0.335                  0.300                  0.672
+binder mean                                 0.373                  0.332                  0.335                  0.300                  0.672
+baseline: votes                             0.898                  0.256                  0.263                  0.153                  0.553
+baseline: last outcome                      0.196                  0.107                  0.109                  0.085                  0.200
+always 'stays'                              0.493                  0.542                  0.553                  0.380                  0.813
+oracle without rewards                      1.000                  0.970                  1.000                  0.559                  0.931
+consistent hard decode (share of episodes), per seed: ['0.070']
+time 0.6 s

@@ -648,3 +648,84 @@ Prediction readout, 300 probe episodes, mean (range) over seeds 0-2. Votes 0.894
 - **Confirmed on the probe, three seeds:** with an event boundary, one code per token is as good as separate role codes (0.928 vs 0.924), and no conjunction is needed (1 claw 0.954). Order + direction + event boundary separate the roles. This is the cleanest result of the day for his sequence / theta-cycle idea.
 - Hebb with shared codes and a reset reaches 0.423 inferred, the highest inferred number of any v0.x run, but still below stays (0.559); likely a pull toward "stays" (Hebb links each stone's KCs to the stone's own cells, which with shared codes are the outcome cells), not inference. Not analysed.
 - Inferred facts remain at 0.15-0.18 for every delta config: the store is now good (0.93-0.96 shown, above votes) and carries no structure. Next is v1 (structure apart from symbols; V1_TEM_DESIGN.md), which waits for his decisions.
+
+## Entry 14, 2026-12-28 evening: step 3 v1.0, given cube + local binding (his decisions on V1_TEM_DESIGN.md: given cube as a check "agreed"; gradient first for the slow part; hypercube later)
+
+Design: V1_TEM_DESIGN.md, sections "Decisions" and "v1.0". Code: `model_bind.py`, `50_bind.py`; outputs `output/stage_a/step3/v1/`; dev diagnostics `output/stage_a/step3/v1_dev/`. Pushed up to 0e60d9a first (his go).
+
+### Blind review of the design (before code)
+
+Main findings, all applied:
+- **The first update rule averaged evidence instead of combining it.** A delta step towards each event's message makes a column a running average, so the last event dominates. Constraints must multiply. Fix: belief propagation, one message per stored event, sums of logs (still a local, additive update, in log space). The delta rule is kept as an ablation (`rule=delta`).
+- "Stays" events (o == s) are one variable, not two: special case (s must be a fixed point of p's move).
+- Symmetry: from uniform plus noise the beliefs stay near uniform. Fix: pin the first move event (s to corner 0, p to axis 0 side 1, o to corner 1). This loses nothing, because the cube's 48 symmetries take any directed edge to this one.
+- Sinkhorn on 8 corners x m < 8 tokens oscillates. Fix: a slack column "not seen yet" with mass 8 - m.
+- Readout: candidates only from event tokens plus the asked token; "unnameable" answers counted apart; ties random, not towards "stays".
+- Rewards off, so groups come from the oracle rerun **without** rewards; reward-only-certain facts get their own column.
+- Is it informative at all: given structure + belief propagation + replay is close to exact constraint solving. So the informative parts are the ablations, accuracy per derive.py rule, and a wrong-structure control (`struct=scrambled`: each move relabelled by its own corner permutation, so moves no longer share one cube).
+
+### Dev results (300 dev episodes, generator seed 7, seed 0; `50_dev_*.txt`)
+
+Inferred = certain for the no-reward oracle and not shown. Votes 0.898 shown / 0.263 inferred; stays 0.493 / 0.553.
+
+| config | shown | inferred | consistent world |
+|---|---|---|---|
+| delta (averaging), online | 0.456 | 0.300 | 0.13 |
+| bp, online | 0.707 | 0.512 | 0.30 |
+| bp, replay 10 | 0.805 | 0.658 | 0.55 |
+| bp, replay 30 | 0.849 | 0.707 | 0.56 |
+| bp, replay 10, no competition | 0.333 | 0.212 | 0.11 |
+| bp, replay 10, no pin | 0.542 | 0.347 | 0.07 |
+| **bp, replay 3, commit (decim=1)** | **0.995** | **0.962** | 0.96 |
+| commit without sweeps between commits | 0.829 | 0.692 | 0.36 |
+| commit, no competition | 0.391 | 0.204 | 0.13 |
+| commit, no pin | 0.983 | 0.895 | 0.87 |
+| commit, scrambled structure | 0.774 | 0.381 | 0.14 |
+| bp replay 10, scrambled structure | 0.719 | 0.325 | 0.04 |
+
+- **Blur is the failure without commitment.** Failures sit in episodes with 1-6 moves (`v1_dev/diag_fail.py`). With little evidence many worlds fit, and one belief per token cannot hold their correlations ("if s7 is at corner 0 then p3 is move X"). Products of two uncertain beliefs predict wrong combinations, even for shown facts.
+- **Committing to one interpretation fixes it.** Decimation: clamp the most confident seen token to its best place, propagate 2 sweeps, repeat until all seen tokens are clamped. Any one consistent world answers every certain fact right. This connects to his "one mind" idea from this afternoon (only the strongest neurons express; bistable perception): the store holds one interpretation at a time, not a blend.
+- The commit needs propagation between commits (0.692 without). Replay before the commit makes no difference: replay 0 and 3 give bit-identical results, because the commit's own sweeps (about 2 per seen token) are replay.
+- Competition (each corner one stone, each move one potion) is essential (0.20 without), and so is symmetry breaking (pin; noise alone is weaker).
+- The scrambled structure drops inferred to 0.38, below stays, so the 0.96 comes from the cube.
+- Open facts: commit 0.727 vs stays 0.863. One committed world is one sample; the oracle's most likely answer on open facts is often "stays".
+- A bug of Claude's, found by the control and fixed before the probe: `--set struct='scrambled'` kept the quotes, so `struct` silently stayed "cube" (the scrambled run came out identical to the cube run). Quotes are now stripped and `moves()` asserts the value.
+
+### Blind code review of v1.0 (2026-12-28 evening) and fixes
+
+No leak: the readout only names stone tokens that appeared in events, or the asked token; the unseen 8th stone cannot be named. Findings and what was done:
+- **How to read the headline (main finding).** With the commit on (dev, seed 0), all 5514 nameable inferred questions in consistent episodes were answered right; all 143 errors sit in the 4% of episodes with no consistent decode. Any consistent decode is a world the oracle keeps alive, so it gets every certain fact right by definition. **So "commit" is a constraint-satisfaction solver (greedy, serial, global), not a local fast learner, and its inferred score is its consistent-world rate.** It cannot be set against v0.3's 0.17 as like for like: v0.3 was given neither the structure nor a search. The local-learner number is soft belief propagation without the commit. The CONSISTENT WORLD rate is now the first line of every output.
+- Replay 0 vs 3 bit-identical under the commit is real: the beliefs differ before the commit (median |dA| 0.08) and agree to 4e-6 after; the commit's own sweeps wash replay out. Replay is not an ablation once the commit is on.
+- **Fixed: the pin contradicted the scrambled structure** (its move 1 sends corner 0 to 3, not 1). The pinned edge is now read from the given T[1].
+- **Fixed: move-event messages kept fixed-point mass** (a moved stone's corner cannot be a fixed point of the move). They now use T minus its fixed points. This alone raised soft BP (replay 10, dev) from 0.658 to 0.726 inferred.
+- Fixed: open questions are scored as expected accuracy under the no-reward oracle's distribution (the argmax had arbitrary ties); the oracle cache stores and checks the episodes' keys; each output prints the ceiling (share of nameable answers).
+- Noted in the docstring: the cavity is approximate (the event's own message still acts through the Sinkhorn scalings); clamps and pins are soft (messages floored at log 1e-4 = -9.2).
+- The scrambled control is a wrong-structure control, not a no-structure control: the data come from a cube, so most episodes have no consistent assignment under it.
+
+The probe queue that had started with the old code was stopped after 7 of 10 runs and rerun in full with the fixed code; the dev rows above (before this section) are from the old code.
+
+Dev after the fixes (seed 0): soft BP replay 10: consistent 0.70, shown 0.828, inferred 0.726; commit: consistent 0.98, shown 0.998, inferred 0.974 (ceiling 0.986); commit, scrambled: inferred 0.376; soft BP, scrambled: 0.343; delta online: 0.373. Stays 0.553, votes 0.263.
+
+### v1.0 probe results (2026-12-28 evening; `run_v1_2026-12-28.sh`, `output/stage_a/step3/v1/summary.txt`)
+
+300 probe episodes, seeds 0-2 (seeds differ by < 0.02), fixed code. Inferred ceiling 0.985 (unnameable answers). Stays 0.568 inferred, votes 0.285.
+
+| config | consistent world | shown | inferred (95% CI) |
+|---|---|---|---|
+| delta (averaging), online | 0.19 | 0.520 | 0.386 |
+| delta, replay 10 | 0.18 | 0.408 | 0.248 |
+| soft BP, online | 0.39 | 0.713 | 0.579 |
+| **soft BP, replay 10 (local learner)** | 0.67 | 0.832 | **0.728** (0.70-0.75) |
+| **commit (solver)** | 0.98 | 0.997 | **0.972** (0.96-0.98) |
+| commit, no sweeps between commits | 0.47 | 0.886 | 0.780 |
+| commit, no competition | 0.30 | 0.832 | 0.616 |
+| commit, no pin | 0.90 | 0.989 | 0.938 |
+| commit, scrambled structure | 0.44 | 0.813 | 0.375 |
+| soft BP, scrambled structure | 0.21 | 0.698 | 0.331 |
+
+- Dev findings hold on the probe. With the cube given: the local soft learner reaches 0.73 inferred, and replay helps it (0.58 online to 0.73). Averaging evidence fails, and replay makes averaging worse (0.39 to 0.25).
+- One committed interpretation (a solver step) reaches the ceiling. It needs propagation between commits and competition; the pin helps (0.94 without).
+- A wrong structure drops to 0.33-0.38, below stays: the numbers come from the cube.
+- Open facts: everything is below stays (0.45); a committed world is one sample of the alive worlds.
+- No competition with the commit: 0.616 on the probe with the fixed code (the 0.204 in the dev table was the old code, before the fixed-point fix). Not rerun on dev.
+- What this does and does not show: given T and one-to-one, the problem is constraint satisfaction. The open question for option 2 is whether T can be learned across episodes, and whether the in-episode part can stay local (0.73) or needs a global commit step.

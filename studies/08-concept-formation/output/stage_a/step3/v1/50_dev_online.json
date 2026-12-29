@@ -1,0 +1,70 @@
+{
+ "cfg": {
+  "n_axes": 3,
+  "eta": 0.6,
+  "excl": 1,
+  "sink_rounds": 5,
+  "replay": 0,
+  "noise": 0.01
+ },
+ "split": "dev",
+ "seeds": [
+  0
+ ],
+ "per_seed": {
+  "0": {
+   "shown": 0.37288686605981797,
+   "inferred": 0.33243713427170646,
+   "inf: no reward needed": 0.33474648126165846,
+   "inf: needs rewards": 0.3004694835680751,
+   "open": 0.6724655068986203
+  }
+ },
+ "mean": {
+  "shown": 0.37288686605981797,
+  "inferred": 0.33243713427170646,
+  "inf: no reward needed": 0.33474648126165846,
+  "inf: needs rewards": 0.3004694835680751,
+  "open": 0.6724655068986203
+ },
+ "consistent": [
+  0.07
+ ],
+ "counts": {
+  "shown": 3076,
+  "inferred": 6323,
+  "inf: no reward needed": 5897,
+  "inf: needs rewards": 426,
+  "open": 5001
+ },
+ "baselines": {
+  "baseline: votes": {
+   "shown": 0.897594278283485,
+   "inferred": 0.2557330381148189,
+   "inf: no reward needed": 0.2631846701712735,
+   "inf: needs rewards": 0.15258215962441316,
+   "open": 0.5532893421315737
+  },
+  "baseline: last outcome": {
+   "shown": 0.1960338101430429,
+   "inferred": 0.10722758184406136,
+   "inf: no reward needed": 0.10886891639816856,
+   "inf: needs rewards": 0.08450704225352113,
+   "open": 0.20035992801439712
+  },
+  "always 'stays'": {
+   "shown": 0.49349804941482445,
+   "inferred": 0.5416732563656492,
+   "inf: no reward needed": 0.5533322028149906,
+   "inf: needs rewards": 0.38028169014084506,
+   "open": 0.8130373925214956
+  },
+  "oracle without rewards": {
+   "shown": 1.0,
+   "inferred": 0.9702672781907322,
+   "inf: no reward needed": 1.0,
+   "inf: needs rewards": 0.5586854460093896,
+   "open": 0.9312137572485503
+  }
+ }
+}

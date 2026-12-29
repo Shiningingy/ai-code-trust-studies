@@ -1,0 +1,187 @@
+{
+ "cfg": {
+  "n_axes": 3,
+  "rule": "bp",
+  "eta": 0.6,
+  "excl": 1,
+  "sink_rounds": 20,
+  "replay": 0,
+  "noise": 0.01,
+  "pin": 1,
+  "damp": 0.5,
+  "eps": 0.0001,
+  "thr": 0.0,
+  "struct": "cube",
+  "decim": 1,
+  "decim_sweeps": 2
+ },
+ "split": "dev",
+ "seeds": [
+  0
+ ],
+ "mean": {
+  "shown": 0.9954486345903771,
+  "inferred": 0.9621841614380193,
+  "open": 0.7270545890821836,
+  "reward-only": 0.4014084507042254,
+  "inf: STAYS": 1.0,
+  "inf: UNDO": 0.964824120603015,
+  "inf: PSTAY": 0.9915254237288136,
+  "inf: SQUARE": 0.9787798408488063,
+  "inf: CNT_S": 1.0,
+  "inf: CNT_P": 0.0,
+  "inf: SIDE": 0.9888475836431226,
+  "inf: PAIR": 0.9896907216494846,
+  "inf: ELIM": 0.9350693270206291
+ },
+ "ci_lo": {
+  "shown": 0.9928544159612834,
+  "inferred": 0.9448764760440446,
+  "open": 0.6886659298625466,
+  "reward-only": 0.3033959537572254,
+  "inf: STAYS": 1.0,
+  "inf: UNDO": 0.9397889622032561,
+  "inf: PSTAY": 0.9711538461538461,
+  "inf: SQUARE": 0.9634814332693888,
+  "inf: CNT_S": 1.0,
+  "inf: CNT_P": 0.0,
+  "inf: SIDE": 0.9778756980047676,
+  "inf: PAIR": 0.9647058823529412,
+  "inf: ELIM": 0.905908477598662
+ },
+ "ci_hi": {
+  "shown": 0.9978077900433778,
+  "inferred": 0.9766882444452962,
+  "open": 0.761377819842826,
+  "reward-only": 0.5137575786282682,
+  "inf: STAYS": 1.0,
+  "inf: UNDO": 0.9844638489255937,
+  "inf: PSTAY": 1.0,
+  "inf: SQUARE": 0.9915966386554622,
+  "inf: CNT_S": 1.0,
+  "inf: CNT_P": 0.0,
+  "inf: SIDE": 0.998131101691971,
+  "inf: PAIR": 1.0,
+  "inf: ELIM": 0.9614198675678647
+ },
+ "per_seed": {
+  "0": {
+   "shown": 0.9954486345903771,
+   "inferred": 0.9621841614380193,
+   "open": 0.7270545890821836,
+   "reward-only": 0.4014084507042254,
+   "inf: STAYS": 1.0,
+   "inf: UNDO": 0.964824120603015,
+   "inf: PSTAY": 0.9915254237288136,
+   "inf: SQUARE": 0.9787798408488063,
+   "inf: CNT_S": 1.0,
+   "inf: CNT_P": 0.0,
+   "inf: SIDE": 0.9888475836431226,
+   "inf: PAIR": 0.9896907216494846,
+   "inf: ELIM": 0.9350693270206291
+  }
+ },
+ "coverage": {
+  "shown": 1.0,
+  "inferred": 1.0,
+  "open": 1.0,
+  "reward-only": 1.0,
+  "inf: STAYS": 1.0,
+  "inf: UNDO": 1.0,
+  "inf: PSTAY": 1.0,
+  "inf: SQUARE": 1.0,
+  "inf: CNT_S": 1.0,
+  "inf: CNT_P": 0.0,
+  "inf: SIDE": 1.0,
+  "inf: PAIR": 1.0,
+  "inf: ELIM": 1.0
+ },
+ "counts": {
+  "shown": 3076.0,
+  "inferred": 5897.0,
+  "open": 5001.0,
+  "reward-only": 426.0,
+  "inf: STAYS": 1206.0,
+  "inf: UNDO": 398.0,
+  "inf: PSTAY": 236.0,
+  "inf: SQUARE": 377.0,
+  "inf: CNT_S": 88.0,
+  "inf: CNT_P": 0.0,
+  "inf: SIDE": 538.0,
+  "inf: PAIR": 97.0,
+  "inf: ELIM": 2957.0
+ },
+ "unnameable": {
+  "shown": 0.0,
+  "inferred": 80.0,
+  "open": 64.0,
+  "reward-only": 70.0,
+  "inf: STAYS": 0.0,
+  "inf: UNDO": 12.0,
+  "inf: PSTAY": 0.0,
+  "inf: SQUARE": 7.0,
+  "inf: CNT_S": 0.0,
+  "inf: CNT_P": 0.0,
+  "inf: SIDE": 0.0,
+  "inf: PAIR": 0.0,
+  "inf: ELIM": 61.0
+ },
+ "consistent": [
+  0.96
+ ],
+ "entropy": [
+  0.11746664330925569
+ ],
+ "change_per_pass": [
+  [
+   0.0
+  ]
+ ],
+ "baselines": {
+  "baseline: votes": {
+   "shown": 0.897594278283485,
+   "inferred": 0.2631846701712735,
+   "open": 0.5752849430113978,
+   "reward-only": 0.15258215962441316,
+   "inf: STAYS": 0.763681592039801,
+   "inf: UNDO": 0.02763819095477387,
+   "inf: PSTAY": 0.22033898305084745,
+   "inf: SQUARE": 0.013262599469496022,
+   "inf: CNT_S": 0.17045454545454544,
+   "inf: CNT_P": 0.0,
+   "inf: SIDE": 0.19516728624535315,
+   "inf: PAIR": 0.010309278350515464,
+   "inf: ELIM": 0.14947582008792695
+  },
+  "baseline: last outcome": {
+   "shown": 0.1960338101430429,
+   "inferred": 0.10886891639816856,
+   "open": 0.19916016796640673,
+   "reward-only": 0.08450704225352113,
+   "inf: STAYS": 0.16832504145936983,
+   "inf: UNDO": 0.09045226130653267,
+   "inf: PSTAY": 0.07627118644067797,
+   "inf: SQUARE": 0.09549071618037135,
+   "inf: CNT_S": 0.022727272727272728,
+   "inf: CNT_P": 0.0,
+   "inf: SIDE": 0.09107806691449814,
+   "inf: PAIR": 0.13402061855670103,
+   "inf: ELIM": 0.0963814677037538
+  },
+  "always 'stays'": {
+   "shown": 0.49349804941482445,
+   "inferred": 0.5533322028149906,
+   "open": 0.8632273545290942,
+   "reward-only": 0.38028169014084506,
+   "inf: STAYS": 1.0,
+   "inf: UNDO": 0.0,
+   "inf: PSTAY": 1.0,
+   "inf: SQUARE": 0.0,
+   "inf: CNT_S": 1.0,
+   "inf: CNT_P": 0.0,
+   "inf: SIDE": 1.0,
+   "inf: PAIR": 0.0,
+   "inf: ELIM": 0.4041258031788975
+  }
+ }
+}

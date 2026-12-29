@@ -1,0 +1,19 @@
+Step 3 v1.0 given-cube binder: split dev, name f_delta_r0, seeds [0]
+CONSISTENT WORLD (hard decode reproduces every shown event; with decim this decides inferred) per seed: ['0.160']
+cfg {'n_axes': 3, 'rule': 'delta', 'eta': 0.6, 'excl': 1, 'sink_rounds': 20, 'replay': 0, 'noise': 0.01, 'pin': 1, 'damp': 0.5, 'eps': 0.0001, 'thr': 0.0, 'struct': 'cube', 'decim': 0, 'decim_sweeps': 2}
+groups from the oracle WITHOUT rewards (reward-only: certain only with rewards)
+questions                        shown      inferred          open   reward-only    inf: STAYS     inf: UNDO    inf: PSTAY   inf: SQUARE    inf: CNT_S     inf: SIDE     inf: PAIR     inf: ELIM
+count                             3076          5897          5001           426          1206           398           236           377            88           538            97          2957
+unnameable                           0            80            64            70             0            12             0             7             0             0             0            61
+ceiling (nameable)               1.000         0.986         0.987         0.836         1.000         0.970         1.000         0.981         1.000         1.000         1.000         0.979
+open = expected accuracy under the no-reward oracle's distribution; others = exact match
+binder seed 0                    0.516         0.373         0.320         0.181         0.624         0.211         0.436         0.228         0.420         0.506         0.206         0.285
+binder mean                      0.516         0.373         0.320         0.181         0.624         0.211         0.436         0.228         0.420         0.506         0.206         0.285
+  95% CI (episodes)        0.498-0.533   0.361-0.384   0.298-0.341   0.136-0.232   0.597-0.651   0.173-0.254   0.376-0.494   0.185-0.268   0.284-0.559   0.467-0.542   0.143-0.267   0.270-0.302
+  coverage (answered)            1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000
+baseline: votes                  0.898         0.263         0.313         0.153         0.764         0.028         0.220         0.013         0.170         0.195         0.010         0.149
+baseline: last outcome           0.196         0.109         0.144         0.085         0.168         0.090         0.076         0.095         0.023         0.091         0.134         0.096
+always 'stays'                   0.493         0.553         0.455         0.380         1.000         0.000         1.000         0.000         1.000         1.000         0.000         0.404
+mean entropy of seen stone columns (bits, max 3.0) per seed: ['2.29']
+mean max message change per pass (seed 0): ['0.410']
+time 1.2 s

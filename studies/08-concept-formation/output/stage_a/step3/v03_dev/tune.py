@@ -64,7 +64,7 @@ def score(R, n=128):
     return {k: h[k][0] / h[k][1] for k in h}, {k: rev[k][0] / max(rev[k][1], 1) for k in rev}
 
 
-cal_eps = [D.make_episode(np.random.default_rng(5)) for _ in range(32)]
+cal_eps = (lambda g: [D.make_episode(g) for _ in range(32)])(np.random.default_rng(5))   # fixed 2026-12-28: one rng, 32 different episodes
 KC = dict(kc=True, fast_hebb=False)
 def baselines(n=128):
     """stays and votes (48_reservoir.py's no-binding baseline) on the same dev episodes: shown and reverse."""

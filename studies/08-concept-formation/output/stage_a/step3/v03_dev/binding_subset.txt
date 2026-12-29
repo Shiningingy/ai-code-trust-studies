@@ -1,0 +1,9 @@
+dev, 256 episodes: shown facts votes gets right 2279, wrong 274 (votes accuracy 0.893)
+config (prediction)       votes right  votes wrong
+hebb (v0.2)                     0.881        0.387
+kc3                             0.942        0.777
+kc3 claw1                       0.964        0.887
+kc3 reset                       0.935        0.774
+kc3 reset claw1                 0.960        0.883
+kc3 reset shared                0.943        0.759
+kc3 reset claw1 shared          0.962        0.883

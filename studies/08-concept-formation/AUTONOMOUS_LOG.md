@@ -609,3 +609,22 @@ His theta-cycle idea taken one step further: an event is a unit; after 2 silent 
 ### Blind review of the reset (2026-12-28 evening)
 
 No bug or leak; dev numbers reproduced exactly; defaults unchanged (diff 0). The reviewer's ablations (`v03_dev/rv_reset.py`, `rv_err.py`, copied from its scratch folder): the gain comes from episode learning, not the readout (reset only in the question phase: 0.741, no change; reset only in the episode: 0.921; only blocking the delta update at boundary onsets: 0.907). Without the reset, 77% of shared-code errors are exactly the stone of the event that followed an event ending in the asked stone; with it 33% (near chance): the carry-over explanation holds. Further points: the 0.955-0.964 rows cannot be ranked (SE about 0.006, one seed); 1-claw at 0.955 means shown recall does not show binding (agreed, see the correction above); the reset depends on rest_rounds >= gap (*done:* the model now raises an error otherwise) and uses a boundary given by the schedule, not found by the network (*noted* in the docstring).
+
+### A bug of Claude's in three dev scripts, and the binding subset (2026-12-28 evening)
+
+**Bug:** `blocking.py`, `binding_subset.py` and the calibration episodes of `tune.py` built `[make_episode(default_rng(99)) for _ in range(n)]`, a new generator per episode, so all n episodes were **the same episode**. The blind reviews did not catch it; the binding-subset run exposed it (votes accuracy 1.000). Fixed (one generator, n different episodes) and rerun: `tune_5b.txt` (prediction numbers identical, as expected: the prediction row does not depend on the calibrated gain; evoked rows shift by up to 0.1), `blocking.txt` (64 real episodes; per-KC ratios conj/stone 2.0 Hebb vs 2.9 delta, conj/other 4.4 vs 9.0, the same reading as before), `binding_subset.txt`. tune.py's scoring always used one generator (128 different episodes), so tune_1..5 prediction numbers stand. The probe runs (48_reservoir.py) use one generator throughout and are unaffected.
+
+**Binding subset** (`binding_subset.py`; 256 dev episodes; shown facts split by whether votes, the no-binding tally, gets them right: 2279 right, 274 wrong):
+
+| config (prediction readout) | votes right | votes wrong |
+|---|---|---|
+| Hebb (v0.2) | 0.881 | 0.387 |
+| kc3 | 0.942 | 0.777 |
+| kc3, 1 claw | 0.964 | **0.887** |
+| kc3 + reset | 0.935 | 0.774 |
+| kc3 + reset, 1 claw | 0.960 | 0.883 |
+| kc3 + reset, shared | 0.943 | 0.759 |
+| kc3 + reset, 1 claw, shared | 0.962 | 0.883 |
+
+- Even on the facts where a separate tally misleads, single-token KCs with the error-driven rule answer 0.89: **no class of shown facts in Alchemy needs conjunctive binding here.** The error-driven rule (normalised, saturating at the target, trace-weighted: the potion counts more than the stone) is what beats votes, not conjunctions; 6 claws are slightly worse than 1 (sparser coverage per token at 2% firing, a guess). Mechanism not analysed.
+- So for this task the binding question cannot be settled with shown facts; inferred facts (which need the cube) are the open problem, as before.

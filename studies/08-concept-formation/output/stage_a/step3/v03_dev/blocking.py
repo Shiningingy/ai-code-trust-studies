@@ -21,8 +21,8 @@ from oracle import outcome
 dev = sys.argv[1] if len(sys.argv) > 1 else "cuda:1"
 KC = dict(kc=True, fast_hebb=False)
 V03 = dict(kc_rule="delta", kc_err="pos", eta_d=1.0, beta_kc=0.6)
-cal_eps = [D.make_episode(np.random.default_rng(5)) for _ in range(32)]
-eps = [D.make_episode(np.random.default_rng(99)) for _ in range(64)]
+cal_eps = (lambda g: [D.make_episode(g) for _ in range(32)])(np.random.default_rng(5))   # fixed 2026-12-28: one rng, 32 different episodes
+eps = (lambda g: [D.make_episode(g) for _ in range(64)])(np.random.default_rng(99))   # fixed: one rng (was 64 copies of one episode)
 
 
 def final_Wk(R, ch):

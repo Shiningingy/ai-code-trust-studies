@@ -218,3 +218,7 @@ The memory loops over events one at a time, so 4-cube episodes (longer) cost mor
 - Too little signal at one target per event: next k = 4 experiments; a gate at the end of stage 1.
 - P0 to 50k for an equal-total-steps point; paired stage-2 data seed; checkpoints via `--snapshot-at`;
   3 seeds if affordable; cost recomputed (event loop scales with episode length).
+
+## Code review before round 1 (2026-12-28 late night), applied
+
+No leak found; the post path, eval_gate indexing, per-episode loss and seeding were checked. Fixed: scr2 had duplicate actions in 16% and non-square move graphs in 35% of worlds (now resampled until axes share no matched pair: 0 duplicates, 2000/2000 squares). P-graph families changed to grid3x3, grid3x4, ring7, ring9 (rings 5-9 took 5 of 7 batches with tiny episodes). Unnameable answers are logged (78 of 5206 inferred, 114 of 6346 open). Deviations kept and noted: P-graph lengths use share 0.4, not matched on determined share; the 2k-step stall check is replaced by the 1000-step timing runs (no stall in any arm); the forgetting test is run afterwards from the saved stage-2 weights. The "open" score is expected accuracy (as 50_bind.py), not comparable with stage-a "open" numbers.

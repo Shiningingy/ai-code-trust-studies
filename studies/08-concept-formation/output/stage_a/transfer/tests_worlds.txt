@@ -1,0 +1,18 @@
+1. cube3 table vs oracle.outcome, 500 worlds x 48: mismatches 0
+2. cube2    states  4 actions  4 stays 0.500 idempotent 1.000 commuting pairs 0.667
+2. cube3    states  8 actions  6 stays 0.500 idempotent 1.000 commuting pairs 0.800
+2. cube4    states 16 actions  8 stays 0.500 idempotent 1.000 commuting pairs 0.857
+2. scr2     states  4 actions  4 stays 0.500 idempotent 1.000 commuting pairs 0.167
+2. scr4     states 16 actions  8 stays 0.500 idempotent 1.000 commuting pairs 0.000
+2. rand2    states  4 actions  4 stays 0.497 idempotent 0.491 commuting pairs 0.217
+2. rand4    states 16 actions  8 stays 0.506 idempotent 0.060 commuting pairs 0.001
+2. grid3x3  states  9 actions  4 stays 0.333 idempotent 0.000 commuting pairs 0.667
+2. grid3x4  states 12 actions  4 stays 0.292 idempotent 0.000 commuting pairs 0.667
+2. ring5    states  5 actions  2 stays 0.000 idempotent 0.000 commuting pairs 1.000
+2. ring9    states  9 actions  2 stays 0.000 idempotent 0.000 commuting pairs 1.000
+3. batch_next wiring asserts passed (64 cube4 episodes); share of repeated events 0.262; max_exp 51
+4. batch_teacher targets checked (64 cube3 episodes)
+5. derive.closure defaults vs old version on 300 probe episodes: episodes differing 0
+6. cube2: derived facts 1640, wrong 0, by rule {'SEEN': 880, 'STAYS': 373, 'CNT_S': 103, 'PAIR': 86, 'UNDO': 45, 'PSTAY': 37, 'SIDE': 63, 'SQUARE': 53}
+6. cube4: derived facts 18478, wrong 0, by rule {'SEEN': 7683, 'STAYS': 3045, 'UNDO': 1847, 'PSTAY': 1103, 'SIDE': 2601, 'SQUARE': 1986, 'PAIR': 132, 'CNT_S': 81}
+ALL PASSED

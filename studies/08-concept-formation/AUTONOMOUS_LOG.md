@@ -729,3 +729,25 @@ Dev after the fixes (seed 0): soft BP replay 10: consistent 0.70, shown 0.828, i
 - Open facts: everything is below stays (0.45); a committed world is one sample of the alive worlds.
 - No competition with the commit: 0.616 on the probe with the fixed code (the 0.204 in the dev table was the old code, before the fixed-point fix). Not rerun on dev.
 - What this does and does not show: given T and one-to-one, the problem is constraint satisfaction. The open question for option 2 is whether T can be learned across episodes, and whether the in-episode part can stay local (0.73) or needs a global commit step.
+
+## Entry 15, 2026-12-28 late night: the cube given indirectly, round 1 built (his go: "good, go ahead"; 10-12 h; may game on the machine meanwhile)
+
+Design: INDIRECT_CONCEPT_DESIGN.md (two blind reviews applied). His ideas behind it are in PLAN.md (the cube must come in indirectly; pre-training loads concepts and post-training directs them; ways of learning are mixed; a small symbolic language instead of an LLM, which is the next design and not this round).
+
+Code: `worlds.py` (families: set-bit n-cubes, scrambled set-worlds, random tables, bounded grids, rings), `51_transfer.py` (stage pre / post, evaluation), `derive.closure` generalised by n_s, n_a (defaults unchanged), `tests_worlds.py`, queue `run_transfer_2026-12-28.sh`.
+
+Checks before the run (`output/stage_a/transfer/`):
+- `tests_worlds.txt`, all passed:
+  - cube3 = Alchemy (0 mismatches against oracle.outcome on 500 worlds);
+  - stage-1 targets are the right events and nothing is valid past the last event;
+  - the teacher batch gives true outcomes;
+  - derive.closure with defaults is identical to the old version on all 300 probe episodes;
+  - the rules are sound on 2- and 4-cubes (1533 and 18511 derived facts, 0 wrong).
+- Family statistics:
+  - cubes and scrambled worlds: stays 0.500, idempotent 1.000;
+  - commuting action pairs: cube4 0.857 against scr4 0.000, and cube2 0.667 against scr2 0.172;
+  - random tables: stays 0.50, not idempotent;
+  - grids: stays 0.29-0.33; rings: stays 0.
+- Leak test (`leaktest_rand3/`), 500 steps on random-table worlds: next-experiment accuracy on new pairs 0.475, at or below the 0.5 "always stays" bound, so no leak. Repeats reach 0.954, so recall is learned. On the side, random-world pre-training alone gives Alchemy shown 0.764 zero-shot: the answer interface, which is what P-random controls.
+- Timing (`timing_*.log`), 4 runs sharing the card, 1000 steps: about 2.6-3.0 min (graph 1.0 min). The whole round is estimated at about 7-7.5 h. At 1000 steps all set-like arms are alike (Alchemy shown 0.90-0.93, inferred 0.51-0.54), and none stalled.
+- Deviation from the design: P-graph lengths use the same 0.4 share of pairs, not matched on determined share (that needs a solver per family); noted for the analysis.

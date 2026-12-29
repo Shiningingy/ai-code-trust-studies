@@ -32,9 +32,11 @@ Rewards are not used.
 RULES = ("SEEN", "STAYS", "UNDO", "PSTAY", "SQUARE", "CNT_S", "CNT_P", "SIDE", "PAIR")
 
 
-def closure(facts, only=None):
+def closure(facts, only=None, n_s=8, n_a=6):
     """facts: iterable of (s, p, o) shown. Returns dict (s, p) -> (o, rule, premises, round).
-    only: apply just this rule, one round (used by check)."""
+    only: apply just this rule, one round (used by check).
+    n_s, n_a: states and actions of a set-bit cube (default Alchemy 8 / 6; 2-cube 4 / 4, 4-cube 16 / 8),
+    used by the counting rules (n_a / 2 moves per stone, n_s / 2 stones per potion) and PAIR."""
     known = {}
     for s, p, o in facts:
         known[(s, p)] = (o, "SEEN", (), 0)
@@ -80,9 +82,9 @@ def closure(facts, only=None):
                         add((D, p1), C, "SQUARE", [(A, p1), (B, p2), (A, p2)])
         # CNT_S
         for s, outs in by_stone.items():
-            if len(outs) >= 3:
-                prem = [(s, p) for p, _ in outs[:3]]
-                for r in range(6):
+            if len(outs) >= n_a // 2:
+                prem = [(s, p) for p, _ in outs[:n_a // 2]]
+                for r in range(n_a):
                     if all(r != p for p, _ in outs):
                         add((s, r), s, "CNT_S", prem)
         # CNT_P
@@ -90,9 +92,9 @@ def closure(facts, only=None):
         for s, p, o in moves:
             by_potion.setdefault(p, []).append(s)
         for p, ss in by_potion.items():
-            if len(ss) >= 4:
-                prem = [(s, p) for s in ss[:4]]
-                for x in range(8):
+            if len(ss) >= n_s // 2:
+                prem = [(s, p) for s in ss[:n_s // 2]]
+                for x in range(n_s):
                     if x not in ss:
                         add((x, p), x, "CNT_P", prem)
         # SIDE
@@ -113,11 +115,11 @@ def closure(facts, only=None):
                     if npe is not None:
                         add((C, p), C, "SIDE", [(A, p), (A, r)] + [f for f in npe if f not in ((A, p), (A, r))])
         # PAIR
-        for p in range(6):
-            R = [y for y in range(8) if known.get((y, p), (None,))[0] == y]
-            if len(R) != 4:
+        for p in range(n_a):
+            R = [y for y in range(n_s) if known.get((y, p), (None,))[0] == y]
+            if len(R) != n_s // 2:
                 continue
-            movers = [x for x in range(8) if x not in R]
+            movers = [x for x in range(n_s) if x not in R]
             done = {x: mv[(x, p)] for x in movers if (x, p) in mv}
             free_m = [x for x in movers if x not in done]
             free_t = [y for y in R if y not in done.values()]

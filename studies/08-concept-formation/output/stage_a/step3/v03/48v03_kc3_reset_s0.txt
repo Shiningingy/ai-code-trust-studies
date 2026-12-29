@@ -1,0 +1,18 @@
+Step 3 v0 reservoir: cfg kc3 kc_reset_gap=2, 512 cells, seed 0
+switches: refractory=2, set_dev=40, fast_hebb=False, sequential=True, lif=True, inhib=True
+v0.2 kc layer: n_kc=2000, k_claw=6, kc_frac=0.02, kc_theta=0.5, apl=True, pn_decay=0.5, eta_k=0.05, decay_k=0.002, wk_max=0.3, gain_kc=0.2, kc_gate=True, rec_scale=1.0, kc_rule=delta, eta_d=1.0, kc_err=pos, beta_kc=0.6, shared_id=False
+calibration: {'gain': 0.6174, 'rate': 0.0498, 'off_target': False}
+development: 40 batches; mean co-activity first 0.0141 last 0.1446; recalibrated {'gain': 0.3137, 'rate': 0.0508, 'off_target': False}
+
+probe (300 episodes, after the last event, all 48 questions; open = agreement with the oracle's most likely answer)
+readout                   shown inferred     open
+recall (untrained)        0.121    0.057    0.042
+recall: prediction        0.925    0.167    0.112
+baseline: votes           0.894    0.276    0.565
+baseline: last outcome    0.194    0.115    0.235
+always 'stays'            0.508    0.559    0.817
+NOTE: 'recall: prediction' uses no reservoir state (KC-only memory); compare with votes
+reverse errors (question (A, B) after a shown (X, B) -> A; truth A; share answering X; 1373 cases): recall (untrained) 0.039, recall: prediction 0.000, baseline: votes 0.000, baseline: last outcome 0.123
+mean firing rate on the probe (active rounds): 0.0454
+mean KC firing on the probe (active rounds): 0.0200
+time 1.5 min

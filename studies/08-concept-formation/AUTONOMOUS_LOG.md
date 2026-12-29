@@ -628,3 +628,23 @@ No bug or leak; dev numbers reproduced exactly; defaults unchanged (diff 0). The
 
 - Even on the facts where a separate tally misleads, single-token KCs with the error-driven rule answer 0.89: **no class of shown facts in Alchemy needs conjunctive binding here.** The error-driven rule (normalised, saturating at the target, trace-weighted: the potion counts more than the stone) is what beats votes, not conjunctions; 6 claws are slightly worse than 1 (sparser coverage per token at 2% firing, a guess). Mechanism not analysed.
 - So for this task the binding question cannot be settled with shown facts; inferred facts (which need the cube) are the open problem, as before.
+
+### v0.3b probe results: the event-boundary reset (2026-12-28 evening; `run_v03b_2026-12-28.sh`, `v03/summary.txt`)
+
+Prediction readout, 300 probe episodes, mean (range) over seeds 0-2. Votes 0.894 shown / 0.276 inferred; stays 0.508 / 0.559.
+
+| config | seeds | shown | inferred | reverse err |
+|---|---|---|---|---|
+| kc3, role-split (no reset; from above) | 3 | 0.930 (0.927-0.932) | 0.169 | 0.000 |
+| kc3, shared (no reset; from above) | 3 | 0.750 (0.747-0.752) | 0.152 | 0.001 |
+| kc3 + reset, role-split | 3 | 0.924 (0.920-0.926) | 0.169 | 0.000 |
+| **kc3 + reset, shared** | 3 | **0.928** (0.925-0.931) | 0.170 | 0.000 |
+| kc3 + reset, shared, beta_kc 0.75 | 3 | 0.958 (0.957-0.960) | 0.176 | 0.000 |
+| kc3 + reset, shared, 1 claw | 3 | 0.954 (0.952-0.956) | 0.179 | 0.007 |
+| kc3 + reset, role-split, 1 claw | 1 | 0.953 | 0.179 | 0.012 |
+| Hebb + reset, role-split | 1 | 0.899 | 0.178 | 0.004 |
+| Hebb + reset, shared | 1 | 0.671 | 0.423 | 0.000 |
+
+- **Confirmed on the probe, three seeds:** with an event boundary, one code per token is as good as separate role codes (0.928 vs 0.924), and no conjunction is needed (1 claw 0.954). Order + direction + event boundary separate the roles. This is the cleanest result of the day for his sequence / theta-cycle idea.
+- Hebb with shared codes and a reset reaches 0.423 inferred, the highest inferred number of any v0.x run, but still below stays (0.559); likely a pull toward "stays" (Hebb links each stone's KCs to the stone's own cells, which with shared codes are the outcome cells), not inference. Not analysed.
+- Inferred facts remain at 0.15-0.18 for every delta config: the store is now good (0.93-0.96 shown, above votes) and carries no structure. Next is v1 (structure apart from symbols; V1_TEM_DESIGN.md), which waits for his decisions.

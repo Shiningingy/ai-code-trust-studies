@@ -790,3 +790,31 @@ Forgetting (`forgetting.txt`, stage-1 vs stage-2 weights on stage-1 checks): sma
 Caveats: P-graph saw 29M events against 73M for the others (shorter episodes, same steps), and its worlds have stays shares 0-0.33 against 0.5. Stage-2 arms ran 10k steps only; whether P-cube keeps its lead to 50k is unknown. Stage-1 own-family next-event accuracy on new pairs is about 0.5 for every set-like arm, which is the stays share; it does not show how much inferable structure each arm learned in its own worlds (P-scramble's own-world UNDO, for example, is not measured).
 
 Possible next steps (not started; his call): a stay-controlled SIDE measure (accuracy relative to the model's stay rate on matched move questions); stage 2 for P-cube to 50k; P-scramble own-world rule accuracy; then the symbolic-language design in PLAN.md.
+
+## Entry 16, 2026-12-29: premise ablation, "process marks" (his idea; his go: "sure, go ahead")
+
+His idea (recorded by Claude from Allen's own words): "like answer a question in test, the result is only like 20% of the mark, the process itself worth 80%" — is there a chain ("since ... the result is ...") behind a model's "no move", or is it the prior? Claude looked up Chinese exam marking (physics papers: "只写出最后答案的不能得分"; chemistry: unbalanced equation scores 0; maths: points per step, several solution paths); sources in the 12-29 chat, mostly mock-exam papers, not official gaokao rules.
+
+Test: `53_premise_ablation.py`, output `output/stage_a/transfer/ablation/` (ablation.json, tables.txt from table.py, run.log). The model writes no working, but derive.py gives each rule-inferred question a derivation resting on shown experiments (its premises). Take those premises away and see whether the probability of the answer drops, against a control that takes away the same number of other experiments (question still derivable). Dependence = mean p(answer | control) - mean p(answer | premises gone). References: always-stay answerer 0 by construction; rule answerer 0.875; Bayes-ideal observer about 0.50 (SUB) / 0.54 (DEL). Pipeline checks: identical copies give identical outputs (max diff 0.0); recall of a shown question drops from 0.99 to 0.32 when its own experiment is removed.
+
+Two blind reviews. First: deletion (DEL) also removes surface features, because premises touch the asked stone, potion and answer and are mostly moves (0.94 against 0.42 for the control); a feature-matched deletion control was infeasible (185 of 2333 items). So the primary test became SUBSTITUTION (SUB): each premise experiment is replaced at its position by an unshown experiment of the same world with the same features, such that the rules no longer reach the question and the oracle is not certain. Second review: no must-fix; residual drift (the asked stone appears a little less in SUB-ABL) goes against the result, not for it; only 76 items survive SUB (SIDE and UNDO 51 of them, STAYS 5, PAIR 0); episode-clustered SE of dependence about 0.035, so arm gaps under about 0.08 are not resolved; 11 of 76 SUB items keep an intermediate line of the derivation (should-fix, not applied: the ideal line absorbs it). DEL (n 955) kept as the secondary test, split by whether s and p are still shown.
+
+Results, seed means (3 seeds each; seeds agree closely):
+
+| model | SUB all (n 76) | SUB SIDE (n 28) | DEL all (n 955) | DEL SIDE (n 209) | DEL STAYS (n 343) |
+|---|---|---|---|---|---|
+| P-random, zero-shot | 0.00 | 0.00 | 0.00 | -0.01 | 0.01 |
+| P-graph, zero-shot | 0.10 | 0.02 | 0.06 | 0.02 | 0.06 |
+| P-scramble, zero-shot | 0.03 | -0.01 | 0.20 | -0.01 | 0.49 |
+| P-cube, zero-shot | **0.22** | **0.28** | **0.30** | **0.25** | 0.52 |
+| P-random / graph / scramble / cube, +10k Alchemy | 0.27 / 0.27 / 0.30 / 0.30 | 0.37-0.41 | 0.33 / 0.35 / 0.36 / 0.38 | 0.25-0.29 | 0.52 |
+| P0, 10k / 50k | 0.27 / 0.33 | 0.30 / 0.35 | 0.36 / 0.41 | 0.27 / 0.33 | 0.52 |
+
+Reading:
+1. Same answer, different process. P-random answers "stays" with no dependence at all: a bare answer with no working. P-scramble also says "stays" on SIDE (accuracy 0.975) with no dependence (about 0): guessed. P-cube says "stays" on SIDE with dependence 0.25-0.28 in both tests: its confidence rests on SIDE's premises. This repairs the broken SIDE ruler of Entry 15: in process terms P-cube beats P-scramble on SIDE, and with ELIM the pre-registered cube test passes at zero-shot.
+2. P-scramble's process is real but narrow: STAYS (a + p -> b gives b + p -> b, idempotence) dependence 0.49 in DEL, equal to P-cube; the answer does not change (it says "stays" anyway), only the confidence does. Set semantics was learned; the cube part was not.
+3. After 10k Alchemy steps every arm, P0 included, is at about 0.27-0.38: Alchemy training itself teaches the process, and the stage-1 advantage in process is gone (P-cube highest in DEL, 0.38 vs 0.33-0.36, inside the resolution). Models reach about 60% of the ideal observer's dependence.
+4. Wrong answers depend little on the premises (0.03-0.19). After post-training about a quarter of wrong answers become right when the premises are taken away: the evidence was used and misapplied (stay answers turned into a move), the model analogue of "a step went wrong".
+5. P-graph zero-shot is fragile: answers change under the control almost as often as under the ablation.
+
+Not yet: wrong_is_stay restricted to move answers; rejecting SUB replacements that are lines of the derivation; clustered SEs in the output files.

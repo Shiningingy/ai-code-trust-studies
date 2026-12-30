@@ -1,0 +1,180 @@
+"""Round 2C (STEP_POOL_DESIGN.md, draft 3): the ink pool. One step at a time, every step readable, branches kept.
+
+Same base as round 2A (model_pool.PoolRounds = fw-delta-h3 + embed_fact), plus 12 new parameters per head set:
+a gate scale, bias and read scale per head (gs, gb, gc). After the events up to a cut (W frozen there), 48 fact queries (stone, potion):
+
+  exam      8 facts not shown; answered by one read of W + ink after the last round
+  shown     facts shown before the cut; written at round 0 as their true token, beta 1 (the givens)
+  scratch   the other facts; written during rounds 1..T
+
+The read of a fact g (each of the 3 hops): r = W q + sum_f g_f v_f over the WRITTEN entries f != g, with
+  sigmoid read (main)   g_f = gc_h * beta_f * sigmoid(gs_h * cos(q, k_f) + gb_h)   no competition, no
+                        normalisation by the entries (gc_h a learned constant scale, init 1/8; review)
+  softmax read          g_f = softmax over {null (logit 0), log beta_f + gs_h * cos(q, k_f)}, null dropped
+k_f, v_f from embed_fact(stone, potion, outcome embedding), as 2A.
+
+Rounds t = 1..T. Every scratch fact reads W + ink. Then
+  mode "ink"     unwritten scratch facts whose max probability >= theta_t are written and never change;
+                 theta_t falls linearly from theta0 (t = 1) to theta1 (t = T - 1); at t = T all remaining
+                 are written.
+                 hard: outcome = argmax stone's embedding, beta = max probability DETACHED (a token); the
+                 embedding is straight-through (backward = gradient of the soft embedding), so a write gets
+                 credit (review must-fix 2)
+                 soft: outcome = probability-weighted stone embedding, beta = max probability (with gradient)
+  mode "pencil"  every scratch entry is rewritten (soft) from this round's readout, as 2A; readable from the
+                 next round on
+  mode "pencil-th"  entries become visible by the same threshold rule as ink, but stay rewritable (soft) every
+                 round afterwards: ink-soft minus the freezing (review must-fix 1)
+Branch record per write: the top 3 stones and their probabilities, and the round. Not read by the model.
+Selection is a fixed rule (no gradient through it).
+
+Test overrides: ov_tok (B, Q) >= 0 replaces fact f's outcome token whenever it is written (in pencil: every
+round), keeping its own beta; ov_round (B, Q) freezes the write round per fact (ink mode).
+"""
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from model_pool import PoolRounds
+
+
+class InkPool(PoolRounds):
+    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, **kw):
+        super().__init__(rounds=1, **kw)
+        self.read_kind, self.T, self.theta0, self.theta1 = read, T, theta0, theta1
+        self.gs = nn.Parameter(torch.full((self.H,), 10.0))
+        self.gb = nn.Parameter(torch.full((self.H,), -3.0))
+        self.gc = nn.Parameter(torch.full((self.H,), 0.125))
+
+    def theta(self, t):
+        return self.theta1 + (self.theta0 - self.theta1) * (self.T - 1 - t) / (self.T - 2)
+
+    def kv(self, fs, fp, o_emb):
+        B, Q = fs.shape
+        e = self.embed_fact(fs, fp, o_emb)
+        return F.normalize(self.wk(e).view(B, Q, self.H, self.dk), dim=-1), self.wv(e).view(B, Q, self.H, self.dv)
+
+    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False):
+        """x (B, Q, d); avail (B, g, f) bool: entries reader g may read. Returns x and, if want, the gate weights
+        per hop (B, H, g, f)."""
+        B, Q, _ = x.shape
+        ws = []
+        for h in range(self.hops):
+            q = F.normalize(self.wq[h](self.ln[h](x)).view(B, Q, self.H, self.dk), dim=-1)
+            r = torch.einsum("bhvk,bqhk->bqhv", M, q)
+            if Kf is not None:
+                cos = torch.einsum("bfhk,bghk->bhgf", Kf, q)
+                av = avail[:, None]
+                if self.read_kind == "sigmoid":
+                    w = self.gc[None, :, None, None] * bf[:, None, None, :] * torch.sigmoid(
+                        self.gs[None, :, None, None] * cos + self.gb[None, :, None, None]) * av
+                else:
+                    lo = self.gs[None, :, None, None] * cos + torch.log(bf.clamp(min=1e-6))[:, None, None, :]
+                    lo = lo.masked_fill(~av, float("-inf"))
+                    w = torch.softmax(torch.cat([torch.zeros_like(lo[..., :1]), lo], -1), -1)[..., 1:]
+                r = r + torch.einsum("bhgf,bfhv->bghv", w, Vf)
+                if want:
+                    ws.append(w)
+            x = x + self.wo[h](r.reshape(B, Q, self.H * self.dv))
+            x = x + self.ff[h](x)
+            for j in range(self.ff_blocks - 1):
+                x = x + self.ff_extra[h * (self.ff_blocks - 1) + j](x)
+        return x, ws
+
+    def logits(self, x):
+        return torch.einsum("bqd,sd->bqs", self.out(x), self.stone.weight)
+
+    def think(self, M, fs, fp, exam, shown, shown_tok, mode="ink", ink="hard", ov_tok=None, ov_round=None,
+              no_ink=False, want=False):
+        """M: W at the cut; fs, fp (B, Q) tokens; exam, shown (B, Q) bool (disjoint); shown_tok (B, Q) outcome token
+        of shown facts. Returns dict: exam (B, Q, S) logits of the final read (valid at exam facts), step (B, Q, S)
+        logits at write time (ink) or last round (pencil) (valid at scratch facts), tok (B, Q) written token
+        (-1 = never), wround (B, Q) (-1 = never, 0 = shown), top_tok / top_p (B, Q, 3), beta (B, Q), weights."""
+        B, Q = fs.shape
+        S = self.stone.weight
+        dev = fs.device
+        q0 = self.q_mlp(torch.cat([self.stone(fs), self.potion(fp)], -1))
+        scratch = ~exam & ~shown
+        written = shown.clone()
+        o_emb = torch.where(shown[..., None], S[shown_tok.clamp(min=0)], torch.zeros(B, Q, S.shape[1], device=dev))
+        beta = shown.float()
+        tok = torch.where(shown, shown_tok, torch.full_like(shown_tok, -1))
+        wround = torch.where(shown, torch.zeros_like(shown_tok), torch.full_like(shown_tok, -1))
+        step = torch.zeros(B, Q, S.shape[0], device=dev)
+        top_tok = torch.full((B, Q, 3), -1, dtype=torch.long, device=dev)
+        top_p = torch.zeros(B, Q, 3, device=dev)
+        not_self = ~torch.eye(Q, dtype=torch.bool, device=dev)[None]
+        has_ov = ov_tok is not None
+        if not no_ink:
+            for t in range(1, self.T + 1):
+                Kf, Vf = self.kv(fs, fp, o_emb)
+                x, _ = self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self)
+                lg = self.logits(x)
+                p = lg.softmax(-1)
+                conf = p.max(-1).values
+                tp = p.topk(3, -1)
+                new_tok = p.argmax(-1)
+                if has_ov:
+                    new_tok = torch.where(ov_tok >= 0, ov_tok, new_tok)
+                if mode in ("ink", "pencil-th"):
+                    cand = scratch & ~written
+                    if ov_round is not None:
+                        commit = cand & (ov_round == t)
+                    elif t == self.T:
+                        commit = cand
+                    else:
+                        commit = cand & (conf >= self.theta(t))
+                    if mode == "pencil-th":                  # visible ones rewritten, new ones appear
+                        visible = written | commit
+                        commit_w = visible & scratch
+                    if ink == "hard":
+                        soft = p @ S
+                        e_new, b_new = S[new_tok] + soft - soft.detach(), conf.detach()
+                    else:
+                        e_new = p @ S
+                        if has_ov:
+                            e_new = torch.where((ov_tok >= 0)[..., None], S[new_tok], e_new)
+                        b_new = conf
+                    if mode == "pencil-th":
+                        new_now = commit
+                        commit = commit_w
+                    written = written | commit
+                else:                                        # pencil: rewrite every scratch entry
+                    commit = scratch
+                    e_new = p @ S
+                    if has_ov:
+                        e_new = torch.where((ov_tok >= 0)[..., None], S[new_tok], e_new)
+                    b_new = conf
+                    written = shown | scratch
+                o_emb = torch.where(commit[..., None], e_new, o_emb)
+                beta = torch.where(commit, b_new, beta)
+                tok = torch.where(commit, new_tok, tok)
+                if mode == "pencil-th":                      # wround = when it first became visible
+                    wround = torch.where(new_now, torch.full_like(wround, t), wround)
+                else:
+                    wround = torch.where(commit, torch.full_like(wround, t), wround)
+                step = torch.where(commit[..., None], lg, step)
+                top_tok = torch.where(commit[..., None], tp.indices, top_tok)
+                top_p = torch.where(commit[..., None], tp.values, top_p)
+        if no_ink:
+            x, ws = self.read_ink(M, q0)
+        else:
+            Kf, Vf = self.kv(fs, fp, o_emb)
+            x, ws = self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want)
+        return {"exam": self.logits(x), "step": step, "tok": tok, "wround": wround, "top_tok": top_tok,
+                "top_p": top_p, "beta": beta, "weights": ws}
+
+
+ARMS = {
+    "pencil-O": dict(mode="pencil", ink="soft", read="sigmoid", step=False),
+    "ink-O": dict(mode="ink", ink="hard", read="sigmoid", step=False),
+    "pencil-S": dict(mode="pencil", ink="soft", read="sigmoid", step=True),
+    "ink-S": dict(mode="ink", ink="hard", read="sigmoid", step=True),
+    "pencil-th-S": dict(mode="pencil-th", ink="soft", read="sigmoid", step=True),
+    "ink-soft-S": dict(mode="ink", ink="soft", read="sigmoid", step=True),
+    "ink-S-softmax": dict(mode="ink", ink="hard", read="softmax", step=True),
+}
+
+
+def build_ink(arm):
+    return InkPool(read=ARMS[arm]["read"], d=128, heads=4, rule="delta", hops=3)

@@ -1,0 +1,2265 @@
+{
+ "O": {
+  "median": [
+   {
+    "beta_fix": 0.6144944429397583,
+    "counts": {
+     "final_wrong_reached": 142,
+     "premises_all_right": 110,
+     "wrong_only_at_last_round": 0,
+     "fixable": 32
+    },
+    "pairs": 11,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 11,
+      "fix": 0.09090909090909091,
+      "control": 0.09090909090909091,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 11,
+      "fix": 0.09090909090909091,
+      "control": 0.09090909090909091,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 11,
+      "fix": 0.09090909090909091,
+      "control": 0.09090909090909091,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 11,
+      "fix": 0.09090909090909091,
+      "control": 0.09090909090909091,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 433,
+     "follows": 0.004618937644341801,
+     "stays_right": 0.9907621247113164,
+     "other": 0.004618937644341801,
+     "control_stays_right": 0.9953810623556582
+    }
+   },
+   {
+    "beta_fix": 0.6660219430923462,
+    "counts": {
+     "final_wrong_reached": 23,
+     "premises_all_right": 18,
+     "wrong_only_at_last_round": 0,
+     "fixable": 5
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 476,
+     "follows": 0.004201680672268907,
+     "stays_right": 0.9936974789915967,
+     "other": 0.0021008403361344537,
+     "control_stays_right": 0.9957983193277311
+    }
+   },
+   {
+    "beta_fix": 0.639896035194397,
+    "counts": {
+     "final_wrong_reached": 58,
+     "premises_all_right": 39,
+     "wrong_only_at_last_round": 0,
+     "fixable": 19
+    },
+    "pairs": 9,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 9,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 9,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 9,
+      "fix": 0.1111111111111111,
+      "control": 0.0,
+      "steer": 0.1111111111111111
+     },
+     "all": {
+      "n": 9,
+      "fix": 0.1111111111111111,
+      "control": 0.0,
+      "steer": 0.1111111111111111
+     }
+    },
+    "negative": {
+     "n": 426,
+     "follows": 0.007042253521126761,
+     "stays_right": 0.9859154929577465,
+     "other": 0.007042253521126761,
+     "control_stays_right": 0.9953051643192489
+    }
+   }
+  ],
+  "5.0": [
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 142,
+     "premises_all_right": 110,
+     "wrong_only_at_last_round": 0,
+     "fixable": 32
+    },
+    "pairs": 11,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 11,
+      "fix": 0.09090909090909091,
+      "control": 0.09090909090909091,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 11,
+      "fix": 0.09090909090909091,
+      "control": 0.09090909090909091,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 11,
+      "fix": 0.2727272727272727,
+      "control": 0.45454545454545453,
+      "steer": -0.18181818181818182
+     },
+     "all": {
+      "n": 11,
+      "fix": 0.2727272727272727,
+      "control": 0.45454545454545453,
+      "steer": -0.18181818181818182
+     }
+    },
+    "negative": {
+     "n": 433,
+     "follows": 0.07390300230946882,
+     "stays_right": 0.8314087759815243,
+     "other": 0.09468822170900693,
+     "control_stays_right": 0.8868360277136259
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 23,
+     "premises_all_right": 18,
+     "wrong_only_at_last_round": 0,
+     "fixable": 5
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 476,
+     "follows": 0.14285714285714285,
+     "stays_right": 0.7668067226890757,
+     "other": 0.09033613445378151,
+     "control_stays_right": 0.8907563025210085
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 58,
+     "premises_all_right": 39,
+     "wrong_only_at_last_round": 0,
+     "fixable": 19
+    },
+    "pairs": 9,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 9,
+      "fix": 0.2222222222222222,
+      "control": 0.1111111111111111,
+      "steer": 0.1111111111111111
+     },
+     "all": {
+      "n": 9,
+      "fix": 0.2222222222222222,
+      "control": 0.1111111111111111,
+      "steer": 0.1111111111111111
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 9,
+      "fix": 0.2222222222222222,
+      "control": 0.2222222222222222,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 9,
+      "fix": 0.2222222222222222,
+      "control": 0.2222222222222222,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 426,
+     "follows": 0.15492957746478872,
+     "stays_right": 0.7300469483568075,
+     "other": 0.11502347417840375,
+     "control_stays_right": 0.8708920187793427
+    }
+   }
+  ],
+  "34.0": [
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 142,
+     "premises_all_right": 110,
+     "wrong_only_at_last_round": 0,
+     "fixable": 32
+    },
+    "pairs": 11,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 11,
+      "fix": 0.36363636363636365,
+      "control": 0.09090909090909091,
+      "steer": 0.2727272727272727
+     },
+     "all": {
+      "n": 11,
+      "fix": 0.36363636363636365,
+      "control": 0.09090909090909091,
+      "steer": 0.2727272727272727
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 11,
+      "fix": 0.36363636363636365,
+      "control": 0.18181818181818182,
+      "steer": 0.18181818181818182
+     },
+     "all": {
+      "n": 11,
+      "fix": 0.36363636363636365,
+      "control": 0.18181818181818182,
+      "steer": 0.18181818181818182
+     }
+    },
+    "negative": {
+     "n": 433,
+     "follows": 0.22632794457274827,
+     "stays_right": 0.3625866050808314,
+     "other": 0.4110854503464203,
+     "control_stays_right": 0.5381062355658198
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 23,
+     "premises_all_right": 18,
+     "wrong_only_at_last_round": 0,
+     "fixable": 5
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 476,
+     "follows": 0.25,
+     "stays_right": 0.22899159663865545,
+     "other": 0.5210084033613446,
+     "control_stays_right": 0.3235294117647059
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 58,
+     "premises_all_right": 39,
+     "wrong_only_at_last_round": 0,
+     "fixable": 19
+    },
+    "pairs": 9,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 9,
+      "fix": 0.2222222222222222,
+      "control": 0.0,
+      "steer": 0.2222222222222222
+     },
+     "all": {
+      "n": 9,
+      "fix": 0.2222222222222222,
+      "control": 0.0,
+      "steer": 0.2222222222222222
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 9,
+      "fix": 0.1111111111111111,
+      "control": 0.1111111111111111,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 9,
+      "fix": 0.1111111111111111,
+      "control": 0.1111111111111111,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 426,
+     "follows": 0.25586854460093894,
+     "stays_right": 0.24647887323943662,
+     "other": 0.49765258215962443,
+     "control_stays_right": 0.42018779342723006
+    }
+   }
+  ]
+ },
+ "S-flat": {
+  "median": [
+   {
+    "beta_fix": 0.6857895851135254,
+    "counts": {
+     "final_wrong_reached": 11,
+     "premises_all_right": 7,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 1,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 503,
+     "follows": 0.0,
+     "stays_right": 1.0,
+     "other": 0.0,
+     "control_stays_right": 1.0
+    }
+   },
+   {
+    "beta_fix": 0.6665517687797546,
+    "counts": {
+     "final_wrong_reached": 24,
+     "premises_all_right": 16,
+     "wrong_only_at_last_round": 0,
+     "fixable": 8
+    },
+    "pairs": 4,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 520,
+     "follows": 0.0019230769230769232,
+     "stays_right": 0.9961538461538462,
+     "other": 0.0019230769230769232,
+     "control_stays_right": 0.9980769230769231
+    }
+   }
+  ],
+  "5.0": [
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 11,
+     "premises_all_right": 7,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 1,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "negative": {
+     "n": 503,
+     "follows": 0.1272365805168986,
+     "stays_right": 0.7972166998011928,
+     "other": 0.07554671968190854,
+     "control_stays_right": 0.9165009940357853
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 24,
+     "premises_all_right": 16,
+     "wrong_only_at_last_round": 0,
+     "fixable": 8
+    },
+    "pairs": 4,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 4,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 4,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 4,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 4,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 520,
+     "follows": 0.09423076923076923,
+     "stays_right": 0.8384615384615385,
+     "other": 0.0673076923076923,
+     "control_stays_right": 0.9
+    }
+   }
+  ],
+  "34.0": [
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 11,
+     "premises_all_right": 7,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 1,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "negative": {
+     "n": 503,
+     "follows": 0.17296222664015903,
+     "stays_right": 0.21272365805168986,
+     "other": 0.614314115308151,
+     "control_stays_right": 0.3538767395626243
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 24,
+     "premises_all_right": 16,
+     "wrong_only_at_last_round": 0,
+     "fixable": 8
+    },
+    "pairs": 4,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 4,
+      "fix": 0.25,
+      "control": 0.25,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 520,
+     "follows": 0.2153846153846154,
+     "stays_right": 0.27115384615384613,
+     "other": 0.5134615384615384,
+     "control_stays_right": 0.38653846153846155
+    }
+   }
+  ]
+ },
+ "S-all": {
+  "median": [
+   {
+    "beta_fix": 0.6755434274673462,
+    "counts": {
+     "final_wrong_reached": 13,
+     "premises_all_right": 9,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 2,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 2,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 2,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 2,
+      "fix": 0.0,
+      "control": 0.5,
+      "steer": -0.5
+     },
+     "all": {
+      "n": 2,
+      "fix": 0.0,
+      "control": 0.5,
+      "steer": -0.5
+     }
+    },
+    "negative": {
+     "n": 540,
+     "follows": 0.001851851851851852,
+     "stays_right": 0.9925925925925926,
+     "other": 0.005555555555555556,
+     "control_stays_right": 0.9981481481481481
+    }
+   },
+   {
+    "beta_fix": 0.6624584794044495,
+    "counts": {
+     "final_wrong_reached": 20,
+     "premises_all_right": 17,
+     "wrong_only_at_last_round": 0,
+     "fixable": 3
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 503,
+     "follows": 0.0019880715705765406,
+     "stays_right": 0.9980119284294234,
+     "other": 0.0,
+     "control_stays_right": 1.0
+    }
+   }
+  ],
+  "5.0": [
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 13,
+     "premises_all_right": 9,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 2,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 2,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 2,
+      "fix": 0.5,
+      "control": 0.5,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 2,
+      "fix": 0.5,
+      "control": 1.0,
+      "steer": -0.5
+     },
+     "all": {
+      "n": 2,
+      "fix": 0.5,
+      "control": 1.0,
+      "steer": -0.5
+     }
+    },
+    "negative": {
+     "n": 540,
+     "follows": 0.15,
+     "stays_right": 0.7425925925925926,
+     "other": 0.10740740740740741,
+     "control_stays_right": 0.8814814814814815
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 20,
+     "premises_all_right": 17,
+     "wrong_only_at_last_round": 0,
+     "fixable": 3
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 503,
+     "follows": 0.10139165009940358,
+     "stays_right": 0.8349900596421471,
+     "other": 0.0636182902584493,
+     "control_stays_right": 0.9085487077534792
+    }
+   }
+  ],
+  "34.0": [
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 13,
+     "premises_all_right": 9,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 2,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 2,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 2,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 2,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 2,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 540,
+     "follows": 0.15555555555555556,
+     "stays_right": 0.20555555555555555,
+     "other": 0.6388888888888888,
+     "control_stays_right": 0.3296296296296296
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 20,
+     "premises_all_right": 17,
+     "wrong_only_at_last_round": 0,
+     "fixable": 3
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 503,
+     "follows": 0.18091451292246521,
+     "stays_right": 0.2286282306163022,
+     "other": 0.5904572564612326,
+     "control_stays_right": 0.40357852882703776
+    }
+   }
+  ]
+ },
+ "S-wrong": {
+  "median": [
+   {
+    "beta_fix": 0.650446355342865,
+    "counts": {
+     "final_wrong_reached": 50,
+     "premises_all_right": 38,
+     "wrong_only_at_last_round": 0,
+     "fixable": 12
+    },
+    "pairs": 5,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.2,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.2,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.4,
+      "steer": -0.2
+     },
+     "all": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.4,
+      "steer": -0.2
+     }
+    },
+    "negative": {
+     "n": 481,
+     "follows": 0.002079002079002079,
+     "stays_right": 0.9916839916839917,
+     "other": 0.006237006237006237,
+     "control_stays_right": 1.0
+    }
+   },
+   {
+    "beta_fix": 0.6393489241600037,
+    "counts": {
+     "final_wrong_reached": 26,
+     "premises_all_right": 21,
+     "wrong_only_at_last_round": 0,
+     "fixable": 5
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 502,
+     "follows": 0.00199203187250996,
+     "stays_right": 0.99800796812749,
+     "other": 0.0,
+     "control_stays_right": 1.0
+    }
+   },
+   {
+    "beta_fix": 0.6504417657852173,
+    "counts": {
+     "final_wrong_reached": 25,
+     "premises_all_right": 21,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 1,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "negative": {
+     "n": 533,
+     "follows": 0.005628517823639775,
+     "stays_right": 0.9868667917448405,
+     "other": 0.0075046904315197,
+     "control_stays_right": 0.9962476547842402
+    }
+   }
+  ],
+  "5.0": [
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 50,
+     "premises_all_right": 38,
+     "wrong_only_at_last_round": 0,
+     "fixable": 12
+    },
+    "pairs": 5,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.2,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.2,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 5,
+      "fix": 0.4,
+      "control": 0.4,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 5,
+      "fix": 0.4,
+      "control": 0.4,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 481,
+     "follows": 0.0893970893970894,
+     "stays_right": 0.8378378378378378,
+     "other": 0.07276507276507277,
+     "control_stays_right": 0.8856548856548857
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 26,
+     "premises_all_right": 21,
+     "wrong_only_at_last_round": 0,
+     "fixable": 5
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 502,
+     "follows": 0.13745019920318724,
+     "stays_right": 0.7569721115537849,
+     "other": 0.10557768924302789,
+     "control_stays_right": 0.8645418326693227
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 25,
+     "premises_all_right": 21,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 1,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 1.0,
+      "control": 0.0,
+      "steer": 1.0
+     }
+    },
+    "negative": {
+     "n": 533,
+     "follows": 0.13696060037523453,
+     "stays_right": 0.7786116322701688,
+     "other": 0.08442776735459662,
+     "control_stays_right": 0.8799249530956847
+    }
+   }
+  ],
+  "34.0": [
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 50,
+     "premises_all_right": 38,
+     "wrong_only_at_last_round": 0,
+     "fixable": 12
+    },
+    "pairs": 5,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 5,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 5,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.4,
+      "steer": -0.2
+     },
+     "all": {
+      "n": 5,
+      "fix": 0.2,
+      "control": 0.4,
+      "steer": -0.2
+     }
+    },
+    "negative": {
+     "n": 481,
+     "follows": 0.1787941787941788,
+     "stays_right": 0.24532224532224534,
+     "other": 0.5758835758835759,
+     "control_stays_right": 0.3471933471933472
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 26,
+     "premises_all_right": 21,
+     "wrong_only_at_last_round": 0,
+     "fixable": 5
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 502,
+     "follows": 0.15139442231075698,
+     "stays_right": 0.26095617529880477,
+     "other": 0.5876494023904383,
+     "control_stays_right": 0.39641434262948205
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 25,
+     "premises_all_right": 21,
+     "wrong_only_at_last_round": 0,
+     "fixable": 4
+    },
+    "pairs": 1,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 1.0,
+      "steer": -1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 1.0,
+      "steer": -1.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 1.0,
+      "steer": -1.0
+     },
+     "all": {
+      "n": 1,
+      "fix": 0.0,
+      "control": 1.0,
+      "steer": -1.0
+     }
+    },
+    "negative": {
+     "n": 533,
+     "follows": 0.3058161350844278,
+     "stays_right": 0.25140712945590993,
+     "other": 0.4427767354596623,
+     "control_stays_right": 0.41275797373358347
+    }
+   }
+  ]
+ },
+ "S-first": {
+  "median": [
+   {
+    "beta_fix": 0.6183621883392334,
+    "counts": {
+     "final_wrong_reached": 115,
+     "premises_all_right": 87,
+     "wrong_only_at_last_round": 0,
+     "fixable": 28
+    },
+    "pairs": 6,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 6,
+      "fix": 0.16666666666666666,
+      "control": 0.0,
+      "steer": 0.16666666666666666
+     },
+     "all": {
+      "n": 6,
+      "fix": 0.16666666666666666,
+      "control": 0.0,
+      "steer": 0.16666666666666666
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 6,
+      "fix": 0.16666666666666666,
+      "control": 0.0,
+      "steer": 0.16666666666666666
+     },
+     "all": {
+      "n": 6,
+      "fix": 0.16666666666666666,
+      "control": 0.0,
+      "steer": 0.16666666666666666
+     }
+    },
+    "negative": {
+     "n": 457,
+     "follows": 0.00437636761487965,
+     "stays_right": 0.9890590809628009,
+     "other": 0.006564551422319475,
+     "control_stays_right": 0.9956236323851203
+    }
+   },
+   {
+    "beta_fix": 0.6585569381713867,
+    "counts": {
+     "final_wrong_reached": 28,
+     "premises_all_right": 19,
+     "wrong_only_at_last_round": 0,
+     "fixable": 9
+    },
+    "pairs": 3,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 3,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 3,
+      "fix": 0.0,
+      "control": 0.0,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 3,
+      "fix": 0.3333333333333333,
+      "control": 0.0,
+      "steer": 0.3333333333333333
+     },
+     "all": {
+      "n": 3,
+      "fix": 0.3333333333333333,
+      "control": 0.0,
+      "steer": 0.3333333333333333
+     }
+    },
+    "negative": {
+     "n": 515,
+     "follows": 0.0,
+     "stays_right": 0.9980582524271845,
+     "other": 0.001941747572815534,
+     "control_stays_right": 0.9980582524271845
+    }
+   },
+   {
+    "beta_fix": 0.6392471790313721,
+    "counts": {
+     "final_wrong_reached": 50,
+     "premises_all_right": 42,
+     "wrong_only_at_last_round": 0,
+     "fixable": 8
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 457,
+     "follows": 0.0087527352297593,
+     "stays_right": 0.9890590809628009,
+     "other": 0.002188183807439825,
+     "control_stays_right": 0.9978118161925602
+    }
+   }
+  ],
+  "5.0": [
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 115,
+     "premises_all_right": 87,
+     "wrong_only_at_last_round": 0,
+     "fixable": 28
+    },
+    "pairs": 6,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 457,
+     "follows": 0.05470459518599562,
+     "stays_right": 0.87527352297593,
+     "other": 0.0700218818380744,
+     "control_stays_right": 0.8774617067833698
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 28,
+     "premises_all_right": 19,
+     "wrong_only_at_last_round": 0,
+     "fixable": 9
+    },
+    "pairs": 3,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 3,
+      "fix": 0.6666666666666666,
+      "control": 0.3333333333333333,
+      "steer": 0.3333333333333333
+     },
+     "all": {
+      "n": 3,
+      "fix": 0.6666666666666666,
+      "control": 0.3333333333333333,
+      "steer": 0.3333333333333333
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 3,
+      "fix": 0.6666666666666666,
+      "control": 0.6666666666666666,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 3,
+      "fix": 0.6666666666666666,
+      "control": 0.6666666666666666,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 515,
+     "follows": 0.15145631067961166,
+     "stays_right": 0.7592233009708738,
+     "other": 0.08932038834951456,
+     "control_stays_right": 0.887378640776699
+    }
+   },
+   {
+    "beta_fix": 5.0,
+    "counts": {
+     "final_wrong_reached": 50,
+     "premises_all_right": 42,
+     "wrong_only_at_last_round": 0,
+     "fixable": 8
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 457,
+     "follows": 0.13566739606126915,
+     "stays_right": 0.7702407002188184,
+     "other": 0.09409190371991247,
+     "control_stays_right": 0.9146608315098468
+    }
+   }
+  ],
+  "34.0": [
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 115,
+     "premises_all_right": 87,
+     "wrong_only_at_last_round": 0,
+     "fixable": 28
+    },
+    "pairs": 6,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     },
+     "all": {
+      "n": 6,
+      "fix": 0.3333333333333333,
+      "control": 0.3333333333333333,
+      "steer": 0.0
+     }
+    },
+    "negative": {
+     "n": 457,
+     "follows": 0.18161925601750548,
+     "stays_right": 0.4048140043763676,
+     "other": 0.4135667396061269,
+     "control_stays_right": 0.5689277899343544
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 28,
+     "premises_all_right": 19,
+     "wrong_only_at_last_round": 0,
+     "fixable": 9
+    },
+    "pairs": 3,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 3,
+      "fix": 0.3333333333333333,
+      "control": 0.0,
+      "steer": 0.3333333333333333
+     },
+     "all": {
+      "n": 3,
+      "fix": 0.3333333333333333,
+      "control": 0.0,
+      "steer": 0.3333333333333333
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 3,
+      "fix": 0.3333333333333333,
+      "control": 0.0,
+      "steer": 0.3333333333333333
+     },
+     "all": {
+      "n": 3,
+      "fix": 0.3333333333333333,
+      "control": 0.0,
+      "steer": 0.3333333333333333
+     }
+    },
+    "negative": {
+     "n": 515,
+     "follows": 0.287378640776699,
+     "stays_right": 0.19223300970873786,
+     "other": 0.5203883495145631,
+     "control_stays_right": 0.3106796116504854
+    }
+   },
+   {
+    "beta_fix": 34.0,
+    "counts": {
+     "final_wrong_reached": 50,
+     "premises_all_right": 42,
+     "wrong_only_at_last_round": 0,
+     "fixable": 8
+    },
+    "pairs": 0,
+    "one-shot": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "every round": {
+     "shown": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "derived": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     },
+     "all": {
+      "n": 0,
+      "fix": null,
+      "control": null,
+      "steer": null
+     }
+    },
+    "negative": {
+     "n": 457,
+     "follows": 0.20787746170678337,
+     "stays_right": 0.24945295404814005,
+     "other": 0.5426695842450766,
+     "control_stays_right": 0.4223194748358862
+    }
+   }
+  ]
+ }
+}

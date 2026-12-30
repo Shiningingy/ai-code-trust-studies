@@ -818,3 +818,97 @@ Reading:
 5. P-graph zero-shot is fragile: answers change under the control almost as often as under the ablation.
 
 Not yet: wrong_is_stay restricted to move answers; rejecting SUB replacements that are lines of the derivation; clustered SEs in the output files.
+
+## Entry 17, 2026-12-30: round 2A, the pool thinks in rounds (his go: "sure, go ahead with 2a and push")
+
+Design: POOL_PROCESS_DESIGN.md draft 3 plus "Build notes". Code:
+- model_pool.py: fw-delta-h3 plus rounds, no new parameters; round 1 is the plain read.
+- pool_common.py, 54_pool_train.py, run_pool_queue.py, 55_pool_tests.py.
+
+Runs:
+- 16 runs of 20k steps, 4 in parallel on cuda:1, 21:19 to 01:12, all exit 0.
+- Blind code review: no must-fix; should-fixes applied before the S-wrong and S-first runs started.
+
+Outputs: output/stage_a/pool/tests/
+- tables.txt, built by table.py from tests.json;
+- dose.txt, a steering dose check added after the main tests because of the strength note below.
+
+Seeds: 3 for R0-cut, O, S-wrong and S-first; 2 for S-flat and S-all. The design's resolution limit applies: answer gaps under about 0.02-0.03 are not resolved.
+
+1. **Thinking rounds help a lot, even with outcome-only supervision.** Inferred accuracy at the last round:
+
+   | Arm | inferred | ELIM | lookup-unclosed |
+   |---|---|---|---|
+   | R0-cut | 0.814 ± 0.01 | 0.674 | 0.753 |
+   | O | 0.895 ± 0.05 | 0.798 | 0.858 |
+   | S-flat | 0.949 | 0.893 | 0.931 |
+   | S-all | 0.948 | 0.891 | 0.929 |
+
+   - O gets the same 48 targets at the cut as R0-cut; only the rounds differ.
+   - O varies by seed (0.845 to 0.939).
+   - Round 1 of every round arm is below R0-cut (0.78-0.80 vs 0.81): the plain read becomes a first stage.
+   - For comparison: v1.0 soft BP with the cube given scored 0.728, and the round-1 transfer P0 at 50k scored 0.833.
+   - Open questions stay at 0.46-0.47 in every arm.
+2. **The order of derive teaches nothing extra.** S-all equals S-flat on every measure (0.948 vs 0.949).
+3. **His "correct only the wrong steps" (S-wrong) gets most of the gain with very few targets.**
+   - S-wrong scores 0.932 ± 0.01, against O 0.895 and S-all 0.948. The gap to S-all is 0.016, inside the resolution limit.
+   - Its active round targets are 0.2-0.5 per episode at 2k steps and 0.05-0.09 at the end, against 7.8-8.7 for S-all. Its round-loss gradient is therefore about 1-5% of S-all's.
+4. **His "correct only the first wrong step" (S-first) does not separate from O.**
+   - S-first scores 0.904 ± 0.04, against O 0.895 ± 0.05.
+   - It selects 0.17 targets per episode at 2k steps and 0.09 at the end, so it adds very little gradient.
+   - The reviewer's worry did not hold: the selected steps are rarely shown facts (0.03 of 0.17 at 2k, about 0 at the end), so S-first corrects derived steps, not recall. It simply corrects too few of them.
+5. **Settling, not a chain.** In every arm and seed, facts of closure round d = 1 to 4 reach half their gain at model round 2, so all depths rise together.
+   - Deeper facts keep gaining in rounds 3-4. For example, in S-all, d = 3 goes 0.91 → 0.97 → 0.99 while d = 1 is saturated.
+   - The only half-round of 3 is d = 5 (n = 54) in S-wrong and S-first.
+   - The share of answers changing per round is 9%, then 4.5%, then 2.5%.
+6. **Steering at the model's own write strength: the answer does not follow a single step.**
+   - When the final answer is wrong, its premises are usually all right: 167 of 223 for O, 148 of 193 for S-first. "Right working, wrong answer" is the common failure, not a wrong step.
+   - Fixable questions are few (O 56, S-first 45, S-all 7), and matched pairs fewer (2-20), so the fix effect is not resolved.
+   - Negative control (a right answer's derived premise corrupted every round, at the median strength of about 0.65): the answer follows the corrupted step 0.1-0.5% of the time and stays right 99%.
+   - Reason: one entry at strength 0.65 is 1.8% of the scratch matrix's weight (Σβ ≈ 34).
+   - **Dose check (dose.txt).** At β = 5 (about 13% of D), a corrupted premise sends the answer to derive's answer under the corruption 11-13% of the time. An unrelated corruption at the same dose costs the same generic 10-12% of right answers.
+     - Premise case, O: stays right 0.776, follows 0.124, other 0.100. Control: stays right 0.883.
+     - So the premise-specific damage (about 0.11) goes almost entirely to the answer the rules predict: the channel is causal at the level of a fact, but weak per entry.
+     - At β = 34 (half of D) everything breaks (control stays right 0.37-0.43), though follows (0.17-0.24) is still above an even spread of the damage over 7 wrong stones.
+   - **The follow rate is the same in every arm** (β = 5: O 0.124, S-flat 0.110, S-all 0.127, S-wrong 0.122, S-first 0.115). Teaching steps did not make answers more steerable than outcome-only O, which built the same causal use of D on its own.
+7. **First-error iterative test (his).** Too few items for a conclusion: n is 56 for O and 7-45 for the S arms.
+   - After at most 5 fixes, 25% (O) to 43% (S-all, n = 7) of the answers become right.
+   - In 57-76% of items, every premise ends up right or fixed while the answer stays wrong.
+   - First-error vs last-error: no difference at this n; at k = 1 last-error is equal or slightly better.
+   - Cascade rate: O 0.05 (n = 20); S-first 0.19 (n = 21) against 0.00 for its last-error contrast. This hint of his "one early fix repairs later steps" appears only in S-first and is not resolved.
+8. **Right answer, wrong working (his calculus case)** is rare.
+   - Share of right answers with a premise wrong when due: R0-cut 6% (the same at the last round), O 8.3% (2.3% at the last round), S-all 4.7% (0.3%).
+   - Premise ablation of the final answers moves toward the ideal observer with rounds and step supervision:
+
+     | Arm | SUB | DEL |
+     |---|---|---|
+     | R0-cut | 0.32 | 0.39 |
+     | O | 0.39 | 0.47 |
+     | S-flat / S-all | 0.48 | 0.50 |
+     | ideal observer | 0.50 | 0.54 |
+
+     For comparison, round-1 P0 at 50k scored 0.33 / 0.41.
+   - Right answers with wrong working depend on the evidence about as much as right answers with right working (DEL 0.45 vs 0.48-0.51). They are not right "by another route"; the wrong intermediate readout simply does not carry the answer, which matches item 6.
+9. **"I don't know" without a class.**
+   - Max probability and entropy separate inferred from open questions better after the rounds: stratified max-probability AUROC goes from 0.79 (R0-cut) to 0.85-0.89 at round 4.
+   - **The amplitude ||(W + D) q|| fails.** Raw it looks good (0.93), but episode length alone gives 0.94. Stratified, it is 0.74 at round 1 for R0-cut and falls to 0.36-0.55 at round 4 (S-flat inverted). His amplitude idea needs a pool where amplitude is part of the representation (the phase-pool variant), not the norm of this read.
+10. **Asking without a class.** Choosing the highest-entropy question needs 8.9-9.2 experiments in the round arms, against 10.1 for R0-cut, 8.28 for oracle greedy and 12.2 for random. Choosing the lowest amplitude is worse than random (11.7-19.9).
+
+Reading:
+- Rounds over a scratch pool are the biggest single gain in study 08 so far. Outcome supervision alone finds a settling use of the rounds.
+- Step supervision adds about 0.05 and makes the answers lean on the evidence like an ideal observer.
+- Correcting only wrong steps keeps most of that at a small fraction of the targets.
+- Correcting only the first wrong step is too sparse to tell apart from outcome-only.
+- The working is causal, but distributed: no single conclusion entry carries an answer at the strength the model writes it.
+
+Caveats:
+- 20k steps only, and O's seed spread is large.
+- The S arms add weight on the last round's closure facts.
+- Excluding a fact's own entry stops only the direct echo.
+- The steering items are few because the models are mostly right.
+
+Possible next (his call):
+- S-first with all of each question's wrong steps after the first fixed (a curriculum), or applied to more questions;
+- steering on a weaker checkpoint (more wrong answers, larger n);
+- the phase pool for amplitude;
+- round 2B with this pool as the middle.

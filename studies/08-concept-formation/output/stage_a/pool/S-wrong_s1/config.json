@@ -1,0 +1,23 @@
+{
+ "arm": "S-wrong",
+ "rounds": 4,
+ "cut_w": 1.0,
+ "round_w": 0.5,
+ "repeat_frac": 0.5,
+ "easy_steps": 500,
+ "bs": 128,
+ "lr": 0.001,
+ "seed": 1,
+ "data_seed": null,
+ "batches": 20000,
+ "eval_every": 1000,
+ "snapshot_at": "10000",
+ "device": "cuda:1",
+ "threads": 2,
+ "tag": "S-wrong_s1",
+ "cache_dir": "E:/alchemy-s08/pool",
+ "probe_dir": "E:/alchemy-s08/transfer",
+ "R": 4,
+ "n_params": 584580,
+ "torch": "2.15.0+rocm10.2.0"
+}

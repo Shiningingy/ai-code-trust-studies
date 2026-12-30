@@ -1,0 +1,186 @@
+ROUND 2A RESULTS (probe_norew_300, rounds after the last event; seeds: R0-cut 3, O 3, S-flat 2, S-all 2, S-wrong 3, S-first 3)
+
+T1 ANSWERS per model round (1 = plain read)
+  inferred
+    R0-cut   r1 0.814¡À0.01
+    O        r1 0.784¡À0.00  r2 0.856¡À0.03  r3 0.885¡À0.04  r4 0.895¡À0.05
+    S-flat   r1 0.796  r2 0.893  r3 0.934  r4 0.949
+    S-all    r1 0.795  r2 0.889  r3 0.929  r4 0.948
+    S-wrong  r1 0.779¡À0.00  r2 0.876¡À0.01  r3 0.915¡À0.01  r4 0.932¡À0.01
+    S-first  r1 0.782¡À0.00  r2 0.859¡À0.02  r3 0.890¡À0.03  r4 0.904¡À0.04
+  lookup-unclosed
+    R0-cut   r1 0.753¡À0.01
+    O        r1 0.713¡À0.01  r2 0.806¡À0.04  r3 0.845¡À0.06  r4 0.858¡À0.06
+    S-flat   r1 0.726  r2 0.855  r3 0.910  r4 0.931
+    S-all    r1 0.724  r2 0.850  r3 0.904  r4 0.929
+    S-wrong  r1 0.706¡À0.00  r2 0.834¡À0.01  r3 0.887¡À0.01  r4 0.909¡À0.01
+    S-first  r1 0.708¡À0.00  r2 0.810¡À0.03  r3 0.851¡À0.04  r4 0.870¡À0.05
+  inf: ELIM
+    R0-cut   r1 0.674¡À0.01
+    O        r1 0.636¡À0.00  r2 0.731¡À0.05  r3 0.779¡À0.07  r4 0.798¡À0.08
+    S-flat   r1 0.646  r2 0.793  r3 0.863  r4 0.893
+    S-all    r1 0.648  r2 0.787  r3 0.855  r4 0.891
+    S-wrong  r1 0.630¡À0.01  r2 0.768¡À0.01  r3 0.832¡À0.01  r4 0.863¡À0.01
+    S-first  r1 0.629¡À0.01  r2 0.740¡À0.03  r3 0.788¡À0.05  r4 0.813¡À0.06
+  open
+    R0-cut   r1 0.461¡À0.00
+    O        r1 0.458¡À0.00  r2 0.463¡À0.00  r3 0.465¡À0.00  r4 0.465¡À0.00
+    S-flat   r1 0.457  r2 0.465  r3 0.468  r4 0.469
+    S-all    r1 0.457  r2 0.464  r3 0.468  r4 0.470
+    S-wrong  r1 0.458¡À0.00  r2 0.464¡À0.00  r3 0.467¡À0.00  r4 0.468¡À0.00
+    S-first  r1 0.458¡À0.00  r2 0.464¡À0.00  r3 0.466¡À0.00  r4 0.466¡À0.00
+  shown
+    R0-cut   r1 0.998¡À0.00
+    O        r1 0.998¡À0.00  r2 0.997¡À0.00  r3 0.999¡À0.00  r4 0.999¡À0.00
+    S-flat   r1 0.998  r2 0.999  r3 1.000  r4 1.000
+    S-all    r1 1.000  r2 0.999  r3 0.999  r4 1.000
+    S-wrong  r1 0.998¡À0.00  r2 0.998¡À0.00  r3 0.999¡À0.00  r4 0.999¡À0.00
+    S-first  r1 0.999¡À0.00  r2 0.998¡À0.00  r3 0.998¡À0.00  r4 0.998¡À0.00
+  share of answers changing from the previous round
+    O        r2 0.093¡À0.01  r3 0.044¡À0.01  r4 0.026¡À0.00
+    S-flat   r2 0.092  r3 0.043  r4 0.021
+    S-all    r2 0.093  r3 0.045  r4 0.025
+    S-wrong  r2 0.100¡À0.00  r3 0.047¡À0.00  r4 0.027¡À0.00
+    S-first  r2 0.092¡À0.01  r3 0.045¡À0.01  r4 0.027¡À0.00
+  rule groups at the last round
+                   STAYS        UNDO       PSTAY      SQUARE       CNT_S       CNT_P        SIDE        PAIR
+    R0-cut    0.999¡À0.00  0.833¡À0.02  0.933¡À0.02  0.843¡À0.02  0.963¡À0.02         -    0.929¡À0.01  0.756¡À0.03
+    O         1.000¡À0.00  0.961¡À0.03  0.972¡À0.02  0.902¡À0.10  0.997¡À0.01         -    0.984¡À0.01  0.904¡À0.06
+    S-flat         1.000       0.979       0.992       0.991       1.000         -         0.997       0.974
+    S-all          1.000       0.989       0.987       0.987       0.995         -         0.995       0.985
+    S-wrong   0.999¡À0.00  0.969¡À0.02  0.984¡À0.01  0.965¡À0.01  1.000¡À0.00         -    0.995¡À0.00  0.979¡À0.03
+    S-first   0.999¡À0.00  0.967¡À0.02  0.974¡À0.01  0.920¡À0.07  1.000¡À0.00         -    0.982¡À0.02  0.921¡À0.06
+
+T2 CHAIN OR SETTLING: accuracy by closure round d, model round 1 -> 4; half = model round reaching half the gain
+  d = 1 (n 1822 per seed)
+    R0-cut   0.967¡À0.00
+    O        0.958¡À0.00  0.977¡À0.01  0.985¡À0.01  0.985¡À0.01   half [2, 2, 2]
+    S-flat   0.972  0.989  0.995  0.996   half [2, 2]
+    S-all    0.972  0.989  0.994  0.997   half [2, 2]
+    S-wrong  0.960¡À0.01  0.980¡À0.00  0.988¡À0.01  0.991¡À0.00   half [2, 2, 2]
+    S-first  0.963¡À0.01  0.980¡À0.01  0.986¡À0.01  0.988¡À0.01   half [2, 2, 2]
+  d = 2 (n 582 per seed)
+    R0-cut   0.930¡À0.01
+    O        0.885¡À0.01  0.954¡À0.02  0.966¡À0.02  0.971¡À0.02   half [2, 2, 2]
+    S-flat   0.887  0.970  0.991  0.996   half [2, 2]
+    S-all    0.879  0.966  0.987  0.992   half [2, 2]
+    S-wrong  0.868¡À0.01  0.964¡À0.01  0.985¡À0.01  0.988¡À0.01   half [2, 2, 2]
+    S-first  0.880¡À0.00  0.943¡À0.02  0.965¡À0.02  0.970¡À0.02   half [2, 2, 2]
+  d = 3 (n 251 per seed)
+    R0-cut   0.772¡À0.04
+    O        0.716¡À0.02  0.883¡À0.05  0.916¡À0.07  0.927¡À0.08   half [2, 2, 2]
+    S-flat   0.747  0.920  0.966  0.984   half [2, 2]
+    S-all    0.747  0.910  0.974  0.990   half [2, 2]
+    S-wrong  0.705¡À0.01  0.904¡À0.01  0.956¡À0.02  0.972¡À0.01   half [2, 2, 2]
+    S-first  0.712¡À0.01  0.874¡À0.02  0.923¡À0.05  0.940¡À0.05   half [2, 2, 2]
+  d = 4 (n 160 per seed)
+    R0-cut   0.756¡À0.02
+    O        0.702¡À0.04  0.879¡À0.05  0.912¡À0.08  0.923¡À0.08   half [2, 2, 2]
+    S-flat   0.709  0.906  0.966  0.972   half [2, 2]
+    S-all    0.709  0.906  0.962  0.975   half [2, 2]
+    S-wrong  0.698¡À0.01  0.896¡À0.02  0.963¡À0.01  0.977¡À0.00   half [2, 2, 2]
+    S-first  0.694¡À0.02  0.881¡À0.03  0.925¡À0.03  0.942¡À0.04   half [2, 2, 2]
+  d = 5 (n 54 per seed)
+    R0-cut   0.772¡À0.03
+    O        0.716¡À0.06  0.864¡À0.05  0.914¡À0.07  0.926¡À0.07   half [2, 2, 2]
+    S-flat   0.713  0.935  0.991  0.991   half [2, 2]
+    S-all    0.750  0.917  0.972  0.991   half [2, 2]
+    S-wrong  0.654¡À0.03  0.802¡À0.06  0.920¡À0.08  0.969¡À0.02   half [3, 3, 2]
+    S-first  0.753¡À0.03  0.840¡À0.03  0.907¡À0.07  0.932¡À0.07   half [2, 3, 3]
+  ELIM (oracle-certain, no rule)
+    R0-cut   0.674¡À0.01
+    O        0.636¡À0.00  0.731¡À0.05  0.779¡À0.07  0.798¡À0.08
+    S-flat   0.646  0.793  0.863  0.893
+    S-all    0.648  0.787  0.855  0.891
+    S-wrong  0.630¡À0.01  0.768¡À0.01  0.832¡À0.01  0.863¡À0.01
+    S-first  0.629¡À0.01  0.740¡À0.03  0.788¡À0.05  0.813¡À0.06
+
+T3 STEERING (test time): write the correct value of the first wrong premise; matched control = another wrong fact
+   of the same kind and closure round, not a step of the question. n pooled over seeds; rates pooled.
+  O        final-wrong reached 223 | premises all right 167 | fixable 56 | pairs 20 | beta_fix 0.64¡À0.03
+      one-shot    derived n 20 fix 0.050 ctl 0.050 steer +0.000
+      every round derived n 20 fix 0.100 ctl 0.050 steer +0.050
+      negative    n 1335: follows the corrupted step 0.005, stays right 0.990, other 0.004 | control (unrelated fact corrupted) stays right 0.996
+  S-flat   final-wrong reached 35 | premises all right 23 | fixable 12 | pairs 5 | beta_fix 0.68
+      one-shot    derived n 5 fix 0.200 ctl 0.200 steer +0.000
+      every round derived n 5 fix 0.200 ctl 0.200 steer +0.000
+      negative    n 1023: follows the corrupted step 0.001, stays right 0.998, other 0.001 | control (unrelated fact corrupted) stays right 0.999
+  S-all    final-wrong reached 33 | premises all right 26 | fixable 7 | pairs 2 | beta_fix 0.67
+      one-shot    derived n 2 fix 0.500 ctl 0.500 steer +0.000
+      every round derived n 2 fix 0.000 ctl 0.500 steer -0.500
+      negative    n 1043: follows the corrupted step 0.002, stays right 0.995, other 0.003 | control (unrelated fact corrupted) stays right 0.999
+  S-wrong  final-wrong reached 101 | premises all right 80 | fixable 21 | pairs 6 | beta_fix 0.65¡À0.01
+      one-shot    derived n 6 fix 0.333 ctl 0.167 steer +0.167
+      every round derived n 6 fix 0.333 ctl 0.333 steer +0.000
+      negative    n 1516: follows the corrupted step 0.003, stays right 0.992, other 0.005 | control (unrelated fact corrupted) stays right 0.999
+  S-first  final-wrong reached 193 | premises all right 148 | fixable 45 | pairs 9 | beta_fix 0.64¡À0.02
+      one-shot    derived n 9 fix 0.111 ctl 0.000 steer +0.111
+      every round derived n 9 fix 0.222 ctl 0.000 steer +0.222
+      negative    n 1429: follows the corrupted step 0.004, stays right 0.992, other 0.003 | control (unrelated fact corrupted) stays right 0.997
+
+T3b FIRST-ERROR ITERATIVE (his test): right after k = 1..5 fixes; stuck = all premises right or fixed, answer wrong
+  O        first n   56 right after k 0.179 0.250 0.250 0.250 0.250 | stuck 0.732 too late 0.018 | cascade 0.050 (n 20)
+  O        last  n   56 right after k 0.214 0.250 0.250 0.250 0.250 | stuck 0.732 too late 0.018 | cascade 0.000 (n 18)
+  S-flat   first n   12 right after k 0.167 0.417 0.417 0.417 0.417 | stuck 0.583 too late 0.000 | cascade 0.250 (n 4)
+  S-flat   last  n   12 right after k 0.333 0.417 0.417 0.417 0.417 | stuck 0.583 too late 0.000 | cascade 0.250 (n 4)
+  S-all    first n    7 right after k 0.286 0.429 0.429 0.429 0.429 | stuck 0.571 too late 0.000 | cascade 0.000 (n 3)
+  S-all    last  n    7 right after k 0.429 0.429 0.429 0.429 0.429 | stuck 0.571 too late 0.000 | cascade 0.000 (n 3)
+  S-wrong  first n   21 right after k 0.190 0.286 0.286 0.286 0.286 | stuck 0.714 too late 0.000 | cascade 0.043 (n 23)
+  S-wrong  last  n   21 right after k 0.286 0.286 0.286 0.286 0.286 | stuck 0.714 too late 0.000 | cascade 0.048 (n 21)
+  S-first  first n   45 right after k 0.156 0.244 0.244 0.244 0.244 | stuck 0.756 too late 0.000 | cascade 0.190 (n 21)
+  S-first  last  n   45 right after k 0.178 0.267 0.267 0.267 0.267 | stuck 0.733 too late 0.000 | cascade 0.000 (n 21)
+
+T4 RIGHT ANSWER, WRONG WORKING (questions the closure reaches by round 4 with a premise; same set in every arm)
+  R0-cut   right 0.930¡À0.01 | of right: premise wrong at last round 0.060¡À0.02, wrong when due 0.060¡À0.02 | of wrong: wrong when due 0.271¡À0.02
+  O        right 0.974¡À0.02 | of right: premise wrong at last round 0.023¡À0.01, wrong when due 0.083¡À0.02 | of wrong: wrong when due 0.257¡À0.06
+  S-flat   right 0.994 | of right: premise wrong at last round 0.005, wrong when due 0.056 | of wrong: wrong when due 0.348
+  S-all    right 0.994 | of right: premise wrong at last round 0.003, wrong when due 0.047 | of wrong: wrong when due 0.229
+  S-wrong  right 0.988¡À0.01 | of right: premise wrong at last round 0.016¡À0.00, wrong when due 0.058¡À0.01 | of wrong: wrong when due 0.197¡À0.04
+  S-first  right 0.977¡À0.02 | of right: premise wrong at last round 0.026¡À0.01, wrong when due 0.068¡À0.02 | of wrong: wrong when due 0.242¡À0.08
+  premise dependence of the final answers (53 items; ideal SUB 0.50, DEL 0.54)
+  R0-cut   SUB all 0.324¡À0.04 | right+wrong working 0.298¡À0.06 (n 12) | right+right working 0.365¡À0.04 (n 181)
+           DEL all 0.394¡À0.01 | right+wrong working 0.309¡À0.02 (n 226) | right+right working 0.431¡À0.01 (n 2367)
+  O        SUB all 0.393¡À0.02 | right+wrong working 0.455¡À0.08 (n 21) | right+right working 0.410¡À0.02 (n 186)
+           DEL all 0.465¡À0.04 | right+wrong working 0.446¡À0.08 (n 322) | right+right working 0.481¡À0.03 (n 2408)
+  S-flat   SUB all 0.476 | right+wrong working 0.589 (n 9) | right+right working 0.472 (n 141)
+           DEL all 0.505 | right+wrong working 0.454 (n 156) | right+right working 0.512 (n 1719)
+  S-all    SUB all 0.479 | right+wrong working 0.621 (n 7) | right+right working 0.473 (n 142)
+           DEL all 0.500 | right+wrong working 0.464 (n 138) | right+right working 0.508 (n 1734)
+  S-wrong  SUB all 0.429¡À0.06 | right+wrong working 0.564¡À0.13 (n 19) | right+right working 0.422¡À0.05 (n 198)
+           DEL all 0.487¡À0.01 | right+wrong working 0.448¡À0.03 (n 223) | right+right working 0.497¡À0.01 (n 2565)
+  S-first  SUB all 0.420¡À0.04 | right+wrong working 0.439¡À0.17 (n 16) | right+right working 0.430¡À0.03 (n 200)
+           DEL all 0.467¡À0.03 | right+wrong working 0.461¡À0.08 (n 276) | right+right working 0.481¡À0.02 (n 2473)
+
+T5 KNOWING IT DOES NOT KNOW: AUROC inferred vs open (stratified = within the same episode length and touch count)
+  baselines: touch count 0.927, episode length 0.941
+  R0-cut   round 1 maxp 0.855¡À0.01 -entropy 0.955¡À0.00 amp 0.944¡À0.00 | stratified maxp 0.788¡À0.00 amp 0.737¡À0.03
+  O        round 1 maxp 0.810¡À0.01 -entropy 0.942¡À0.00 amp 0.928¡À0.02 | stratified maxp 0.775¡À0.01 amp 0.675¡À0.11
+  O        round 4 maxp 0.918¡À0.04 -entropy 0.966¡À0.01 amp 0.787¡À0.13 | stratified maxp 0.850¡À0.04 amp 0.547¡À0.09
+  S-flat   round 1 maxp 0.832 -entropy 0.947 amp 0.900 | stratified maxp 0.777 amp 0.556
+  S-flat   round 4 maxp 0.955 -entropy 0.979 amp 0.500 | stratified maxp 0.884 amp 0.363
+  S-all    round 1 maxp 0.829 -entropy 0.944 amp 0.919 | stratified maxp 0.774 amp 0.625
+  S-all    round 4 maxp 0.958 -entropy 0.980 amp 0.578 | stratified maxp 0.887 amp 0.414
+  S-wrong  round 1 maxp 0.816¡À0.01 -entropy 0.944¡À0.00 amp 0.914¡À0.02 | stratified maxp 0.771¡À0.01 amp 0.630¡À0.10
+  S-wrong  round 4 maxp 0.946¡À0.00 -entropy 0.976¡À0.00 amp 0.628¡À0.07 | stratified maxp 0.868¡À0.01 amp 0.465¡À0.07
+  S-first  round 1 maxp 0.810¡À0.01 -entropy 0.943¡À0.00 amp 0.929¡À0.01 | stratified maxp 0.772¡À0.00 amp 0.665¡À0.07
+  S-first  round 4 maxp 0.931¡À0.03 -entropy 0.972¡À0.01 amp 0.827¡À0.09 | stratified maxp 0.860¡À0.03 amp 0.553¡À0.05
+
+T6 ASKING: experiments until the oracle is certain (random 12.20, oracle most-unsure 8.28, floor 6.4 from step 2)
+  R0-cut   highest entropy 10.13¡À0.12 | lowest amplitude 11.70¡À0.70
+  O        highest entropy 9.21¡À0.26 | lowest amplitude 14.72¡À2.42
+  S-flat   highest entropy 8.98 | lowest amplitude 19.88
+  S-all    highest entropy 8.94 | lowest amplitude 18.39
+  S-wrong  highest entropy 9.01¡À0.06 | lowest amplitude 16.24¡À2.86
+  S-first  highest entropy 9.10¡À0.22 | lowest amplitude 14.13¡À2.03
+
+TRAINING: round-loss targets per episode at the end (last 200 batches): active (shown facts among them) / due
+  S-flat_s0    b2000 active 8.72/8.72/8.72/8.72 shown - | b20000 active 8.73/8.73/8.73/8.73 shown (not logged) due 8.7/8.7/8.7/8.7
+  S-flat_s1    b2000 active 8.73/8.73/8.73/8.73 shown 5.00/5.00/5.00/5.00 | b20000 active 8.78/8.78/8.78/8.78 shown 5.03/5.03/5.03/5.03 due 8.8/8.8/8.8/8.8
+  S-all_s0     b2000 active 7.82/8.39/8.60/8.72 shown - | b20000 active 7.82/8.38/8.60/8.73 shown (not logged) due 7.8/8.4/8.6/8.7
+  S-all_s1     b2000 active 7.82/8.39/8.60/8.73 shown 5.00/5.00/5.00/5.00 | b20000 active 7.87/8.44/8.66/8.78 shown 5.03/5.03/5.03/5.03 due 7.9/8.4/8.7/8.8
+  S-wrong_s0   b2000 active 0.19/0.33/0.41/0.47 shown 0.03/0.05/0.04/0.04 | b20000 active 0.09/0.08/0.06/0.06 shown 0.00/0.01/0.00/0.00 due 7.8/8.4/8.6/8.7
+  S-wrong_s1   b2000 active 0.20/0.33/0.43/0.48 shown 0.03/0.05/0.05/0.05 | b20000 active 0.08/0.07/0.05/0.05 shown 0.00/0.00/0.00/0.00 due 7.9/8.4/8.7/8.8
+  S-wrong_s2   b2000 active 0.19/0.34/0.43/0.49 shown 0.03/0.04/0.04/0.04 | b20000 active 0.07/0.06/0.05/0.04 shown 0.01/0.01/0.00/0.00 due 7.8/8.3/8.6/8.7
+  S-first_s0   b2000 active 0.17/0.11/0.03/0.00 shown 0.03/0.02/0.00/0.00 | b20000 active 0.09/0.05/0.03/0.01 shown 0.00/0.00/0.00/0.00 due 7.8/8.4/8.6/8.7
+  S-first_s1   b2000 active 0.19/0.12/0.03/0.00 shown 0.04/0.03/0.00/0.00 | b20000 active 0.07/0.04/0.01/0.00 shown 0.00/0.00/0.00/0.00 due 7.9/8.4/8.7/8.8
+  S-first_s2   b2000 active 0.18/0.12/0.03/0.00 shown 0.02/0.02/0.00/0.00 | b20000 active 0.08/0.05/0.02/0.01 shown 0.00/0.01/0.00/0.00 due 7.8/8.3/8.6/8.7

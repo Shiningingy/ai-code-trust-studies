@@ -1,0 +1,18 @@
+T3 dose check: n pooled over seeds; steer = fix - matched control (derived premises, every round);
+negative = a right answer's derived premise corrupted every round
+
+O        beta median fix n  20 fix 0.100 ctl 0.050 steer +0.050 | negative n 1335 follows 0.005 stays right 0.990 other 0.004; unrelated-corruption control stays right 0.996
+O        beta 5.0    fix n  20 fix 0.250 ctl 0.350 steer -0.100 | negative n 1335 follows 0.124 stays right 0.776 other 0.100; unrelated-corruption control stays right 0.883
+O        beta 34.0   fix n  20 fix 0.250 ctl 0.150 steer +0.100 | negative n 1335 follows 0.244 stays right 0.278 other 0.478; unrelated-corruption control stays right 0.424
+S-flat   beta median fix n   5 fix 0.200 ctl 0.200 steer +0.000 | negative n 1023 follows 0.001 stays right 0.998 other 0.001; unrelated-corruption control stays right 0.999
+S-flat   beta 5.0    fix n   5 fix 0.600 ctl 0.400 steer +0.200 | negative n 1023 follows 0.110 stays right 0.818 other 0.071; unrelated-corruption control stays right 0.908
+S-flat   beta 34.0   fix n   5 fix 0.400 ctl 0.200 steer +0.200 | negative n 1023 follows 0.195 stays right 0.242 other 0.563; unrelated-corruption control stays right 0.370
+S-all    beta median fix n   2 fix 0.000 ctl 0.500 steer -0.500 | negative n 1043 follows 0.002 stays right 0.995 other 0.003; unrelated-corruption control stays right 0.999
+S-all    beta 5.0    fix n   2 fix 0.500 ctl 1.000 steer -0.500 | negative n 1043 follows 0.127 stays right 0.787 other 0.086; unrelated-corruption control stays right 0.895
+S-all    beta 34.0   fix n   2 fix 0.000 ctl 0.000 steer +0.000 | negative n 1043 follows 0.168 stays right 0.217 other 0.616; unrelated-corruption control stays right 0.365
+S-wrong  beta median fix n   6 fix 0.333 ctl 0.333 steer +0.000 | negative n 1516 follows 0.003 stays right 0.992 other 0.005; unrelated-corruption control stays right 0.999
+S-wrong  beta 5.0    fix n   6 fix 0.500 ctl 0.333 steer +0.167 | negative n 1516 follows 0.122 stays right 0.790 other 0.088; unrelated-corruption control stays right 0.877
+S-wrong  beta 34.0   fix n   6 fix 0.167 ctl 0.500 steer -0.333 | negative n 1516 follows 0.214 stays right 0.253 other 0.533; unrelated-corruption control stays right 0.387
+S-first  beta median fix n   9 fix 0.222 ctl 0.000 steer +0.222 | negative n 1429 follows 0.004 stays right 0.992 other 0.003; unrelated-corruption control stays right 0.997
+S-first  beta 5.0    fix n   9 fix 0.444 ctl 0.444 steer +0.000 | negative n 1429 follows 0.115 stays right 0.800 other 0.085; unrelated-corruption control stays right 0.893
+S-first  beta 34.0   fix n   9 fix 0.333 ctl 0.222 steer +0.111 | negative n 1429 follows 0.228 stays right 0.279 other 0.493; unrelated-corruption control stays right 0.429

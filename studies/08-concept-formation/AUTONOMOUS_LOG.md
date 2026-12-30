@@ -912,3 +912,73 @@ Possible next (his call):
 - steering on a weaker checkpoint (more wrong answers, larger n);
 - the phase pool for amplitude;
 - round 2B with this pool as the middle.
+
+## Entry 18, 2026-12-30: does the pool hold the cube, and is derive's chain enough? (his questions after entry 17; his go: "i think your two test ideas is good")
+
+His questions, recorded by Claude from Allen's own words: items 2 and 6 of entry 17 are anti-intuitive. How does the derivation happen? On something as simple as Alchemy, one wrong step should lead to a wrong answer or to errors in other steps. How does the model get its final answer, and how does derive help? After Claude said the model "already learned the cube": can we verify that, or is it the next step? And are we still using parallel weights instead of a more sequential method?
+
+Correction by Claude: "already learned the cube" was an inference from round-1 accuracy on deep questions, not a measurement. Round 1 reads W in 3 hops, and each hop re-queries the memory, which is itself a short sequential chain. So deep questions answered at round 1 could come from those hops as well as from a cube.
+
+**Step.** Two new scripts, analysis only, no training:
+- `output/stage_a/pool/tests/listen.py`: where each question's scratch read goes, by weight (|sim x beta|, summed over heads and hops). Seed 0 of O, S-all and S-flat.
+- `56_cube_and_chain.py`, on all 16 checkpoints:
+  - A1 implied world (14's test) per round;
+  - A2 world violation (33's episodes) at round 1 and the last round;
+  - B1 who each fact may read in the scratch (W only, derivation tree only, a random set of the same size, everything but the tree);
+  - B2 every entry of a question's derivation tree corrupted in every scratch, to a coherent alternative world or to random wrong stones, at the model's own beta or beta 5, against the same number of other entries.
+- Blind review: no must-fix. The reviewer checked rounds_mod against PoolRounds.rounds (difference 0.0), the masks, the overrides and RoundAt.
+  - Applied: eval mode is set again after probe_rounds; an uncorrupted baseline was added to B2.
+  - Noted, not changed: "is a cube" (14's test) would also pass a non-commuting world. It does not matter here, because every table that passed was also the fully right one.
+  - Noted, not changed: the alternative world ignores the shown facts. The one-leaf version is the single-premise steering of entry 17.
+  - Checked: the size cap on random sets never triggered (largest tree 22).
+
+Outputs: `output/stage_a/pool/tests/{listen.json, cube_chain.json, cube_chain.txt}` (table script `cube_chain_table.py`).
+
+**Result.**
+1. **Where a question listens** (listen.py). The single heaviest entry is one of derive's direct premises 43-59% of the time (chance 5%). Yet the premises hold only 8-9% of the read weight (chance 5%), and the whole tree 12-14% (chance 9%). Facts that share the question's potion take 22-23% (chance 15%), and facts that share its stone 14-17% (chance 11%). The scratch read is 0.55 of the W read in O and 0.95 in S-all, by amplitude.
+2. **B1, who to read** (last round, the questions derive reaches in rounds 1-4, mean over seeds):
+
+   | condition | all depths | depth 3 |
+   |---|---|---|
+   | full | 0.97-0.99 | 0.93-0.99 |
+   | W only (no scratch) | 0.90-0.92 | 0.71-0.75 |
+   | tree only | 0.92-0.95 | 0.79-0.84 |
+   | random set, same size | 0.92-0.93 | 0.76-0.82 |
+   | everything but the tree | 0.96-0.99 | 0.88-0.95 |
+
+   - W alone already answers most of these questions.
+   - The tree alone recovers only about a quarter of the scratch's gain. It does 2-4 points better than a random set of the same size at depth 3.
+   - Removing the tree costs 1-5 points.
+   - So derive's chain is neither enough nor needed: the gain comes from many entries at once.
+   - The renormalised versions break (0.30-0.72): out of distribution, because the scratch read gets amplified about 10 times.
+3. **B2, corrupt the whole tree.**
+   - At the model's own beta, answers right drop from 0.97-0.99 to 0.94-0.96, against 0.95-0.97 when the same number of other entries is corrupted. The answer moves to the alternative world's answer 1% of the time.
+   - At beta 5, right is 0.72-0.77 for the tree against 0.80-0.83 for the control, and the answer follows the alternative world 6-8% of the time against 5-6%.
+   - Tree entries matter a little more than other entries. A whole coherent wrong derivation still rarely carries the answer.
+   - Corrupting only the derived steps (the shown leaves are also in W) gives the same picture.
+4. **A1, implied world.** In this probe a table that passes the cube checks is always the fully right one: "is a cube" equals "right cube" in every run. Every such table comes from the 120 episodes in which the evidence fixes all 48 answers. On those episodes:
+
+   | | round 1 | round 4 |
+   |---|---|---|
+   | R0-cut (one round) | 0.09 | – |
+   | O | 0.03 | 0.40 (0.13-0.68) |
+   | S-flat / S-all | 0.03-0.05 | 0.71-0.73 |
+   | S-wrong | 0.03 | 0.63 |
+
+   - Where some answers stay open, the model never commits to one whole cube. It gives each question its own best guess, which is what the per-question loss rewards.
+   - The rounds turn a whole fixed table right far more often.
+5. **A2, cube rule where it is false.**
+   - In worlds that keep Alchemy's statistics but are not cubes, the models answer the cube completion 0.32-0.43 of the time (chance about 0.125).
+   - With the rounds this rises a little in the S arms (non-commuting 0.40 to 0.43). The truth in the "other graph" worlds falls from 0.30 to 0.26.
+   - Recall stays 1.00, and squares in real cubes are right 0.99-1.00 at round 4 in the S arms.
+
+**Reading.**
+- The model does not run derive's chain. Its answer comes mostly from W read in 3 hops. The scratch rounds add a broad consensus: each question reads all 47 other current guesses, weighted most towards facts that share its potion or its stone.
+- It does find the logical premises (they are often the heaviest single entry), but they are a few voices among many. That is why one wrong step, or even a whole wrong derivation, seldom carries to the answer.
+- "Learned the cube" holds in a limited sense. There is a cube-shaped rule, applied about three times more often than chance where it is false. Whole fixed tables come out right after the rounds.
+- Not shown: that the model represents corners and axes. That needs a representation test (decode each stone's corner coordinates and each potion's axis from internal states, as 18_directions.py did for the transformer). Not done.
+
+On his "parallel vs sequential" question:
+- Within a round, each question reads W in 3 sequential hops.
+- Across rounds, all 48 facts update in parallel.
+- No mechanism commits to one fact at a time.

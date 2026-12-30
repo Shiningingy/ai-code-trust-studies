@@ -1,0 +1,3853 @@
+{
+ "R0-cut_s0": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.07333333333333333,
+    "4 per potion": 0.1,
+    "undone": 0.15666666666666668,
+    "cube graph": 0.11666666666666667,
+    "is a cube": 0.04666666666666667,
+    "right cube": 0.04666666666666667,
+    "fixed: is a cube": 0.11666666666666667,
+    "fixed: right cube": 0.11666666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9990662931839402,
+    "sq right": 0.9504643962848297,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9353022978610688,
+    "sq right": 0.6323529411764706,
+    "c": {
+     "n": 381,
+     "cube": 0.37270341207349084,
+     "truth": 0.30183727034120733,
+     "stays": 0.24934383202099739
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.20754716981132076,
+     "truth": 0.5660377358490566,
+     "stays": 0.07547169811320754
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9364570818315312,
+    "sq right": 0.62,
+    "c": {
+     "n": 402,
+     "cube": 0.3482587064676617,
+     "truth": 0.3034825870646766,
+     "stays": 0.26119402985074625
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.4897959183673469,
+     "stays": 0.0
+    }
+   }
+  }
+ },
+ "R0-cut_s1": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.05333333333333334,
+    "4 per potion": 0.056666666666666664,
+    "undone": 0.14,
+    "cube graph": 0.07333333333333333,
+    "is a cube": 0.02666666666666667,
+    "right cube": 0.02666666666666667,
+    "fixed: is a cube": 0.06666666666666667,
+    "fixed: right cube": 0.06666666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9983993597438976,
+    "sq right": 0.9091847265221878,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9584795708893451,
+    "sq right": 0.7205882352941176,
+    "c": {
+     "n": 381,
+     "cube": 0.33070866141732286,
+     "truth": 0.29133858267716534,
+     "stays": 0.2388451443569554
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.3018867924528302,
+     "truth": 0.5471698113207547,
+     "stays": 0.07547169811320754
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.960953143772527,
+    "sq right": 0.74,
+    "c": {
+     "n": 402,
+     "cube": 0.3333333333333333,
+     "truth": 0.3208955223880597,
+     "stays": 0.263681592039801
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.2653061224489796,
+     "truth": 0.5306122448979592,
+     "stays": 0.04081632653061224
+    }
+   }
+  }
+ },
+ "R0-cut_s2": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.07666666666666666,
+    "4 per potion": 0.07333333333333333,
+    "undone": 0.13666666666666666,
+    "cube graph": 0.07333333333333333,
+    "is a cube": 0.03333333333333333,
+    "right cube": 0.03333333333333333,
+    "fixed: is a cube": 0.08333333333333333,
+    "fixed: right cube": 0.08333333333333333,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9973989595838335,
+    "sq right": 0.9215686274509803,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9451691940931064,
+    "sq right": 0.7058823529411765,
+    "c": {
+     "n": 381,
+     "cube": 0.32545931758530183,
+     "truth": 0.26246719160104987,
+     "stays": 0.2204724409448819
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.5660377358490566,
+     "stays": 0.0
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9412628487518355,
+    "sq right": 0.72,
+    "c": {
+     "n": 402,
+     "cube": 0.36069651741293535,
+     "truth": 0.2860696517412935,
+     "stays": 0.23383084577114427
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.2857142857142857,
+     "truth": 0.4897959183673469,
+     "stays": 0.02040816326530612
+    }
+   }
+  }
+ },
+ "O_s0": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.06333333333333334,
+    "4 per potion": 0.08,
+    "undone": 0.12333333333333334,
+    "cube graph": 0.02,
+    "is a cube": 0.013333333333333334,
+    "right cube": 0.013333333333333334,
+    "fixed: is a cube": 0.03333333333333333,
+    "fixed: right cube": 0.03333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.13666666666666666,
+    "4 per potion": 0.14666666666666667,
+    "undone": 0.15666666666666668,
+    "cube graph": 0.06333333333333334,
+    "is a cube": 0.04,
+    "right cube": 0.04,
+    "fixed: is a cube": 0.1,
+    "fixed: right cube": 0.1,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.21333333333333335,
+    "4 per potion": 0.21,
+    "undone": 0.15666666666666668,
+    "cube graph": 0.07,
+    "is a cube": 0.05,
+    "right cube": 0.05,
+    "fixed: is a cube": 0.125,
+    "fixed: right cube": 0.125,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.22666666666666666,
+    "4 per potion": 0.23,
+    "undone": 0.16,
+    "cube graph": 0.07,
+    "is a cube": 0.05333333333333334,
+    "right cube": 0.05333333333333334,
+    "fixed: is a cube": 0.13333333333333333,
+    "fixed: right cube": 0.13333333333333333,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9981992797118847,
+    "sq right": 0.8431372549019608,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.944970531752864,
+    "sq right": 0.6911764705882353,
+    "c": {
+     "n": 381,
+     "cube": 0.32020997375328086,
+     "truth": 0.30971128608923887,
+     "stays": 0.26246719160104987
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.22641509433962265,
+     "truth": 0.6415094339622641,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9426645307702577,
+    "sq right": 0.6,
+    "c": {
+     "n": 402,
+     "cube": 0.2835820895522388,
+     "truth": 0.32587064676616917,
+     "stays": 0.3034825870646766
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.14285714285714285,
+     "truth": 0.6122448979591837,
+     "stays": 0.04081632653061224
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9975323462718421,
+    "sq right": 0.8802889576883385,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.9027216740613204,
+    "sq right": 0.6764705882352942,
+    "c": {
+     "n": 381,
+     "cube": 0.30446194225721784,
+     "truth": 0.2992125984251969,
+     "stays": 0.24146981627296588
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2641509433962264,
+     "truth": 0.660377358490566,
+     "stays": 0.018867924528301886
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8997463623014283,
+    "sq right": 0.68,
+    "c": {
+     "n": 402,
+     "cube": 0.2810945273631841,
+     "truth": 0.291044776119403,
+     "stays": 0.26119402985074625
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.1836734693877551,
+     "truth": 0.5918367346938775,
+     "stays": 0.061224489795918366
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9495559502664298,
+    "d1": 0.9742041712403952,
+    "d2": 0.9450171821305842,
+    "d3": 0.8446215139442231,
+    "d4": 0.85
+   },
+   "W only": {
+    "all": 0.9037300177619894,
+    "d1": 0.9549945115257958,
+    "d2": 0.8917525773195877,
+    "d3": 0.7131474103585658,
+    "d4": 0.6625
+   },
+   "tree only": {
+    "all": 0.9172291296625222,
+    "d1": 0.9582875960482986,
+    "d2": 0.9072164948453608,
+    "d3": 0.7649402390438247,
+    "d4": 0.725
+   },
+   "tree only, renorm": {
+    "all": 0.4895204262877442,
+    "d1": 0.3556531284302964,
+    "d2": 0.7766323024054983,
+    "d3": 0.6852589641434262,
+    "d4": 0.6625
+   },
+   "random only": {
+    "all": 0.9069271758436945,
+    "d1": 0.9582875960482986,
+    "d2": 0.8780068728522337,
+    "d3": 0.7410358565737052,
+    "d4": 0.6875
+   },
+   "random only, renorm": {
+    "all": 0.7296625222024867,
+    "d1": 0.7755214050493963,
+    "d2": 0.6769759450171822,
+    "d3": 0.6095617529880478,
+    "d4": 0.5875
+   },
+   "all but tree": {
+    "all": 0.9310834813499111,
+    "d1": 0.9659714599341384,
+    "d2": 0.9175257731958762,
+    "d3": 0.8087649402390438,
+    "d4": 0.775
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9495559502664298,
+    "follows alt": 0.00497335701598579
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9495559502664298,
+    "follows alt": 0.00497335701598579
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9271758436944938,
+    "follows alt": 0.01349911190053286
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.8287744227353464,
+    "follows alt": 0.04156305506216696
+   },
+   "coherent|control|own beta": {
+    "right": 0.9364120781527531,
+    "follows alt": 0.00852575488454707
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8525754884547069,
+    "follows alt": 0.03978685612788632
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.904330312185297,
+    "follows alt": 0.005035246727089627
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.904330312185297,
+    "follows alt": 0.005035246727089627
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.865055387713998,
+    "follows alt": 0.013091641490433032
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7794561933534743,
+    "follows alt": 0.04632426988922457
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.8912386706948641,
+    "follows alt": 0.00906344410876133
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.797583081570997,
+    "follows alt": 0.045317220543806644
+   },
+   "random|none|own beta": {
+    "right": 0.9495559502664298
+   },
+   "random|none|beta 5": {
+    "right": 0.9495559502664298
+   },
+   "random|tree|own beta": {
+    "right": 0.9285968028419183
+   },
+   "random|tree|beta 5": {
+    "right": 0.8316163410301953
+   },
+   "random|control|own beta": {
+    "right": 0.9321492007104796
+   },
+   "random|control|beta 5": {
+    "right": 0.8252220248667851
+   },
+   "random|none derived|own beta": {
+    "right": 0.904330312185297
+   },
+   "random|none derived|beta 5": {
+    "right": 0.904330312185297
+   },
+   "random|tree derived|own beta": {
+    "right": 0.8620342396777442
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.730110775427996
+   },
+   "random|control derived|own beta": {
+    "right": 0.8942598187311178
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7794561933534743
+   }
+  }
+ },
+ "O_s1": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.056666666666666664,
+    "4 per potion": 0.04666666666666667,
+    "undone": 0.12333333333333334,
+    "cube graph": 0.04,
+    "is a cube": 0.013333333333333334,
+    "right cube": 0.013333333333333334,
+    "fixed: is a cube": 0.03333333333333333,
+    "fixed: right cube": 0.03333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.18666666666666668,
+    "4 per potion": 0.19333333333333333,
+    "undone": 0.23666666666666666,
+    "cube graph": 0.18333333333333332,
+    "is a cube": 0.12,
+    "right cube": 0.12,
+    "fixed: is a cube": 0.3,
+    "fixed: right cube": 0.3,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.2833333333333333,
+    "4 per potion": 0.26666666666666666,
+    "undone": 0.37,
+    "cube graph": 0.30666666666666664,
+    "is a cube": 0.23666666666666666,
+    "right cube": 0.23333333333333334,
+    "fixed: is a cube": 0.5833333333333334,
+    "fixed: right cube": 0.5833333333333334,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.30333333333333334,
+    "4 per potion": 0.31333333333333335,
+    "undone": 0.38666666666666666,
+    "cube graph": 0.34,
+    "is a cube": 0.27666666666666667,
+    "right cube": 0.2733333333333333,
+    "fixed: is a cube": 0.6833333333333333,
+    "fixed: right cube": 0.6833333333333333,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9961984793917567,
+    "sq right": 0.9318885448916409,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9342427653797761,
+    "sq right": 0.8088235294117647,
+    "c": {
+     "n": 381,
+     "cube": 0.3753280839895013,
+     "truth": 0.28608923884514437,
+     "stays": 0.23622047244094488
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2641509433962264,
+     "truth": 0.660377358490566,
+     "stays": 0.018867924528301886
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9383259911894273,
+    "sq right": 0.74,
+    "c": {
+     "n": 402,
+     "cube": 0.35074626865671643,
+     "truth": 0.3034825870646766,
+     "stays": 0.2835820895522388
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.6122448979591837,
+     "stays": 0.061224489795918366
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9991329865279445,
+    "sq right": 0.9938080495356038,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.8837163101781339,
+    "sq right": 0.7352941176470589,
+    "c": {
+     "n": 381,
+     "cube": 0.4041994750656168,
+     "truth": 0.2204724409448819,
+     "stays": 0.1732283464566929
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.22641509433962265,
+     "truth": 0.6415094339622641,
+     "stays": 0.05660377358490566
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8798558269923908,
+    "sq right": 0.74,
+    "c": {
+     "n": 402,
+     "cube": 0.38308457711442784,
+     "truth": 0.2537313432835821,
+     "stays": 0.2064676616915423
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.5714285714285714,
+     "stays": 0.08163265306122448
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.991829484902309,
+    "d1": 0.9917672886937431,
+    "d2": 0.9896907216494846,
+    "d3": 0.9920318725099602,
+    "d4": 1.0
+   },
+   "W only": {
+    "all": 0.9104795737122557,
+    "d1": 0.9621295279912184,
+    "d2": 0.8865979381443299,
+    "d3": 0.701195219123506,
+    "d4": 0.7375
+   },
+   "tree only": {
+    "all": 0.9317939609236234,
+    "d1": 0.968715697036224,
+    "d2": 0.9209621993127147,
+    "d3": 0.8047808764940239,
+    "d4": 0.75
+   },
+   "tree only, renorm": {
+    "all": 0.3850799289520426,
+    "d1": 0.2579582875960483,
+    "d2": 0.6323024054982818,
+    "d3": 0.6175298804780877,
+    "d4": 0.56875
+   },
+   "random only": {
+    "all": 0.925044404973357,
+    "d1": 0.9626783754116356,
+    "d2": 0.9106529209621993,
+    "d3": 0.7729083665338645,
+    "d4": 0.7875
+   },
+   "random only, renorm": {
+    "all": 0.6404973357015986,
+    "d1": 0.6838638858397366,
+    "d2": 0.5652920962199313,
+    "d3": 0.5418326693227091,
+    "d4": 0.575
+   },
+   "all but tree": {
+    "all": 0.9818827708703375,
+    "d1": 0.9884742041712404,
+    "d2": 0.9810996563573883,
+    "d3": 0.9322709163346613,
+    "d4": 0.9875
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.991829484902309,
+    "follows alt": 0.0017761989342806395
+   },
+   "coherent|none|beta 5": {
+    "right": 0.991829484902309,
+    "follows alt": 0.0017761989342806395
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9534635879218473,
+    "follows alt": 0.013143872113676732
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7317939609236235,
+    "follows alt": 0.06820603907637655
+   },
+   "coherent|control|own beta": {
+    "right": 0.9676731793960923,
+    "follows alt": 0.008170515097690942
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8174067495559503,
+    "follows alt": 0.05293072824156306
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9919436052366566,
+    "follows alt": 0.0
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9919436052366566,
+    "follows alt": 0.0
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.959718026183283,
+    "follows alt": 0.008056394763343404
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7734138972809668,
+    "follows alt": 0.05639476334340383
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9748237663645518,
+    "follows alt": 0.004028197381671702
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7875125881168177,
+    "follows alt": 0.05740181268882175
+   },
+   "random|none|own beta": {
+    "right": 0.991829484902309
+   },
+   "random|none|beta 5": {
+    "right": 0.991829484902309
+   },
+   "random|tree|own beta": {
+    "right": 0.9509769094138544
+   },
+   "random|tree|beta 5": {
+    "right": 0.747069271758437
+   },
+   "random|control|own beta": {
+    "right": 0.955595026642984
+   },
+   "random|control|beta 5": {
+    "right": 0.7744227353463587
+   },
+   "random|none derived|own beta": {
+    "right": 0.9919436052366566
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9919436052366566
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9526686807653575
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.6938569989929506
+   },
+   "random|control derived|own beta": {
+    "right": 0.9677744209466264
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7401812688821753
+   }
+  }
+ },
+ "O_s2": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.023333333333333334,
+    "4 per potion": 0.043333333333333335,
+    "undone": 0.10666666666666667,
+    "cube graph": 0.04,
+    "is a cube": 0.0033333333333333335,
+    "right cube": 0.0033333333333333335,
+    "fixed: is a cube": 0.008333333333333333,
+    "fixed: right cube": 0.008333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.15333333333333332,
+    "4 per potion": 0.16666666666666666,
+    "undone": 0.16,
+    "cube graph": 0.09333333333333334,
+    "is a cube": 0.05,
+    "right cube": 0.05,
+    "fixed: is a cube": 0.125,
+    "fixed: right cube": 0.125,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.23,
+    "4 per potion": 0.24,
+    "undone": 0.2,
+    "cube graph": 0.13666666666666666,
+    "is a cube": 0.09666666666666666,
+    "right cube": 0.09666666666666666,
+    "fixed: is a cube": 0.24166666666666667,
+    "fixed: right cube": 0.24166666666666667,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.26666666666666666,
+    "4 per potion": 0.27666666666666667,
+    "undone": 0.26,
+    "cube graph": 0.18333333333333332,
+    "is a cube": 0.15333333333333332,
+    "right cube": 0.15333333333333332,
+    "fixed: is a cube": 0.38333333333333336,
+    "fixed: right cube": 0.38333333333333336,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.998265973055889,
+    "sq right": 0.8957688338493293,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9644394410966162,
+    "sq right": 0.7647058823529411,
+    "c": {
+     "n": 381,
+     "cube": 0.3123359580052493,
+     "truth": 0.34120734908136485,
+     "stays": 0.2755905511811024
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.5660377358490566,
+     "stays": 0.05660377358490566
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9677613135762916,
+    "sq right": 0.56,
+    "c": {
+     "n": 402,
+     "cube": 0.3208955223880597,
+     "truth": 0.31840796019900497,
+     "stays": 0.29850746268656714
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.16326530612244897,
+     "truth": 0.5714285714285714,
+     "stays": 0.04081632653061224
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9979325063358677,
+    "sq right": 0.9669762641898865,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.9079531156877028,
+    "sq right": 0.6764705882352942,
+    "c": {
+     "n": 381,
+     "cube": 0.3359580052493438,
+     "truth": 0.29658792650918636,
+     "stays": 0.2283464566929134
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.16981132075471697,
+     "truth": 0.7547169811320755,
+     "stays": 0.018867924528301886
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.906621278867975,
+    "sq right": 0.66,
+    "c": {
+     "n": 402,
+     "cube": 0.30597014925373134,
+     "truth": 0.2835820895522388,
+     "stays": 0.236318407960199
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.14285714285714285,
+     "truth": 0.673469387755102,
+     "stays": 0.02040816326530612
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9793960923623446,
+    "d1": 0.9901207464324918,
+    "d2": 0.9776632302405498,
+    "d3": 0.9442231075697212,
+    "d4": 0.91875
+   },
+   "W only": {
+    "all": 0.9062166962699822,
+    "d1": 0.9571899012074643,
+    "d2": 0.8762886597938144,
+    "d3": 0.7330677290836654,
+    "d4": 0.70625
+   },
+   "tree only": {
+    "all": 0.9243339253996448,
+    "d1": 0.9588364434687157,
+    "d2": 0.9123711340206185,
+    "d3": 0.8286852589641435,
+    "d4": 0.725
+   },
+   "tree only, renorm": {
+    "all": 0.35701598579040855,
+    "d1": 0.19978046103183314,
+    "d2": 0.6615120274914089,
+    "d3": 0.601593625498008,
+    "d4": 0.65625
+   },
+   "random only": {
+    "all": 0.9133214920071048,
+    "d1": 0.95993413830955,
+    "d2": 0.8865979381443299,
+    "d3": 0.7569721115537849,
+    "d4": 0.725
+   },
+   "random only, renorm": {
+    "all": 0.6987566607460035,
+    "d1": 0.7469813391877058,
+    "d2": 0.6391752577319587,
+    "d3": 0.5378486055776892,
+    "d4": 0.61875
+   },
+   "all but tree": {
+    "all": 0.9644760213143873,
+    "d1": 0.9840834248079035,
+    "d2": 0.9553264604810997,
+    "d3": 0.9083665338645418,
+    "d4": 0.8625
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9793960923623446,
+    "follows alt": 0.0014209591474245115
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9793960923623446,
+    "follows alt": 0.0014209591474245115
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9406749555950267,
+    "follows alt": 0.011012433392539964
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7339253996447602,
+    "follows alt": 0.07815275310834814
+   },
+   "coherent|control|own beta": {
+    "right": 0.949911190053286,
+    "follows alt": 0.010657193605683837
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8088809946714032,
+    "follows alt": 0.06536412078152753
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.959718026183283,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.959718026183283,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9144008056394763,
+    "follows alt": 0.016112789526686808
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7331319234642497,
+    "follows alt": 0.08459214501510574
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9375629405840886,
+    "follows alt": 0.006042296072507553
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7764350453172205,
+    "follows alt": 0.06042296072507553
+   },
+   "random|none|own beta": {
+    "right": 0.9793960923623446
+   },
+   "random|none|beta 5": {
+    "right": 0.9793960923623446
+   },
+   "random|tree|own beta": {
+    "right": 0.9289520426287744
+   },
+   "random|tree|beta 5": {
+    "right": 0.7481349911190053
+   },
+   "random|control|own beta": {
+    "right": 0.9328596802841919
+   },
+   "random|control|beta 5": {
+    "right": 0.7882770870337478
+   },
+   "random|none derived|own beta": {
+    "right": 0.959718026183283
+   },
+   "random|none derived|beta 5": {
+    "right": 0.959718026183283
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9003021148036254
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.675730110775428
+   },
+   "random|control derived|own beta": {
+    "right": 0.9295065458207452
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7462235649546828
+   }
+  }
+ },
+ "S-flat_s0": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.05333333333333334,
+    "4 per potion": 0.06,
+    "undone": 0.11666666666666667,
+    "cube graph": 0.06,
+    "is a cube": 0.01,
+    "right cube": 0.01,
+    "fixed: is a cube": 0.025,
+    "fixed: right cube": 0.025,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.16666666666666666,
+    "4 per potion": 0.17666666666666667,
+    "undone": 0.22,
+    "cube graph": 0.20666666666666667,
+    "is a cube": 0.13333333333333333,
+    "right cube": 0.13333333333333333,
+    "fixed: is a cube": 0.3333333333333333,
+    "fixed: right cube": 0.3333333333333333,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.26666666666666666,
+    "4 per potion": 0.26666666666666666,
+    "undone": 0.34,
+    "cube graph": 0.3233333333333333,
+    "is a cube": 0.23,
+    "right cube": 0.23,
+    "fixed: is a cube": 0.575,
+    "fixed: right cube": 0.575,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.33666666666666667,
+    "4 per potion": 0.3333333333333333,
+    "undone": 0.41,
+    "cube graph": 0.36333333333333334,
+    "is a cube": 0.30333333333333334,
+    "right cube": 0.3,
+    "fixed: is a cube": 0.7416666666666667,
+    "fixed: right cube": 0.7416666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9984660530879018,
+    "sq right": 0.9638802889576883,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9477518045162572,
+    "sq right": 0.7941176470588235,
+    "c": {
+     "n": 381,
+     "cube": 0.4068241469816273,
+     "truth": 0.27296587926509186,
+     "stays": 0.2230971128608924
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.6226415094339622,
+     "stays": 0.0
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9497396876251502,
+    "sq right": 0.72,
+    "c": {
+     "n": 402,
+     "cube": 0.36318407960199006,
+     "truth": 0.2810945273631841,
+     "stays": 0.24378109452736318
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.2653061224489796,
+     "truth": 0.5714285714285714,
+     "stays": 0.0
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9995998399359743,
+    "sq right": 0.9989680082559339,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.9007350506588968,
+    "sq right": 0.8235294117647058,
+    "c": {
+     "n": 381,
+     "cube": 0.4409448818897638,
+     "truth": 0.23622047244094488,
+     "stays": 0.1994750656167979
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.24528301886792453,
+     "truth": 0.6415094339622641,
+     "stays": 0.0
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8969429982645841,
+    "sq right": 0.72,
+    "c": {
+     "n": 402,
+     "cube": 0.39800995024875624,
+     "truth": 0.26865671641791045,
+     "stays": 0.23134328358208955
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.5918367346938775,
+     "stays": 0.02040816326530612
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9960923623445825,
+    "d1": 0.9989023051591658,
+    "d2": 0.9965635738831615,
+    "d3": 0.9840637450199203,
+    "d4": 0.98125
+   },
+   "W only": {
+    "all": 0.9200710479573713,
+    "d1": 0.9758507135016465,
+    "d2": 0.8848797250859106,
+    "d3": 0.7330677290836654,
+    "d4": 0.70625
+   },
+   "tree only": {
+    "all": 0.9495559502664298,
+    "d1": 0.9835345773874863,
+    "d2": 0.929553264604811,
+    "d3": 0.8286852589641435,
+    "d4": 0.825
+   },
+   "tree only, renorm": {
+    "all": 0.2955595026642984,
+    "d1": 0.1734357848518112,
+    "d2": 0.47594501718213056,
+    "d3": 0.5737051792828686,
+    "d4": 0.59375
+   },
+   "random only": {
+    "all": 0.9339253996447602,
+    "d1": 0.9720087815587267,
+    "d2": 0.9089347079037801,
+    "d3": 0.8127490039840638,
+    "d4": 0.78125
+   },
+   "random only, renorm": {
+    "all": 0.6895204262877442,
+    "d1": 0.7178924259055982,
+    "d2": 0.6202749140893471,
+    "d3": 0.6374501992031872,
+    "d4": 0.7
+   },
+   "all but tree": {
+    "all": 0.9843694493783304,
+    "d1": 0.9945115257958288,
+    "d2": 0.9845360824742269,
+    "d3": 0.952191235059761,
+    "d4": 0.91875
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9960923623445825,
+    "follows alt": 0.0
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9960923623445825,
+    "follows alt": 0.0
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9566607460035524,
+    "follows alt": 0.00852575488454707
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7268206039076377,
+    "follows alt": 0.07566607460035524
+   },
+   "coherent|control|own beta": {
+    "right": 0.9701598579040852,
+    "follows alt": 0.00674955595026643
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8202486678507993,
+    "follows alt": 0.05186500888099467
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9909365558912386,
+    "follows alt": 0.0
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9909365558912386,
+    "follows alt": 0.0
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9617321248741189,
+    "follows alt": 0.010070493454179255
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7784491440080564,
+    "follows alt": 0.05337361530715005
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9748237663645518,
+    "follows alt": 0.0030211480362537764
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.8006042296072508,
+    "follows alt": 0.04934541792547835
+   },
+   "random|none|own beta": {
+    "right": 0.9960923623445825
+   },
+   "random|none|beta 5": {
+    "right": 0.9960923623445825
+   },
+   "random|tree|own beta": {
+    "right": 0.9605683836589698
+   },
+   "random|tree|beta 5": {
+    "right": 0.7644760213143872
+   },
+   "random|control|own beta": {
+    "right": 0.9566607460035524
+   },
+   "random|control|beta 5": {
+    "right": 0.7698046181172291
+   },
+   "random|none derived|own beta": {
+    "right": 0.9909365558912386
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9909365558912386
+   },
+   "random|tree derived|own beta": {
+    "right": 0.94662638469285
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.7119838872104733
+   },
+   "random|control derived|own beta": {
+    "right": 0.9718026183282981
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7653575025176234
+   }
+  }
+ },
+ "S-flat_s1": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.07,
+    "4 per potion": 0.08333333333333333,
+    "undone": 0.14333333333333334,
+    "cube graph": 0.056666666666666664,
+    "is a cube": 0.013333333333333334,
+    "right cube": 0.013333333333333334,
+    "fixed: is a cube": 0.03333333333333333,
+    "fixed: right cube": 0.03333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.19333333333333333,
+    "4 per potion": 0.20666666666666667,
+    "undone": 0.24,
+    "cube graph": 0.21333333333333335,
+    "is a cube": 0.14333333333333334,
+    "right cube": 0.14333333333333334,
+    "fixed: is a cube": 0.35833333333333334,
+    "fixed: right cube": 0.35833333333333334,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.2733333333333333,
+    "4 per potion": 0.27666666666666667,
+    "undone": 0.3333333333333333,
+    "cube graph": 0.30333333333333334,
+    "is a cube": 0.24,
+    "right cube": 0.24,
+    "fixed: is a cube": 0.6,
+    "fixed: right cube": 0.6,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.31666666666666665,
+    "4 per potion": 0.3333333333333333,
+    "undone": 0.38,
+    "cube graph": 0.35333333333333333,
+    "is a cube": 0.29,
+    "right cube": 0.29,
+    "fixed: is a cube": 0.7166666666666667,
+    "fixed: right cube": 0.7166666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9985994397759104,
+    "sq right": 0.9380804953560371,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9565591682670022,
+    "sq right": 0.7352941176470589,
+    "c": {
+     "n": 381,
+     "cube": 0.3805774278215223,
+     "truth": 0.2992125984251969,
+     "stays": 0.24934383202099739
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.32075471698113206,
+     "truth": 0.5471698113207547,
+     "stays": 0.07547169811320754
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9587505006007209,
+    "sq right": 0.7,
+    "c": {
+     "n": 402,
+     "cube": 0.34577114427860695,
+     "truth": 0.34577114427860695,
+     "stays": 0.31592039800995025
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.6326530612244898,
+     "stays": 0.02040816326530612
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9995998399359743,
+    "sq right": 0.9948400412796697,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.8916628037878286,
+    "sq right": 0.7794117647058824,
+    "c": {
+     "n": 381,
+     "cube": 0.3937007874015748,
+     "truth": 0.24934383202099739,
+     "stays": 0.2204724409448819
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.6037735849056604,
+     "stays": 0.018867924528301886
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8976104658924042,
+    "sq right": 0.74,
+    "c": {
+     "n": 402,
+     "cube": 0.3781094527363184,
+     "truth": 0.29850746268656714,
+     "stays": 0.2512437810945274
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.6326530612244898,
+     "stays": 0.0
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9914742451154529,
+    "d1": 0.9939626783754116,
+    "d2": 0.9948453608247423,
+    "d3": 0.9840637450199203,
+    "d4": 0.9625
+   },
+   "W only": {
+    "all": 0.919360568383659,
+    "d1": 0.968715697036224,
+    "d2": 0.8900343642611683,
+    "d3": 0.7609561752988048,
+    "d4": 0.7125
+   },
+   "tree only": {
+    "all": 0.9460035523978686,
+    "d1": 0.9714599341383096,
+    "d2": 0.9415807560137457,
+    "d3": 0.848605577689243,
+    "d4": 0.825
+   },
+   "tree only, renorm": {
+    "all": 0.3783303730017762,
+    "d1": 0.23929747530186607,
+    "d2": 0.6013745704467354,
+    "d3": 0.6653386454183267,
+    "d4": 0.7
+   },
+   "random only": {
+    "all": 0.9349911190053286,
+    "d1": 0.9698133918770582,
+    "d2": 0.9106529209621993,
+    "d3": 0.8167330677290837,
+    "d4": 0.8125
+   },
+   "random only, renorm": {
+    "all": 0.7449378330373002,
+    "d1": 0.7678375411635565,
+    "d2": 0.6958762886597938,
+    "d3": 0.6892430278884463,
+    "d4": 0.75
+   },
+   "all but tree": {
+    "all": 0.9868561278863233,
+    "d1": 0.9939626783754116,
+    "d2": 0.9845360824742269,
+    "d3": 0.952191235059761,
+    "d4": 0.96875
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9914742451154529,
+    "follows alt": 0.0014209591474245115
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9914742451154529,
+    "follows alt": 0.0014209591474245115
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9662522202486679,
+    "follows alt": 0.00674955595026643
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.783303730017762,
+    "follows alt": 0.056127886323268206
+   },
+   "coherent|control|own beta": {
+    "right": 0.9733570159857904,
+    "follows alt": 0.004618117229129663
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8373001776198934,
+    "follows alt": 0.04689165186500888
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9869083585095669,
+    "follows alt": 0.0030211480362537764
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9869083585095669,
+    "follows alt": 0.0030211480362537764
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9556898288016112,
+    "follows alt": 0.00906344410876133
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7935548841893253,
+    "follows alt": 0.04833836858006042
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9768378650553877,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.8187311178247734,
+    "follows alt": 0.0513595166163142
+   },
+   "random|none|own beta": {
+    "right": 0.9914742451154529
+   },
+   "random|none|beta 5": {
+    "right": 0.9914742451154529
+   },
+   "random|tree|own beta": {
+    "right": 0.963765541740675
+   },
+   "random|tree|beta 5": {
+    "right": 0.7644760213143872
+   },
+   "random|control|own beta": {
+    "right": 0.9630550621669627
+   },
+   "random|control|beta 5": {
+    "right": 0.7840142095914743
+   },
+   "random|none derived|own beta": {
+    "right": 0.9869083585095669
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9869083585095669
+   },
+   "random|tree derived|own beta": {
+    "right": 0.94662638469285
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.7150050352467271
+   },
+   "random|control derived|own beta": {
+    "right": 0.9768378650553877
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7643504531722054
+   }
+  }
+ },
+ "S-all_s0": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.056666666666666664,
+    "4 per potion": 0.06666666666666667,
+    "undone": 0.12333333333333334,
+    "cube graph": 0.06666666666666667,
+    "is a cube": 0.016666666666666666,
+    "right cube": 0.016666666666666666,
+    "fixed: is a cube": 0.041666666666666664,
+    "fixed: right cube": 0.041666666666666664,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.16666666666666666,
+    "4 per potion": 0.16666666666666666,
+    "undone": 0.23333333333333334,
+    "cube graph": 0.21333333333333335,
+    "is a cube": 0.11666666666666667,
+    "right cube": 0.11666666666666667,
+    "fixed: is a cube": 0.2916666666666667,
+    "fixed: right cube": 0.2916666666666667,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.29,
+    "4 per potion": 0.2866666666666667,
+    "undone": 0.35,
+    "cube graph": 0.32,
+    "is a cube": 0.24,
+    "right cube": 0.24,
+    "fixed: is a cube": 0.6,
+    "fixed: right cube": 0.6,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.33666666666666667,
+    "4 per potion": 0.33666666666666667,
+    "undone": 0.41,
+    "cube graph": 0.36,
+    "is a cube": 0.2966666666666667,
+    "right cube": 0.2966666666666667,
+    "fixed: is a cube": 0.7416666666666667,
+    "fixed: right cube": 0.7416666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9983993597438976,
+    "sq right": 0.9535603715170279,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9445732070723794,
+    "sq right": 0.7647058823529411,
+    "c": {
+     "n": 381,
+     "cube": 0.4015748031496063,
+     "truth": 0.2677165354330709,
+     "stays": 0.2099737532808399
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2641509433962264,
+     "truth": 0.6792452830188679,
+     "stays": 0.0
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9463356027232679,
+    "sq right": 0.78,
+    "c": {
+     "n": 402,
+     "cube": 0.3706467661691542,
+     "truth": 0.2860696517412935,
+     "stays": 0.23880597014925373
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.5102040816326531,
+     "stays": 0.02040816326530612
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9995331465919701,
+    "sq right": 0.9958720330237358,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.8912654791073439,
+    "sq right": 0.7352941176470589,
+    "c": {
+     "n": 381,
+     "cube": 0.4409448818897638,
+     "truth": 0.1968503937007874,
+     "stays": 0.15485564304461943
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.20754716981132076,
+     "truth": 0.7169811320754716,
+     "stays": 0.0
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8858630356427714,
+    "sq right": 0.74,
+    "c": {
+     "n": 402,
+     "cube": 0.39800995024875624,
+     "truth": 0.23880597014925373,
+     "stays": 0.20149253731343283
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.30612244897959184,
+     "truth": 0.5714285714285714,
+     "stays": 0.0
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9953818827708704,
+    "d1": 0.9967069154774972,
+    "d2": 0.9982817869415808,
+    "d3": 0.9880478087649402,
+    "d4": 0.98125
+   },
+   "W only": {
+    "all": 0.9136767317939609,
+    "d1": 0.9709110867178924,
+    "d2": 0.8676975945017182,
+    "d3": 0.7250996015936255,
+    "d4": 0.725
+   },
+   "tree only": {
+    "all": 0.9413854351687388,
+    "d1": 0.9774972557628979,
+    "d2": 0.9226804123711341,
+    "d3": 0.8167330677290837,
+    "d4": 0.79375
+   },
+   "tree only, renorm": {
+    "all": 0.2792184724689165,
+    "d1": 0.16465422612513722,
+    "d2": 0.4261168384879725,
+    "d3": 0.5537848605577689,
+    "d4": 0.61875
+   },
+   "random only": {
+    "all": 0.933570159857904,
+    "d1": 0.9747530186608123,
+    "d2": 0.9020618556701031,
+    "d3": 0.7888446215139442,
+    "d4": 0.80625
+   },
+   "random only, renorm": {
+    "all": 0.67246891651865,
+    "d1": 0.7069154774972558,
+    "d2": 0.5756013745704467,
+    "d3": 0.6374501992031872,
+    "d4": 0.6875
+   },
+   "all but tree": {
+    "all": 0.9854351687388988,
+    "d1": 0.9945115257958288,
+    "d2": 0.9828178694158075,
+    "d3": 0.9442231075697212,
+    "d4": 0.95625
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9953818827708704,
+    "follows alt": 0.0
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9953818827708704,
+    "follows alt": 0.0
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9506216696269982,
+    "follows alt": 0.011367673179396092
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.6962699822380106,
+    "follows alt": 0.08277087033747779
+   },
+   "coherent|control|own beta": {
+    "right": 0.9630550621669627,
+    "follows alt": 0.007104795737122558
+   },
+   "coherent|control|beta 5": {
+    "right": 0.7989342806394316,
+    "follows alt": 0.05293072824156306
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9929506545820745,
+    "follows alt": 0.0
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9929506545820745,
+    "follows alt": 0.0
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9536757301107754,
+    "follows alt": 0.006042296072507553
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7361530715005036,
+    "follows alt": 0.07854984894259819
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9697885196374623,
+    "follows alt": 0.004028197381671702
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7854984894259819,
+    "follows alt": 0.0553877139979859
+   },
+   "random|none|own beta": {
+    "right": 0.9953818827708704
+   },
+   "random|none|beta 5": {
+    "right": 0.9953818827708704
+   },
+   "random|tree|own beta": {
+    "right": 0.9484902309058615
+   },
+   "random|tree|beta 5": {
+    "right": 0.7282415630550622
+   },
+   "random|control|own beta": {
+    "right": 0.9534635879218473
+   },
+   "random|control|beta 5": {
+    "right": 0.7438721136767318
+   },
+   "random|none derived|own beta": {
+    "right": 0.9929506545820745
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9929506545820745
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9365558912386707
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.6827794561933535
+   },
+   "random|control derived|own beta": {
+    "right": 0.9637462235649547
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7250755287009063
+   }
+  }
+ },
+ "S-all_s1": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.05,
+    "4 per potion": 0.043333333333333335,
+    "undone": 0.12333333333333334,
+    "cube graph": 0.05333333333333334,
+    "is a cube": 0.02,
+    "right cube": 0.02,
+    "fixed: is a cube": 0.05,
+    "fixed: right cube": 0.05,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.18666666666666668,
+    "4 per potion": 0.19333333333333333,
+    "undone": 0.23,
+    "cube graph": 0.18666666666666668,
+    "is a cube": 0.12,
+    "right cube": 0.12,
+    "fixed: is a cube": 0.3,
+    "fixed: right cube": 0.3,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.2633333333333333,
+    "4 per potion": 0.27,
+    "undone": 0.34,
+    "cube graph": 0.31,
+    "is a cube": 0.23333333333333334,
+    "right cube": 0.23333333333333334,
+    "fixed: is a cube": 0.575,
+    "fixed: right cube": 0.575,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.3,
+    "4 per potion": 0.30333333333333334,
+    "undone": 0.38666666666666666,
+    "cube graph": 0.3566666666666667,
+    "is a cube": 0.27666666666666667,
+    "right cube": 0.27666666666666667,
+    "fixed: is a cube": 0.6833333333333333,
+    "fixed: right cube": 0.6833333333333333,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9983993597438976,
+    "sq right": 0.9566563467492261,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9539765578438514,
+    "sq right": 0.7205882352941176,
+    "c": {
+     "n": 381,
+     "cube": 0.3989501312335958,
+     "truth": 0.2755905511811024,
+     "stays": 0.2388451443569554
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.6226415094339622,
+     "stays": 0.05660377358490566
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.960218929381925,
+    "sq right": 0.76,
+    "c": {
+     "n": 402,
+     "cube": 0.3756218905472637,
+     "truth": 0.3208955223880597,
+     "stays": 0.2960199004975124
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.6122448979591837,
+     "stays": 0.04081632653061224
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9995998399359743,
+    "sq right": 0.9969040247678018,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.8974240116548573,
+    "sq right": 0.7205882352941176,
+    "c": {
+     "n": 381,
+     "cube": 0.4225721784776903,
+     "truth": 0.2230971128608924,
+     "stays": 0.1968503937007874
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2641509433962264,
+     "truth": 0.5283018867924528,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8990788946736084,
+    "sq right": 0.8,
+    "c": {
+     "n": 402,
+     "cube": 0.39552238805970147,
+     "truth": 0.27611940298507465,
+     "stays": 0.2263681592039801
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.2653061224489796,
+     "truth": 0.5306122448979592,
+     "stays": 0.0
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9928952042628775,
+    "d1": 0.9972557628979144,
+    "d2": 0.9862542955326461,
+    "d3": 0.9920318725099602,
+    "d4": 0.96875
+   },
+   "W only": {
+    "all": 0.922202486678508,
+    "d1": 0.973655323819978,
+    "d2": 0.8900343642611683,
+    "d3": 0.7689243027888446,
+    "d4": 0.69375
+   },
+   "tree only": {
+    "all": 0.933570159857904,
+    "d1": 0.9698133918770582,
+    "d2": 0.915807560137457,
+    "d3": 0.8127490039840638,
+    "d4": 0.775
+   },
+   "tree only, renorm": {
+    "all": 0.32149200710479575,
+    "d1": 0.21624588364434688,
+    "d2": 0.4329896907216495,
+    "d3": 0.6294820717131474,
+    "d4": 0.63125
+   },
+   "random only": {
+    "all": 0.9353463587921848,
+    "d1": 0.9774972557628979,
+    "d2": 0.9089347079037801,
+    "d3": 0.8007968127490039,
+    "d4": 0.7625
+   },
+   "random only, renorm": {
+    "all": 0.6664298401420959,
+    "d1": 0.7041712403951701,
+    "d2": 0.6013745704467354,
+    "d3": 0.5776892430278885,
+    "d4": 0.6125
+   },
+   "all but tree": {
+    "all": 0.9804618117229129,
+    "d1": 0.9945115257958288,
+    "d2": 0.9742268041237113,
+    "d3": 0.9362549800796812,
+    "d4": 0.9125
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9928952042628775,
+    "follows alt": 0.0017761989342806395
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9928952042628775,
+    "follows alt": 0.0017761989342806395
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9602131438721137,
+    "follows alt": 0.008880994671403197
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7349911190053285,
+    "follows alt": 0.0650088809946714
+   },
+   "coherent|control|own beta": {
+    "right": 0.9715808170515098,
+    "follows alt": 0.00497335701598579
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8220248667850799,
+    "follows alt": 0.05150976909413854
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9848942598187311,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9848942598187311,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9566968781470292,
+    "follows alt": 0.008056394763343404
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7522658610271903,
+    "follows alt": 0.06445115810674723
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9677744209466264,
+    "follows alt": 0.0030211480362537764
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7865055387713998,
+    "follows alt": 0.05236656596173213
+   },
+   "random|none|own beta": {
+    "right": 0.9928952042628775
+   },
+   "random|none|beta 5": {
+    "right": 0.9928952042628775
+   },
+   "random|tree|own beta": {
+    "right": 0.955595026642984
+   },
+   "random|tree|beta 5": {
+    "right": 0.772291296625222
+   },
+   "random|control|own beta": {
+    "right": 0.9619893428063944
+   },
+   "random|control|beta 5": {
+    "right": 0.783303730017762
+   },
+   "random|none derived|own beta": {
+    "right": 0.9848942598187311
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9848942598187311
+   },
+   "random|tree derived|own beta": {
+    "right": 0.932527693856999
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.716012084592145
+   },
+   "random|control derived|own beta": {
+    "right": 0.9627391742195368
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7603222557905337
+   }
+  }
+ },
+ "S-wrong_s0": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.05333333333333334,
+    "4 per potion": 0.06,
+    "undone": 0.12,
+    "cube graph": 0.04,
+    "is a cube": 0.013333333333333334,
+    "right cube": 0.013333333333333334,
+    "fixed: is a cube": 0.03333333333333333,
+    "fixed: right cube": 0.03333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.16666666666666666,
+    "4 per potion": 0.16,
+    "undone": 0.21,
+    "cube graph": 0.16666666666666666,
+    "is a cube": 0.10333333333333333,
+    "right cube": 0.10333333333333333,
+    "fixed: is a cube": 0.25833333333333336,
+    "fixed: right cube": 0.25833333333333336,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.24,
+    "4 per potion": 0.24,
+    "undone": 0.31,
+    "cube graph": 0.25,
+    "is a cube": 0.19666666666666666,
+    "right cube": 0.19666666666666666,
+    "fixed: is a cube": 0.49166666666666664,
+    "fixed: right cube": 0.49166666666666664,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.31333333333333335,
+    "4 per potion": 0.30666666666666664,
+    "undone": 0.35,
+    "cube graph": 0.28,
+    "is a cube": 0.24,
+    "right cube": 0.24,
+    "fixed: is a cube": 0.6,
+    "fixed: right cube": 0.6,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9983326663998933,
+    "sq right": 0.9215686274509803,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.956294285146679,
+    "sq right": 0.7647058823529411,
+    "c": {
+     "n": 381,
+     "cube": 0.34908136482939633,
+     "truth": 0.30708661417322836,
+     "stays": 0.2650918635170604
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.24528301886792453,
+     "truth": 0.6415094339622641,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9563476171405687,
+    "sq right": 0.72,
+    "c": {
+     "n": 402,
+     "cube": 0.36318407960199006,
+     "truth": 0.2935323383084577,
+     "stays": 0.2810945273631841
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.5102040816326531,
+     "stays": 0.02040816326530612
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9991329865279445,
+    "sq right": 0.9886480908152735,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.9020594662605126,
+    "sq right": 0.7647058823529411,
+    "c": {
+     "n": 381,
+     "cube": 0.3674540682414698,
+     "truth": 0.2545931758530184,
+     "stays": 0.2125984251968504
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.5660377358490566,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8958083032972901,
+    "sq right": 0.72,
+    "c": {
+     "n": 402,
+     "cube": 0.3855721393034826,
+     "truth": 0.27611940298507465,
+     "stays": 0.2512437810945274
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.5714285714285714,
+     "stays": 0.02040816326530612
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9822380106571936,
+    "d1": 0.9862788144895719,
+    "d2": 0.9810996563573883,
+    "d3": 0.9601593625498008,
+    "d4": 0.975
+   },
+   "W only": {
+    "all": 0.9026642984014209,
+    "d1": 0.9549945115257958,
+    "d2": 0.8780068728522337,
+    "d3": 0.7131474103585658,
+    "d4": 0.69375
+   },
+   "tree only": {
+    "all": 0.9197158081705151,
+    "d1": 0.9533479692645445,
+    "d2": 0.9192439862542955,
+    "d3": 0.7888446215139442,
+    "d4": 0.74375
+   },
+   "tree only, renorm": {
+    "all": 0.28454706927175843,
+    "d1": 0.16465422612513722,
+    "d2": 0.47079037800687284,
+    "d3": 0.5338645418326693,
+    "d4": 0.58125
+   },
+   "random only": {
+    "all": 0.91651865008881,
+    "d1": 0.9560922063666301,
+    "d2": 0.8883161512027491,
+    "d3": 0.796812749003984,
+    "d4": 0.75625
+   },
+   "random only, renorm": {
+    "all": 0.6461811722912967,
+    "d1": 0.6899012074643249,
+    "d2": 0.5670103092783505,
+    "d3": 0.5338645418326693,
+    "d4": 0.6125
+   },
+   "all but tree": {
+    "all": 0.969449378330373,
+    "d1": 0.9829857299670691,
+    "d2": 0.9621993127147767,
+    "d3": 0.9203187250996016,
+    "d4": 0.91875
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9822380106571936,
+    "follows alt": 0.003197158081705151
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9822380106571936,
+    "follows alt": 0.003197158081705151
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9420959147424511,
+    "follows alt": 0.012078152753108348
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7275310834813499,
+    "follows alt": 0.07104795737122557
+   },
+   "coherent|control|own beta": {
+    "right": 0.9488454706927176,
+    "follows alt": 0.011367673179396092
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8003552397868561,
+    "follows alt": 0.059325044404973354
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9748237663645518,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9748237663645518,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9295065458207452,
+    "follows alt": 0.008056394763343404
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7482376636455186,
+    "follows alt": 0.06143001007049345
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9496475327291037,
+    "follows alt": 0.010070493454179255
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7603222557905337,
+    "follows alt": 0.06747230614300101
+   },
+   "random|none|own beta": {
+    "right": 0.9822380106571936
+   },
+   "random|none|beta 5": {
+    "right": 0.9822380106571936
+   },
+   "random|tree|own beta": {
+    "right": 0.9310834813499111
+   },
+   "random|tree|beta 5": {
+    "right": 0.758081705150977
+   },
+   "random|control|own beta": {
+    "right": 0.9310834813499111
+   },
+   "random|control|beta 5": {
+    "right": 0.7577264653641208
+   },
+   "random|none derived|own beta": {
+    "right": 0.9748237663645518
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9748237663645518
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9133937562940584
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.6908358509566969
+   },
+   "random|control derived|own beta": {
+    "right": 0.9335347432024169
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7391742195367573
+   }
+  }
+ },
+ "S-wrong_s1": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.04,
+    "4 per potion": 0.043333333333333335,
+    "undone": 0.13333333333333333,
+    "cube graph": 0.05,
+    "is a cube": 0.013333333333333334,
+    "right cube": 0.013333333333333334,
+    "fixed: is a cube": 0.03333333333333333,
+    "fixed: right cube": 0.03333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.19666666666666666,
+    "4 per potion": 0.19,
+    "undone": 0.22,
+    "cube graph": 0.19,
+    "is a cube": 0.12666666666666668,
+    "right cube": 0.12666666666666668,
+    "fixed: is a cube": 0.31666666666666665,
+    "fixed: right cube": 0.31666666666666665,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.27,
+    "4 per potion": 0.28,
+    "undone": 0.30333333333333334,
+    "cube graph": 0.2866666666666667,
+    "is a cube": 0.20333333333333334,
+    "right cube": 0.20333333333333334,
+    "fixed: is a cube": 0.5083333333333333,
+    "fixed: right cube": 0.5083333333333333,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.31,
+    "4 per potion": 0.32,
+    "undone": 0.36666666666666664,
+    "cube graph": 0.3333333333333333,
+    "is a cube": 0.27,
+    "right cube": 0.27,
+    "fixed: is a cube": 0.675,
+    "fixed: right cube": 0.675,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.998265973055889,
+    "sq right": 0.8947368421052632,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9542414409641745,
+    "sq right": 0.7058823529411765,
+    "c": {
+     "n": 381,
+     "cube": 0.33858267716535434,
+     "truth": 0.29133858267716534,
+     "stays": 0.2388451443569554
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.5849056603773585,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9569483380056067,
+    "sq right": 0.7,
+    "c": {
+     "n": 402,
+     "cube": 0.32338308457711445,
+     "truth": 0.31592039800995025,
+     "stays": 0.2935323383084577
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.22448979591836735,
+     "truth": 0.5306122448979592,
+     "stays": 0.061224489795918366
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9997999199679872,
+    "sq right": 0.9803921568627451,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.89848354413615,
+    "sq right": 0.6911764705882353,
+    "c": {
+     "n": 381,
+     "cube": 0.3569553805774278,
+     "truth": 0.2545931758530184,
+     "stays": 0.2099737532808399
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2641509433962264,
+     "truth": 0.5471698113207547,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8975437191296222,
+    "sq right": 0.76,
+    "c": {
+     "n": 402,
+     "cube": 0.373134328358209,
+     "truth": 0.2860696517412935,
+     "stays": 0.23383084577114427
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.5714285714285714,
+     "stays": 0.0
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9907637655417407,
+    "d1": 0.9934138309549945,
+    "d2": 0.993127147766323,
+    "d3": 0.9760956175298805,
+    "d4": 0.975
+   },
+   "W only": {
+    "all": 0.9019538188277088,
+    "d1": 0.9566410537870472,
+    "d2": 0.8676975945017182,
+    "d3": 0.7051792828685259,
+    "d4": 0.7125
+   },
+   "tree only": {
+    "all": 0.9246891651865009,
+    "d1": 0.9577387486278814,
+    "d2": 0.9054982817869416,
+    "d3": 0.7888446215139442,
+    "d4": 0.83125
+   },
+   "tree only, renorm": {
+    "all": 0.3467140319715808,
+    "d1": 0.20965971459934138,
+    "d2": 0.6082474226804123,
+    "d3": 0.5776892430278885,
+    "d4": 0.59375
+   },
+   "random only": {
+    "all": 0.9200710479573713,
+    "d1": 0.9566410537870472,
+    "d2": 0.8986254295532646,
+    "d3": 0.7768924302788844,
+    "d4": 0.80625
+   },
+   "random only, renorm": {
+    "all": 0.6728241563055062,
+    "d1": 0.6975850713501647,
+    "d2": 0.6374570446735395,
+    "d3": 0.601593625498008,
+    "d4": 0.63125
+   },
+   "all but tree": {
+    "all": 0.9801065719360569,
+    "d1": 0.991218441273326,
+    "d2": 0.9707903780068728,
+    "d3": 0.9442231075697212,
+    "d4": 0.94375
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9907637655417407,
+    "follows alt": 0.0007104795737122557
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9907637655417407,
+    "follows alt": 0.0007104795737122557
+   },
+   "coherent|tree|own beta": {
+    "right": 0.952753108348135,
+    "follows alt": 0.011367673179396092
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.69449378330373,
+    "follows alt": 0.08596802841918295
+   },
+   "coherent|control|own beta": {
+    "right": 0.9619893428063944,
+    "follows alt": 0.004262877442273535
+   },
+   "coherent|control|beta 5": {
+    "right": 0.7936056838365897,
+    "follows alt": 0.0586145648312611
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9859013091641491,
+    "follows alt": 0.0
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9859013091641491,
+    "follows alt": 0.0
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9506545820745217,
+    "follows alt": 0.012084592145015106
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7270896273917422,
+    "follows alt": 0.06948640483383686
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9677744209466264,
+    "follows alt": 0.007049345417925478
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7653575025176234,
+    "follows alt": 0.06445115810674723
+   },
+   "random|none|own beta": {
+    "right": 0.9907637655417407
+   },
+   "random|none|beta 5": {
+    "right": 0.9907637655417407
+   },
+   "random|tree|own beta": {
+    "right": 0.9413854351687388
+   },
+   "random|tree|beta 5": {
+    "right": 0.7122557726465364
+   },
+   "random|control|own beta": {
+    "right": 0.9509769094138544
+   },
+   "random|control|beta 5": {
+    "right": 0.7502664298401421
+   },
+   "random|none derived|own beta": {
+    "right": 0.9859013091641491
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9859013091641491
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9244712990936556
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.6646525679758308
+   },
+   "random|control derived|own beta": {
+    "right": 0.9617321248741189
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7200402819738168
+   }
+  }
+ },
+ "S-wrong_s2": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.03666666666666667,
+    "4 per potion": 0.04,
+    "undone": 0.11666666666666667,
+    "cube graph": 0.043333333333333335,
+    "is a cube": 0.006666666666666667,
+    "right cube": 0.006666666666666667,
+    "fixed: is a cube": 0.016666666666666666,
+    "fixed: right cube": 0.016666666666666666,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.17,
+    "4 per potion": 0.2,
+    "undone": 0.22,
+    "cube graph": 0.16,
+    "is a cube": 0.09666666666666666,
+    "right cube": 0.09666666666666666,
+    "fixed: is a cube": 0.24166666666666667,
+    "fixed: right cube": 0.24166666666666667,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.25333333333333335,
+    "4 per potion": 0.27666666666666667,
+    "undone": 0.30666666666666664,
+    "cube graph": 0.24666666666666667,
+    "is a cube": 0.20333333333333334,
+    "right cube": 0.20333333333333334,
+    "fixed: is a cube": 0.5083333333333333,
+    "fixed: right cube": 0.5083333333333333,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.30333333333333334,
+    "4 per potion": 0.30666666666666664,
+    "undone": 0.35333333333333333,
+    "cube graph": 0.30333333333333334,
+    "is a cube": 0.24333333333333335,
+    "right cube": 0.24333333333333335,
+    "fixed: is a cube": 0.6083333333333333,
+    "fixed: right cube": 0.6083333333333333,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9971988795518207,
+    "sq right": 0.9370485036119711,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9533805708231243,
+    "sq right": 0.7352941176470589,
+    "c": {
+     "n": 381,
+     "cube": 0.3779527559055118,
+     "truth": 0.28608923884514437,
+     "stays": 0.2440944881889764
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.2830188679245283,
+     "truth": 0.6037735849056604,
+     "stays": 0.05660377358490566
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9574155653450808,
+    "sq right": 0.66,
+    "c": {
+     "n": 402,
+     "cube": 0.3656716417910448,
+     "truth": 0.2885572139303483,
+     "stays": 0.2860696517412935
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.5102040816326531,
+     "stays": 0.04081632653061224
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9990662931839402,
+    "sq right": 0.9917440660474717,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.8947751804516257,
+    "sq right": 0.7205882352941176,
+    "c": {
+     "n": 381,
+     "cube": 0.3884514435695538,
+     "truth": 0.24934383202099739,
+     "stays": 0.2020997375328084
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.20754716981132076,
+     "truth": 0.660377358490566,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8924709651581898,
+    "sq right": 0.7,
+    "c": {
+     "n": 402,
+     "cube": 0.3781094527363184,
+     "truth": 0.24875621890547264,
+     "stays": 0.23383084577114427
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.22448979591836735,
+     "truth": 0.5714285714285714,
+     "stays": 0.0
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9911190053285968,
+    "d1": 0.9939626783754116,
+    "d2": 0.9896907216494846,
+    "d3": 0.9800796812749004,
+    "d4": 0.98125
+   },
+   "W only": {
+    "all": 0.9062166962699822,
+    "d1": 0.9698133918770582,
+    "d2": 0.8573883161512027,
+    "d3": 0.6972111553784861,
+    "d4": 0.6875
+   },
+   "tree only": {
+    "all": 0.9321492007104796,
+    "d1": 0.968715697036224,
+    "d2": 0.915807560137457,
+    "d3": 0.8047808764940239,
+    "d4": 0.775
+   },
+   "tree only, renorm": {
+    "all": 0.4145648312611012,
+    "d1": 0.29418221734357847,
+    "d2": 0.627147766323024,
+    "d3": 0.6573705179282868,
+    "d4": 0.63125
+   },
+   "random only": {
+    "all": 0.9161634103019538,
+    "d1": 0.9703622392974753,
+    "d2": 0.8676975945017182,
+    "d3": 0.7370517928286853,
+    "d4": 0.75625
+   },
+   "random only, renorm": {
+    "all": 0.6436944937833037,
+    "d1": 0.6904500548847421,
+    "d2": 0.5652920962199313,
+    "d3": 0.545816733067729,
+    "d4": 0.55
+   },
+   "all but tree": {
+    "all": 0.9758436944937833,
+    "d1": 0.9923161361141603,
+    "d2": 0.9707903780068728,
+    "d3": 0.9083665338645418,
+    "d4": 0.9125
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9911190053285968,
+    "follows alt": 0.0007104795737122557
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9911190053285968,
+    "follows alt": 0.0007104795737122557
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9492007104795737,
+    "follows alt": 0.011012433392539964
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7289520426287744,
+    "follows alt": 0.0763765541740675
+   },
+   "coherent|control|own beta": {
+    "right": 0.9644760213143873,
+    "follows alt": 0.009591474245115453
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8145648312611012,
+    "follows alt": 0.05968028419182948
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9859013091641491,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9859013091641491,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9476334340382678,
+    "follows alt": 0.012084592145015106
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7522658610271903,
+    "follows alt": 0.08459214501510574
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9677744209466264,
+    "follows alt": 0.008056394763343404
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7643504531722054,
+    "follows alt": 0.07150050352467271
+   },
+   "random|none|own beta": {
+    "right": 0.9911190053285968
+   },
+   "random|none|beta 5": {
+    "right": 0.9911190053285968
+   },
+   "random|tree|own beta": {
+    "right": 0.9399644760213144
+   },
+   "random|tree|beta 5": {
+    "right": 0.747069271758437
+   },
+   "random|control|own beta": {
+    "right": 0.949911190053286
+   },
+   "random|control|beta 5": {
+    "right": 0.7769094138543516
+   },
+   "random|none derived|own beta": {
+    "right": 0.9859013091641491
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9859013091641491
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9204431017119838
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.6958710976837865
+   },
+   "random|control derived|own beta": {
+    "right": 0.9577039274924471
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7512588116817724
+   }
+  }
+ },
+ "S-first_s0": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.06,
+    "4 per potion": 0.07333333333333333,
+    "undone": 0.12,
+    "cube graph": 0.02666666666666667,
+    "is a cube": 0.013333333333333334,
+    "right cube": 0.013333333333333334,
+    "fixed: is a cube": 0.03333333333333333,
+    "fixed: right cube": 0.03333333333333333,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.14333333333333334,
+    "4 per potion": 0.15666666666666668,
+    "undone": 0.16,
+    "cube graph": 0.06,
+    "is a cube": 0.04666666666666667,
+    "right cube": 0.04666666666666667,
+    "fixed: is a cube": 0.11666666666666667,
+    "fixed: right cube": 0.11666666666666667,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.20333333333333334,
+    "4 per potion": 0.21333333333333335,
+    "undone": 0.20333333333333334,
+    "cube graph": 0.08333333333333333,
+    "is a cube": 0.07333333333333333,
+    "right cube": 0.07333333333333333,
+    "fixed: is a cube": 0.18333333333333332,
+    "fixed: right cube": 0.18333333333333332,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.22333333333333333,
+    "4 per potion": 0.22666666666666666,
+    "undone": 0.20666666666666667,
+    "cube graph": 0.09666666666666666,
+    "is a cube": 0.08666666666666667,
+    "right cube": 0.08666666666666667,
+    "fixed: is a cube": 0.21666666666666667,
+    "fixed: right cube": 0.21666666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9983326663998933,
+    "sq right": 0.8637770897832817,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9572875968478909,
+    "sq right": 0.6176470588235294,
+    "c": {
+     "n": 381,
+     "cube": 0.29396325459317585,
+     "truth": 0.3438320209973753,
+     "stays": 0.2887139107611549
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.20754716981132076,
+     "truth": 0.660377358490566,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9588839941262849,
+    "sq right": 0.62,
+    "c": {
+     "n": 402,
+     "cube": 0.291044776119403,
+     "truth": 0.3009950248756219,
+     "stays": 0.30845771144278605
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.6122448979591837,
+     "stays": 0.061224489795918366
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9980658930238763,
+    "sq right": 0.9019607843137255,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.9184159989404675,
+    "sq right": 0.6617647058823529,
+    "c": {
+     "n": 381,
+     "cube": 0.2992125984251969,
+     "truth": 0.31496062992125984,
+     "stays": 0.23097112860892388
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.20754716981132076,
+     "truth": 0.7169811320754716,
+     "stays": 0.03773584905660377
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.9164330529969297,
+    "sq right": 0.64,
+    "c": {
+     "n": 402,
+     "cube": 0.2860696517412935,
+     "truth": 0.31840796019900497,
+     "stays": 0.2885572139303483
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.14285714285714285,
+     "truth": 0.6326530612244898,
+     "stays": 0.02040816326530612
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9591474245115453,
+    "d1": 0.9769484083424808,
+    "d2": 0.9501718213058419,
+    "d3": 0.8884462151394422,
+    "d4": 0.9
+   },
+   "W only": {
+    "all": 0.9037300177619894,
+    "d1": 0.9577387486278814,
+    "d2": 0.8762886597938144,
+    "d3": 0.7211155378486056,
+    "d4": 0.675
+   },
+   "tree only": {
+    "all": 0.9186500888099467,
+    "d1": 0.9577387486278814,
+    "d2": 0.9020618556701031,
+    "d3": 0.7848605577689243,
+    "d4": 0.74375
+   },
+   "tree only, renorm": {
+    "all": 0.4706927175843694,
+    "d1": 0.3150384193194292,
+    "d2": 0.7749140893470791,
+    "d3": 0.7290836653386454,
+    "d4": 0.73125
+   },
+   "random only": {
+    "all": 0.9087033747779751,
+    "d1": 0.9566410537870472,
+    "d2": 0.872852233676976,
+    "d3": 0.7569721115537849,
+    "d4": 0.73125
+   },
+   "random only, renorm": {
+    "all": 0.713676731793961,
+    "d1": 0.7579582875960483,
+    "d2": 0.6443298969072165,
+    "d3": 0.6215139442231076,
+    "d4": 0.60625
+   },
+   "all but tree": {
+    "all": 0.9385435168738899,
+    "d1": 0.973655323819978,
+    "d2": 0.9089347079037801,
+    "d3": 0.8326693227091634,
+    "d4": 0.8125
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9591474245115453,
+    "follows alt": 0.004262877442273535
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9591474245115453,
+    "follows alt": 0.004262877442273535
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9342806394316163,
+    "follows alt": 0.012788632326820605
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.8220248667850799,
+    "follows alt": 0.04191829484902309
+   },
+   "coherent|control|own beta": {
+    "right": 0.9374777975133215,
+    "follows alt": 0.012078152753108348
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8483126110124334,
+    "follows alt": 0.04547069271758437
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9264853977844915,
+    "follows alt": 0.004028197381671702
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9264853977844915,
+    "follows alt": 0.004028197381671702
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.8912386706948641,
+    "follows alt": 0.015105740181268883
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.770392749244713,
+    "follows alt": 0.05337361530715005
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9073514602215509,
+    "follows alt": 0.013091641490433032
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7794561933534743,
+    "follows alt": 0.050352467270896276
+   },
+   "random|none|own beta": {
+    "right": 0.9591474245115453
+   },
+   "random|none|beta 5": {
+    "right": 0.9591474245115453
+   },
+   "random|tree|own beta": {
+    "right": 0.9349911190053286
+   },
+   "random|tree|beta 5": {
+    "right": 0.830550621669627
+   },
+   "random|control|own beta": {
+    "right": 0.930373001776199
+   },
+   "random|control|beta 5": {
+    "right": 0.8131438721136768
+   },
+   "random|none derived|own beta": {
+    "right": 0.9264853977844915
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9264853977844915
+   },
+   "random|tree derived|own beta": {
+    "right": 0.8721047331319235
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.7311178247734139
+   },
+   "random|control derived|own beta": {
+    "right": 0.9003021148036254
+   },
+   "random|control derived|beta 5": {
+    "right": 0.75730110775428
+   }
+  }
+ },
+ "S-first_s1": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.03666666666666667,
+    "4 per potion": 0.056666666666666664,
+    "undone": 0.11666666666666667,
+    "cube graph": 0.043333333333333335,
+    "is a cube": 0.006666666666666667,
+    "right cube": 0.006666666666666667,
+    "fixed: is a cube": 0.016666666666666666,
+    "fixed: right cube": 0.016666666666666666,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.16333333333333333,
+    "4 per potion": 0.17333333333333334,
+    "undone": 0.21333333333333335,
+    "cube graph": 0.16333333333333333,
+    "is a cube": 0.09333333333333334,
+    "right cube": 0.09333333333333334,
+    "fixed: is a cube": 0.23333333333333334,
+    "fixed: right cube": 0.23333333333333334,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.26,
+    "4 per potion": 0.25666666666666665,
+    "undone": 0.31666666666666665,
+    "cube graph": 0.2733333333333333,
+    "is a cube": 0.20333333333333334,
+    "right cube": 0.20333333333333334,
+    "fixed: is a cube": 0.5083333333333333,
+    "fixed: right cube": 0.5083333333333333,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.3233333333333333,
+    "4 per potion": 0.3333333333333333,
+    "undone": 0.38,
+    "cube graph": 0.3333333333333333,
+    "is a cube": 0.2733333333333333,
+    "right cube": 0.2733333333333333,
+    "fixed: is a cube": 0.6833333333333333,
+    "fixed: right cube": 0.6833333333333333,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.9977324263038548,
+    "sq right": 0.9174406604747162,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9531156877028011,
+    "sq right": 0.7058823529411765,
+    "c": {
+     "n": 381,
+     "cube": 0.3753280839895013,
+     "truth": 0.31758530183727035,
+     "stays": 0.2572178477690289
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.24528301886792453,
+     "truth": 0.5849056603773585,
+     "stays": 0.07547169811320754
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9540114804431985,
+    "sq right": 0.76,
+    "c": {
+     "n": 402,
+     "cube": 0.31592039800995025,
+     "truth": 0.3333333333333333,
+     "stays": 0.3034825870646766
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.5306122448979592,
+     "stays": 0.10204081632653061
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.999266373215953,
+    "sq right": 0.9886480908152735,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.900668829878816,
+    "sq right": 0.6911764705882353,
+    "c": {
+     "n": 381,
+     "cube": 0.4015748031496063,
+     "truth": 0.2650918635170604,
+     "stays": 0.2178477690288714
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.24528301886792453,
+     "truth": 0.6415094339622641,
+     "stays": 0.07547169811320754
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.8996128687758643,
+    "sq right": 0.78,
+    "c": {
+     "n": 402,
+     "cube": 0.35572139303482586,
+     "truth": 0.27611940298507465,
+     "stays": 0.2537313432835821
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.5306122448979592,
+     "stays": 0.08163265306122448
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9900532859680284,
+    "d1": 0.9945115257958288,
+    "d2": 0.9862542955326461,
+    "d3": 0.9800796812749004,
+    "d4": 0.96875
+   },
+   "W only": {
+    "all": 0.9122557726465365,
+    "d1": 0.9681668496158068,
+    "d2": 0.8797250859106529,
+    "d3": 0.7051792828685259,
+    "d4": 0.71875
+   },
+   "tree only": {
+    "all": 0.9396092362344582,
+    "d1": 0.9709110867178924,
+    "d2": 0.9243986254295533,
+    "d3": 0.8326693227091634,
+    "d4": 0.80625
+   },
+   "tree only, renorm": {
+    "all": 0.35950266429840144,
+    "d1": 0.23874862788144896,
+    "d2": 0.5498281786941581,
+    "d3": 0.6055776892430279,
+    "d4": 0.65625
+   },
+   "random only": {
+    "all": 0.9261101243339254,
+    "d1": 0.9637760702524698,
+    "d2": 0.9020618556701031,
+    "d3": 0.796812749003984,
+    "d4": 0.7875
+   },
+   "random only, renorm": {
+    "all": 0.6426287744227354,
+    "d1": 0.6783754116355654,
+    "d2": 0.5773195876288659,
+    "d3": 0.5896414342629482,
+    "d4": 0.55625
+   },
+   "all but tree": {
+    "all": 0.9797513321492007,
+    "d1": 0.9906695938529089,
+    "d2": 0.9725085910652921,
+    "d3": 0.9482071713147411,
+    "d4": 0.93125
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9900532859680284,
+    "follows alt": 0.0014209591474245115
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9900532859680284,
+    "follows alt": 0.0014209591474245115
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9573712255772646,
+    "follows alt": 0.009591474245115453
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7438721136767318,
+    "follows alt": 0.07495559502664298
+   },
+   "coherent|control|own beta": {
+    "right": 0.9616341030195382,
+    "follows alt": 0.007460035523978685
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8156305506216697,
+    "follows alt": 0.056483126110124335
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9818731117824774,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9818731117824774,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9506545820745217,
+    "follows alt": 0.008056394763343404
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7482376636455186,
+    "follows alt": 0.05840886203423968
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9677744209466264,
+    "follows alt": 0.004028197381671702
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.7734138972809668,
+    "follows alt": 0.06143001007049345
+   },
+   "random|none|own beta": {
+    "right": 0.9900532859680284
+   },
+   "random|none|beta 5": {
+    "right": 0.9900532859680284
+   },
+   "random|tree|own beta": {
+    "right": 0.944582593250444
+   },
+   "random|tree|beta 5": {
+    "right": 0.7371225577264654
+   },
+   "random|control|own beta": {
+    "right": 0.9506216696269982
+   },
+   "random|control|beta 5": {
+    "right": 0.7662522202486679
+   },
+   "random|none derived|own beta": {
+    "right": 0.9818731117824774
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9818731117824774
+   },
+   "random|tree derived|own beta": {
+    "right": 0.9355488418932527
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.67472306143001
+   },
+   "random|control derived|own beta": {
+    "right": 0.9566968781470292
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7442094662638469
+   }
+  }
+ },
+ "S-first_s2": {
+  "implied world": {
+   "round 1": {
+    "3 per stone": 0.056666666666666664,
+    "4 per potion": 0.056666666666666664,
+    "undone": 0.12,
+    "cube graph": 0.023333333333333334,
+    "is a cube": 0.016666666666666666,
+    "right cube": 0.016666666666666666,
+    "fixed: is a cube": 0.041666666666666664,
+    "fixed: right cube": 0.041666666666666664,
+    "fixed episodes": 120
+   },
+   "round 2": {
+    "3 per stone": 0.15,
+    "4 per potion": 0.15333333333333332,
+    "undone": 0.17333333333333334,
+    "cube graph": 0.09,
+    "is a cube": 0.06333333333333334,
+    "right cube": 0.06333333333333334,
+    "fixed: is a cube": 0.15833333333333333,
+    "fixed: right cube": 0.15833333333333333,
+    "fixed episodes": 120
+   },
+   "round 3": {
+    "3 per stone": 0.23,
+    "4 per potion": 0.23666666666666666,
+    "undone": 0.24,
+    "cube graph": 0.17333333333333334,
+    "is a cube": 0.13666666666666666,
+    "right cube": 0.13666666666666666,
+    "fixed: is a cube": 0.3416666666666667,
+    "fixed: right cube": 0.3416666666666667,
+    "fixed episodes": 120
+   },
+   "round 4": {
+    "3 per stone": 0.2866666666666667,
+    "4 per potion": 0.29333333333333333,
+    "undone": 0.29333333333333333,
+    "cube graph": 0.21666666666666667,
+    "is a cube": 0.18666666666666668,
+    "right cube": 0.18666666666666668,
+    "fixed: is a cube": 0.4666666666666667,
+    "fixed: right cube": 0.4666666666666667,
+    "fixed episodes": 120
+   },
+   "copy-only": {
+    "3 per stone": 0.0,
+    "4 per potion": 0.0,
+    "undone": 0.08666666666666667,
+    "cube graph": 0.0,
+    "is a cube": 0.0,
+    "right cube": 0.0,
+    "fixed: is a cube": 0.0,
+    "fixed: right cube": 0.0,
+    "fixed episodes": 120
+   }
+  },
+  "violation": {
+   "round 1|cube": {
+    "recall": 0.998265973055889,
+    "sq right": 0.9122807017543859,
+    "c": null,
+    "u": null
+   },
+   "round 1|cube graph, non-commuting": {
+    "recall": 0.9606648566320112,
+    "sq right": 0.7647058823529411,
+    "c": {
+     "n": 381,
+     "cube": 0.3543307086614173,
+     "truth": 0.32020997375328086,
+     "stays": 0.27296587926509186
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.22641509433962265,
+     "truth": 0.6792452830188679,
+     "stays": 0.05660377358490566
+    }
+   },
+   "round 1|other graph": {
+    "recall": 0.9637565078093713,
+    "sq right": 0.7,
+    "c": {
+     "n": 402,
+     "cube": 0.3358208955223881,
+     "truth": 0.3208955223880597,
+     "stays": 0.31592039800995025
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.24489795918367346,
+     "truth": 0.4897959183673469,
+     "stays": 0.04081632653061224
+    }
+   },
+   "round 4|cube": {
+    "recall": 0.9976657329598506,
+    "sq right": 0.9824561403508771,
+    "c": null,
+    "u": null
+   },
+   "round 4|cube graph, non-commuting": {
+    "recall": 0.9034501026422092,
+    "sq right": 0.6323529411764706,
+    "c": {
+     "n": 381,
+     "cube": 0.3569553805774278,
+     "truth": 0.2545931758530184,
+     "stays": 0.2152230971128609
+    },
+    "u": {
+     "n": 53,
+     "cube": 0.1509433962264151,
+     "truth": 0.6981132075471698,
+     "stays": 0.0
+    }
+   },
+   "round 4|other graph": {
+    "recall": 0.9030837004405287,
+    "sq right": 0.72,
+    "c": {
+     "n": 402,
+     "cube": 0.34328358208955223,
+     "truth": 0.2935323383084577,
+     "stays": 0.26119402985074625
+    },
+    "u": {
+     "n": 49,
+     "cube": 0.20408163265306123,
+     "truth": 0.5510204081632653,
+     "stays": 0.02040816326530612
+    }
+   }
+  },
+  "B1 who to read": {
+   "full": {
+    "all": 0.9822380106571936,
+    "d1": 0.9917672886937431,
+    "d2": 0.9725085910652921,
+    "d3": 0.952191235059761,
+    "d4": 0.95625
+   },
+   "W only": {
+    "all": 0.908348134991119,
+    "d1": 0.9626783754116356,
+    "d2": 0.8848797250859106,
+    "d3": 0.7091633466135459,
+    "d4": 0.6875
+   },
+   "tree only": {
+    "all": 0.9268206039076377,
+    "d1": 0.9654226125137212,
+    "d2": 0.9123711340206185,
+    "d3": 0.8127490039840638,
+    "d4": 0.71875
+   },
+   "tree only, renorm": {
+    "all": 0.3502664298401421,
+    "d1": 0.20965971459934138,
+    "d2": 0.6391752577319587,
+    "d3": 0.5577689243027888,
+    "d4": 0.575
+   },
+   "random only": {
+    "all": 0.9154529307282415,
+    "d1": 0.9654226125137212,
+    "d2": 0.8814432989690721,
+    "d3": 0.7569721115537849,
+    "d4": 0.71875
+   },
+   "random only, renorm": {
+    "all": 0.6902309058614565,
+    "d1": 0.7381997804610319,
+    "d2": 0.6254295532646048,
+    "d3": 0.5737051792828686,
+    "d4": 0.5625
+   },
+   "all but tree": {
+    "all": 0.9651865008880994,
+    "d1": 0.9840834248079035,
+    "d2": 0.9467353951890034,
+    "d3": 0.896414342629482,
+    "d4": 0.925
+   },
+   "n": 2815,
+   "tree size (mean)": 4.2941385435168735
+  },
+  "B2 corrupt tree": {
+   "n": 2815,
+   "coherent: share of tree entries actually changed": 0.9169984118384851,
+   "n with derived steps": 993,
+   "largest tree": 22,
+   "control capped": 0,
+   "coherent|none|own beta": {
+    "right": 0.9822380106571936,
+    "follows alt": 0.0017761989342806395
+   },
+   "coherent|none|beta 5": {
+    "right": 0.9822380106571936,
+    "follows alt": 0.0017761989342806395
+   },
+   "coherent|tree|own beta": {
+    "right": 0.9428063943161634,
+    "follows alt": 0.012433392539964476
+   },
+   "coherent|tree|beta 5": {
+    "right": 0.7207815275310835,
+    "follows alt": 0.08063943161634103
+   },
+   "coherent|control|own beta": {
+    "right": 0.9580817051509769,
+    "follows alt": 0.007104795737122558
+   },
+   "coherent|control|beta 5": {
+    "right": 0.8159857904085257,
+    "follows alt": 0.0586145648312611
+   },
+   "coherent|none derived|own beta": {
+    "right": 0.9647532729103726,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|none derived|beta 5": {
+    "right": 0.9647532729103726,
+    "follows alt": 0.002014098690835851
+   },
+   "coherent|tree derived|own beta": {
+    "right": 0.9214501510574018,
+    "follows alt": 0.010070493454179255
+   },
+   "coherent|tree derived|beta 5": {
+    "right": 0.7391742195367573,
+    "follows alt": 0.07754279959718026
+   },
+   "coherent|control derived|own beta": {
+    "right": 0.9526686807653575,
+    "follows alt": 0.006042296072507553
+   },
+   "coherent|control derived|beta 5": {
+    "right": 0.8026183282980867,
+    "follows alt": 0.054380664652567974
+   },
+   "random|none|own beta": {
+    "right": 0.9822380106571936
+   },
+   "random|none|beta 5": {
+    "right": 0.9822380106571936
+   },
+   "random|tree|own beta": {
+    "right": 0.9360568383658969
+   },
+   "random|tree|beta 5": {
+    "right": 0.7481349911190053
+   },
+   "random|control|own beta": {
+    "right": 0.941740674955595
+   },
+   "random|control|beta 5": {
+    "right": 0.7857904085257549
+   },
+   "random|none derived|own beta": {
+    "right": 0.9647532729103726
+   },
+   "random|none derived|beta 5": {
+    "right": 0.9647532729103726
+   },
+   "random|tree derived|own beta": {
+    "right": 0.8982880161127895
+   },
+   "random|tree derived|beta 5": {
+    "right": 0.6817724068479355
+   },
+   "random|control derived|own beta": {
+    "right": 0.9355488418932527
+   },
+   "random|control derived|beta 5": {
+    "right": 0.7693856998992951
+   }
+  }
+ }
+}

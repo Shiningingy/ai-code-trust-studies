@@ -228,3 +228,31 @@ Review: 4 must-fix, 3 should-fix (checks by the reviewer: fw-delta-h3 is d = 128
 - The model has 3 hops per read and may route outside the rules, so being right before round d is not evidence against a chain.
 
 **Cost (should-fix 3).** Closure takes 0.04 ms per prefix, so it is computed on the fly with no precompute. The parallel write keeps the 1.5x estimate; this is checked by timing the slowest arm on 1000 steps first. 16 runs x 20k steps, estimated 6-8 h.
+
+## Build notes (2026-12-29 evening, on Allen's go "sure, go ahead with 2a and push")
+
+Code: `model_pool.py` (PoolRounds = fw-delta-h3 plus the rounds, no new parameters; R = 1 is the plain read), `pool_common.py`, `54_pool_train.py`, `run_pool_queue.py`, `55_pool_tests.py`. Checkpoints in E:/alchemy-s08/pool, logs in output/stage_a/pool/<tag>/.
+
+Checks before launch (scratchpad smoke test):
+- With fw-delta-h3 weights, the per-event answers and round 1 are identical to the old model (max difference 0.0).
+- derive.closure values equal the true outcomes: 0 mismatches of 5736 probe facts and of 1325 on a training batch.
+- One step takes about 0.1 s alone. With 4 in parallel, 1000 steps take about 2.5 min.
+
+Blind code review (after launch, before any number counts): no must-fix.
+- The reviewer checked the exclusion and normalisation of read_pool against a brute-force D without fact g, in float64 (difference 1e-15).
+- It also checked the round mapping, the denominators, the first_wrong edge cases, the arm pairing (same data stream, cuts and init per seed) and probe/train separation.
+- Should-fix, applied:
+  - the queue prints FAILED with the exit code;
+  - the trainer logs `active_shown`, the share of selected steps that are shown facts. The reviewer notes S-first may mostly correct recall of shown facts, so this is read before calling S-first "correcting a derivation". Seed 0 of R0-cut / O / S-flat / S-all started before this line, which is logging only;
+  - the round loss pools sums and counts over the batch (not per episode); this is the same in every S arm and is stated in the trainer;
+  - S-flat's target set is closure round <= R.
+- Notes kept for reading the results:
+  - the S arms' round loss includes the last round, so S vs O also adds weight on final answers of closure facts (S-all vs S-flat is clean);
+  - excluding the own entry stops only the direct echo (g -> f -> D -> g remains);
+  - gradient clipping at 1.0 scales arms with more loss terms a little more.
+
+Test decisions made on a trial checkpoint (O_s0 and R0-cut_s0 at 1000 steps; no result read for an arm comparison):
+- **Steering control.** The strictly crossed pairing (A's fix = B's control) left 5 pairs of 435 fixable questions. The test uses the matched control instead: for the same question, another fact of the same episode, also wrong at that round, of the same kind and closure round, and not a step of the question.
+- **"Last wrong step" contrast.** This is the wrong premise with the largest closure round, written from the round where it first went wrong. Writing from the last wrong round made 96% of items "too late".
+- **Right answer, wrong working.** It uses the same question set in every arm: closure round <= 4. The last round counts as due, so R0-cut is comparable.
+- **Amplitude.** On the trial checkpoint, the amplitude separated inferred from open far better than max probability (AUROC 0.92 vs 0.62). It may only count how often the asked stone or potion was touched. T5 therefore adds two trivial baselines (touch count, episode length) and an AUROC computed within strata of the same length and touch count.

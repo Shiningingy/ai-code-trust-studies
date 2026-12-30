@@ -166,3 +166,14 @@ Should-fix: S1 wording on G (a table in fixed notation); S2 A-B confounded by ta
 Cut first: T7 + A-noP, then T6, then post-training test 5.
 
 Pending his answer (12-29): his question that the process belongs inside the pool (internal, sequential), not as written working. Claude's proposal in the chat: the middle = the pool (fast-weight W per episode) plus R thinking rounds after the events; interpret round by round (linear read-out of facts from W against derive.closure's round numbers: chain vs settling; causal edits of W; a frozen read-out translator); supervised vs unsupervised rounds as an arm; T7 out of joint training. Not applied until he answers.
+
+## Draft 2 changes (2026-12-29, after the blind review and his pool / normalisation points)
+
+Order: round 2A first (POOL_PROCESS_DESIGN.md: the process inside the pool), then this design as round 2B with that pool as the middle space. Changes to this design, applied when 2B is built:
+- T7 (written working) and A-noP removed: the working now lives inside the pool's rounds (2A); a frozen read-out translator may be added as a tool.
+- T6 (true distances) removed from training (direct structure supervision, confounds A-B); kept as a test only.
+- M1: T4/T5 only for cube, grid and ring families; G as per-axis edge lists, one token per vertex; lengths counted before building.
+- M2: scr3 behaviour (`BIT 3 SPLIT`) in every arm, so `BIT 3` is read and written in every arm; the only difference between A-full and A-no3 is SET-at-3 as a description. Naming = SET vs SPLIT at 8 states. A-fake3 (`BIT 3 SET` with a wrong drawing) if affordable. Law effects reported as paired interactions (law - no law, A-full minus A-no3). The redundancy null stated in advance.
+- M3: positive control on held-out cube4 / scr4 / grid episodes (law vs no law by episode length; swapped law); L dropped in 30% of training examples.
+- M4: wrong laws plus a valid-but-irrelevant law and a nonsense law, with per-rule predictions written before the run (SPLIT hits SQUARE, ELIM, lookup-unclosed; wrong n hits CNT).
+- S7: name scr3 and rand3 episodes as well; S4: rule sets per family, derive.check generalised before use; S5: question in the decoder, per-task loss averaging, precomputed closures; S6: cube-specific groups and 53's dependence with law vs no law.

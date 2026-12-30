@@ -1,0 +1,162 @@
+# Round 2A design: the process inside the pool (thinking rounds, evidence, correcting a wrong step)
+
+Status: design draft 2, 2026-12-29, written by Claude on Allen's go ("Sure, you can proceed with that").
+Not built. A blind review comes next. Round 2B (the language views) is MULTIVIEW_LANGUAGE_DESIGN.md. Its
+first blind review is recorded there; the fixes are applied in that file's "Draft 2 changes" section.
+
+## His ideas behind it (recorded by Claude from Allen's own words, 2026-12-29)
+
+- The process belongs inside the pool: "the resonable place is the Pool right? as its something internal
+  and natually sequencial. but how can we derive interprate this?"
+- Normalisation (softmax summing to one, LayerNorm) throws away how confident each step was. He asked
+  whether brain cells work that way, and whether combined waves could be separated again by a transform.
+  Claude's answer: the brain normalises too (divisive normalisation, Carandini & Heeger 2012), but the
+  total activity carries confidence; waves keep phase (which) and amplitude (how much). This gives the
+  phase pool, a later variant (see the end of this file).
+- "I don't know" should not be a hand-made output class: "if we manually put a unknown there, it is not
+  the case that the model asking the result."
+- Correct the process, not only the answer: "if we find one process is wrong, can we somehow making the
+  model follow the correct process? Like we apply the loss function in a middle step instead, and we only
+  correct what was wrong before. And by doing that, can the model actually be steered to the right
+  answer?"
+- His scaling rule: get the baseline working first, then scale.
+
+## What we know already
+
+- The 3-read delta memory `fw-delta-h3` is the pool of 12-13. Each event writes v kᵀ into a matrix W with
+  strength β. Keys and queries are L2-normalised (`F.normalize`), and LayerNorm comes before every read.
+  The network answers after every event with a fixed number of reads, with no extra thinking.
+- In v1.0, replay of 10 rounds raised soft BP's inferred accuracy from 0.58 to 0.73. Repeated settling
+  helps a local learner.
+- Step 2a (Entry 8): writing derive.py proofs as tokens competed with the answers. The lines worked as a
+  scratchpad, and the final answer followed its own last line only 34-39% of the time.
+- Entries 15-16: the probability of a right answer can be low (P-random says "stays" with p about 0.34),
+  so confidence alone does not show whether there was reasoning. Premise ablation does.
+- Decision 4 of stage a: the network is never trained to say "unknown". Its confidence is read
+  (15_knows_what_it_knows), and asking = testing its most uncertain pair (16_asking). Only the step-2a
+  translator had a dedicated NOPROOF path.
+- derive.closure on the 300 probe episodes: of the derived facts, 1822 come in round 1, 582 in round 2,
+  251 in round 3, 160 in round 4, 54 in round 5, and 19 in rounds 6-8. Six rounds cover 99.3%.
+
+## The model: a pool that thinks in rounds and writes its own conclusions back
+
+After the events of an episode, the pool runs R = 6 thinking rounds. Each round:
+1. **Read.** All 48 fact queries (stone, potion) are read from W as now, giving one state per fact and
+   a readout per fact.
+2. **Write back.** Each fact is written into W again, as if it were an experiment. It uses the same event
+   embedding, key and value functions as real experiments (stone s, potion p, outcome = the readout's
+   probability-weighted stone embedding), with a write strength β from the fact's confidence. So a fact
+   concluded in round r is in the pool for round r+1, like derive.closure's loop: SQUARE needs moves
+   that UNDO produced one round earlier.
+
+Every round has a readout, so every round can be inspected and every round can be given a loss. That is
+the "middle step" he asks for, inside the pool rather than as written words.
+
+**Evidence instead of probabilities (his normalisation point).**
+- Readout per fact: Dirichlet evidence α = softplus(z) ≥ 0 over the 24 stone tokens.
+- Answer = α / S, where S = Σα is the total evidence.
+- S is kept, not normalised away: it is the step's confidence.
+- Write strength β = S / (S + c): a fact with little evidence writes weakly.
+- Loss: the evidential loss (expected cross-entropy under the Dirichlet, plus an annealed KL term that
+  shrinks evidence on wrong stones; Sensoy et al. 2018, cited from memory).
+- "I don't know" is then low S, which needs no output class. On open questions the right stone differs
+  between worlds that look the same, so the loss can only be lowered by keeping S small there. Whether a
+  network learns this is a measured result, not an assumption (risk 3).
+- Capped by construction (β ≤ 1; S enters the write only through β), so repeated paths cannot blow it up.
+- The softmax arm keeps the plain answer head and β from a sigmoid, as now.
+
+## Arms (3 seeds each, same data seeds, Alchemy training as stage a: rewards none, targets = true outcomes)
+
+| arm | rounds | loss | question |
+|---|---|---|---|
+| R0 | 0 (the current model) | answers after every event | baseline |
+| O | 6 | answers after every event + final-round answers at one random cut per episode | do rounds help on their own (outcome supervision)? |
+| S-all | 6 | O + every round r: the facts derive.closure has by round r get their answer as target; facts not yet derived get no target (softmax) | does teaching every step help? |
+| S-wrong (his) | 6 | O + every round r: loss only on facts derived by round r whose readout is wrong (argmax ≠ derive's answer) | does correcting only the wrong steps help, and steer? |
+| E-wrong | 6, evidence readout | S-wrong with Dirichlet evidence; facts not yet derived get the KL term toward no evidence ("not yet known") | does keeping confidence change the process? |
+
+- Round targets use the facts derivable from the experiments shown up to the cut. The oracle is never run
+  in training; closure is precomputed per episode prefix on the CPU.
+- ELIM facts (certain, no short chain) get only the final outcome loss in every arm.
+- Same total steps. Every arm gets the per-event answer loss of R0, so arms differ only in the rounds and
+  the round losses. Round losses are averaged per round and then weighted 0.5 in total, so they cannot take
+  over (step 2a lesson).
+
+## Tests (probe_norew_300; nothing chosen on the probe)
+
+1. **Answers**, as in 51_transfer: inferred, lookup-unclosed, the per-rule groups, ELIM, and open as
+   expected accuracy, after R0's single read and after each round.
+2. **Chain or settling** (his "how can we interpret this"). Per round r, the accuracy of the facts grouped
+   by derivation depth d.
+   - Chain: facts of depth d become right at round about d, and not before.
+   - Settling: all depths rise together, round after round.
+   - ELIM facts: when do they become right, if ever?
+   - In S-all and S-wrong the chain is taught. In O it can only appear by itself. O is the arm where a
+     chain would be a finding.
+3. **Does the answer follow the process (steering, his last question)?** Test time, no training.
+   - **Fix:** take a question whose final answer is wrong while derive has a derivation. At the earliest
+     round where a premise of that derivation is wrong in the readout, write the correct fact into the pool
+     with β = 1, the way an experiment is written. Then run the remaining rounds. Is the final answer now
+     right?
+   - **Control:** write a correct but unrelated fact (not in the question's derivation) the same way.
+   - **Negative control:** write a wrong value for the premise.
+   - Steerability = (fix − control) right-rate, and (control − negative) for the drop.
+   - If the answer follows the corrected step, the process is causal. If not, the rounds are decoration and
+     the answer comes by another route (as step 2a's 34-39%).
+4. **Premise dependence** (53_premise_ablation) on the final answers of every arm.
+5. **Knowing it doesn't know**, without a class: AUROC of confidence (S in E-wrong, max probability
+   elsewhere) separating inferred from open questions, per round (15_knows_what_it_knows).
+6. **Asking**, without a class: 16_asking with "test the pair of lowest evidence" (E-wrong) or "highest
+   entropy" (others): experiments needed until the oracle is certain, against random 11.9, oracle-greedy
+   8.2 and the floor 6.4 (step 2 numbers; recomputed on this probe).
+
+## What would mean what
+
+- O > R0: thinking rounds help without any process teaching (settling, as v1.0 replay).
+- S-wrong ≥ S-all on answers, with less constraint: correcting only wrong steps is enough. His exam
+  analogy: mark the wrong line, leave the right ones.
+- S-wrong steerable and O not: teaching the steps makes the answer depend on them. That is the condition for
+  "steer to the right answer by fixing a step".
+- Steering works in O too: the network built a causal chain on its own.
+- E-wrong separates inferred from open better than the softmax arms: keeping confidence gives "I don't
+  know" for free.
+- A round arm worse than R0 on ELIM: teaching chains costs the global part, as step 2a found (the direct
+  head was far better where no chain exists).
+
+## Risks
+
+1. **Write-back loops amplify errors.** A wrong fact written in round 1 feeds round 2. This is exactly what
+   the steering test measures, but it can also stall training. Watch per-round accuracy. If round 6 is
+   worse than round 1 in O, lower β or use fewer rounds.
+2. **Teaching derive's order may fight the network's own order** (step 2a). S-wrong is the milder form, and
+   O shows the network's own order.
+3. **Evidential losses have known failure modes**: evidence that does not shrink on open questions, and
+   sensitivity to the KL weight. Read S, do not assume it. The softmax arms stay as the reference.
+4. **One cut per episode for the rounds** gives far fewer round targets than per-event answers. If the round
+   heads learn too slowly, use 2-4 cuts per episode.
+5. **Base-rate stall** (stage a, step 2a seed 0). Easy start (repeats) as in round 1; watch the 0.5 plateau.
+
+## Cost (cuda:1, 4 runs in parallel)
+
+- Build:
+  - the rounds in model_fw (a new class, `fw-delta-h3` untouched);
+  - the evidence head;
+  - precomputed closure rounds per prefix;
+  - the trainer (a new script);
+  - tests 2, 3, 5 and 6 (1, 4 reuse 51 and 53).
+  - About 3 h, then a blind code review.
+- Runs: 5 arms × 3 seeds = 15 runs of 20k steps. The rounds cost about 1.5× per step. Estimated 6-8 h;
+  timed on 1000 steps for the slowest arm before launch.
+- Inside his 10-12 h. GPU-only: games on the machine are fine.
+
+## Later variants (after this works; his scaling rule)
+
+- **Phase pool:** complex fast weights, with phase for binding (which stone, which potion) and amplitude
+  for evidence. Binding by phase addition, unbinding by conjugate multiplication: his "separate the combined
+  waves by a transform". Related: holographic reduced representations (Plate 1995), FHRR, Artificial
+  Kuramoto Oscillatory Neurons (Miyato et al., ICLR 2025).
+- Normalisation as a variable: keys not L2-normalised, LayerNorm replaced by DyT (Zhu et al., CVPR 2025).
+- Learned stopping: the pool decides when it has settled (ACT, PonderNet), so the number of rounds becomes
+  a readable "length of working".
+- Trained asking: the value of a question = how much the answers improve after its outcome.
+- Round 2B: the language views, with this pool as the middle space.

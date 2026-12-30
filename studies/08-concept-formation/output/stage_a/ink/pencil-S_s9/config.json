@@ -1,0 +1,26 @@
+{
+ "arm": "pencil-S",
+ "step_w": 0.5,
+ "repeat_frac": 0.5,
+ "easy_steps": 500,
+ "bs": 128,
+ "lr": 0.001,
+ "seed": 9,
+ "data_seed": null,
+ "batches": 400,
+ "eval_every": 400,
+ "snapshot_at": "",
+ "device": "cuda:1",
+ "threads": 2,
+ "tag": "pencil-S_s9",
+ "cache_dir": "C:/Users/shini/AppData/Local/Temp/claude/s/206550416987/scratchpad/ckpt",
+ "probe_dir": "E:/alchemy-s08/transfer",
+ "kind": {
+  "mode": "pencil",
+  "ink": "soft",
+  "read": "sigmoid",
+  "step": true
+ },
+ "n_params": 584592,
+ "torch": "2.15.0+rocm10.2.0"
+}

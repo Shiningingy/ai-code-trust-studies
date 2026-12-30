@@ -1,0 +1,360 @@
+{
+ "ink-S-sig5_s0": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8900484925152857,
+   "depth>=2": 0.7707651550568801,
+   "depth>=3": 0.6693999254565784,
+   "depth1": 0.951015531660693,
+   "depth2": 0.8435993572576326,
+   "depth3": 0.6797787338660111,
+   "depth4+": 0.6534090909090909,
+   "unreached": 0.4887973669852333,
+   "written acc": 0.5701469921606295,
+   "mean write round": 4.631340364357968
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.046,
+     "right_to_wrong": 0.023333333333333334,
+     "later_changed": 0.08224105494385733
+    },
+    "target|free": {
+     "changed": 0.04833333333333333,
+     "right_to_wrong": 0.024333333333333332,
+     "later_changed": 0.09363077176778829
+    },
+    "control|frozen": {
+     "changed": 0.026,
+     "right_to_wrong": 0.011666666666666667,
+     "later_changed": 0.08225346815557755
+    },
+    "control|free": {
+     "changed": 0.023333333333333334,
+     "right_to_wrong": 0.010333333333333333,
+     "later_changed": 0.09555646698759994
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03827751196172249,
+     "right_to_wrong": 0.01674641148325359,
+     "later_changed": 0.09212426217081662
+    },
+    "target|free": {
+     "changed": 0.04066985645933014,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.10285777173601043
+    },
+    "control|frozen": {
+     "changed": 0.029904306220095694,
+     "right_to_wrong": 0.005980861244019139,
+     "later_changed": 0.09531413036504195
+    },
+    "control|free": {
+     "changed": 0.03349282296650718,
+     "right_to_wrong": 0.008373205741626795,
+     "later_changed": 0.1055635008953869
+    }
+   }
+  },
+  "T4": {
+   "n": 526,
+   "earliest|frozen": {
+    "right_after": [
+     0.0779467680608365,
+     0.09125475285171103,
+     0.09505703422053231
+    ],
+    "cascade": 0.15061728395061727,
+    "n_cascade": 135
+   },
+   "earliest|free": {
+    "right_after": [
+     0.07984790874524715,
+     0.09315589353612168,
+     0.09505703422053231
+    ],
+    "cascade": 0.14814814814814814,
+    "n_cascade": 135
+   },
+   "random|frozen": {
+    "right_after": [
+     0.07034220532319392,
+     0.09125475285171103,
+     0.09505703422053231
+    ],
+    "cascade": 0.05061728395061728,
+    "n_cascade": 135
+   },
+   "random|free": {
+    "right_after": [
+     0.08365019011406843,
+     0.09315589353612168,
+     0.09695817490494296
+    ],
+    "cascade": 0.09135802469135802,
+    "n_cascade": 135
+   },
+   "last|frozen": {
+    "right_after": [
+     0.0741444866920152,
+     0.09315589353612168,
+     0.09695817490494296
+    ],
+    "cascade": 0.0,
+    "n_cascade": 135
+   },
+   "last|free": {
+    "right_after": [
+     0.07984790874524715,
+     0.09505703422053231,
+     0.09695817490494296
+    ],
+    "cascade": 0.0,
+    "n_cascade": 135
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7571234107017517,
+   "n wrong reachable (all)": 2086,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.42,
+   "T7 one flip fixes (null)": 0.415,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.07008086253369272,
+    "flip corrective (wrong step made right)": 0.07828655834564253,
+    "flip wrong to another wrong": 0.054706355591311345,
+    "gap large": 0.08401461123673683,
+    "gap mid": 0.05635593220338983,
+    "gap small": 0.03383214053350683,
+    "pos early": 0.08696997833488085,
+    "pos late": 0.05029940119760479,
+    "pos middle": 0.07121951219512195,
+    "tree in": 0.049079754601226995,
+    "tree out": 0.07111312422149246
+   },
+   "T7 fixing flips: wrong->right share": 0.15868263473053892,
+   "T7 fixing flips: right->wrong share": 0.7395209580838323,
+   "T7 truth in top3 at wrong steps": 0.7454755487100501,
+   "T7 wrong steps": 2597,
+   "T7 truth in top3 at wrong reachable steps": 0.8587424633936261,
+   "T7 wrong reachable steps": 1161,
+   "T8": {
+    "earliest": {
+     "success": 0.36,
+     "mean_tries": 3.9444444444444446,
+     "conf_stop_share": 0.5425,
+     "conf_stop_right": 0.05069124423963134
+    },
+    "hesitant": {
+     "success": 0.2425,
+     "mean_tries": 4.824742268041237,
+     "conf_stop_share": 0.4575,
+     "conf_stop_right": 0.0273224043715847
+    },
+    "last": {
+     "success": 0.245,
+     "mean_tries": 4.928571428571429,
+     "conf_stop_share": 0.4575,
+     "conf_stop_right": 0.03278688524590164
+    },
+    "random": {
+     "success": 0.31583333333333335,
+     "mean_tries": 4.176781002638522,
+     "conf_stop_share": 0.5175,
+     "conf_stop_right": 0.04669887278582931
+    },
+    "null": {
+     "success": 0.3016666666666667,
+     "mean_tries": 3.729281767955801,
+     "conf_stop_share": 0.5183333333333333,
+     "conf_stop_right": 0.03697749196141479
+    }
+   },
+   "T8 tau": 0.6557507514953613
+  }
+ },
+ "ink-S-sig5_s1": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8769238878347038,
+   "depth>=2": 0.7452080411407199,
+   "depth>=3": 0.6418188594856504,
+   "depth1": 0.9442453205894066,
+   "depth2": 0.8194965184788431,
+   "depth3": 0.6385986478180701,
+   "depth4+": 0.646780303030303,
+   "unreached": 0.4816692187197494,
+   "written acc": 0.5649672382147918,
+   "mean write round": 4.55871602965837
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.04,
+     "right_to_wrong": 0.02266666666666667,
+     "later_changed": 0.05217080392279311
+    },
+    "target|free": {
+     "changed": 0.04,
+     "right_to_wrong": 0.022333333333333334,
+     "later_changed": 0.056375576573488545
+    },
+    "control|frozen": {
+     "changed": 0.016,
+     "right_to_wrong": 0.008666666666666666,
+     "later_changed": 0.054298174777327665
+    },
+    "control|free": {
+     "changed": 0.016,
+     "right_to_wrong": 0.008666666666666666,
+     "later_changed": 0.0595905483378143
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.023923444976076555,
+     "right_to_wrong": 0.01076555023923445,
+     "later_changed": 0.05977219071878394
+    },
+    "target|free": {
+     "changed": 0.022727272727272728,
+     "right_to_wrong": 0.009569377990430622,
+     "later_changed": 0.06276229057605354
+    },
+    "control|frozen": {
+     "changed": 0.022727272727272728,
+     "right_to_wrong": 0.011961722488038277,
+     "later_changed": 0.0556526027603686
+    },
+    "control|free": {
+     "changed": 0.025119617224880382,
+     "right_to_wrong": 0.01076555023923445,
+     "later_changed": 0.05710137012748257
+    }
+   }
+  },
+  "T4": {
+   "n": 623,
+   "earliest|frozen": {
+    "right_after": [
+     0.0449438202247191,
+     0.056179775280898875,
+     0.056179775280898875
+    ],
+    "cascade": 0.05952380952380952,
+    "n_cascade": 154
+   },
+   "earliest|free": {
+    "right_after": [
+     0.04173354735152488,
+     0.05457463884430177,
+     0.05457463884430177
+    ],
+    "cascade": 0.04437229437229437,
+    "n_cascade": 154
+   },
+   "random|frozen": {
+    "right_after": [
+     0.04333868378812199,
+     0.05457463884430177,
+     0.056179775280898875
+    ],
+    "cascade": 0.04112554112554112,
+    "n_cascade": 154
+   },
+   "random|free": {
+    "right_after": [
+     0.0449438202247191,
+     0.051364365971107544,
+     0.05457463884430177
+    ],
+    "cascade": 0.03409090909090909,
+    "n_cascade": 154
+   },
+   "last|frozen": {
+    "right_after": [
+     0.04012841091492777,
+     0.052969502407704656,
+     0.05457463884430177
+    ],
+    "cascade": 0.0,
+    "n_cascade": 154
+   },
+   "last|free": {
+    "right_after": [
+     0.038523274478330656,
+     0.051364365971107544,
+     0.052969502407704656
+    ],
+    "cascade": 0.0,
+    "n_cascade": 154
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7534375786781311,
+   "n wrong reachable (all)": 2335,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.2725,
+   "T7 one flip fixes (null)": 0.2525,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.03403028118240808,
+    "flip corrective (wrong step made right)": 0.043010752688172046,
+    "flip wrong to another wrong": 0.0440251572327044,
+    "gap large": 0.042851932895696575,
+    "gap mid": 0.03363518758085381,
+    "gap small": 0.020515826494724502,
+    "pos early": 0.04060434372049103,
+    "pos late": 0.02635564980308997,
+    "pos middle": 0.043549983503794125,
+    "tree in": 0.030985915492957747,
+    "tree out": 0.03704966473462894
+   },
+   "T7 fixing flips: wrong->right share": 0.16091954022988506,
+   "T7 fixing flips: right->wrong share": 0.6781609195402298,
+   "T7 truth in top3 at wrong steps": 0.7416472416472416,
+   "T7 wrong steps": 2574,
+   "T7 truth in top3 at wrong reachable steps": 0.8683498647430117,
+   "T7 wrong reachable steps": 1109,
+   "T8": {
+    "earliest": {
+     "success": 0.235,
+     "mean_tries": 4.542553191489362,
+     "conf_stop_share": 0.375,
+     "conf_stop_right": 0.02666666666666667
+    },
+    "hesitant": {
+     "success": 0.135,
+     "mean_tries": 4.833333333333333,
+     "conf_stop_share": 0.3175,
+     "conf_stop_right": 0.023622047244094488
+    },
+    "last": {
+     "success": 0.13,
+     "mean_tries": 4.826923076923077,
+     "conf_stop_share": 0.32,
+     "conf_stop_right": 0.03125
+    },
+    "random": {
+     "success": 0.18,
+     "mean_tries": 4.356481481481482,
+     "conf_stop_share": 0.35,
+     "conf_stop_right": 0.01904761904761905
+    },
+    "null": {
+     "success": 0.18,
+     "mean_tries": 4.458333333333333,
+     "conf_stop_share": 0.3591666666666667,
+     "conf_stop_right": 0.016241299303944315
+    }
+   },
+   "T8 tau": 0.6500349044799805
+  }
+ }
+}

@@ -39,11 +39,11 @@ from model_pool import PoolRounds
 
 
 class InkPool(PoolRounds):
-    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, **kw):
+    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, gs0=10.0, gb0=-3.0, **kw):
         super().__init__(rounds=1, **kw)
         self.read_kind, self.T, self.theta0, self.theta1 = read, T, theta0, theta1
-        self.gs = nn.Parameter(torch.full((self.H,), 10.0))
-        self.gb = nn.Parameter(torch.full((self.H,), -3.0))
+        self.gs = nn.Parameter(torch.full((self.H,), gs0))
+        self.gb = nn.Parameter(torch.full((self.H,), gb0))
         self.gc = nn.Parameter(torch.full((self.H,), 0.125))
 
     def theta(self, t):
@@ -173,8 +173,12 @@ ARMS = {
     "pencil-th-S": dict(mode="pencil-th", ink="soft", read="sigmoid", step=True),
     "ink-soft-S": dict(mode="ink", ink="soft", read="sigmoid", step=True),
     "ink-S-softmax": dict(mode="ink", ink="hard", read="softmax", step=True),
+    # exploratory, added after the night's results (not pre-registered): the sigmoid gates stayed at their init
+    # (gs ~10) while the softmax arm moved gs to 3-7; same arm as ink-S with a wider initial gate (same cos cut 0.3)
+    "ink-S-sig5": dict(mode="ink", ink="hard", read="sigmoid", step=True, gs0=5.0, gb0=-1.5),
 }
 
 
 def build_ink(arm):
-    return InkPool(read=ARMS[arm]["read"], d=128, heads=4, rule="delta", hops=3)
+    k = ARMS[arm]
+    return InkPool(read=k["read"], gs0=k.get("gs0", 10.0), gb0=k.get("gb0", -3.0), d=128, heads=4, rule="delta", hops=3)

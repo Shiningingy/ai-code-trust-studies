@@ -982,3 +982,67 @@ On his "parallel vs sequential" question:
 - Within a round, each question reads W in 3 sequential hops.
 - Across rounds, all 48 facts update in parallel.
 - No mechanism commits to one fact at a time.
+
+## Entry 19, 2026-12-30 night: round 2C, the ink pool writes its steps one at a time (his go: "sure, go ahead, i need to get my 20watt model some rest, the night is yours to play the show :)")
+
+His ideas behind this round, recorded by Claude from Allen's own words:
+- Work step by step and take how humans work as the reference. Models remember more, but people also hold them to a higher standard. The context window is the real problem: in a long session, something early gets missed. So interpret each step and see whether the model can correct its errors. Alchemy is small, but a wide or cross-field task may need this.
+- On softmax: "softmax is something will lost trace". If the answer at step tn is wrong, he goes back to t-1 and checks down to step 1. The logic from t0 to tn can be right while the direction taken at t0 was wrong: "the chain itself is good, but the method at beginning is wrong." With only the trace, the other possibilities at each step are unknown, "and how can we explore other branches if we dont know what exsiting there when we make choice?"
+
+**Step.** Design in `STEP_POOL_DESIGN.md` (draft 3, two blind reviews, code review, compute change, one exploratory arm). Code: `model_ink.py`, `ink_common.py`, `57_ink_train.py`, `run_ink_queue.py`, `58_ink_tests.py`, `output/stage_a/ink/tests/table.py`.
+- Each round, an unwritten scratch fact reads W plus the written ink. It is written when its top probability passes a falling threshold (0.9 at round 1 to 0.2 at round 9; round 10 writes the rest). The top 3 stones and their probabilities are kept for every write: the branch record his point asks for.
+- 7 planned arms: pencil (every entry rewritten each round) against ink (written once, kept), hard against soft ink, sigmoid against softmax read, with and without a step loss. Plus pencil-th-S (entries appear by threshold, then are still rewritten) as the control for "commitment" itself.
+- Compute change: 10k steps instead of 20k (did not fit one night), 3 seeds of every arm, a 5k snapshot. All arms were still improving at 10k.
+- Exploratory arm, added after seeing the results and not pre-registered: ink-S-sig5, a wider initial sigmoid gate (see result 3).
+- Tables: `output/stage_a/ink/tests/tables.txt` (mean over seeds [min-max]); raw `tests.json`, `tests_snap.json`; trace `trace_ink-S_s0.txt`.
+
+**Result** (probe_norew_300, 10k steps; T3/T4/T7/T8 on a 2000-episode probe).
+1. **Primary metric**, exam accuracy at closure depth 2 or more (depth 3 or more beside it). W-only is the same model with the ink removed.
+
+   | arm | depth>=2 | depth>=3 | W-only depth>=2 |
+   |---|---|---|---|
+   | pencil-O | 0.827 [0.805-0.856] | 0.758 | 0.745 |
+   | ink-O | 0.810 [0.775-0.839] | 0.736 | 0.751 |
+   | pencil-S | 0.826 [0.780-0.870] | 0.745 | 0.746 |
+   | pencil-th-S | 0.831 [0.791-0.875] | 0.756 | 0.747 |
+   | ink-soft-S | 0.871 [0.868-0.878] | 0.813 | 0.760 |
+   | ink-S | 0.867 [0.852-0.879] | 0.806 | 0.768 |
+   | ink-S-softmax | 0.921 [0.915-0.930] | 0.879 | 0.763 |
+   | ink-S-sig5 (2 seeds, exploratory) | 0.863 [0.835-0.891] | 0.802 | 0.763 |
+
+   Paired on the data seed (seeds 0 / 1 / 2, depth>=2):
+   - ink-S minus pencil-S: +0.025 / +0.091 / +0.009. ink-S minus pencil-th-S: +0.061 / +0.045 / +0.004.
+   - ink-O minus pencil-O: +0.011 / -0.046 / -0.018.
+   - ink-S minus ink-O: +0.036 / +0.097 / +0.040. pencil-S minus pencil-O: +0.022 / -0.040 / +0.013.
+   - ink-soft-S minus ink-S: +0.016 / -0.003 / -0.001.
+   - ink-S-softmax minus ink-S: +0.078 / +0.043 / +0.039.
+2. **Commitment helps only together with marks on the steps.** Writing a step once and keeping it beats rewriting (pencil, pencil-th) in every seed when the steps are marked, by 1 to 9 points. Without the step loss it does not help. Marking the steps helps ink in every seed and pencil not at all. Hard and soft ink are the same.
+3. **The softmax read wins, and it is not the gate init.** All sigmoid arms kept their gates near the init (gs about 8-10, gb about -3) while the softmax arm lowered its scale from 10 to 3-7, a wider read. ink-S-sig5 starts the sigmoid gate wide (gs 5, gb -1.5, the same cos cut). Its gates did move, but it lands where ink-S does (0.863), and softmax beats it by +0.038 / +0.080.
+4. **Order emerges without being taught.** Write round correlates with closure depth at Spearman 0.41-0.43 in every ink arm, ink-O included (no step loss). 71-72% of written facts have their derive premises written earlier; there is no baseline for that share, so it is not read as evidence. Early writes are mostly right (0.91-0.95 at round 1), late ones mostly wrong (0.2-0.3 at round 10); written accuracy includes the open questions. The ink arms are less calibrated on their writes (ECE 0.065-0.110 vs 0.020-0.029 for pencil).
+5. **T3, does a step matter?** Corrupting the entry the exam read gates most changes the exam answer 3.7-4.3% of the time, against 1.4-2.1% for an unrelated entry of the same round (softmax 2.8% vs 1.8%). A derive premise is barely different from its control (3.4-5.8% vs 3.0-4.2%). Later writes change about as often for the target as for the control (9-13%): a wrong step does not travel down the chain more than any other wrong entry.
+6. **T4, his first-wrong-step correction** (wrong exam answers with a wrong reachable step; set the earliest wrong step(s) to the truth, free order).
+   - Right after one fix: ink-S 0.25 (earliest) vs 0.24 (random wrong step); ink-soft-S 0.20 vs 0.20; softmax 0.39 vs 0.37; pencil arms 0.11-0.12 vs 0.11-0.12. Three fixes add 1-3 points.
+   - Fixing the earliest wrong step changes many more later writes than fixing a random one (ink-S 0.28 vs 0.15; softmax 0.41 vs 0.20; the last step changes none by construction).
+   - So going back to the first wrong step moves the rest of the chain, but the answer no more than fixing any other wrong step.
+   - Item counts: softmax has only 117-153 such items at 10k (fewer wrong answers), below the pre-set 200, so its 10k T4 is unresolved; at 5k (n 264-378) it shows the same pattern (0.24 vs 0.23).
+7. **T7, is the right branch in the record?** At wrong reachable steps, the truth is among the top 3 in 86-93% of cases. So the alternatives he wanted kept are there.
+   - Flipping one step to its 2nd choice can fix a wrong exam answer 0.61 of the time in ink-S, but a random wrong stone at a random step does 0.58 (softmax 0.75 vs 0.75; pencil 0.46 vs 0.46).
+   - 71% of the fixing flips turn a right step wrong. Per flip, a corrective flip fixes the answer about 1.8 times as often as a breaking one (ink-S 0.177 vs 0.097; softmax 0.28 vs 0.14; pencil-O 0.095 vs 0.062).
+8. **T8, going back** (up to 10 tries, the truth used only to stop).
+   - Going back from the earliest step finds a fix slightly more often than a random order: ink-S 0.48 vs 0.45 vs null 0.45; ink-soft-S 0.51 vs 0.47; softmax 0.65 vs 0.61 vs 0.59.
+   - Starting from the most hesitant step or the last step is worse than random. In pencil all steps share one round, so "earliest" there is only the hesitant order.
+   - Stopping on the model's own confidence instead of the truth fails: confidence separates right from wrong clean answers (AUROC 0.77-0.79), but among the items it stops on, only 3-20% are right. Changed answers come out confident whether they are right or not.
+9. The 5k snapshots show the same patterns, weaker.
+
+**Reading.**
+- On his "softmax loses the trace": the choice and the read are two different places. At the choice, the branch record keeps the alternatives, and they hold the truth almost 9 times in 10 where the step went wrong. At the read, competition among the entries (softmax) is better than gating each entry on its own (sigmoid), by 4-8 points. Competition at the read is also what divisive normalisation does in cortex (Carandini & Heeger 2012), so the two fit: compete when reading, keep the losers when choosing.
+- Committing to a step pays only if the steps get marked. That matches his exam-marking idea from 2B: the commitment is useful when the process is graded.
+- Going back works a little, and the earliest wrong step is the best place to start, as he said. But the gain is small because the answer still reads many entries at once (entry 18): a change anywhere re-rolls it. The model also cannot tell when a change made it right. "Can the model correct its errors" therefore needs a check it is trained for, not its raw confidence.
+
+**Caveats.** 10k steps, not converged (every arm still rising). 3 seeds (sig5 2), and the ink-vs-pencil spreads overlap even though the paired differences are all positive. ink-S-sig5 is exploratory. Written accuracy includes open questions. Chain-valid has no baseline. The softmax 10k T4 is under the item minimum.
+
+**Possible next steps, his call.**
+- A trained self-check: a head that predicts whether the exam answer is right, used to decide when to stop going back (T8 shows raw confidence cannot).
+- A learned going-back policy (which step to revisit, which branch to take), by RL or by supervision from T7's single flips.
+- Longer training for ink-S and ink-S-softmax.
+- The context-window variant (the scratch only partly visible), the cube representation test (entry 18), the 4-cube scale.

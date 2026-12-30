@@ -1,0 +1,5203 @@
+{
+ "pencil-O_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.8916204986149584,
+    "depth>=2": 0.8048780487804879,
+    "depth>=3": 0.7417355371900827,
+    "depth1": 0.942371020856202,
+    "depth2": 0.8573883161512027,
+    "depth3": 0.7609561752988048,
+    "depth4+": 0.721030042918455,
+    "unreached": 0.5068097876269622,
+    "T51 inferred": 0.7781406069919324,
+    "T51 open": 0.4593444689568232,
+    "T51 inf: ELIM": 0.636755823986195,
+    "written acc": 0.580920245398773,
+    "mean write round": 10.0
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8566481994459834,
+    "depth>=2": 0.7279549718574109,
+    "depth>=3": 0.6239669421487604,
+    "depth1": 0.9319429198682766,
+    "depth2": 0.8144329896907216,
+    "depth3": 0.6135458167330677,
+    "depth4+": 0.6351931330472103,
+    "unreached": 0.4899584487534626
+   },
+   "clean depth>=2": 0.8312611012433393,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14908017218112946,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "10": 0.580920245398773
+   },
+   "writes per round (per pass)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    31.326073030108905
+   ],
+   "ECE written": 0.016784194706651576
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9125553447185326,
+   "depth>=2": 0.8306062022752064,
+   "depth>=3": 0.7499068207230712,
+   "depth1": 0.9544404619673437,
+   "depth2": 0.8885913229780397,
+   "depth3": 0.7529194837123541,
+   "depth4+": 0.7452651515151515,
+   "unreached": 0.5136138831687699,
+   "written acc": 0.5910879068278286,
+   "mean write round": 10.0
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|free": {
+     "changed": 0.03933333333333333,
+     "right_to_wrong": 0.02266666666666667,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.014666666666666666,
+     "right_to_wrong": 0.008333333333333333,
+     "later_changed": null
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|free": {
+     "changed": 0.03588516746411483,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.019138755980861243,
+     "right_to_wrong": 0.01555023923444976,
+     "later_changed": null
+    }
+   }
+  },
+  "T4": {
+   "n": 314,
+   "earliest|free": {
+    "right_after": [
+     0.0732484076433121,
+     0.09235668789808917,
+     0.09872611464968153
+    ],
+    "cascade": 0.05952380952380952,
+    "n_cascade": 84
+   },
+   "random|free": {
+    "right_after": [
+     0.07961783439490445,
+     0.09554140127388536,
+     0.10191082802547771
+    ],
+    "cascade": 0.08333333333333333,
+    "n_cascade": 84
+   },
+   "last|free": {
+    "right_after": [
+     0.0732484076433121,
+     0.09235668789808917,
+     0.09872611464968153
+    ],
+    "cascade": 0.05952380952380952,
+    "n_cascade": 84
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7676265835762024,
+   "n wrong reachable (all)": 1659,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.455,
+   "T7 one flip fixes (null)": 0.445,
+   "T7 one flip fixes (own token, hardening only)": 0.125,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.06574257425742575,
+    "flip corrective (wrong step made right)": 0.09365079365079365,
+    "flip wrong to another wrong": 0.04287515762925599,
+    "gap large": 0.07826378414613709,
+    "gap mid": 0.056241426611796985,
+    "gap small": 0.0407055630936228,
+    "pos early": 0.06592039800995025,
+    "pos late": 0.07367475292003593,
+    "pos middle": 0.062479661568499836,
+    "tree in": 0.07417582417582418,
+    "tree out": 0.06696629213483146
+   },
+   "T7 fixing flips: wrong->right share": 0.18153846153846154,
+   "T7 fixing flips: right->wrong share": 0.7661538461538462,
+   "T7 truth in top3 at wrong steps": 0.8212372138334145,
+   "T7 wrong steps": 2053,
+   "T7 truth in top3 at wrong reachable steps": 0.9219512195121952,
+   "T7 wrong reachable steps": 820,
+   "T8": {
+    "earliest": {
+     "success": 0.245,
+     "mean_tries": 4.663265306122449,
+     "conf_stop_share": 0.5125,
+     "conf_stop_right": 0.01951219512195122
+    },
+    "hesitant": {
+     "success": 0.245,
+     "mean_tries": 4.663265306122449,
+     "conf_stop_share": 0.5125,
+     "conf_stop_right": 0.01951219512195122
+    },
+    "last": {
+     "success": 0.245,
+     "mean_tries": 4.663265306122449,
+     "conf_stop_share": 0.5125,
+     "conf_stop_right": 0.01951219512195122
+    },
+    "random": {
+     "success": 0.3075,
+     "mean_tries": 4.078590785907859,
+     "conf_stop_share": 0.545,
+     "conf_stop_right": 0.04281345565749235
+    },
+    "null": {
+     "success": 0.31166666666666665,
+     "mean_tries": 4.152406417112299,
+     "conf_stop_share": 0.5541666666666667,
+     "conf_stop_right": 0.05263157894736842
+    }
+   },
+   "T8 tau": 0.6615468859672546
+  }
+ },
+ "ink-O_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.903393351800554,
+    "depth>=2": 0.8161350844277674,
+    "depth>=3": 0.7458677685950413,
+    "depth1": 0.9544456641053787,
+    "depth2": 0.8745704467353952,
+    "depth3": 0.7250996015936255,
+    "depth4+": 0.7682403433476395,
+    "unreached": 0.511657433056325,
+    "T51 inferred": 0.7931233192470226,
+    "T51 open": 0.45902930980144974,
+    "T51 inf: ELIM": 0.6557377049180327,
+    "written acc": 0.5856646216768916,
+    "mean write round": 4.775276073619632
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8663434903047091,
+    "depth>=2": 0.7429643527204502,
+    "depth>=3": 0.6466942148760331,
+    "depth1": 0.9385290889132821,
+    "depth2": 0.8230240549828178,
+    "depth3": 0.6215139442231076,
+    "depth4+": 0.6738197424892703,
+    "unreached": 0.49319021237303784
+   },
+   "clean depth>=2": 0.8472468916518651,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.13877363502979279,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9516146931528132,
+    "2": 0.781021897810219,
+    "3": 0.6899133175728921,
+    "4": 0.593216896831844,
+    "5": 0.5318325712275765,
+    "6": 0.4864120106423413,
+    "7": 0.41528640441683917,
+    "8": 0.3415668662674651,
+    "9": 0.284098051539912,
+    "10": 0.18032786885245902
+   },
+   "writes per round (per pass)": [
+    0.0,
+    5.7725816784112745,
+    1.2286995515695067,
+    1.6258808456117873,
+    3.154388212684177,
+    5.4638052530429215,
+    6.741832158872517,
+    3.713004484304933,
+    2.5675848814862268,
+    1.0192184497117232,
+    0.039077514413837285
+   ],
+   "ECE written": 0.04585583394046699,
+   "T2 spearman(write round, depth)": 0.4150768372084564,
+   "T2 chain-valid share": 0.7243456790123457,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.918775036896479,
+   "depth>=2": 0.8430730871123578,
+   "depth>=3": 0.7685426761088334,
+   "depth1": 0.9574671445639188,
+   "depth2": 0.8966256025709695,
+   "depth3": 0.7713583282114321,
+   "depth4+": 0.7642045454545454,
+   "unreached": 0.514388299276625,
+   "written acc": 0.5919564824588932,
+   "mean write round": 4.728116807572458
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.04733333333333333,
+     "right_to_wrong": 0.026,
+     "later_changed": 0.07768781246493804
+    },
+    "target|free": {
+     "changed": 0.051,
+     "right_to_wrong": 0.028,
+     "later_changed": 0.08877785279403676
+    },
+    "control|frozen": {
+     "changed": 0.022333333333333334,
+     "right_to_wrong": 0.013,
+     "later_changed": 0.07688046673009712
+    },
+    "control|free": {
+     "changed": 0.024,
+     "right_to_wrong": 0.014333333333333333,
+     "later_changed": 0.08833108180519667
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.05263157894736842,
+     "right_to_wrong": 0.03110047846889952,
+     "later_changed": 0.08020086060216094
+    },
+    "target|free": {
+     "changed": 0.056220095693779906,
+     "right_to_wrong": 0.03229665071770335,
+     "later_changed": 0.09701490829024548
+    },
+    "control|frozen": {
+     "changed": 0.041866028708133975,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.08888202359003745
+    },
+    "control|free": {
+     "changed": 0.04665071770334928,
+     "right_to_wrong": 0.02631578947368421,
+     "later_changed": 0.09968195873882564
+    }
+   }
+  },
+  "T4": {
+   "n": 284,
+   "earliest|frozen": {
+    "right_after": [
+     0.1619718309859155,
+     0.17253521126760563,
+     0.1795774647887324
+    ],
+    "cascade": 0.0546448087431694,
+    "n_cascade": 61
+   },
+   "earliest|free": {
+    "right_after": [
+     0.1619718309859155,
+     0.17253521126760563,
+     0.176056338028169
+    ],
+    "cascade": 0.10109289617486338,
+    "n_cascade": 61
+   },
+   "random|frozen": {
+    "right_after": [
+     0.1619718309859155,
+     0.176056338028169,
+     0.1795774647887324
+    ],
+    "cascade": 0.046448087431693985,
+    "n_cascade": 61
+   },
+   "random|free": {
+    "right_after": [
+     0.1619718309859155,
+     0.17253521126760563,
+     0.176056338028169
+    ],
+    "cascade": 0.06557377049180328,
+    "n_cascade": 61
+   },
+   "last|frozen": {
+    "right_after": [
+     0.15845070422535212,
+     0.16901408450704225,
+     0.1795774647887324
+    ],
+    "cascade": 0.0,
+    "n_cascade": 61
+   },
+   "last|free": {
+    "right_after": [
+     0.15140845070422534,
+     0.16549295774647887,
+     0.176056338028169
+    ],
+    "cascade": 0.0,
+    "n_cascade": 61
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.767565906047821,
+   "n wrong reachable (all)": 1541,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.47,
+   "T7 one flip fixes (null)": 0.4375,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.08280839895013123,
+    "flip corrective (wrong step made right)": 0.1059322033898305,
+    "flip wrong to another wrong": 0.09322033898305085,
+    "gap large": 0.09606694560669456,
+    "gap mid": 0.07927332782824112,
+    "gap small": 0.05790645879732739,
+    "pos early": 0.09947804728277557,
+    "pos late": 0.07617071724955542,
+    "pos middle": 0.08448442017346611,
+    "tree in": 0.0703125,
+    "tree out": 0.08801247771836007
+   },
+   "T7 fixing flips: wrong->right share": 0.1481042654028436,
+   "T7 fixing flips: right->wrong share": 0.7476303317535545,
+   "T7 truth in top3 at wrong steps": 0.7909604519774012,
+   "T7 wrong steps": 2124,
+   "T7 truth in top3 at wrong reachable steps": 0.8916666666666667,
+   "T7 wrong reachable steps": 840,
+   "T8": {
+    "earliest": {
+     "success": 0.3925,
+     "mean_tries": 3.611464968152866,
+     "conf_stop_share": 0.615,
+     "conf_stop_right": 0.06910569105691057
+    },
+    "hesitant": {
+     "success": 0.325,
+     "mean_tries": 4.461538461538462,
+     "conf_stop_share": 0.5525,
+     "conf_stop_right": 0.03619909502262444
+    },
+    "last": {
+     "success": 0.3225,
+     "mean_tries": 4.4728682170542635,
+     "conf_stop_share": 0.555,
+     "conf_stop_right": 0.036036036036036036
+    },
+    "random": {
+     "success": 0.3566666666666667,
+     "mean_tries": 3.796728971962617,
+     "conf_stop_share": 0.5866666666666667,
+     "conf_stop_right": 0.061079545454545456
+    },
+    "null": {
+     "success": 0.3325,
+     "mean_tries": 4.037593984962406,
+     "conf_stop_share": 0.5891666666666666,
+     "conf_stop_right": 0.05091937765205092
+    }
+   },
+   "T8 tau": 0.6781356930732727
+  }
+ },
+ "pencil-S_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9120498614958449,
+    "depth>=2": 0.8264540337711069,
+    "depth>=3": 0.7458677685950413,
+    "depth1": 0.9621295279912184,
+    "depth2": 0.8934707903780069,
+    "depth3": 0.7330677290836654,
+    "depth4+": 0.759656652360515,
+    "unreached": 0.4966528162511542,
+    "T51 inferred": 0.7764118325009605,
+    "T51 open": 0.45619287740308856,
+    "T51 inf: ELIM": 0.6074201898188093,
+    "written acc": 0.5798977505112475,
+    "mean write round": 10.0
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.875,
+    "depth>=2": 0.7495309568480301,
+    "depth>=3": 0.6466942148760331,
+    "depth1": 0.9484083424807903,
+    "depth2": 0.8350515463917526,
+    "depth3": 0.649402390438247,
+    "depth4+": 0.6437768240343348,
+    "unreached": 0.48107109879963067
+   },
+   "clean depth>=2": 0.8703374777975134,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.15667784214019775,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "10": 0.5798977505112475
+   },
+   "writes per round (per pass)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    31.326073030108905
+   ],
+   "ECE written": 0.02918889423059052
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.923887834703774,
+   "depth>=2": 0.8379304971170329,
+   "depth>=3": 0.7551248602310846,
+   "depth1": 0.9678215850258861,
+   "depth2": 0.8974290305302625,
+   "depth3": 0.7664413030116779,
+   "depth4+": 0.7376893939393939,
+   "unreached": 0.509636200432969,
+   "written acc": 0.5911037567481036,
+   "mean write round": 10.0
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|free": {
+     "changed": 0.039,
+     "right_to_wrong": 0.023333333333333334,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.011333333333333334,
+     "right_to_wrong": 0.007666666666666666,
+     "later_changed": null
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|free": {
+     "changed": 0.029904306220095694,
+     "right_to_wrong": 0.01555023923444976,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.02751196172248804,
+     "right_to_wrong": 0.009569377990430622,
+     "later_changed": null
+    }
+   }
+  },
+  "T4": {
+   "n": 296,
+   "earliest|free": {
+    "right_after": [
+     0.11824324324324324,
+     0.14189189189189189,
+     0.14527027027027026
+    ],
+    "cascade": 0.1,
+    "n_cascade": 65
+   },
+   "random|free": {
+    "right_after": [
+     0.125,
+     0.14189189189189189,
+     0.14527027027027026
+    ],
+    "cascade": 0.12307692307692308,
+    "n_cascade": 65
+   },
+   "last|free": {
+    "right_after": [
+     0.11824324324324324,
+     0.14189189189189189,
+     0.14527027027027026
+    ],
+    "cascade": 0.1,
+    "n_cascade": 65
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7701199650764465,
+   "n wrong reachable (all)": 1444,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.385,
+   "T7 one flip fixes (null)": 0.3875,
+   "T7 one flip fixes (own token, hardening only)": 0.1325,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.05800371648526679,
+    "flip corrective (wrong step made right)": 0.08320373250388803,
+    "flip wrong to another wrong": 0.06423173803526448,
+    "gap large": 0.0680207841284837,
+    "gap mid": 0.05442522889114954,
+    "gap small": 0.04317656129529684,
+    "pos early": 0.06380329909741675,
+    "pos late": 0.06310096153846154,
+    "pos middle": 0.0585746827204686,
+    "tree in": 0.062206572769953054,
+    "tree out": 0.06185802328235563
+   },
+   "T7 fixing flips: wrong->right share": 0.17983193277310924,
+   "T7 fixing flips: right->wrong share": 0.7344537815126051,
+   "T7 truth in top3 at wrong steps": 0.8389423076923077,
+   "T7 wrong steps": 2080,
+   "T7 truth in top3 at wrong reachable steps": 0.9383313180169287,
+   "T7 wrong reachable steps": 827,
+   "T8": {
+    "earliest": {
+     "success": 0.2275,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.4825,
+     "conf_stop_right": 0.015544041450777202
+    },
+    "hesitant": {
+     "success": 0.2275,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.4825,
+     "conf_stop_right": 0.015544041450777202
+    },
+    "last": {
+     "success": 0.2275,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.4825,
+     "conf_stop_right": 0.015544041450777202
+    },
+    "random": {
+     "success": 0.2625,
+     "mean_tries": 3.9682539682539684,
+     "conf_stop_share": 0.5241666666666667,
+     "conf_stop_right": 0.04292527821939587
+    },
+    "null": {
+     "success": 0.265,
+     "mean_tries": 3.940251572327044,
+     "conf_stop_share": 0.5458333333333333,
+     "conf_stop_right": 0.024427480916030534
+    }
+   },
+   "T8 tau": 0.7131011486053467
+  }
+ },
+ "ink-S_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9210526315789473,
+    "depth>=2": 0.851782363977486,
+    "depth>=3": 0.7954545454545454,
+    "depth1": 0.9615806805708014,
+    "depth2": 0.8986254295532646,
+    "depth3": 0.7768924302788844,
+    "depth4+": 0.8154506437768241,
+    "unreached": 0.5153508771929824,
+    "T51 inferred": 0.8100268920476373,
+    "T51 open": 0.4582414119130161,
+    "T51 inf: ELIM": 0.6716997411561692,
+    "written acc": 0.5927811860940695,
+    "mean write round": 4.501390593047034
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8819252077562327,
+    "depth>=2": 0.7664165103189493,
+    "depth>=3": 0.6652892561983471,
+    "depth1": 0.9495060373216246,
+    "depth2": 0.8505154639175257,
+    "depth3": 0.6733067729083665,
+    "depth4+": 0.6566523605150214,
+    "unreached": 0.4891505078485688
+   },
+   "clean depth>=2": 0.8880994671403197,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14277713000774384,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9373450976504412,
+    "2": 0.7581983405768471,
+    "3": 0.6621577037281425,
+    "4": 0.5739884393063583,
+    "5": 0.5173130193905817,
+    "6": 0.46936890713186247,
+    "7": 0.40568376883463664,
+    "8": 0.34716859716859716,
+    "9": 0.28582866293034426,
+    "10": 0.15384615384615385
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.461883408071749,
+    1.6213965406790518,
+    1.9417040358744395,
+    3.324791800128123,
+    5.550288276745676,
+    6.242793081358104,
+    3.3587443946188342,
+    1.9910313901345291,
+    0.8001281229980781,
+    0.033311979500320305
+   ],
+   "ECE written": 0.061177685801358794,
+   "T2 spearman(write round, depth)": 0.4216648062713351,
+   "T2 chain-valid share": 0.7131851851851851,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9447606999789163,
+   "depth>=2": 0.8853046594982079,
+   "depth>=3": 0.813641446142378,
+   "depth1": 0.9751493428912784,
+   "depth2": 0.9367970005356187,
+   "depth3": 0.8186846957590658,
+   "depth4+": 0.8058712121212122,
+   "unreached": 0.5253357269831213,
+   "written acc": 0.6028929274485749,
+   "mean write round": 4.446235485435508
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.039,
+     "right_to_wrong": 0.025666666666666667,
+     "later_changed": 0.07373320776329577
+    },
+    "target|free": {
+     "changed": 0.041666666666666664,
+     "right_to_wrong": 0.027333333333333334,
+     "later_changed": 0.08959900704363759
+    },
+    "control|frozen": {
+     "changed": 0.015333333333333332,
+     "right_to_wrong": 0.007,
+     "later_changed": 0.06873050448783338
+    },
+    "control|free": {
+     "changed": 0.016,
+     "right_to_wrong": 0.007666666666666666,
+     "later_changed": 0.08623572139808856
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03827751196172249,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.07694971865965806
+    },
+    "target|free": {
+     "changed": 0.039473684210526314,
+     "right_to_wrong": 0.022727272727272728,
+     "later_changed": 0.09375907424973506
+    },
+    "control|frozen": {
+     "changed": 0.028708133971291867,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.07290136743085261
+    },
+    "control|free": {
+     "changed": 0.023923444976076555,
+     "right_to_wrong": 0.01674641148325359,
+     "later_changed": 0.08828466749855952
+    }
+   }
+  },
+  "T4": {
+   "n": 197,
+   "earliest|frozen": {
+    "right_after": [
+     0.17766497461928935,
+     0.19289340101522842,
+     0.19289340101522842
+    ],
+    "cascade": 0.23958333333333334,
+    "n_cascade": 48
+   },
+   "earliest|free": {
+    "right_after": [
+     0.19796954314720813,
+     0.20304568527918782,
+     0.2131979695431472
+    ],
+    "cascade": 0.22916666666666666,
+    "n_cascade": 48
+   },
+   "random|frozen": {
+    "right_after": [
+     0.16751269035532995,
+     0.18781725888324874,
+     0.19289340101522842
+    ],
+    "cascade": 0.13541666666666666,
+    "n_cascade": 48
+   },
+   "random|free": {
+    "right_after": [
+     0.18781725888324874,
+     0.20812182741116753,
+     0.2131979695431472
+    ],
+    "cascade": 0.09375,
+    "n_cascade": 48
+   },
+   "last|frozen": {
+    "right_after": [
+     0.17766497461928935,
+     0.20304568527918782,
+     0.19289340101522842
+    ],
+    "cascade": 0.0,
+    "n_cascade": 48
+   },
+   "last|free": {
+    "right_after": [
+     0.19796954314720813,
+     0.2131979695431472,
+     0.2131979695431472
+    ],
+    "cascade": 0.0,
+    "n_cascade": 48
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7804188132286072,
+   "n wrong reachable (all)": 1048,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.595,
+   "T7 one flip fixes (null)": 0.555,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.09050599895670318,
+    "flip corrective (wrong step made right)": 0.17017954722872755,
+    "flip wrong to another wrong": 0.07771428571428571,
+    "gap large": 0.10823565230628711,
+    "gap mid": 0.0906163753449862,
+    "gap small": 0.0666049953746531,
+    "pos early": 0.1117199391171994,
+    "pos late": 0.08269570335491466,
+    "pos middle": 0.10569882203120025,
+    "tree in": 0.09832134292565947,
+    "tree out": 0.09988876529477198
+   },
+   "T7 fixing flips: wrong->right share": 0.22244897959183674,
+   "T7 fixing flips: right->wrong share": 0.7081632653061225,
+   "T7 truth in top3 at wrong steps": 0.7954545454545454,
+   "T7 wrong steps": 2156,
+   "T7 truth in top3 at wrong reachable steps": 0.8698539176626826,
+   "T7 wrong reachable steps": 753,
+   "T8": {
+    "earliest": {
+     "success": 0.44,
+     "mean_tries": 3.8181818181818183,
+     "conf_stop_share": 0.6,
+     "conf_stop_right": 0.09583333333333334
+    },
+    "hesitant": {
+     "success": 0.4175,
+     "mean_tries": 4.425149700598802,
+     "conf_stop_share": 0.5175,
+     "conf_stop_right": 0.07246376811594203
+    },
+    "last": {
+     "success": 0.425,
+     "mean_tries": 4.752941176470588,
+     "conf_stop_share": 0.52,
+     "conf_stop_right": 0.0673076923076923
+    },
+    "random": {
+     "success": 0.43333333333333335,
+     "mean_tries": 3.9461538461538463,
+     "conf_stop_share": 0.5641666666666667,
+     "conf_stop_right": 0.09010339734121123
+    },
+    "null": {
+     "success": 0.42833333333333334,
+     "mean_tries": 3.869649805447471,
+     "conf_stop_share": 0.5666666666666667,
+     "conf_stop_right": 0.08088235294117647
+    }
+   },
+   "T8 tau": 0.7308858036994934
+  }
+ },
+ "pencil-th-S_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.8964681440443213,
+    "depth>=2": 0.7908067542213884,
+    "depth>=3": 0.6921487603305785,
+    "depth1": 0.9582875960482986,
+    "depth2": 0.872852233676976,
+    "depth3": 0.6653386454183267,
+    "depth4+": 0.721030042918455,
+    "unreached": 0.49088180978762697,
+    "T51 inferred": 0.7593161736457933,
+    "T51 open": 0.45524739993696817,
+    "T51 inf: ELIM": 0.5884383088869716,
+    "written acc": 0.5738241308793456,
+    "mean write round": 4.943312883435583
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8691135734072022,
+    "depth>=2": 0.7307692307692307,
+    "depth>=3": 0.6239669421487604,
+    "depth1": 0.9500548847420417,
+    "depth2": 0.8195876288659794,
+    "depth3": 0.6215139442231076,
+    "depth4+": 0.6266094420600858,
+    "unreached": 0.4795706371191136
+   },
+   "clean depth>=2": 0.8436944937833037,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.15414200723171234,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9518566493955095,
+    "2": 0.7718918918918919,
+    "3": 0.657192075796727,
+    "4": 0.5624346917450366,
+    "5": 0.5401391490500401,
+    "6": 0.48839859125750984,
+    "7": 0.42546367312787614,
+    "8": 0.3312645461598138,
+    "9": 0.29277750848279205,
+    "10": 0.1694915254237288
+   },
+   "writes per round (per pass)": [
+    0.0,
+    5.934657270980141,
+    1.185137732222934,
+    1.48750800768738,
+    2.4522741832158874,
+    4.787956438180654,
+    6.184497117232543,
+    4.593850096092249,
+    3.3030108904548365,
+    1.321588725176169,
+    0.07559256886611147
+   ],
+   "ECE written": 0.024002231085836778,
+   "T2 spearman(write round, depth)": 0.43577839209197583,
+   "T2 chain-valid share": 0.7224691358024692,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9091819523508328,
+   "depth>=2": 0.8081658095683341,
+   "depth>=3": 0.7148714125978383,
+   "depth1": 0.9608124253285544,
+   "depth2": 0.8752008569898232,
+   "depth3": 0.7148125384142594,
+   "depth4+": 0.7149621212121212,
+   "unreached": 0.5011352236126512,
+   "written acc": 0.5833753356220618,
+   "mean write round": 4.878374051778519
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.04133333333333333,
+     "right_to_wrong": 0.027,
+     "later_changed": 0.08317776700167799
+    },
+    "target|free": {
+     "changed": 0.04133333333333333,
+     "right_to_wrong": 0.02666666666666667,
+     "later_changed": 0.0898144981257
+    },
+    "control|frozen": {
+     "changed": 0.016666666666666666,
+     "right_to_wrong": 0.008,
+     "later_changed": 0.08078700272825202
+    },
+    "control|free": {
+     "changed": 0.018,
+     "right_to_wrong": 0.009,
+     "later_changed": 0.08771363854114111
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.0215311004784689,
+     "later_changed": 0.08726153546042563
+    },
+    "target|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.0930488254929802
+    },
+    "control|frozen": {
+     "changed": 0.02631578947368421,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.08372198250938372
+    },
+    "control|free": {
+     "changed": 0.028708133971291867,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.08847261237882653
+    }
+   }
+  },
+  "T4": {
+   "n": 386,
+   "earliest|frozen": {
+    "right_after": [
+     0.08031088082901554,
+     0.09326424870466321,
+     0.09585492227979274
+    ],
+    "cascade": 0.06395348837209303,
+    "n_cascade": 86
+   },
+   "earliest|free": {
+    "right_after": [
+     0.09067357512953368,
+     0.10103626943005181,
+     0.10362694300518134
+    ],
+    "cascade": 0.06395348837209303,
+    "n_cascade": 86
+   },
+   "random|frozen": {
+    "right_after": [
+     0.08549222797927461,
+     0.09067357512953368,
+     0.09585492227979274
+    ],
+    "cascade": 0.05813953488372093,
+    "n_cascade": 86
+   },
+   "random|free": {
+    "right_after": [
+     0.09844559585492228,
+     0.10362694300518134,
+     0.10621761658031088
+    ],
+    "cascade": 0.06395348837209303,
+    "n_cascade": 86
+   },
+   "last|frozen": {
+    "right_after": [
+     0.07512953367875648,
+     0.09326424870466321,
+     0.09585492227979274
+    ],
+    "cascade": 0.0,
+    "n_cascade": 86
+   },
+   "last|free": {
+    "right_after": [
+     0.08549222797927461,
+     0.10362694300518134,
+     0.10621761658031088
+    ],
+    "cascade": 0.011627906976744186,
+    "n_cascade": 86
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7702928185462952,
+   "n wrong reachable (all)": 1723,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.4225,
+   "T7 one flip fixes (null)": 0.445,
+   "T7 one flip fixes (own token, hardening only)": 0.1375,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.06301332974283022,
+    "flip corrective (wrong step made right)": 0.09384858044164038,
+    "flip wrong to another wrong": 0.0659025787965616,
+    "gap large": 0.07404936624416278,
+    "gap mid": 0.06261261261261261,
+    "gap small": 0.04783748361730013,
+    "pos early": 0.08054103904088533,
+    "pos late": 0.05431878895814782,
+    "pos middle": 0.06762820512820512,
+    "tree in": 0.05721393034825871,
+    "tree out": 0.06824793018572388
+   },
+   "T7 fixing flips: wrong->right share": 0.18140243902439024,
+   "T7 fixing flips: right->wrong share": 0.7134146341463414,
+   "T7 truth in top3 at wrong steps": 0.7727861771058315,
+   "T7 wrong steps": 2315,
+   "T7 truth in top3 at wrong reachable steps": 0.9016393442622951,
+   "T7 wrong reachable steps": 854,
+   "T8": {
+    "earliest": {
+     "success": 0.3375,
+     "mean_tries": 3.814814814814815,
+     "conf_stop_share": 0.5225,
+     "conf_stop_right": 0.0861244019138756
+    },
+    "hesitant": {
+     "success": 0.26,
+     "mean_tries": 4.769230769230769,
+     "conf_stop_share": 0.4425,
+     "conf_stop_right": 0.01694915254237288
+    },
+    "last": {
+     "success": 0.255,
+     "mean_tries": 4.833333333333333,
+     "conf_stop_share": 0.4625,
+     "conf_stop_right": 0.010810810810810811
+    },
+    "random": {
+     "success": 0.31916666666666665,
+     "mean_tries": 4.214099216710183,
+     "conf_stop_share": 0.5008333333333334,
+     "conf_stop_right": 0.05324459234608985
+    },
+    "null": {
+     "success": 0.30583333333333335,
+     "mean_tries": 4.405994550408719,
+     "conf_stop_share": 0.49666666666666665,
+     "conf_stop_right": 0.028523489932885907
+    }
+   },
+   "T8 tau": 0.6825459599494934
+  }
+ },
+ "ink-soft-S_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9307479224376731,
+    "depth>=2": 0.8677298311444653,
+    "depth>=3": 0.8161157024793388,
+    "depth1": 0.9676180021953897,
+    "depth2": 0.9106529209621993,
+    "depth3": 0.8167330677290837,
+    "depth4+": 0.8154506437768241,
+    "unreached": 0.515697137580794,
+    "T51 inferred": 0.8163657318478679,
+    "T51 open": 0.4579262527576426,
+    "T51 inf: ELIM": 0.6738567730802416,
+    "written acc": 0.5917382413087935,
+    "mean write round": 4.374478527607362
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8795013850415513,
+    "depth>=2": 0.7589118198874296,
+    "depth>=3": 0.6466942148760331,
+    "depth1": 0.9500548847420417,
+    "depth2": 0.852233676975945,
+    "depth3": 0.6533864541832669,
+    "depth4+": 0.6394849785407726,
+    "unreached": 0.48649584487534625
+   },
+   "clean depth>=2": 0.8952042628774423,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14633531868457794,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9255787258465659,
+    "2": 0.7336752136752137,
+    "3": 0.634204909284952,
+    "4": 0.5548202468252549,
+    "5": 0.5185139471735374,
+    "6": 0.47473112061986816,
+    "7": 0.4025242718446602,
+    "8": 0.322633475270226,
+    "9": 0.22041166380789023,
+    "10": 0.21875
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.6969891095451635,
+    1.8737988468930173,
+    2.4010249839846254,
+    3.5816784112748237,
+    5.19026265214606,
+    5.5393978219090325,
+    3.299167200512492,
+    1.9557975656630364,
+    0.7469570787956438,
+    0.04099935938500961
+   ],
+   "ECE written": 0.07794769666068149,
+   "T2 spearman(write round, depth)": 0.4204728579919872,
+   "T2 chain-valid share": 0.7110123456790124,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9388045540796964,
+   "depth>=2": 0.8809412498052049,
+   "depth>=3": 0.8125232948192322,
+   "depth1": 0.968379131819992,
+   "depth2": 0.9301017675415104,
+   "depth3": 0.8229870928088506,
+   "depth4+": 0.7964015151515151,
+   "unreached": 0.5291550064241336,
+   "written acc": 0.6024427897127678,
+   "mean write round": 4.2991767551409215
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.043,
+     "right_to_wrong": 0.02666666666666667,
+     "later_changed": 0.08667168687548375
+    },
+    "target|free": {
+     "changed": 0.044,
+     "right_to_wrong": 0.026333333333333334,
+     "later_changed": 0.10608204678567078
+    },
+    "control|frozen": {
+     "changed": 0.021333333333333333,
+     "right_to_wrong": 0.013,
+     "later_changed": 0.08492787220245322
+    },
+    "control|free": {
+     "changed": 0.021666666666666667,
+     "right_to_wrong": 0.012333333333333333,
+     "later_changed": 0.1066416035449962
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.028708133971291867,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.10633790661883698
+    },
+    "target|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.12516073980909828
+    },
+    "control|frozen": {
+     "changed": 0.03588516746411483,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.0962054476966678
+    },
+    "control|free": {
+     "changed": 0.03708133971291866,
+     "right_to_wrong": 0.022727272727272728,
+     "later_changed": 0.12073735827579969
+    }
+   }
+  },
+  "T4": {
+   "n": 226,
+   "earliest|frozen": {
+    "right_after": [
+     0.19911504424778761,
+     0.21238938053097345,
+     0.2079646017699115
+    ],
+    "cascade": 0.13945578231292516,
+    "n_cascade": 49
+   },
+   "earliest|free": {
+    "right_after": [
+     0.21238938053097345,
+     0.22566371681415928,
+     0.22566371681415928
+    ],
+    "cascade": 0.2619047619047619,
+    "n_cascade": 49
+   },
+   "random|frozen": {
+    "right_after": [
+     0.20353982300884957,
+     0.2079646017699115,
+     0.2079646017699115
+    ],
+    "cascade": 0.01020408163265306,
+    "n_cascade": 49
+   },
+   "random|free": {
+    "right_after": [
+     0.20353982300884957,
+     0.22566371681415928,
+     0.22566371681415928
+    ],
+    "cascade": 0.12244897959183673,
+    "n_cascade": 49
+   },
+   "last|frozen": {
+    "right_after": [
+     0.1902654867256637,
+     0.2079646017699115,
+     0.2079646017699115
+    ],
+    "cascade": 0.0,
+    "n_cascade": 49
+   },
+   "last|free": {
+    "right_after": [
+     0.20353982300884957,
+     0.2168141592920354,
+     0.22123893805309736
+    ],
+    "cascade": 0.0,
+    "n_cascade": 49
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7802042365074158,
+   "n wrong reachable (all)": 1161,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.63,
+   "T7 one flip fixes (null)": 0.6025,
+   "T7 one flip fixes (own token, hardening only)": 0.195,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.0879968619246862,
+    "flip corrective (wrong step made right)": 0.16167664670658682,
+    "flip wrong to another wrong": 0.10568181818181818,
+    "gap large": 0.10773130544993663,
+    "gap mid": 0.08520900321543408,
+    "gap small": 0.06465997770345597,
+    "pos early": 0.1191992720655141,
+    "pos late": 0.08131032465633226,
+    "pos middle": 0.09879288437102922,
+    "tree in": 0.06015037593984962,
+    "tree out": 0.10302228105007721
+   },
+   "T7 fixing flips: wrong->right share": 0.219959266802444,
+   "T7 fixing flips: right->wrong share": 0.685336048879837,
+   "T7 truth in top3 at wrong steps": 0.799187725631769,
+   "T7 wrong steps": 2216,
+   "T7 truth in top3 at wrong reachable steps": 0.8888888888888888,
+   "T7 wrong reachable steps": 801,
+   "T8": {
+    "earliest": {
+     "success": 0.4875,
+     "mean_tries": 3.7333333333333334,
+     "conf_stop_share": 0.6475,
+     "conf_stop_right": 0.13127413127413126
+    },
+    "hesitant": {
+     "success": 0.4,
+     "mean_tries": 4.53125,
+     "conf_stop_share": 0.57,
+     "conf_stop_right": 0.08333333333333333
+    },
+    "last": {
+     "success": 0.39,
+     "mean_tries": 4.4423076923076925,
+     "conf_stop_share": 0.575,
+     "conf_stop_right": 0.08695652173913043
+    },
+    "random": {
+     "success": 0.45,
+     "mean_tries": 4.177777777777778,
+     "conf_stop_share": 0.6125,
+     "conf_stop_right": 0.09387755102040816
+    },
+    "null": {
+     "success": 0.44166666666666665,
+     "mean_tries": 4.132075471698113,
+     "conf_stop_share": 0.615,
+     "conf_stop_right": 0.06639566395663957
+    }
+   },
+   "T8 tau": 0.7342346906661987
+  }
+ },
+ "ink-S-softmax_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9646814404432132,
+    "depth>=2": 0.9296435272045028,
+    "depth>=3": 0.9049586776859504,
+    "depth1": 0.9851811196487377,
+    "depth2": 0.9501718213058419,
+    "depth3": 0.900398406374502,
+    "depth4+": 0.9098712446351931,
+    "unreached": 0.5278162511542013,
+    "T51 inferred": 0.8592009220130619,
+    "T51 open": 0.45477466120390797,
+    "T51 inf: ELIM": 0.7277825711820535,
+    "written acc": 0.6031901840490798,
+    "mean write round": 4.312965235173825
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.900623268698061,
+    "depth>=2": 0.7814258911819888,
+    "depth>=3": 0.6735537190082644,
+    "depth1": 0.9703622392974753,
+    "depth2": 0.8711340206185567,
+    "depth3": 0.6573705179282868,
+    "depth4+": 0.6909871244635193,
+    "unreached": 0.4934210526315789
+   },
+   "clean depth>=2": 0.9413854351687388,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.15173831582069397,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.8669875651825111,
+    "2": 0.7665596731835425,
+    "3": 0.6567335243553009,
+    "4": 0.5654392191659272,
+    "5": 0.5015814882636923,
+    "6": 0.4761667703795893,
+    "7": 0.4193116634799235,
+    "8": 0.3861865090029562,
+    "9": 0.37485380116959066,
+    "10": 0.36156351791530944
+   },
+   "writes per round (per pass)": [
+    0.0,
+    7.985265855221012,
+    2.1953875720691864,
+    2.235746316463805,
+    2.8878923766816142,
+    3.8481742472773863,
+    5.147341447789878,
+    3.350416399743754,
+    2.3837283792440744,
+    1.0954516335682254,
+    0.19666880204996798
+   ],
+   "ECE written": 0.09115316233203458,
+   "T2 spearman(write round, depth)": 0.3958399484087831,
+   "T2 chain-valid share": 0.7078518518518518,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9672675521821632,
+   "depth>=2": 0.9308087891538102,
+   "depth>=3": 0.8893030190085724,
+   "depth1": 0.9859020310633214,
+   "depth2": 0.9606320299946438,
+   "depth3": 0.9004302397049785,
+   "depth4+": 0.8721590909090909,
+   "unreached": 0.5459985567699808,
+   "written acc": 0.614567978723067,
+   "mean write round": 4.239625434684063
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.024333333333333332,
+     "right_to_wrong": 0.015333333333333332,
+     "later_changed": 0.10192056941692783
+    },
+    "target|free": {
+     "changed": 0.025666666666666667,
+     "right_to_wrong": 0.015333333333333332,
+     "later_changed": 0.12452665806908046
+    },
+    "control|frozen": {
+     "changed": 0.017666666666666667,
+     "right_to_wrong": 0.011,
+     "later_changed": 0.09858468987105301
+    },
+    "control|free": {
+     "changed": 0.018,
+     "right_to_wrong": 0.010666666666666666,
+     "later_changed": 0.12317435160489605
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.04425837320574163,
+     "right_to_wrong": 0.029904306220095694,
+     "later_changed": 0.08607428596292224
+    },
+    "target|free": {
+     "changed": 0.05502392344497608,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.1060555661047148
+    },
+    "control|frozen": {
+     "changed": 0.039473684210526314,
+     "right_to_wrong": 0.022727272727272728,
+     "later_changed": 0.09346125026723527
+    },
+    "control|free": {
+     "changed": 0.03349282296650718,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.11709240197065071
+    }
+   }
+  },
+  "T4": {
+   "n": 117,
+   "earliest|frozen": {
+    "right_after": [
+     0.37606837606837606,
+     0.4017094017094017,
+     0.4017094017094017
+    ],
+    "cascade": 0.3695652173913043,
+    "n_cascade": 23
+   },
+   "earliest|free": {
+    "right_after": [
+     0.4017094017094017,
+     0.452991452991453,
+     0.452991452991453
+    ],
+    "cascade": 0.43478260869565216,
+    "n_cascade": 23
+   },
+   "random|frozen": {
+    "right_after": [
+     0.358974358974359,
+     0.39316239316239315,
+     0.4017094017094017
+    ],
+    "cascade": 0.13043478260869565,
+    "n_cascade": 23
+   },
+   "random|free": {
+    "right_after": [
+     0.39316239316239315,
+     0.4358974358974359,
+     0.452991452991453
+    ],
+    "cascade": 0.1956521739130435,
+    "n_cascade": 23
+   },
+   "last|frozen": {
+    "right_after": [
+     0.3247863247863248,
+     0.39316239316239315,
+     0.4017094017094017
+    ],
+    "cascade": 0.0,
+    "n_cascade": 23
+   },
+   "last|free": {
+    "right_after": [
+     0.3504273504273504,
+     0.4358974358974359,
+     0.452991452991453
+    ],
+    "cascade": 0.0,
+    "n_cascade": 23
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7939302921295166,
+   "n wrong reachable (all)": 621,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.7525,
+   "T7 one flip fixes (null)": 0.75,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.150163505559189,
+    "flip corrective (wrong step made right)": 0.27197595792637114,
+    "flip wrong to another wrong": 0.15676141257536608,
+    "gap large": 0.18747318747318747,
+    "gap mid": 0.1337995337995338,
+    "gap small": 0.0940940940940941,
+    "pos early": 0.20005910165484633,
+    "pos late": 0.12296718972895863,
+    "pos middle": 0.17980295566502463,
+    "tree in": 0.13356164383561644,
+    "tree out": 0.17006802721088435
+   },
+   "T7 fixing flips: wrong->right share": 0.21394799054373523,
+   "T7 fixing flips: right->wrong share": 0.6784869976359338,
+   "T7 truth in top3 at wrong steps": 0.7548154093097913,
+   "T7 wrong steps": 2492,
+   "T7 truth in top3 at wrong reachable steps": 0.8698412698412699,
+   "T7 wrong reachable steps": 630,
+   "T8": {
+    "earliest": {
+     "success": 0.655,
+     "mean_tries": 3.3931297709923665,
+     "conf_stop_share": 0.565,
+     "conf_stop_right": 0.19469026548672566
+    },
+    "hesitant": {
+     "success": 0.5425,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.4475,
+     "conf_stop_right": 0.11173184357541899
+    },
+    "last": {
+     "success": 0.525,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.44,
+     "conf_stop_right": 0.09090909090909091
+    },
+    "random": {
+     "success": 0.6125,
+     "mean_tries": 3.617687074829932,
+     "conf_stop_share": 0.5175,
+     "conf_stop_right": 0.15136876006441224
+    },
+    "null": {
+     "success": 0.61,
+     "mean_tries": 3.680327868852459,
+     "conf_stop_share": 0.5033333333333333,
+     "conf_stop_right": 0.10596026490066225
+    }
+   },
+   "T8 tau": 0.7864449620246887
+  }
+ },
+ "pencil-O_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9068559556786704,
+    "depth>=2": 0.8208255159474672,
+    "depth>=3": 0.7479338842975206,
+    "depth1": 0.9571899012074643,
+    "depth2": 0.8814432989690721,
+    "depth3": 0.749003984063745,
+    "depth4+": 0.7467811158798283,
+    "unreached": 0.5020775623268698,
+    "T51 inferred": 0.7825585862466385,
+    "T51 open": 0.45619287740308856,
+    "T51 inf: ELIM": 0.6276962899050906,
+    "written acc": 0.5825153374233129,
+    "mean write round": 10.0
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8618421052631579,
+    "depth>=2": 0.7279549718574109,
+    "depth>=3": 0.6115702479338843,
+    "depth1": 0.9401756311745335,
+    "depth2": 0.8247422680412371,
+    "depth3": 0.6095617529880478,
+    "depth4+": 0.6137339055793991,
+    "unreached": 0.48303324099722994
+   },
+   "clean depth>=2": 0.8365896980461812,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.1521472930908203,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "10": 0.5825153374233129
+   },
+   "writes per round (per pass)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    31.326073030108905
+   ],
+   "ECE written": 0.028687662223852953
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9177208517815728,
+   "depth>=2": 0.8410472183263207,
+   "depth>=3": 0.7715244129705553,
+   "depth1": 0.9569095977698128,
+   "depth2": 0.8910016068559186,
+   "depth3": 0.7824216349108789,
+   "depth4+": 0.7547348484848485,
+   "unreached": 0.5174683633419576,
+   "written acc": 0.5946224390491316,
+   "mean write round": 10.0
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|free": {
+     "changed": 0.044,
+     "right_to_wrong": 0.023666666666666666,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.013333333333333334,
+     "right_to_wrong": 0.005666666666666667,
+     "later_changed": null
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|free": {
+     "changed": 0.04904306220095694,
+     "right_to_wrong": 0.028708133971291867,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.034688995215311005,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": null
+    }
+   }
+  },
+  "T4": {
+   "n": 289,
+   "earliest|free": {
+    "right_after": [
+     0.11418685121107267,
+     0.1522491349480969,
+     0.15570934256055363
+    ],
+    "cascade": 0.06756756756756757,
+    "n_cascade": 74
+   },
+   "random|free": {
+    "right_after": [
+     0.13494809688581316,
+     0.14878892733564014,
+     0.15570934256055363
+    ],
+    "cascade": 0.12837837837837837,
+    "n_cascade": 74
+   },
+   "last|free": {
+    "right_after": [
+     0.11418685121107267,
+     0.1522491349480969,
+     0.15570934256055363
+    ],
+    "cascade": 0.06756756756756757,
+    "n_cascade": 74
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7721419930458069,
+   "n wrong reachable (all)": 1561,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.4825,
+   "T7 one flip fixes (null)": 0.4825,
+   "T7 one flip fixes (own token, hardening only)": 0.165,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.060638157023699193,
+    "flip corrective (wrong step made right)": 0.10091047040971168,
+    "flip wrong to another wrong": 0.060126582278481014,
+    "gap large": 0.07368421052631578,
+    "gap mid": 0.06022340942204954,
+    "gap small": 0.04161073825503356,
+    "pos early": 0.06625954198473283,
+    "pos late": 0.07090320682553693,
+    "pos middle": 0.06041335453100159,
+    "tree in": 0.06102635228848821,
+    "tree out": 0.06638821719059133
+   },
+   "T7 fixing flips: wrong->right share": 0.2052469135802469,
+   "T7 fixing flips: right->wrong share": 0.7067901234567902,
+   "T7 truth in top3 at wrong steps": 0.8159752868490733,
+   "T7 wrong steps": 2266,
+   "T7 truth in top3 at wrong reachable steps": 0.9356796116504854,
+   "T7 wrong reachable steps": 824,
+   "T8": {
+    "earliest": {
+     "success": 0.29,
+     "mean_tries": 4.7844827586206895,
+     "conf_stop_share": 0.5225,
+     "conf_stop_right": 0.03349282296650718
+    },
+    "hesitant": {
+     "success": 0.29,
+     "mean_tries": 4.7844827586206895,
+     "conf_stop_share": 0.5225,
+     "conf_stop_right": 0.03349282296650718
+    },
+    "last": {
+     "success": 0.29,
+     "mean_tries": 4.7844827586206895,
+     "conf_stop_share": 0.5225,
+     "conf_stop_right": 0.03349282296650718
+    },
+    "random": {
+     "success": 0.3258333333333333,
+     "mean_tries": 3.9846547314578005,
+     "conf_stop_share": 0.5558333333333333,
+     "conf_stop_right": 0.050974512743628186
+    },
+    "null": {
+     "success": 0.34,
+     "mean_tries": 4.0661764705882355,
+     "conf_stop_share": 0.5725,
+     "conf_stop_right": 0.048034934497816595
+    }
+   },
+   "T8 tau": 0.7008059620857239
+  }
+ },
+ "ink-O_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.8805401662049861,
+    "depth>=2": 0.774859287054409,
+    "depth>=3": 0.6942148760330579,
+    "depth1": 0.942371020856202,
+    "depth2": 0.8419243986254296,
+    "depth3": 0.6772908366533864,
+    "depth4+": 0.7124463519313304,
+    "unreached": 0.4889196675900277,
+    "T51 inferred": 0.7506723011909335,
+    "T51 open": 0.452410967538607,
+    "T51 inf: ELIM": 0.588869715271786,
+    "written acc": 0.5705725971370144,
+    "mean write round": 4.9940490797546016
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8687673130193906,
+    "depth>=2": 0.7354596622889306,
+    "depth>=3": 0.621900826446281,
+    "depth1": 0.9467618002195389,
+    "depth2": 0.8298969072164949,
+    "depth3": 0.6055776892430279,
+    "depth4+": 0.6394849785407726,
+    "unreached": 0.48522622345337024
+   },
+   "clean depth>=2": 0.8046181172291297,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14563173055648804,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9702171194725474,
+    "2": 0.7773467804499612,
+    "3": 0.6950321987120515,
+    "4": 0.5990860990860991,
+    "5": 0.5338631651693159,
+    "6": 0.4822420634920635,
+    "7": 0.40154679040989943,
+    "8": 0.33577832110839445,
+    "9": 0.2696680309231469,
+    "10": 0.19594594594594594
+   },
+   "writes per round (per pass)": [
+    0.0,
+    5.635490070467649,
+    0.8257527226137091,
+    1.392696989109545,
+    2.663677130044843,
+    5.56181934657271,
+    6.457399103139013,
+    4.141575912876362,
+    3.1441383728379244,
+    1.4087123638693146,
+    0.09481101857783472
+   ],
+   "ECE written": 0.03459040551341627,
+   "T2 spearman(write round, depth)": 0.44942582429231,
+   "T2 chain-valid share": 0.7238518518518519,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8940543959519291,
+   "depth>=2": 0.781829515349852,
+   "depth>=3": 0.6958628401043608,
+   "depth1": 0.9514137793707687,
+   "depth2": 0.8435993572576326,
+   "depth3": 0.6926859250153657,
+   "depth4+": 0.7007575757575758,
+   "unreached": 0.4969815372159741,
+   "written acc": 0.5767342190268783,
+   "mean write round": 4.956976976405809
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.03333333333333333,
+     "right_to_wrong": 0.019333333333333334,
+     "later_changed": 0.050432128458814895
+    },
+    "target|free": {
+     "changed": 0.035,
+     "right_to_wrong": 0.02033333333333333,
+     "later_changed": 0.0583271447670375
+    },
+    "control|frozen": {
+     "changed": 0.011,
+     "right_to_wrong": 0.006,
+     "later_changed": 0.05364144057285949
+    },
+    "control|free": {
+     "changed": 0.011333333333333334,
+     "right_to_wrong": 0.006,
+     "later_changed": 0.05981908219374513
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.05080735917768798
+    },
+    "target|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.05530747533085194
+    },
+    "control|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.01674641148325359,
+     "later_changed": 0.06315731955640547
+    },
+    "control|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.01555023923444976,
+     "later_changed": 0.06816612966722903
+    }
+   }
+  },
+  "T4": {
+   "n": 463,
+   "earliest|frozen": {
+    "right_after": [
+     0.04967602591792657,
+     0.05399568034557235,
+     0.05399568034557235
+    ],
+    "cascade": 0.07861635220125784,
+    "n_cascade": 106
+   },
+   "earliest|free": {
+    "right_after": [
+     0.047516198704103674,
+     0.04967602591792657,
+     0.04967602591792657
+    ],
+    "cascade": 0.07861635220125784,
+    "n_cascade": 106
+   },
+   "random|frozen": {
+    "right_after": [
+     0.047516198704103674,
+     0.056155507559395246,
+     0.056155507559395246
+    ],
+    "cascade": 0.07861635220125784,
+    "n_cascade": 106
+   },
+   "random|free": {
+    "right_after": [
+     0.047516198704103674,
+     0.04967602591792657,
+     0.05183585313174946
+    ],
+    "cascade": 0.05031446540880503,
+    "n_cascade": 106
+   },
+   "last|frozen": {
+    "right_after": [
+     0.04967602591792657,
+     0.056155507559395246,
+     0.056155507559395246
+    ],
+    "cascade": 0.0,
+    "n_cascade": 106
+   },
+   "last|free": {
+    "right_after": [
+     0.04535637149028078,
+     0.05183585313174946,
+     0.05183585313174946
+    ],
+    "cascade": 0.0,
+    "n_cascade": 106
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7661246657371521,
+   "n wrong reachable (all)": 2010,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.325,
+   "T7 one flip fixes (null)": 0.3325,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.047783455323850296,
+    "flip corrective (wrong step made right)": 0.06293706293706294,
+    "flip wrong to another wrong": 0.04392764857881137,
+    "gap large": 0.055431131019036954,
+    "gap mid": 0.047429254683140694,
+    "gap small": 0.03402854006586169,
+    "pos early": 0.05835134300710096,
+    "pos late": 0.04152972811472961,
+    "pos middle": 0.048340315823396714,
+    "tree in": 0.03680203045685279,
+    "tree out": 0.05044377036288058
+   },
+   "T7 fixing flips: wrong->right share": 0.1694560669456067,
+   "T7 fixing flips: right->wrong share": 0.7238493723849372,
+   "T7 truth in top3 at wrong steps": 0.7475490196078431,
+   "T7 wrong steps": 2448,
+   "T7 truth in top3 at wrong reachable steps": 0.8669767441860465,
+   "T7 wrong reachable steps": 1075,
+   "T8": {
+    "earliest": {
+     "success": 0.245,
+     "mean_tries": 3.9591836734693877,
+     "conf_stop_share": 0.4225,
+     "conf_stop_right": 0.04142011834319527
+    },
+    "hesitant": {
+     "success": 0.205,
+     "mean_tries": 4.841463414634147,
+     "conf_stop_share": 0.3725,
+     "conf_stop_right": 0.020134228187919462
+    },
+    "last": {
+     "success": 0.2025,
+     "mean_tries": 4.716049382716049,
+     "conf_stop_share": 0.3725,
+     "conf_stop_right": 0.020134228187919462
+    },
+    "random": {
+     "success": 0.23916666666666667,
+     "mean_tries": 4.02787456445993,
+     "conf_stop_share": 0.4025,
+     "conf_stop_right": 0.031055900621118012
+    },
+    "null": {
+     "success": 0.225,
+     "mean_tries": 4.037037037037037,
+     "conf_stop_share": 0.43,
+     "conf_stop_right": 0.03488372093023256
+    }
+   },
+   "T8 tau": 0.6471962928771973
+  }
+ },
+ "pencil-S_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.8905817174515236,
+    "depth>=2": 0.7804878048780488,
+    "depth>=3": 0.6983471074380165,
+    "depth1": 0.9549945115257958,
+    "depth2": 0.8487972508591065,
+    "depth3": 0.7051792828685259,
+    "depth4+": 0.6909871244635193,
+    "unreached": 0.4889196675900277,
+    "T51 inferred": 0.7579715712639262,
+    "T51 open": 0.4509927513394264,
+    "T51 inf: ELIM": 0.5927523727351165,
+    "written acc": 0.569959100204499,
+    "mean write round": 10.0
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.864612188365651,
+    "depth>=2": 0.723264540337711,
+    "depth>=3": 0.6053719008264463,
+    "depth1": 0.9473106476399561,
+    "depth2": 0.8213058419243986,
+    "depth3": 0.6095617529880478,
+    "depth4+": 0.6008583690987125,
+    "unreached": 0.4788781163434903
+   },
+   "clean depth>=2": 0.8099467140319716,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.17105141282081604,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "10": 0.569959100204499
+   },
+   "writes per round (per pass)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    31.326073030108905
+   ],
+   "ECE written": 0.02774793241104466
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9029095509171411,
+   "depth>=2": 0.7966339410939691,
+   "depth>=3": 0.7070443533358182,
+   "depth1": 0.9572281959378733,
+   "depth2": 0.8610069630423138,
+   "depth3": 0.7086662569145666,
+   "depth4+": 0.7045454545454546,
+   "unreached": 0.4978439551542672,
+   "written acc": 0.5787947086626154,
+   "mean write round": 10.0
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|free": {
+     "changed": 0.051333333333333335,
+     "right_to_wrong": 0.029666666666666668,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.014666666666666666,
+     "right_to_wrong": 0.007333333333333333,
+     "later_changed": null
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|free": {
+     "changed": 0.03827751196172249,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.041866028708133975,
+     "right_to_wrong": 0.0215311004784689,
+     "later_changed": null
+    }
+   }
+  },
+  "T4": {
+   "n": 405,
+   "earliest|free": {
+    "right_after": [
+     0.06666666666666667,
+     0.07901234567901234,
+     0.08395061728395062
+    ],
+    "cascade": 0.041666666666666664,
+    "n_cascade": 108
+   },
+   "random|free": {
+    "right_after": [
+     0.08148148148148149,
+     0.08148148148148149,
+     0.08395061728395062
+    ],
+    "cascade": 0.08333333333333333,
+    "n_cascade": 108
+   },
+   "last|free": {
+    "right_after": [
+     0.06666666666666667,
+     0.07901234567901234,
+     0.08395061728395062
+    ],
+    "cascade": 0.041666666666666664,
+    "n_cascade": 108
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7680745720863342,
+   "n wrong reachable (all)": 1842,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.365,
+   "T7 one flip fixes (null)": 0.39,
+   "T7 one flip fixes (own token, hardening only)": 0.0975,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.047748976807639835,
+    "flip corrective (wrong step made right)": 0.05873015873015873,
+    "flip wrong to another wrong": 0.048323471400394474,
+    "gap large": 0.05545499424057923,
+    "gap mid": 0.04158699808795411,
+    "gap small": 0.03414634146341464,
+    "pos early": 0.052303860523038606,
+    "pos late": 0.05025579295817033,
+    "pos middle": 0.044965786901270774,
+    "tree in": 0.04749679075738126,
+    "tree out": 0.04940509915014164
+   },
+   "T7 fixing flips: wrong->right share": 0.15644820295983086,
+   "T7 fixing flips: right->wrong share": 0.7399577167019028,
+   "T7 truth in top3 at wrong steps": 0.7774846086191732,
+   "T7 wrong steps": 2274,
+   "T7 truth in top3 at wrong reachable steps": 0.9136316337148803,
+   "T7 wrong reachable steps": 961,
+   "T8": {
+    "earliest": {
+     "success": 0.1975,
+     "mean_tries": 4.746835443037975,
+     "conf_stop_share": 0.48,
+     "conf_stop_right": 0.026041666666666668
+    },
+    "hesitant": {
+     "success": 0.1975,
+     "mean_tries": 4.746835443037975,
+     "conf_stop_share": 0.48,
+     "conf_stop_right": 0.026041666666666668
+    },
+    "last": {
+     "success": 0.1975,
+     "mean_tries": 4.746835443037975,
+     "conf_stop_share": 0.48,
+     "conf_stop_right": 0.026041666666666668
+    },
+    "random": {
+     "success": 0.23166666666666666,
+     "mean_tries": 4.392086330935252,
+     "conf_stop_share": 0.5033333333333333,
+     "conf_stop_right": 0.039735099337748346
+    },
+    "null": {
+     "success": 0.27166666666666667,
+     "mean_tries": 4.2975460122699385,
+     "conf_stop_share": 0.5183333333333333,
+     "conf_stop_right": 0.04019292604501608
+    }
+   },
+   "T8 tau": 0.6871403455734253
+  }
+ },
+ "ink-S_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9383656509695291,
+    "depth>=2": 0.8714821763602252,
+    "depth>=3": 0.8119834710743802,
+    "depth1": 0.9774972557628979,
+    "depth2": 0.9209621993127147,
+    "depth3": 0.852589641434263,
+    "depth4+": 0.7682403433476395,
+    "unreached": 0.5138504155124654,
+    "T51 inferred": 0.8200153668843642,
+    "T51 open": 0.4558777182477151,
+    "T51 inf: ELIM": 0.6725625539257981,
+    "written acc": 0.595480572597137,
+    "mean write round": 4.330429447852761
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8916204986149584,
+    "depth>=2": 0.7711069418386491,
+    "depth>=3": 0.6632231404958677,
+    "depth1": 0.9621295279912184,
+    "depth2": 0.8608247422680413,
+    "depth3": 0.6812749003984063,
+    "depth4+": 0.6437768240343348,
+    "unreached": 0.4903047091412742
+   },
+   "clean depth>=2": 0.9023090586145648,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.16036972403526306,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9112304250559284,
+    "2": 0.7209088117899908,
+    "3": 0.6365868631062002,
+    "4": 0.5634132086499123,
+    "5": 0.502454991816694,
+    "6": 0.47632827873596484,
+    "7": 0.4017982017982018,
+    "8": 0.3508505467800729,
+    "9": 0.287598944591029,
+    "10": 0.3770491803278688
+   },
+   "writes per round (per pass)": [
+    0.0,
+    7.158872517616913,
+    2.0864830237027547,
+    2.0871236386931455,
+    3.288276745675849,
+    5.088404868673927,
+    5.534272901985906,
+    3.2062780269058297,
+    2.1089045483664317,
+    0.7283792440743113,
+    0.039077514413837285
+   ],
+   "ECE written": 0.07638860663936183,
+   "T2 spearman(write round, depth)": 0.38765043766548896,
+   "T2 chain-valid share": 0.7104197530864198,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9512966476913346,
+   "depth>=2": 0.8963690197911797,
+   "depth>=3": 0.8337681699590012,
+   "depth1": 0.9793707686180805,
+   "depth2": 0.9413497589716122,
+   "depth3": 0.8481868469575906,
+   "depth4+": 0.8115530303030303,
+   "unreached": 0.5306510375415808,
+   "written acc": 0.6071502160344133,
+   "mean write round": 4.256397820318964
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.03233333333333333,
+     "right_to_wrong": 0.02,
+     "later_changed": 0.07626603358732
+    },
+    "target|free": {
+     "changed": 0.031,
+     "right_to_wrong": 0.018,
+     "later_changed": 0.09748540784362285
+    },
+    "control|frozen": {
+     "changed": 0.016,
+     "right_to_wrong": 0.009,
+     "later_changed": 0.07208655162489991
+    },
+    "control|free": {
+     "changed": 0.019333333333333334,
+     "right_to_wrong": 0.010666666666666666,
+     "later_changed": 0.09055778355362497
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.05143540669856459,
+     "right_to_wrong": 0.034688995215311005,
+     "later_changed": 0.08705637190937052
+    },
+    "target|free": {
+     "changed": 0.04665071770334928,
+     "right_to_wrong": 0.03110047846889952,
+     "later_changed": 0.10159165864886262
+    },
+    "control|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.0215311004784689,
+     "later_changed": 0.07699466514097882
+    },
+    "control|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.09188490723835856
+    }
+   }
+  },
+  "T4": {
+   "n": 191,
+   "earliest|frozen": {
+    "right_after": [
+     0.2879581151832461,
+     0.3089005235602094,
+     0.3089005235602094
+    ],
+    "cascade": 0.20270270270270271,
+    "n_cascade": 37
+   },
+   "earliest|free": {
+    "right_after": [
+     0.32460732984293195,
+     0.33507853403141363,
+     0.33507853403141363
+    ],
+    "cascade": 0.35135135135135137,
+    "n_cascade": 37
+   },
+   "random|frozen": {
+    "right_after": [
+     0.2513089005235602,
+     0.29842931937172773,
+     0.3089005235602094
+    ],
+    "cascade": 0.10810810810810811,
+    "n_cascade": 37
+   },
+   "random|free": {
+    "right_after": [
+     0.3036649214659686,
+     0.33507853403141363,
+     0.33507853403141363
+    ],
+    "cascade": 0.28378378378378377,
+    "n_cascade": 37
+   },
+   "last|frozen": {
+    "right_after": [
+     0.24083769633507854,
+     0.3036649214659686,
+     0.3089005235602094
+    ],
+    "cascade": 0.0,
+    "n_cascade": 37
+   },
+   "last|free": {
+    "right_after": [
+     0.2670157068062827,
+     0.32460732984293195,
+     0.33507853403141363
+    ],
+    "cascade": 0.0,
+    "n_cascade": 37
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7831366062164307,
+   "n wrong reachable (all)": 924,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.575,
+   "T7 one flip fixes (null)": 0.565,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.0936358894105373,
+    "flip corrective (wrong step made right)": 0.16835541699142634,
+    "flip wrong to another wrong": 0.08108108108108109,
+    "gap large": 0.11153956012567838,
+    "gap mid": 0.09185700099304867,
+    "gap small": 0.05128205128205128,
+    "pos early": 0.11410411622276029,
+    "pos late": 0.08306616146895948,
+    "pos middle": 0.11013215859030837,
+    "tree in": 0.08249721293199554,
+    "tree out": 0.10403726708074534
+   },
+   "T7 fixing flips: wrong->right share": 0.2134387351778656,
+   "T7 fixing flips: right->wrong share": 0.7094861660079052,
+   "T7 truth in top3 at wrong steps": 0.7924276169265033,
+   "T7 wrong steps": 2245,
+   "T7 truth in top3 at wrong reachable steps": 0.8730385164051355,
+   "T7 wrong reachable steps": 701,
+   "T8": {
+    "earliest": {
+     "success": 0.44,
+     "mean_tries": 3.602272727272727,
+     "conf_stop_share": 0.605,
+     "conf_stop_right": 0.11570247933884298
+    },
+    "hesitant": {
+     "success": 0.385,
+     "mean_tries": 4.2272727272727275,
+     "conf_stop_share": 0.5025,
+     "conf_stop_right": 0.06965174129353234
+    },
+    "last": {
+     "success": 0.3775,
+     "mean_tries": 4.178807947019868,
+     "conf_stop_share": 0.5,
+     "conf_stop_right": 0.05
+    },
+    "random": {
+     "success": 0.4191666666666667,
+     "mean_tries": 3.6998011928429424,
+     "conf_stop_share": 0.5533333333333333,
+     "conf_stop_right": 0.08734939759036145
+    },
+    "null": {
+     "success": 0.42083333333333334,
+     "mean_tries": 4.132673267326733,
+     "conf_stop_share": 0.5933333333333334,
+     "conf_stop_right": 0.06320224719101124
+    }
+   },
+   "T8 tau": 0.7893491983413696
+  }
+ },
+ "pencil-th-S_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9141274238227147,
+    "depth>=2": 0.8264540337711069,
+    "depth>=3": 0.768595041322314,
+    "depth1": 0.9654226125137212,
+    "depth2": 0.8745704467353952,
+    "depth3": 0.7649402390438247,
+    "depth4+": 0.7725321888412017,
+    "unreached": 0.5061172668513388,
+    "T51 inferred": 0.7929312331924703,
+    "T51 open": 0.456508036558462,
+    "T51 inf: ELIM": 0.6419327006039689,
+    "written acc": 0.5870961145194274,
+    "mean write round": 4.874151329243354
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8725761772853186,
+    "depth>=2": 0.7439024390243902,
+    "depth>=3": 0.6384297520661157,
+    "depth1": 0.9478594950603733,
+    "depth2": 0.8316151202749141,
+    "depth3": 0.6254980079681275,
+    "depth4+": 0.6523605150214592,
+    "unreached": 0.48649584487534625
+   },
+   "clean depth>=2": 0.8561278863232682,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.16817514598369598,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9450116996383748,
+    "2": 0.7648861646234676,
+    "3": 0.647704982346018,
+    "4": 0.6108927568781584,
+    "5": 0.5318947865805639,
+    "6": 0.5003808073115004,
+    "7": 0.44382379078329315,
+    "8": 0.36077782374844847,
+    "9": 0.24445936870382806,
+    "10": 0.26
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.023062139654068,
+    1.4631646380525305,
+    1.632927610506086,
+    2.281870595771941,
+    4.067264573991031,
+    6.729019859064702,
+    5.046124279308136,
+    3.0967328635490072,
+    0.9538757206918642,
+    0.032030749519538756
+   ],
+   "ECE written": 0.03407357148658523,
+   "T2 spearman(write round, depth)": 0.42664998993304915,
+   "T2 chain-valid share": 0.7209876543209877,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9279464473961627,
+   "depth>=2": 0.8552282998285803,
+   "depth>=3": 0.7845695117405889,
+   "depth1": 0.9651135005973716,
+   "depth2": 0.9059989287627209,
+   "depth3": 0.7965580823601721,
+   "depth4+": 0.7660984848484849,
+   "unreached": 0.5158843303940722,
+   "written acc": 0.595354705365832,
+   "mean write round": 4.776379814809531
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.044,
+     "right_to_wrong": 0.028,
+     "later_changed": 0.09295887522639662
+    },
+    "target|free": {
+     "changed": 0.044,
+     "right_to_wrong": 0.028,
+     "later_changed": 0.10002944073280368
+    },
+    "control|frozen": {
+     "changed": 0.018333333333333333,
+     "right_to_wrong": 0.011,
+     "later_changed": 0.09168295437385948
+    },
+    "control|free": {
+     "changed": 0.018666666666666668,
+     "right_to_wrong": 0.010666666666666666,
+     "later_changed": 0.0988717930897421
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03588516746411483,
+     "right_to_wrong": 0.028708133971291867,
+     "later_changed": 0.10958915297762296
+    },
+    "target|free": {
+     "changed": 0.03827751196172249,
+     "right_to_wrong": 0.02751196172248804,
+     "later_changed": 0.11269474923566744
+    },
+    "control|frozen": {
+     "changed": 0.029904306220095694,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.10350218069119127
+    },
+    "control|free": {
+     "changed": 0.03110047846889952,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.10607169166350891
+    }
+   }
+  },
+  "T4": {
+   "n": 285,
+   "earliest|frozen": {
+    "right_after": [
+     0.10877192982456141,
+     0.11929824561403508,
+     0.12280701754385964
+    ],
+    "cascade": 0.1875,
+    "n_cascade": 80
+   },
+   "earliest|free": {
+    "right_after": [
+     0.11929824561403508,
+     0.12982456140350876,
+     0.12982456140350876
+    ],
+    "cascade": 0.225,
+    "n_cascade": 80
+   },
+   "random|frozen": {
+    "right_after": [
+     0.09473684210526316,
+     0.12280701754385964,
+     0.12280701754385964
+    ],
+    "cascade": 0.0625,
+    "n_cascade": 80
+   },
+   "random|free": {
+    "right_after": [
+     0.10175438596491228,
+     0.12982456140350876,
+     0.12982456140350876
+    ],
+    "cascade": 0.14375,
+    "n_cascade": 80
+   },
+   "last|frozen": {
+    "right_after": [
+     0.09473684210526316,
+     0.12280701754385964,
+     0.12631578947368421
+    ],
+    "cascade": 0.025,
+    "n_cascade": 80
+   },
+   "last|free": {
+    "right_after": [
+     0.10526315789473684,
+     0.13333333333333333,
+     0.1368421052631579
+    ],
+    "cascade": 0.025,
+    "n_cascade": 80
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7705749273300171,
+   "n wrong reachable (all)": 1367,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.55,
+   "T7 one flip fixes (null)": 0.5075,
+   "T7 one flip fixes (own token, hardening only)": 0.1825,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.08387352824447679,
+    "flip corrective (wrong step made right)": 0.12875867386276021,
+    "flip wrong to another wrong": 0.08424507658643327,
+    "gap large": 0.10256410256410256,
+    "gap mid": 0.0768056968463886,
+    "gap small": 0.04003407155025554,
+    "pos early": 0.1060373889059148,
+    "pos late": 0.07246376811594203,
+    "pos middle": 0.09181062060140754,
+    "tree in": 0.08,
+    "tree out": 0.0907469342251951
+   },
+   "T7 fixing flips: wrong->right share": 0.19020501138952164,
+   "T7 fixing flips: right->wrong share": 0.7220956719817767,
+   "T7 truth in top3 at wrong steps": 0.8154681139755766,
+   "T7 wrong steps": 2211,
+   "T7 truth in top3 at wrong reachable steps": 0.9383561643835616,
+   "T7 wrong reachable steps": 876,
+   "T8": {
+    "earliest": {
+     "success": 0.43,
+     "mean_tries": 3.75,
+     "conf_stop_share": 0.5925,
+     "conf_stop_right": 0.08860759493670886
+    },
+    "hesitant": {
+     "success": 0.345,
+     "mean_tries": 5.195652173913044,
+     "conf_stop_share": 0.5325,
+     "conf_stop_right": 0.07511737089201878
+    },
+    "last": {
+     "success": 0.35,
+     "mean_tries": 4.678571428571429,
+     "conf_stop_share": 0.545,
+     "conf_stop_right": 0.06880733944954129
+    },
+    "random": {
+     "success": 0.4058333333333333,
+     "mean_tries": 4.219712525667351,
+     "conf_stop_share": 0.5875,
+     "conf_stop_right": 0.08085106382978724
+    },
+    "null": {
+     "success": 0.3775,
+     "mean_tries": 3.849889624724062,
+     "conf_stop_share": 0.5858333333333333,
+     "conf_stop_right": 0.06827880512091039
+    }
+   },
+   "T8 tau": 0.7273117303848267
+  }
+ },
+ "ink-soft-S_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9373268698060941,
+    "depth>=2": 0.8686679174484052,
+    "depth>=3": 0.8119834710743802,
+    "depth1": 0.9774972557628979,
+    "depth2": 0.915807560137457,
+    "depth3": 0.8247011952191236,
+    "depth4+": 0.7982832618025751,
+    "unreached": 0.5253924284395198,
+    "T51 inferred": 0.8340376488666923,
+    "T51 open": 0.4596596281121967,
+    "T51 inf: ELIM": 0.7053494391716998,
+    "written acc": 0.5977300613496932,
+    "mean write round": 4.319509202453988
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8822714681440443,
+    "depth>=2": 0.7579737335834896,
+    "depth>=3": 0.6466942148760331,
+    "depth1": 0.9549945115257958,
+    "depth2": 0.8505154639175257,
+    "depth3": 0.6334661354581673,
+    "depth4+": 0.6609442060085837,
+    "unreached": 0.4891505078485688
+   },
+   "clean depth>=2": 0.8934280639431617,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.15009209513664246,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9161539167967674,
+    "2": 0.7204563977180114,
+    "3": 0.645602049530316,
+    "4": 0.5486743574175268,
+    "5": 0.5208219178082192,
+    "6": 0.47339715048975956,
+    "7": 0.42312533716957385,
+    "8": 0.3213213213213213,
+    "9": 0.24872057318321392,
+    "10": 0.14035087719298245
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.97565663036515,
+    2.3581037796284434,
+    2.250480461242793,
+    3.1652786675208198,
+    4.6764894298526585,
+    5.7552850736707235,
+    3.5624599615631007,
+    1.9199231262011531,
+    0.6258808456117874,
+    0.03651505445227418
+   ],
+   "ECE written": 0.07913764870300857,
+   "T2 spearman(write round, depth)": 0.39972577354404903,
+   "T2 chain-valid share": 0.7057777777777777,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9506641366223909,
+   "depth>=2": 0.9021349540283622,
+   "depth>=3": 0.8479314200521804,
+   "depth1": 0.9754679410593389,
+   "depth2": 0.9410819496518479,
+   "depth3": 0.8592501536570375,
+   "depth4+": 0.8304924242424242,
+   "unreached": 0.5373039759226992,
+   "written acc": 0.6087447180140684,
+   "mean write round": 4.209535946034191
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.04033333333333333,
+     "right_to_wrong": 0.026,
+     "later_changed": 0.08644355263612381
+    },
+    "target|free": {
+     "changed": 0.04066666666666666,
+     "right_to_wrong": 0.025333333333333333,
+     "later_changed": 0.1116247013680169
+    },
+    "control|frozen": {
+     "changed": 0.016,
+     "right_to_wrong": 0.011333333333333334,
+     "later_changed": 0.08461068751615534
+    },
+    "control|free": {
+     "changed": 0.020666666666666667,
+     "right_to_wrong": 0.013666666666666667,
+     "later_changed": 0.11098424369197236
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.05382775119617225,
+     "right_to_wrong": 0.0430622009569378,
+     "later_changed": 0.09194223242337772
+    },
+    "target|free": {
+     "changed": 0.04904306220095694,
+     "right_to_wrong": 0.039473684210526314,
+     "later_changed": 0.11519334632580412
+    },
+    "control|frozen": {
+     "changed": 0.045454545454545456,
+     "right_to_wrong": 0.03349282296650718,
+     "later_changed": 0.09162249530592845
+    },
+    "control|free": {
+     "changed": 0.04784688995215311,
+     "right_to_wrong": 0.03229665071770335,
+     "later_changed": 0.11222001626737184
+    }
+   }
+  },
+  "T4": {
+   "n": 184,
+   "earliest|frozen": {
+    "right_after": [
+     0.19021739130434784,
+     0.24456521739130435,
+     0.24456521739130435
+    ],
+    "cascade": 0.19607843137254902,
+    "n_cascade": 51
+   },
+   "earliest|free": {
+    "right_after": [
+     0.20108695652173914,
+     0.266304347826087,
+     0.2717391304347826
+    ],
+    "cascade": 0.21568627450980393,
+    "n_cascade": 51
+   },
+   "random|frozen": {
+    "right_after": [
+     0.1793478260869565,
+     0.21739130434782608,
+     0.24456521739130435
+    ],
+    "cascade": 0.12745098039215685,
+    "n_cascade": 51
+   },
+   "random|free": {
+    "right_after": [
+     0.20652173913043478,
+     0.2554347826086957,
+     0.2717391304347826
+    ],
+    "cascade": 0.058823529411764705,
+    "n_cascade": 51
+   },
+   "last|frozen": {
+    "right_after": [
+     0.19021739130434784,
+     0.2391304347826087,
+     0.25
+    ],
+    "cascade": 0.0,
+    "n_cascade": 51
+   },
+   "last|free": {
+    "right_after": [
+     0.1956521739130435,
+     0.2608695652173913,
+     0.27717391304347827
+    ],
+    "cascade": 0.0,
+    "n_cascade": 51
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7861853837966919,
+   "n wrong reachable (all)": 936,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.6925,
+   "T7 one flip fixes (null)": 0.655,
+   "T7 one flip fixes (own token, hardening only)": 0.17,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.11620992761116856,
+    "flip corrective (wrong step made right)": 0.1828978622327791,
+    "flip wrong to another wrong": 0.11285266457680251,
+    "gap large": 0.14033680834001605,
+    "gap mid": 0.08847980997624703,
+    "gap small": 0.049367088607594936,
+    "pos early": 0.14620234163914742,
+    "pos late": 0.09889791183294663,
+    "pos middle": 0.12905256531318854,
+    "tree in": 0.10732984293193717,
+    "tree out": 0.1257615317667537
+   },
+   "T7 fixing flips: wrong->right share": 0.18659127625201938,
+   "T7 fixing flips: right->wrong share": 0.7261712439418416,
+   "T7 truth in top3 at wrong steps": 0.7846846846846847,
+   "T7 wrong steps": 2220,
+   "T7 truth in top3 at wrong reachable steps": 0.8905817174515236,
+   "T7 wrong reachable steps": 722,
+   "T8": {
+    "earliest": {
+     "success": 0.55,
+     "mean_tries": 3.4318181818181817,
+     "conf_stop_share": 0.6,
+     "conf_stop_right": 0.15416666666666667
+    },
+    "hesitant": {
+     "success": 0.48,
+     "mean_tries": 4.567708333333333,
+     "conf_stop_share": 0.5125,
+     "conf_stop_right": 0.11219512195121951
+    },
+    "last": {
+     "success": 0.4675,
+     "mean_tries": 4.433155080213904,
+     "conf_stop_share": 0.535,
+     "conf_stop_right": 0.102803738317757
+    },
+    "random": {
+     "success": 0.525,
+     "mean_tries": 4.0095238095238095,
+     "conf_stop_share": 0.5641666666666667,
+     "conf_stop_right": 0.12259970457902511
+    },
+    "null": {
+     "success": 0.49416666666666664,
+     "mean_tries": 3.93929173693086,
+     "conf_stop_share": 0.5375,
+     "conf_stop_right": 0.12248062015503876
+    }
+   },
+   "T8 tau": 0.7919406294822693
+  }
+ },
+ "ink-S-softmax_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9594875346260388,
+    "depth>=2": 0.9146341463414634,
+    "depth>=3": 0.8636363636363636,
+    "depth1": 0.9857299670691547,
+    "depth2": 0.9570446735395189,
+    "depth3": 0.8924302788844621,
+    "depth4+": 0.8326180257510729,
+    "unreached": 0.5316251154201292,
+    "T51 inferred": 0.8613138686131386,
+    "T51 open": 0.4558777182477151,
+    "T51 inf: ELIM": 0.7389991371872304,
+    "written acc": 0.6022699386503068,
+    "mean write round": 3.877852760736196
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8840027700831025,
+    "depth>=2": 0.7495309568480301,
+    "depth>=3": 0.6508264462809917,
+    "depth1": 0.9626783754116356,
+    "depth2": 0.8316151202749141,
+    "depth3": 0.6414342629482072,
+    "depth4+": 0.6609442060085837,
+    "unreached": 0.4888042474607572
+   },
+   "clean depth>=2": 0.9449378330373002,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14158523082733154,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.8063737001006374,
+    "2": 0.6681695220919748,
+    "3": 0.6012224938875306,
+    "4": 0.5587529976019184,
+    "5": 0.5225667189952904,
+    "6": 0.4806201550387597,
+    "7": 0.42068341253677305,
+    "8": 0.3710247349823322,
+    "9": 0.346123727486296,
+    "10": 0.29285714285714287
+   },
+   "writes per round (per pass)": [
+    0.0,
+    9.548366431774504,
+    2.8417680973734787,
+    2.6201153106982704,
+    2.9385009609224855,
+    3.2645739910313902,
+    4.37988468930173,
+    2.8308776425368354,
+    1.994234465086483,
+    0.8180653427290199,
+    0.08968609865470852
+   ],
+   "ECE written": 0.12035577438421291,
+   "T2 spearman(write round, depth)": 0.4506030732369173,
+   "T2 chain-valid share": 0.7137777777777777,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9722222222222222,
+   "depth>=2": 0.9359513791491351,
+   "depth>=3": 0.9012299664554603,
+   "depth1": 0.9907606531262445,
+   "depth2": 0.9608998393144081,
+   "depth3": 0.9090350338045482,
+   "depth4+": 0.8892045454545454,
+   "unreached": 0.5470721791013253,
+   "written acc": 0.616171990654887,
+   "mean write round": 3.8712003778620994
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.017666666666666667,
+     "right_to_wrong": 0.013333333333333334,
+     "later_changed": 0.10484285287143376
+    },
+    "target|free": {
+     "changed": 0.020666666666666667,
+     "right_to_wrong": 0.015,
+     "later_changed": 0.1338145381496505
+    },
+    "control|frozen": {
+     "changed": 0.017,
+     "right_to_wrong": 0.011333333333333334,
+     "later_changed": 0.09319744087163388
+    },
+    "control|free": {
+     "changed": 0.016666666666666666,
+     "right_to_wrong": 0.011,
+     "later_changed": 0.12208479720628397
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.04665071770334928,
+     "right_to_wrong": 0.03708133971291866,
+     "later_changed": 0.0869773706369907
+    },
+    "target|free": {
+     "changed": 0.056220095693779906,
+     "right_to_wrong": 0.045454545454545456,
+     "later_changed": 0.11262942692736116
+    },
+    "control|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.0215311004784689,
+     "later_changed": 0.09190821999822532
+    },
+    "control|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.11622414493757667
+    }
+   }
+  },
+  "T4": {
+   "n": 121,
+   "earliest|frozen": {
+    "right_after": [
+     0.4049586776859504,
+     0.4214876033057851,
+     0.4297520661157025
+    ],
+    "cascade": 0.2916666666666667,
+    "n_cascade": 36
+   },
+   "earliest|free": {
+    "right_after": [
+     0.4132231404958678,
+     0.4297520661157025,
+     0.4380165289256198
+    ],
+    "cascade": 0.4027777777777778,
+    "n_cascade": 36
+   },
+   "random|frozen": {
+    "right_after": [
+     0.38016528925619836,
+     0.4132231404958678,
+     0.4297520661157025
+    ],
+    "cascade": 0.19444444444444445,
+    "n_cascade": 36
+   },
+   "random|free": {
+    "right_after": [
+     0.4049586776859504,
+     0.4214876033057851,
+     0.4380165289256198
+    ],
+    "cascade": 0.18055555555555555,
+    "n_cascade": 36
+   },
+   "last|frozen": {
+    "right_after": [
+     0.371900826446281,
+     0.4132231404958678,
+     0.4297520661157025
+    ],
+    "cascade": 0.0,
+    "n_cascade": 36
+   },
+   "last|free": {
+    "right_after": [
+     0.371900826446281,
+     0.4214876033057851,
+     0.4380165289256198
+    ],
+    "cascade": 0.0,
+    "n_cascade": 36
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7979136109352112,
+   "n wrong reachable (all)": 527,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.7875,
+   "T7 one flip fixes (null)": 0.785,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.16158104802368997,
+    "flip corrective (wrong step made right)": 0.30463038180341184,
+    "flip wrong to another wrong": 0.18967229394240318,
+    "gap large": 0.1957133288680509,
+    "gap mid": 0.1629711751662971,
+    "gap small": 0.08967391304347826,
+    "pos early": 0.20646319569120286,
+    "pos late": 0.14054366685945632,
+    "pos middle": 0.20124804992199688,
+    "tree in": 0.16976998904709747,
+    "tree out": 0.18323801143862736
+   },
+   "T7 fixing flips: wrong->right share": 0.20593080724876442,
+   "T7 fixing flips: right->wrong share": 0.6891817682591982,
+   "T7 truth in top3 at wrong steps": 0.7788203753351206,
+   "T7 wrong steps": 2238,
+   "T7 truth in top3 at wrong reachable steps": 0.8415545590433483,
+   "T7 wrong reachable steps": 669,
+   "T8": {
+    "earliest": {
+     "success": 0.69,
+     "mean_tries": 3.4239130434782608,
+     "conf_stop_share": 0.5125,
+     "conf_stop_right": 0.23414634146341465
+    },
+    "hesitant": {
+     "success": 0.56,
+     "mean_tries": 4.272321428571429,
+     "conf_stop_share": 0.465,
+     "conf_stop_right": 0.14516129032258066
+    },
+    "last": {
+     "success": 0.56,
+     "mean_tries": 4.419642857142857,
+     "conf_stop_share": 0.4675,
+     "conf_stop_right": 0.1443850267379679
+    },
+    "random": {
+     "success": 0.6466666666666666,
+     "mean_tries": 3.4961340206185567,
+     "conf_stop_share": 0.49666666666666665,
+     "conf_stop_right": 0.14429530201342283
+    },
+    "null": {
+     "success": 0.6233333333333333,
+     "mean_tries": 3.7393048128342246,
+     "conf_stop_share": 0.5241666666666667,
+     "conf_stop_right": 0.1478537360890302
+    }
+   },
+   "T8 tau": 0.810083270072937
+  }
+ },
+ "ink-S-sig5_s0": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9449445983379502,
+    "depth>=2": 0.8911819887429644,
+    "depth>=3": 0.8533057851239669,
+    "depth1": 0.9763995609220637,
+    "depth2": 0.9226804123711341,
+    "depth3": 0.848605577689243,
+    "depth4+": 0.8583690987124464,
+    "unreached": 0.5270083102493075,
+    "T51 inferred": 0.8432577794852094,
+    "T51 open": 0.4577686731799559,
+    "T51 inf: ELIM": 0.7165660051768766,
+    "written acc": 0.6023517382413088,
+    "mean write round": 4.385112474437628
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.877770083102493,
+    "depth>=2": 0.7457786116322702,
+    "depth>=3": 0.6466942148760331,
+    "depth1": 0.9549945115257958,
+    "depth2": 0.8281786941580757,
+    "depth3": 0.6573705179282868,
+    "depth4+": 0.6351931330472103,
+    "unreached": 0.49272853185595566
+   },
+   "clean depth>=2": 0.9023090586145648,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.1382971853017807,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.925974025974026,
+    "2": 0.7739256049115204,
+    "3": 0.6428361282730215,
+    "4": 0.5800849806022539,
+    "5": 0.5082456978967496,
+    "6": 0.487282309807516,
+    "7": 0.4135151890886547,
+    "8": 0.3417146319297183,
+    "9": 0.2838915470494418,
+    "10": 0.2857142857142857
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.9058295964125564,
+    1.7738629083920563,
+    2.1774503523382447,
+    3.467648942985266,
+    5.360666239590007,
+    5.591287636130685,
+    3.099935938500961,
+    2.1146700832799485,
+    0.803331197950032,
+    0.03139013452914798
+   ],
+   "ECE written": 0.06607821898043521,
+   "T2 spearman(write round, depth)": 0.42207324669854956,
+   "T2 chain-valid share": 0.7117037037037037,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9506641366223909,
+   "depth>=2": 0.9018232819074333,
+   "depth>=3": 0.8468132687290346,
+   "depth1": 0.9756272401433692,
+   "depth2": 0.9413497589716122,
+   "depth3": 0.8506453595574678,
+   "depth4+": 0.8409090909090909,
+   "unreached": 0.5375503810479259,
+   "written acc": 0.6078634624467839,
+   "mean write round": 4.339166103994497
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.036,
+     "right_to_wrong": 0.024,
+     "later_changed": 0.09294987318177707
+    },
+    "target|free": {
+     "changed": 0.04,
+     "right_to_wrong": 0.026,
+     "later_changed": 0.12018853288965495
+    },
+    "control|frozen": {
+     "changed": 0.020666666666666667,
+     "right_to_wrong": 0.013,
+     "later_changed": 0.08837196611447884
+    },
+    "control|free": {
+     "changed": 0.021,
+     "right_to_wrong": 0.012333333333333333,
+     "later_changed": 0.11743515312445824
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.04066985645933014,
+     "right_to_wrong": 0.02631578947368421,
+     "later_changed": 0.09322569975366109
+    },
+    "target|free": {
+     "changed": 0.041866028708133975,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": 0.11944438257828234
+    },
+    "control|frozen": {
+     "changed": 0.029904306220095694,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.09504148442548609
+    },
+    "control|free": {
+     "changed": 0.03708133971291866,
+     "right_to_wrong": 0.0215311004784689,
+     "later_changed": 0.11607917302339317
+    }
+   }
+  },
+  "T4": {
+   "n": 183,
+   "earliest|frozen": {
+    "right_after": [
+     0.2459016393442623,
+     0.2677595628415301,
+     0.2677595628415301
+    ],
+    "cascade": 0.11627906976744186,
+    "n_cascade": 43
+   },
+   "earliest|free": {
+    "right_after": [
+     0.2568306010928962,
+     0.273224043715847,
+     0.273224043715847
+    ],
+    "cascade": 0.2131782945736434,
+    "n_cascade": 43
+   },
+   "random|frozen": {
+    "right_after": [
+     0.22404371584699453,
+     0.26229508196721313,
+     0.2677595628415301
+    ],
+    "cascade": 0.12403100775193798,
+    "n_cascade": 43
+   },
+   "random|free": {
+    "right_after": [
+     0.24043715846994534,
+     0.273224043715847,
+     0.273224043715847
+    ],
+    "cascade": 0.15891472868217055,
+    "n_cascade": 43
+   },
+   "last|frozen": {
+    "right_after": [
+     0.20765027322404372,
+     0.2568306010928962,
+     0.26229508196721313
+    ],
+    "cascade": 0.0,
+    "n_cascade": 43
+   },
+   "last|free": {
+    "right_after": [
+     0.2185792349726776,
+     0.26229508196721313,
+     0.2677595628415301
+    ],
+    "cascade": 0.0,
+    "n_cascade": 43
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7849566340446472,
+   "n wrong reachable (all)": 936,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.675,
+   "T7 one flip fixes (null)": 0.665,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.13255184851217314,
+    "flip corrective (wrong step made right)": 0.2149321266968326,
+    "flip wrong to another wrong": 0.14570230607966456,
+    "gap large": 0.15949219320005836,
+    "gap mid": 0.12358533272974197,
+    "gap small": 0.08868501529051988,
+    "pos early": 0.16467780429594273,
+    "pos late": 0.10720461095100864,
+    "pos middle": 0.16423470971747905,
+    "tree in": 0.12747524752475248,
+    "tree out": 0.1461829994585815
+   },
+   "T7 fixing flips: wrong->right share": 0.1961459050240881,
+   "T7 fixing flips: right->wrong share": 0.7081899518238128,
+   "T7 truth in top3 at wrong steps": 0.7842105263157895,
+   "T7 wrong steps": 2280,
+   "T7 truth in top3 at wrong reachable steps": 0.9026063100137174,
+   "T7 wrong reachable steps": 729,
+   "T8": {
+    "earliest": {
+     "success": 0.5925,
+     "mean_tries": 3.282700421940928,
+     "conf_stop_share": 0.67,
+     "conf_stop_right": 0.15671641791044777
+    },
+    "hesitant": {
+     "success": 0.465,
+     "mean_tries": 4.28494623655914,
+     "conf_stop_share": 0.535,
+     "conf_stop_right": 0.08878504672897196
+    },
+    "last": {
+     "success": 0.46,
+     "mean_tries": 4.255434782608695,
+     "conf_stop_share": 0.5375,
+     "conf_stop_right": 0.08372093023255814
+    },
+    "random": {
+     "success": 0.5316666666666666,
+     "mean_tries": 3.586206896551724,
+     "conf_stop_share": 0.6141666666666666,
+     "conf_stop_right": 0.13704206241519673
+    },
+    "null": {
+     "success": 0.5183333333333333,
+     "mean_tries": 3.856913183279743,
+     "conf_stop_share": 0.5866666666666667,
+     "conf_stop_right": 0.08806818181818182
+    }
+   },
+   "T8 tau": 0.7587891817092896
+  }
+ },
+ "ink-S-sig5_s1": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9203601108033241,
+    "depth>=2": 0.8348968105065666,
+    "depth>=3": 0.75,
+    "depth1": 0.9703622392974753,
+    "depth2": 0.9054982817869416,
+    "depth3": 0.7529880478087649,
+    "depth4+": 0.7467811158798283,
+    "unreached": 0.5043859649122807,
+    "T51 inferred": 0.7969650403380715,
+    "T51 open": 0.4536716041601008,
+    "T51 inf: ELIM": 0.6432269197584124,
+    "written acc": 0.586359918200409,
+    "mean write round": 4.290306748466258
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8912742382271468,
+    "depth>=2": 0.7804878048780488,
+    "depth>=3": 0.6818181818181818,
+    "depth1": 0.9560922063666301,
+    "depth2": 0.8625429553264605,
+    "depth3": 0.6414342629482072,
+    "depth4+": 0.7253218884120172,
+    "unreached": 0.4933056325023084
+   },
+   "clean depth>=2": 0.8792184724689165,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.13432803750038147,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.8917478557748355,
+    "2": 0.6880913539967374,
+    "3": 0.5986352357320099,
+    "4": 0.5483388704318937,
+    "5": 0.5028749794644324,
+    "6": 0.47881103020174287,
+    "7": 0.387862283602412,
+    "8": 0.32655305112699284,
+    "9": 0.27729772191673213,
+    "10": 0.25757575757575757
+   },
+   "writes per round (per pass)": [
+    0.0,
+    7.693145419602819,
+    1.963484945547726,
+    2.065342729019859,
+    3.8565022421524664,
+    3.8994234465086484,
+    5.366431774503523,
+    3.293401665598975,
+    2.33055733504164,
+    0.8155028827674567,
+    0.04228058936579116
+   ],
+   "ECE written": 0.0849175561138701,
+   "T2 spearman(write round, depth)": 0.4154865870519971,
+   "T2 chain-valid share": 0.7130864197530864,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9299493991144845,
+   "depth>=2": 0.8561633161913667,
+   "depth>=3": 0.7860603801714499,
+   "depth1": 0.9676622859418559,
+   "depth2": 0.9065345474022496,
+   "depth3": 0.7934849416103258,
+   "depth4+": 0.7746212121212122,
+   "unreached": 0.5144235000088002,
+   "written acc": 0.5937887332426718,
+   "mean write round": 4.259691433752089
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.022333333333333334,
+     "right_to_wrong": 0.015666666666666666,
+     "later_changed": 0.06217013646199404
+    },
+    "target|free": {
+     "changed": 0.02266666666666667,
+     "right_to_wrong": 0.015666666666666666,
+     "later_changed": 0.07142502440372328
+    },
+    "control|frozen": {
+     "changed": 0.008666666666666666,
+     "right_to_wrong": 0.004,
+     "later_changed": 0.06593798191219934
+    },
+    "control|free": {
+     "changed": 0.010666666666666666,
+     "right_to_wrong": 0.005333333333333333,
+     "later_changed": 0.07541265065820435
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.011961722488038277,
+     "right_to_wrong": 0.007177033492822967,
+     "later_changed": 0.058375759412395124
+    },
+    "target|free": {
+     "changed": 0.01674641148325359,
+     "right_to_wrong": 0.01076555023923445,
+     "later_changed": 0.06704812165372881
+    },
+    "control|frozen": {
+     "changed": 0.023923444976076555,
+     "right_to_wrong": 0.014354066985645933,
+     "later_changed": 0.06093170325371303
+    },
+    "control|free": {
+     "changed": 0.023923444976076555,
+     "right_to_wrong": 0.013157894736842105,
+     "later_changed": 0.06939477405571941
+    }
+   }
+  },
+  "T4": {
+   "n": 253,
+   "earliest|frozen": {
+    "right_after": [
+     0.06324110671936758,
+     0.07905138339920949,
+     0.07905138339920949
+    ],
+    "cascade": 0.034482758620689655,
+    "n_cascade": 58
+   },
+   "earliest|free": {
+    "right_after": [
+     0.07114624505928854,
+     0.08300395256916997,
+     0.08300395256916997
+    ],
+    "cascade": 0.04310344827586207,
+    "n_cascade": 58
+   },
+   "random|frozen": {
+    "right_after": [
+     0.06324110671936758,
+     0.07905138339920949,
+     0.07905138339920949
+    ],
+    "cascade": 0.017241379310344827,
+    "n_cascade": 58
+   },
+   "random|free": {
+    "right_after": [
+     0.05928853754940711,
+     0.08300395256916997,
+     0.08300395256916997
+    ],
+    "cascade": 0.017241379310344827,
+    "n_cascade": 58
+   },
+   "last|frozen": {
+    "right_after": [
+     0.05928853754940711,
+     0.07905138339920949,
+     0.07905138339920949
+    ],
+    "cascade": 0.0,
+    "n_cascade": 58
+   },
+   "last|free": {
+    "right_after": [
+     0.06324110671936758,
+     0.08300395256916997,
+     0.08300395256916997
+    ],
+    "cascade": 0.0,
+    "n_cascade": 58
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7712684869766235,
+   "n wrong reachable (all)": 1329,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.3625,
+   "T7 one flip fixes (null)": 0.3625,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.05380559686359335,
+    "flip corrective (wrong step made right)": 0.07737656595431099,
+    "flip wrong to another wrong": 0.04603330068560235,
+    "gap large": 0.06160990712074303,
+    "gap mid": 0.04849660523763336,
+    "gap small": 0.041500399042298484,
+    "pos early": 0.06703397612488522,
+    "pos late": 0.041986989946777055,
+    "pos middle": 0.060460652591170824,
+    "tree in": 0.04767726161369193,
+    "tree out": 0.057050351680250085
+   },
+   "T7 fixing flips: wrong->right share": 0.19090909090909092,
+   "T7 fixing flips: right->wrong share": 0.7236363636363636,
+   "T7 truth in top3 at wrong steps": 0.7754415475189235,
+   "T7 wrong steps": 2378,
+   "T7 truth in top3 at wrong reachable steps": 0.8820638820638821,
+   "T7 wrong reachable steps": 814,
+   "T8": {
+    "earliest": {
+     "success": 0.27,
+     "mean_tries": 3.888888888888889,
+     "conf_stop_share": 0.495,
+     "conf_stop_right": 0.045454545454545456
+    },
+    "hesitant": {
+     "success": 0.205,
+     "mean_tries": 4.134146341463414,
+     "conf_stop_share": 0.4175,
+     "conf_stop_right": 0.011976047904191617
+    },
+    "last": {
+     "success": 0.21,
+     "mean_tries": 4.392857142857143,
+     "conf_stop_share": 0.41,
+     "conf_stop_right": 0.012195121951219513
+    },
+    "random": {
+     "success": 0.255,
+     "mean_tries": 3.9705882352941178,
+     "conf_stop_share": 0.4533333333333333,
+     "conf_stop_right": 0.027573529411764705
+    },
+    "null": {
+     "success": 0.24,
+     "mean_tries": 3.7395833333333335,
+     "conf_stop_share": 0.46166666666666667,
+     "conf_stop_right": 0.016245487364620937
+    }
+   },
+   "T8 tau": 0.729154646396637
+  }
+ },
+ "pencil-O_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9203601108033241,
+    "depth>=2": 0.8564727954971857,
+    "depth>=3": 0.7851239669421488,
+    "depth1": 0.9577387486278814,
+    "depth2": 0.915807560137457,
+    "depth3": 0.7848605577689243,
+    "depth4+": 0.7854077253218884,
+    "unreached": 0.5173130193905817,
+    "T51 inferred": 0.8150211294660008,
+    "T51 open": 0.456508036558462,
+    "T51 inf: ELIM": 0.683779119930975,
+    "written acc": 0.5945398773006135,
+    "mean write round": 10.0
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8801939058171745,
+    "depth>=2": 0.7786116322701688,
+    "depth>=3": 0.6776859504132231,
+    "depth1": 0.9396267837541163,
+    "depth2": 0.8625429553264605,
+    "depth3": 0.6613545816733067,
+    "depth4+": 0.6952789699570815,
+    "unreached": 0.4891505078485688
+   },
+   "clean depth>=2": 0.9023090586145648,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14707006514072418,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "10": 0.5945398773006135
+   },
+   "writes per round (per pass)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    31.326073030108905
+   ],
+   "ECE written": 0.015003364294889266
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9275774826059456,
+   "depth>=2": 0.8623967586099424,
+   "depth>=3": 0.7931420052180395,
+   "depth1": 0.9608920748705695,
+   "depth2": 0.9121585431173005,
+   "depth3": 0.794099569760295,
+   "depth4+": 0.7916666666666666,
+   "unreached": 0.525617332840523,
+   "written acc": 0.6010289768242466,
+   "mean write round": 10.0
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|free": {
+     "changed": 0.033,
+     "right_to_wrong": 0.022,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.015,
+     "right_to_wrong": 0.009,
+     "later_changed": null
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|free": {
+     "changed": 0.028708133971291867,
+     "right_to_wrong": 0.019138755980861243,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.03588516746411483,
+     "right_to_wrong": 0.029904306220095694,
+     "later_changed": null
+    }
+   }
+  },
+  "T4": {
+   "n": 253,
+   "earliest|free": {
+    "right_after": [
+     0.12648221343873517,
+     0.14624505928853754,
+     0.16205533596837945
+    ],
+    "cascade": 0.140625,
+    "n_cascade": 64
+   },
+   "random|free": {
+    "right_after": [
+     0.13043478260869565,
+     0.16600790513833993,
+     0.16996047430830039
+    ],
+    "cascade": 0.1015625,
+    "n_cascade": 64
+   },
+   "last|free": {
+    "right_after": [
+     0.12648221343873517,
+     0.14624505928853754,
+     0.16205533596837945
+    ],
+    "cascade": 0.140625,
+    "n_cascade": 64
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7739977240562439,
+   "n wrong reachable (all)": 1374,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.4275,
+   "T7 one flip fixes (null)": 0.46,
+   "T7 one flip fixes (own token, hardening only)": 0.1475,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.0603505073132165,
+    "flip corrective (wrong step made right)": 0.09049429657794676,
+    "flip wrong to another wrong": 0.058959537572254334,
+    "gap large": 0.06843620083146786,
+    "gap mid": 0.06823420931304748,
+    "gap small": 0.03863298662704309,
+    "pos early": 0.06409076970254524,
+    "pos late": 0.06231541642055523,
+    "pos middle": 0.06662395900064061,
+    "tree in": 0.07407407407407407,
+    "tree out": 0.06343200534164256
+   },
+   "T7 fixing flips: wrong->right share": 0.18949044585987262,
+   "T7 fixing flips: right->wrong share": 0.7292993630573248,
+   "T7 truth in top3 at wrong steps": 0.844954128440367,
+   "T7 wrong steps": 2180,
+   "T7 truth in top3 at wrong reachable steps": 0.9404309252217997,
+   "T7 wrong reachable steps": 789,
+   "T8": {
+    "earliest": {
+     "success": 0.2475,
+     "mean_tries": 4.434343434343434,
+     "conf_stop_share": 0.505,
+     "conf_stop_right": 0.04950495049504951
+    },
+    "hesitant": {
+     "success": 0.2475,
+     "mean_tries": 4.434343434343434,
+     "conf_stop_share": 0.505,
+     "conf_stop_right": 0.04950495049504951
+    },
+    "last": {
+     "success": 0.2475,
+     "mean_tries": 4.434343434343434,
+     "conf_stop_share": 0.505,
+     "conf_stop_right": 0.04950495049504951
+    },
+    "random": {
+     "success": 0.2825,
+     "mean_tries": 4.038348082595871,
+     "conf_stop_share": 0.5458333333333333,
+     "conf_stop_right": 0.05648854961832061
+    },
+    "null": {
+     "success": 0.3225,
+     "mean_tries": 3.834625322997416,
+     "conf_stop_share": 0.5608333333333333,
+     "conf_stop_right": 0.04606240713224369
+    }
+   },
+   "T8 tau": 0.7070854902267456
+  }
+ },
+ "ink-O_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9117036011080333,
+    "depth>=2": 0.8386491557223265,
+    "depth>=3": 0.768595041322314,
+    "depth1": 0.9544456641053787,
+    "depth2": 0.8969072164948454,
+    "depth3": 0.7689243027888446,
+    "depth4+": 0.7682403433476395,
+    "unreached": 0.5121191135734072,
+    "T51 inferred": 0.8048405685747215,
+    "T51 open": 0.4538291837377876,
+    "T51 inf: ELIM": 0.6716997411561692,
+    "written acc": 0.5870961145194274,
+    "mean write round": 4.7000204498977505
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8829639889196675,
+    "depth>=2": 0.774859287054409,
+    "depth>=3": 0.6859504132231405,
+    "depth1": 0.9462129527991219,
+    "depth2": 0.8487972508591065,
+    "depth3": 0.6932270916334662,
+    "depth4+": 0.6781115879828327,
+    "unreached": 0.4933056325023084
+   },
+   "clean depth>=2": 0.8756660746003553,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.1329367756843567,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9368619288333829,
+    "2": 0.7587077233720343,
+    "3": 0.68203125,
+    "4": 0.6074108818011257,
+    "5": 0.5300326715255089,
+    "6": 0.48171764471455614,
+    "7": 0.4105487156102751,
+    "8": 0.3317416436290525,
+    "9": 0.2393347794649313,
+    "10": 0.18571428571428572
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.463164638052531,
+    1.2690582959641257,
+    1.6399743754003844,
+    2.7315823190262654,
+    5.098014093529788,
+    6.42985265855221,
+    4.214606021780909,
+    2.549007046764894,
+    0.885970531710442,
+    0.04484304932735426
+   ],
+   "ECE written": 0.04862776037008484,
+   "T2 spearman(write round, depth)": 0.3979569707980637,
+   "T2 chain-valid share": 0.7184197530864197,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9325848619017499,
+   "depth>=2": 0.8715910861773415,
+   "depth>=3": 0.8099142750652255,
+   "depth1": 0.9637594583831143,
+   "depth2": 0.915907873594001,
+   "depth3": 0.8119237861094039,
+   "depth4+": 0.8068181818181818,
+   "unreached": 0.5230476793917314,
+   "written acc": 0.5983123004891285,
+   "mean write round": 4.640733027112874
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.03666666666666667,
+     "right_to_wrong": 0.023666666666666666,
+     "later_changed": 0.08137326093408356
+    },
+    "target|free": {
+     "changed": 0.037,
+     "right_to_wrong": 0.024666666666666667,
+     "later_changed": 0.09673749325609511
+    },
+    "control|frozen": {
+     "changed": 0.02,
+     "right_to_wrong": 0.012,
+     "later_changed": 0.07869168932526248
+    },
+    "control|free": {
+     "changed": 0.021333333333333333,
+     "right_to_wrong": 0.013,
+     "later_changed": 0.09514284845684266
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.04784688995215311,
+     "right_to_wrong": 0.02631578947368421,
+     "later_changed": 0.08247778493637217
+    },
+    "target|free": {
+     "changed": 0.04904306220095694,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": 0.1011289222918886
+    },
+    "control|frozen": {
+     "changed": 0.04904306220095694,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.08256001746905077
+    },
+    "control|free": {
+     "changed": 0.05263157894736842,
+     "right_to_wrong": 0.02631578947368421,
+     "later_changed": 0.09682641684103861
+    }
+   }
+  },
+  "T4": {
+   "n": 258,
+   "earliest|frozen": {
+    "right_after": [
+     0.13565891472868216,
+     0.15503875968992248,
+     0.16666666666666666
+    ],
+    "cascade": 0.10144927536231883,
+    "n_cascade": 69
+   },
+   "earliest|free": {
+    "right_after": [
+     0.14728682170542637,
+     0.17054263565891473,
+     0.1821705426356589
+    ],
+    "cascade": 0.12318840579710146,
+    "n_cascade": 69
+   },
+   "random|frozen": {
+    "right_after": [
+     0.12790697674418605,
+     0.1511627906976744,
+     0.16279069767441862
+    ],
+    "cascade": 0.050724637681159424,
+    "n_cascade": 69
+   },
+   "random|free": {
+    "right_after": [
+     0.1511627906976744,
+     0.17054263565891473,
+     0.17829457364341086
+    ],
+    "cascade": 0.0893719806763285,
+    "n_cascade": 69
+   },
+   "last|frozen": {
+    "right_after": [
+     0.13953488372093023,
+     0.14728682170542637,
+     0.16666666666666666
+    ],
+    "cascade": 0.0,
+    "n_cascade": 69
+   },
+   "last|free": {
+    "right_after": [
+     0.14728682170542637,
+     0.15891472868217055,
+     0.1821705426356589
+    ],
+    "cascade": 0.0,
+    "n_cascade": 69
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7767890095710754,
+   "n wrong reachable (all)": 1279,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.5425,
+   "T7 one flip fixes (null)": 0.5325,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.08324634655532359,
+    "flip corrective (wrong step made right)": 0.14158636026686433,
+    "flip wrong to another wrong": 0.10344827586206896,
+    "gap large": 0.10139746506337341,
+    "gap mid": 0.0896,
+    "gap small": 0.06171003717472119,
+    "pos early": 0.10101613867304243,
+    "pos late": 0.07598959838197053,
+    "pos middle": 0.10338345864661654,
+    "tree in": 0.0751592356687898,
+    "tree out": 0.09463859344475797
+   },
+   "T7 fixing flips: wrong->right share": 0.20515574650912996,
+   "T7 fixing flips: right->wrong share": 0.6852846401718582,
+   "T7 truth in top3 at wrong steps": 0.7901498929336188,
+   "T7 wrong steps": 2335,
+   "T7 truth in top3 at wrong reachable steps": 0.9082914572864321,
+   "T7 wrong reachable steps": 796,
+   "T8": {
+    "earliest": {
+     "success": 0.4325,
+     "mean_tries": 3.832369942196532,
+     "conf_stop_share": 0.5525,
+     "conf_stop_right": 0.08144796380090498
+    },
+    "hesitant": {
+     "success": 0.35,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.495,
+     "conf_stop_right": 0.03535353535353535
+    },
+    "last": {
+     "success": 0.3525,
+     "mean_tries": 4.75886524822695,
+     "conf_stop_share": 0.4925,
+     "conf_stop_right": 0.03553299492385787
+    },
+    "random": {
+     "success": 0.39916666666666667,
+     "mean_tries": 4.129436325678497,
+     "conf_stop_share": 0.5383333333333333,
+     "conf_stop_right": 0.05572755417956656
+    },
+    "null": {
+     "success": 0.4,
+     "mean_tries": 4.00625,
+     "conf_stop_share": 0.525,
+     "conf_stop_right": 0.05238095238095238
+    }
+   },
+   "T8 tau": 0.7199934124946594
+  }
+ },
+ "pencil-S_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9362880886426593,
+    "depth>=2": 0.8696060037523452,
+    "depth>=3": 0.7913223140495868,
+    "depth1": 0.9753018660812294,
+    "depth2": 0.9347079037800687,
+    "depth3": 0.8007968127490039,
+    "depth4+": 0.7811158798283262,
+    "unreached": 0.5160433979686058,
+    "T51 inferred": 0.8196311947752594,
+    "T51 open": 0.4582414119130161,
+    "T51 inf: ELIM": 0.674288179465056,
+    "written acc": 0.5984662576687116,
+    "mean write round": 10.0
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.885387811634349,
+    "depth>=2": 0.7654784240150094,
+    "depth>=3": 0.6425619834710744,
+    "depth1": 0.955543358946213,
+    "depth2": 0.8676975945017182,
+    "depth3": 0.6334661354581673,
+    "depth4+": 0.6523605150214592,
+    "unreached": 0.48522622345337024
+   },
+   "clean depth>=2": 0.9147424511545293,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14197827875614166,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "10": 0.5984662576687116
+   },
+   "writes per round (per pass)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    31.326073030108905
+   ],
+   "ECE written": 0.025242086854327182
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9461311406282943,
+   "depth>=2": 0.886551347981923,
+   "depth>=3": 0.8143868803578084,
+   "depth1": 0.9765830346475508,
+   "depth2": 0.9384038564542047,
+   "depth3": 0.8272894898586355,
+   "depth4+": 0.7945075757575758,
+   "unreached": 0.5268317581005685,
+   "written acc": 0.6060058517905655,
+   "mean write round": 10.0
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|free": {
+     "changed": 0.03666666666666667,
+     "right_to_wrong": 0.025333333333333333,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.016,
+     "right_to_wrong": 0.011666666666666667,
+     "later_changed": null
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|free": {
+     "changed": 0.0215311004784689,
+     "right_to_wrong": 0.013157894736842105,
+     "later_changed": null
+    },
+    "control|free": {
+     "changed": 0.03110047846889952,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": null
+    }
+   }
+  },
+  "T4": {
+   "n": 189,
+   "earliest|free": {
+    "right_after": [
+     0.14814814814814814,
+     0.1693121693121693,
+     0.1693121693121693
+    ],
+    "cascade": 0.033783783783783786,
+    "n_cascade": 37
+   },
+   "random|free": {
+    "right_after": [
+     0.164021164021164,
+     0.1693121693121693,
+     0.1693121693121693
+    ],
+    "cascade": 0.14189189189189189,
+    "n_cascade": 37
+   },
+   "last|free": {
+    "right_after": [
+     0.14814814814814814,
+     0.1693121693121693,
+     0.1693121693121693
+    ],
+    "cascade": 0.033783783783783786,
+    "n_cascade": 37
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7790598273277283,
+   "n wrong reachable (all)": 1022,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.575,
+   "T7 one flip fixes (null)": 0.5525,
+   "T7 one flip fixes (own token, hardening only)": 0.235,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.08443305573350417,
+    "flip corrective (wrong step made right)": 0.13290632506004804,
+    "flip wrong to another wrong": 0.06582278481012659,
+    "gap large": 0.09923213230950975,
+    "gap mid": 0.0749083289680461,
+    "gap small": 0.05331040412725709,
+    "pos early": 0.08867294260552687,
+    "pos late": 0.08871915393654524,
+    "pos middle": 0.08992691452176677,
+    "tree in": 0.08105147864184009,
+    "tree out": 0.08991154406001567
+   },
+   "T7 fixing flips: wrong->right share": 0.18928164196123148,
+   "T7 fixing flips: right->wrong share": 0.7514253135689852,
+   "T7 truth in top3 at wrong steps": 0.8430603236880824,
+   "T7 wrong steps": 2039,
+   "T7 truth in top3 at wrong reachable steps": 0.9259796806966618,
+   "T7 wrong reachable steps": 689,
+   "T8": {
+    "earliest": {
+     "success": 0.36,
+     "mean_tries": 4.798611111111111,
+     "conf_stop_share": 0.4725,
+     "conf_stop_right": 0.047619047619047616
+    },
+    "hesitant": {
+     "success": 0.36,
+     "mean_tries": 4.798611111111111,
+     "conf_stop_share": 0.4725,
+     "conf_stop_right": 0.047619047619047616
+    },
+    "last": {
+     "success": 0.36,
+     "mean_tries": 4.798611111111111,
+     "conf_stop_share": 0.4725,
+     "conf_stop_right": 0.047619047619047616
+    },
+    "random": {
+     "success": 0.4008333333333333,
+     "mean_tries": 4.081081081081081,
+     "conf_stop_share": 0.525,
+     "conf_stop_right": 0.08571428571428572
+    },
+    "null": {
+     "success": 0.3925,
+     "mean_tries": 4.067940552016985,
+     "conf_stop_share": 0.5408333333333334,
+     "conf_stop_right": 0.046224961479198766
+    }
+   },
+   "T8 tau": 0.7582796812057495
+  }
+ },
+ "pencil-th-S_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9345567867036011,
+    "depth>=2": 0.875234521575985,
+    "depth>=3": 0.8057851239669421,
+    "depth1": 0.969264544456641,
+    "depth2": 0.9329896907216495,
+    "depth3": 0.7808764940239044,
+    "depth4+": 0.8326180257510729,
+    "unreached": 0.5145429362880887,
+    "T51 inferred": 0.8165578179024203,
+    "T51 open": 0.4579262527576426,
+    "T51 inf: ELIM": 0.6695427092320967,
+    "written acc": 0.596523517382413,
+    "mean write round": 4.6138854805725975
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8840027700831025,
+    "depth>=2": 0.7664165103189493,
+    "depth>=3": 0.6570247933884298,
+    "depth1": 0.9527991218441273,
+    "depth2": 0.8573883161512027,
+    "depth3": 0.6653386454183267,
+    "depth4+": 0.648068669527897,
+    "unreached": 0.48476454293628807
+   },
+   "clean depth>=2": 0.9023090586145648,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.14252305030822754,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9217318122311576,
+    "2": 0.7668373375344624,
+    "3": 0.6685144124168514,
+    "4": 0.5973360655737705,
+    "5": 0.5228150479187527,
+    "6": 0.48424068767908307,
+    "7": 0.44287729196050774,
+    "8": 0.3495121341005754,
+    "9": 0.2539130434782609,
+    "10": 0.15789473684210525
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.85073670723895,
+    1.626521460602178,
+    1.7335041639974376,
+    2.500960922485586,
+    4.478539397821909,
+    6.260089686098655,
+    4.541960281870596,
+    2.5605381165919283,
+    0.7367072389493914,
+    0.03651505445227418
+   ],
+   "ECE written": 0.02855946825325855,
+   "T2 spearman(write round, depth)": 0.43403309945204627,
+   "T2 chain-valid share": 0.7126913580246914,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.948292220113852,
+   "depth>=2": 0.8906030855539971,
+   "depth>=3": 0.8151323145732389,
+   "depth1": 0.9777777777777777,
+   "depth2": 0.9448312801285484,
+   "depth3": 0.8242163491087892,
+   "depth4+": 0.8011363636363636,
+   "unreached": 0.5267085555379551,
+   "written acc": 0.6061516710570946,
+   "mean write round": 4.520016864315172
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.037333333333333336,
+     "right_to_wrong": 0.027666666666666666,
+     "later_changed": 0.09368647125595905
+    },
+    "target|free": {
+     "changed": 0.03666666666666667,
+     "right_to_wrong": 0.027333333333333334,
+     "later_changed": 0.09873117901027566
+    },
+    "control|frozen": {
+     "changed": 0.018333333333333333,
+     "right_to_wrong": 0.013333333333333334,
+     "later_changed": 0.08888174524811927
+    },
+    "control|free": {
+     "changed": 0.02,
+     "right_to_wrong": 0.014666666666666666,
+     "later_changed": 0.09455110576498112
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03110047846889952,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": 0.09954300794142175
+    },
+    "target|free": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.02631578947368421,
+     "later_changed": 0.10572613725348726
+    },
+    "control|frozen": {
+     "changed": 0.02751196172248804,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.09718929187254909
+    },
+    "control|free": {
+     "changed": 0.03110047846889952,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.10058646499528599
+    }
+   }
+  },
+  "T4": {
+   "n": 199,
+   "earliest|frozen": {
+    "right_after": [
+     0.1306532663316583,
+     0.1457286432160804,
+     0.1507537688442211
+    ],
+    "cascade": 0.11764705882352941,
+    "n_cascade": 51
+   },
+   "earliest|free": {
+    "right_after": [
+     0.135678391959799,
+     0.1507537688442211,
+     0.15577889447236182
+    ],
+    "cascade": 0.11764705882352941,
+    "n_cascade": 51
+   },
+   "random|frozen": {
+    "right_after": [
+     0.135678391959799,
+     0.15577889447236182,
+     0.15577889447236182
+    ],
+    "cascade": 0.1568627450980392,
+    "n_cascade": 51
+   },
+   "random|free": {
+    "right_after": [
+     0.135678391959799,
+     0.16080402010050251,
+     0.1658291457286432
+    ],
+    "cascade": 0.13725490196078433,
+    "n_cascade": 51
+   },
+   "last|frozen": {
+    "right_after": [
+     0.135678391959799,
+     0.15577889447236182,
+     0.15577889447236182
+    ],
+    "cascade": 0.05555555555555555,
+    "n_cascade": 51
+   },
+   "last|free": {
+    "right_after": [
+     0.1407035175879397,
+     0.1658291457286432,
+     0.1658291457286432
+    ],
+    "cascade": 0.05555555555555555,
+    "n_cascade": 51
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7777695655822754,
+   "n wrong reachable (all)": 981,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.5125,
+   "T7 one flip fixes (null)": 0.5325,
+   "T7 one flip fixes (own token, hardening only)": 0.2,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.07693294012052827,
+    "flip corrective (wrong step made right)": 0.1331793687451886,
+    "flip wrong to another wrong": 0.06427688504326329,
+    "gap large": 0.0933806146572104,
+    "gap mid": 0.06453278265358803,
+    "gap small": 0.056572379367720464,
+    "pos early": 0.09378769601930036,
+    "pos late": 0.06612292455578211,
+    "pos middle": 0.090880303989867,
+    "tree in": 0.06275720164609054,
+    "tree out": 0.0855064353665361
+   },
+   "T7 fixing flips: wrong->right share": 0.2096969696969697,
+   "T7 fixing flips: right->wrong share": 0.7272727272727273,
+   "T7 truth in top3 at wrong steps": 0.8396584440227703,
+   "T7 wrong steps": 2108,
+   "T7 truth in top3 at wrong reachable steps": 0.9267015706806283,
+   "T7 wrong reachable steps": 764,
+   "T8": {
+    "earliest": {
+     "success": 0.415,
+     "mean_tries": 4.090361445783133,
+     "conf_stop_share": 0.5975,
+     "conf_stop_right": 0.10460251046025104
+    },
+    "hesitant": {
+     "success": 0.325,
+     "mean_tries": 4.569230769230769,
+     "conf_stop_share": 0.5025,
+     "conf_stop_right": 0.04975124378109453
+    },
+    "last": {
+     "success": 0.3125,
+     "mean_tries": 4.496,
+     "conf_stop_share": 0.48,
+     "conf_stop_right": 0.041666666666666664
+    },
+    "random": {
+     "success": 0.3875,
+     "mean_tries": 4.032258064516129,
+     "conf_stop_share": 0.5583333333333333,
+     "conf_stop_right": 0.08208955223880597
+    },
+    "null": {
+     "success": 0.37083333333333335,
+     "mean_tries": 3.7932584269662923,
+     "conf_stop_share": 0.5758333333333333,
+     "conf_stop_right": 0.053545586107091175
+    }
+   },
+   "T8 tau": 0.7559695839881897
+  }
+ },
+ "ink-soft-S_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9352493074792244,
+    "depth>=2": 0.8780487804878049,
+    "depth>=3": 0.8119834710743802,
+    "depth1": 0.968715697036224,
+    "depth2": 0.9329896907216495,
+    "depth3": 0.7928286852589641,
+    "depth4+": 0.8326180257510729,
+    "unreached": 0.5176592797783933,
+    "T51 inferred": 0.8211678832116789,
+    "T51 open": 0.4587141506460763,
+    "T51 inf: ELIM": 0.6790336496980155,
+    "written acc": 0.592842535787321,
+    "mean write round": 4.37840490797546
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8833102493074793,
+    "depth>=2": 0.7645403377110694,
+    "depth>=3": 0.6466942148760331,
+    "depth1": 0.9527991218441273,
+    "depth2": 0.8625429553264605,
+    "depth3": 0.6414342629482072,
+    "depth4+": 0.6523605150214592,
+    "unreached": 0.48799630655586335
+   },
+   "clean depth>=2": 0.9182948490230906,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.1336774080991745,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9126693518857562,
+    "2": 0.7406370318515926,
+    "3": 0.6369137670196672,
+    "4": 0.5499614197530864,
+    "5": 0.5205219153787687,
+    "6": 0.4713738482244539,
+    "7": 0.41438658428949693,
+    "8": 0.33363663936912347,
+    "9": 0.24978973927670312,
+    "10": 0.1864406779661017
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.998078155028828,
+    1.8302370275464446,
+    2.1172325432415118,
+    3.3209481101857783,
+    5.057014734144779,
+    6.187700192184497,
+    2.9032671364509928,
+    2.1121076233183858,
+    0.7616912235746316,
+    0.03779628443305574
+   ],
+   "ECE written": 0.07394995051872268,
+   "T2 spearman(write round, depth)": 0.4238948666118215,
+   "T2 chain-valid share": 0.7126913580246914,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9425996204933587,
+   "depth>=2": 0.8775128564749883,
+   "depth>=3": 0.8058143868803578,
+   "depth1": 0.9758661887694146,
+   "depth2": 0.9290305302624531,
+   "depth3": 0.8149969268592502,
+   "depth4+": 0.7916666666666666,
+   "unreached": 0.531055845961596,
+   "written acc": 0.6044018398587455,
+   "mean write round": 4.306033430651844
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.041,
+     "right_to_wrong": 0.028,
+     "later_changed": 0.08808820761185042
+    },
+    "target|free": {
+     "changed": 0.045,
+     "right_to_wrong": 0.03166666666666667,
+     "later_changed": 0.1056781123353369
+    },
+    "control|frozen": {
+     "changed": 0.017333333333333333,
+     "right_to_wrong": 0.013666666666666667,
+     "later_changed": 0.08363054832386357
+    },
+    "control|free": {
+     "changed": 0.02,
+     "right_to_wrong": 0.014333333333333333,
+     "later_changed": 0.10392702490653517
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.09626507023814439
+    },
+    "target|free": {
+     "changed": 0.03110047846889952,
+     "right_to_wrong": 0.0215311004784689,
+     "later_changed": 0.11407907049395062
+    },
+    "control|frozen": {
+     "changed": 0.034688995215311005,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.09166722684643973
+    },
+    "control|free": {
+     "changed": 0.041866028708133975,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": 0.10930482929336041
+    }
+   }
+  },
+  "T4": {
+   "n": 224,
+   "earliest|frozen": {
+    "right_after": [
+     0.16071428571428573,
+     0.16964285714285715,
+     0.17410714285714285
+    ],
+    "cascade": 0.2127659574468085,
+    "n_cascade": 47
+   },
+   "earliest|free": {
+    "right_after": [
+     0.17857142857142858,
+     0.18303571428571427,
+     0.1875
+    ],
+    "cascade": 0.2624113475177305,
+    "n_cascade": 47
+   },
+   "random|frozen": {
+    "right_after": [
+     0.16071428571428573,
+     0.16964285714285715,
+     0.17410714285714285
+    ],
+    "cascade": 0.1276595744680851,
+    "n_cascade": 47
+   },
+   "random|free": {
+    "right_after": [
+     0.17857142857142858,
+     0.1875,
+     0.19196428571428573
+    ],
+    "cascade": 0.10283687943262411,
+    "n_cascade": 47
+   },
+   "last|frozen": {
+    "right_after": [
+     0.15178571428571427,
+     0.16964285714285715,
+     0.16964285714285715
+    ],
+    "cascade": 0.0,
+    "n_cascade": 47
+   },
+   "last|free": {
+    "right_after": [
+     0.16964285714285715,
+     0.1875,
+     0.1875
+    ],
+    "cascade": 0.0,
+    "n_cascade": 47
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7798147797584534,
+   "n wrong reachable (all)": 1089,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.615,
+   "T7 one flip fixes (null)": 0.625,
+   "T7 one flip fixes (own token, hardening only)": 0.2,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.09205020920502092,
+    "flip corrective (wrong step made right)": 0.18057784911717495,
+    "flip wrong to another wrong": 0.10095642933049948,
+    "gap large": 0.11339014877943088,
+    "gap mid": 0.09270516717325228,
+    "gap small": 0.05970149253731343,
+    "pos early": 0.12127659574468085,
+    "pos late": 0.08213129231675008,
+    "pos middle": 0.10991105463786531,
+    "tree in": 0.0746987951807229,
+    "tree out": 0.1068295391449195
+   },
+   "T7 fixing flips: wrong->right share": 0.2197265625,
+   "T7 fixing flips: right->wrong share": 0.6875,
+   "T7 truth in top3 at wrong steps": 0.7951531778692272,
+   "T7 wrong steps": 2187,
+   "T7 truth in top3 at wrong reachable steps": 0.9050715214564369,
+   "T7 wrong reachable steps": 769,
+   "T8": {
+    "earliest": {
+     "success": 0.4825,
+     "mean_tries": 3.383419689119171,
+     "conf_stop_share": 0.58,
+     "conf_stop_right": 0.1336206896551724
+    },
+    "hesitant": {
+     "success": 0.43,
+     "mean_tries": 4.4186046511627906,
+     "conf_stop_share": 0.5525,
+     "conf_stop_right": 0.08144796380090498
+    },
+    "last": {
+     "success": 0.4175,
+     "mean_tries": 4.263473053892215,
+     "conf_stop_share": 0.5425,
+     "conf_stop_right": 0.0967741935483871
+    },
+    "random": {
+     "success": 0.4425,
+     "mean_tries": 4.037664783427496,
+     "conf_stop_share": 0.5733333333333334,
+     "conf_stop_right": 0.09883720930232558
+    },
+    "null": {
+     "success": 0.4625,
+     "mean_tries": 3.8054054054054056,
+     "conf_stop_share": 0.6066666666666667,
+     "conf_stop_right": 0.09615384615384616
+    }
+   },
+   "T8 tau": 0.7257341742515564
+  }
+ },
+ "ink-S_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.939404432132964,
+    "depth>=2": 0.8789868667917449,
+    "depth>=3": 0.8099173553719008,
+    "depth1": 0.9747530186608123,
+    "depth2": 0.936426116838488,
+    "depth3": 0.8087649402390438,
+    "depth4+": 0.8111587982832618,
+    "unreached": 0.5165050784856879,
+    "T51 inferred": 0.8257779485209373,
+    "T51 open": 0.45524739993696817,
+    "T51 inf: ELIM": 0.6842105263157895,
+    "written acc": 0.5992024539877301,
+    "mean write round": 4.512965235173824
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8874653739612188,
+    "depth>=2": 0.7664165103189493,
+    "depth>=3": 0.6487603305785123,
+    "depth1": 0.9582875960482986,
+    "depth2": 0.8642611683848798,
+    "depth3": 0.6294820717131474,
+    "depth4+": 0.6695278969957081,
+    "unreached": 0.4939981532779317
+   },
+   "clean depth>=2": 0.9200710479573713,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.13665169477462769,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.9262233138106933,
+    "2": 0.7594167679222357,
+    "3": 0.664489515297353,
+    "4": 0.5913236929922135,
+    "5": 0.5084390784772699,
+    "6": 0.4860956618464961,
+    "7": 0.4338451486442339,
+    "8": 0.3412023921938936,
+    "9": 0.31386861313868614,
+    "10": 0.3
+   },
+   "writes per round (per pass)": [
+    0.0,
+    6.781550288276746,
+    1.581678411274824,
+    1.8635490070467648,
+    2.879564381806534,
+    5.199871877001922,
+    6.335041639974375,
+    3.9218449711723253,
+    2.0352338244714927,
+    0.7021140294682896,
+    0.025624599615631006
+   ],
+   "ECE written": 0.0579882663847966,
+   "T2 spearman(write round, depth)": 0.4266479258085768,
+   "T2 chain-valid share": 0.7155555555555555,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9504005903436643,
+   "depth>=2": 0.8913822658563192,
+   "depth>=3": 0.8225866567275438,
+   "depth1": 0.9805655117483074,
+   "depth2": 0.9408141403320835,
+   "depth3": 0.8377381684081131,
+   "depth4+": 0.7992424242424242,
+   "unreached": 0.5295774152102364,
+   "written acc": 0.6072358056038978,
+   "mean write round": 4.436380005008575
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.03766666666666667,
+     "right_to_wrong": 0.022,
+     "later_changed": 0.06994444086781462
+    },
+    "target|free": {
+     "changed": 0.03866666666666667,
+     "right_to_wrong": 0.024,
+     "later_changed": 0.0865903647063773
+    },
+    "control|frozen": {
+     "changed": 0.014,
+     "right_to_wrong": 0.006666666666666667,
+     "later_changed": 0.06588219263986937
+    },
+    "control|free": {
+     "changed": 0.012,
+     "right_to_wrong": 0.006,
+     "later_changed": 0.08268654623353373
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03229665071770335,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.07302691104203025
+    },
+    "target|free": {
+     "changed": 0.03349282296650718,
+     "right_to_wrong": 0.019138755980861243,
+     "later_changed": 0.08615170984266142
+    },
+    "control|frozen": {
+     "changed": 0.029904306220095694,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.06609583238547195
+    },
+    "control|free": {
+     "changed": 0.03349282296650718,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.08522809263593842
+    }
+   }
+  },
+  "T4": {
+   "n": 201,
+   "earliest|frozen": {
+    "right_after": [
+     0.19900497512437812,
+     0.23383084577114427,
+     0.22885572139303484
+    ],
+    "cascade": 0.17647058823529413,
+    "n_cascade": 51
+   },
+   "earliest|free": {
+    "right_after": [
+     0.23383084577114427,
+     0.25870646766169153,
+     0.25870646766169153
+    ],
+    "cascade": 0.2549019607843137,
+    "n_cascade": 51
+   },
+   "random|frozen": {
+    "right_after": [
+     0.1890547263681592,
+     0.22388059701492538,
+     0.22885572139303484
+    ],
+    "cascade": 0.11764705882352941,
+    "n_cascade": 51
+   },
+   "random|free": {
+    "right_after": [
+     0.22388059701492538,
+     0.25870646766169153,
+     0.25870646766169153
+    ],
+    "cascade": 0.0784313725490196,
+    "n_cascade": 51
+   },
+   "last|frozen": {
+    "right_after": [
+     0.1791044776119403,
+     0.21890547263681592,
+     0.22885572139303484
+    ],
+    "cascade": 0.0,
+    "n_cascade": 51
+   },
+   "last|free": {
+    "right_after": [
+     0.21393034825870647,
+     0.24875621890547264,
+     0.25870646766169153
+    ],
+    "cascade": 0.0,
+    "n_cascade": 51
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7836751341819763,
+   "n wrong reachable (all)": 941,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.665,
+   "T7 one flip fixes (null)": 0.62,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.10577800965175427,
+    "flip corrective (wrong step made right)": 0.1926458832933653,
+    "flip wrong to another wrong": 0.1375770020533881,
+    "gap large": 0.12629679747406405,
+    "gap mid": 0.11434878587196468,
+    "gap small": 0.08913934426229508,
+    "pos early": 0.1396614268440145,
+    "pos late": 0.10272168568920105,
+    "pos middle": 0.11777707609725292,
+    "tree in": 0.1016781836130306,
+    "tree out": 0.12197319517963735
+   },
+   "T7 fixing flips: wrong->right share": 0.20320404721753793,
+   "T7 fixing flips: right->wrong share": 0.6838111298482293,
+   "T7 truth in top3 at wrong steps": 0.7995505617977529,
+   "T7 wrong steps": 2225,
+   "T7 truth in top3 at wrong reachable steps": 0.8745148771021992,
+   "T7 wrong reachable steps": 773,
+   "T8": {
+    "earliest": {
+     "success": 0.5475,
+     "mean_tries": 3.7990867579908674,
+     "conf_stop_share": 0.545,
+     "conf_stop_right": 0.1651376146788991
+    },
+    "hesitant": {
+     "success": 0.455,
+     "mean_tries": 4.197802197802198,
+     "conf_stop_share": 0.4975,
+     "conf_stop_right": 0.10552763819095477
+    },
+    "last": {
+     "success": 0.445,
+     "mean_tries": 4.134831460674158,
+     "conf_stop_share": 0.5,
+     "conf_stop_right": 0.11
+    },
+    "random": {
+     "success": 0.5025,
+     "mean_tries": 3.7628524046434495,
+     "conf_stop_share": 0.5441666666666667,
+     "conf_stop_right": 0.12098009188361408
+    },
+    "null": {
+     "success": 0.485,
+     "mean_tries": 3.836769759450172,
+     "conf_stop_share": 0.5241666666666667,
+     "conf_stop_right": 0.07790143084260731
+    }
+   },
+   "T8 tau": 0.7581582069396973
+  }
+ },
+ "ink-S-softmax_s2": {
+  "T1/T2": {
+   "exam": {
+    "n": 11552,
+    "inferred(derive)": 0.9594875346260388,
+    "depth>=2": 0.9183864915572233,
+    "depth>=3": 0.8698347107438017,
+    "depth1": 0.9835345773874863,
+    "depth2": 0.9587628865979382,
+    "depth3": 0.8685258964143426,
+    "depth4+": 0.871244635193133,
+    "unreached": 0.5246999076638966,
+    "T51 inferred": 0.8465232424126008,
+    "T51 open": 0.45855657106838954,
+    "T51 inf: ELIM": 0.7057808455565142,
+    "written acc": 0.5948057259713702,
+    "mean write round": 4.036748466257669
+   },
+   "W only": {
+    "n": 11552,
+    "inferred(derive)": 0.8805401662049861,
+    "depth>=2": 0.7579737335834896,
+    "depth>=3": 0.6508264462809917,
+    "depth1": 0.9522502744237102,
+    "depth2": 0.8470790378006873,
+    "depth3": 0.6613545816733067,
+    "depth4+": 0.6394849785407726,
+    "unreached": 0.4904201292705448
+   },
+   "clean depth>=2": 0.9467140319715808,
+   "share clean (depth>=2)": 0.5281425891181989,
+   "tree gate share": 0.15373529493808746,
+   "tree entry share": 0.10930574792243766,
+   "written acc by round": {
+    "1": 0.7879997199467899,
+    "2": 0.6857810067462377,
+    "3": 0.6097502401536984,
+    "4": 0.5610452349582784,
+    "5": 0.5434253246753247,
+    "6": 0.48879691736834596,
+    "7": 0.4312767257177764,
+    "8": 0.37456140350877193,
+    "9": 0.33487756452680345,
+    "10": 0.3208955223880597
+   },
+   "writes per round (per pass)": [
+    0.0,
+    9.149903907751442,
+    2.4689301729660476,
+    2.6675208199871876,
+    2.91736066623959,
+    3.1569506726457397,
+    4.488789237668161,
+    3.146060217809097,
+    2.190903267136451,
+    0.9679692504804612,
+    0.17168481742472774
+   ],
+   "ECE written": 0.1192266313277627,
+   "T2 spearman(write round, depth)": 0.4035294057183296,
+   "T2 chain-valid share": 0.713283950617284,
+   "T2 n": 10125
+  },
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.9613641155386886,
+   "depth>=2": 0.9175627240143369,
+   "depth>=3": 0.8680581438688035,
+   "depth1": 0.9837514934289128,
+   "depth2": 0.9531333690412427,
+   "depth3": 0.883220651505839,
+   "depth4+": 0.8446969696969697,
+   "unreached": 0.5364591583504937,
+   "written acc": 0.6048361276742777,
+   "mean write round": 4.044899654154739
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.035666666666666666,
+     "right_to_wrong": 0.025333333333333333,
+     "later_changed": 0.10438245909044404
+    },
+    "target|free": {
+     "changed": 0.037,
+     "right_to_wrong": 0.026333333333333334,
+     "later_changed": 0.1277989060270061
+    },
+    "control|frozen": {
+     "changed": 0.017,
+     "right_to_wrong": 0.011666666666666667,
+     "later_changed": 0.0994940819485116
+    },
+    "control|free": {
+     "changed": 0.018,
+     "right_to_wrong": 0.010333333333333333,
+     "later_changed": 0.12498670922420217
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.056220095693779906,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.08483911565947029
+    },
+    "target|free": {
+     "changed": 0.06220095693779904,
+     "right_to_wrong": 0.04425837320574163,
+     "later_changed": 0.10872615198919577
+    },
+    "control|frozen": {
+     "changed": 0.039473684210526314,
+     "right_to_wrong": 0.028708133971291867,
+     "later_changed": 0.10484370635611669
+    },
+    "control|free": {
+     "changed": 0.03827751196172249,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.12480680549309212
+    }
+   }
+  },
+  "T4": {
+   "n": 153,
+   "earliest|frozen": {
+    "right_after": [
+     0.32679738562091504,
+     0.35294117647058826,
+     0.35947712418300654
+    ],
+    "cascade": 0.3194444444444444,
+    "n_cascade": 36
+   },
+   "earliest|free": {
+    "right_after": [
+     0.3464052287581699,
+     0.3660130718954248,
+     0.3660130718954248
+    ],
+    "cascade": 0.39814814814814814,
+    "n_cascade": 36
+   },
+   "random|frozen": {
+    "right_after": [
+     0.3006535947712418,
+     0.35947712418300654,
+     0.35947712418300654
+    ],
+    "cascade": 0.17592592592592593,
+    "n_cascade": 36
+   },
+   "random|free": {
+    "right_after": [
+     0.3202614379084967,
+     0.3660130718954248,
+     0.3660130718954248
+    ],
+    "cascade": 0.2175925925925926,
+    "n_cascade": 36
+   },
+   "last|frozen": {
+    "right_after": [
+     0.30718954248366015,
+     0.35947712418300654,
+     0.3660130718954248
+    ],
+    "cascade": 0.0,
+    "n_cascade": 36
+   },
+   "last|free": {
+    "right_after": [
+     0.30718954248366015,
+     0.35947712418300654,
+     0.3660130718954248
+    ],
+    "cascade": 0.0,
+    "n_cascade": 36
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7893722653388977,
+   "n wrong reachable (all)": 733,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.715,
+   "T7 one flip fixes (null)": 0.705,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.12059905412506569,
+    "flip corrective (wrong step made right)": 0.2708955223880597,
+    "flip wrong to another wrong": 0.133086876155268,
+    "gap large": 0.15207504263786242,
+    "gap mid": 0.13157894736842105,
+    "gap small": 0.08985200845665962,
+    "pos early": 0.16233960011936735,
+    "pos late": 0.11656087709174841,
+    "pos middle": 0.1482747901771837,
+    "tree in": 0.12389380530973451,
+    "tree out": 0.14381161007667032
+   },
+   "T7 fixing flips: wrong->right share": 0.25473684210526315,
+   "T7 fixing flips: right->wrong share": 0.6442105263157895,
+   "T7 truth in top3 at wrong steps": 0.7687861271676301,
+   "T7 wrong steps": 2422,
+   "T7 truth in top3 at wrong reachable steps": 0.8850726552179656,
+   "T7 wrong reachable steps": 757,
+   "T8": {
+    "earliest": {
+     "success": 0.6025,
+     "mean_tries": 3.2614107883817427,
+     "conf_stop_share": 0.58,
+     "conf_stop_right": 0.17672413793103448
+    },
+    "hesitant": {
+     "success": 0.5425,
+     "mean_tries": 4.442396313364055,
+     "conf_stop_share": 0.49,
+     "conf_stop_right": 0.10204081632653061
+    },
+    "last": {
+     "success": 0.5325,
+     "mean_tries": 4.469483568075117,
+     "conf_stop_share": 0.49,
+     "conf_stop_right": 0.10204081632653061
+    },
+    "random": {
+     "success": 0.5641666666666667,
+     "mean_tries": 3.7488921713441656,
+     "conf_stop_share": 0.5391666666666667,
+     "conf_stop_right": 0.1391035548686244
+    },
+    "null": {
+     "success": 0.5358333333333334,
+     "mean_tries": 3.912908242612753,
+     "conf_stop_share": 0.5341666666666667,
+     "conf_stop_right": 0.12012480499219969
+    }
+   },
+   "T8 tau": 0.786632776260376
+  }
+ }
+}

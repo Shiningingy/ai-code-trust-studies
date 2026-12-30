@@ -5,7 +5,7 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ARMS = ["pencil-O", "ink-O", "pencil-S", "pencil-th-S", "ink-soft-S", "ink-S", "ink-S-softmax"]
+ARMS = ["pencil-O", "ink-O", "pencil-S", "pencil-th-S", "ink-soft-S", "ink-S", "ink-S-softmax", "ink-S-sig5"]  # sig5: exploratory, added after the results
 
 
 def agg(res, arm, get, fmt="%.3f"):

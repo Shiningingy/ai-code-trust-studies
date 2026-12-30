@@ -249,3 +249,15 @@ scored.
   T3/T4/T7/T8), and 3 runs in parallel (about 43 min per run).
 - Seeds 0 and 1 of all 7 arms run first (14 runs, about 3.6 h). Seed 2 of all arms is chained after them.
 - Comparisons stay within 2C, all at the same step count.
+
+## Exploratory arm added after the results (2026-12-30 ~08:10, not pre-registered)
+
+- Seeds 0-1 put ink-S-softmax first on the primary metric (0.922 vs ink-S 0.862). The training logs show a
+  confound: in every sigmoid arm the gate parameters stayed near their init (gs ~8-10, gb ~-2.3 to -4.1),
+  while the softmax arm moved its scale from 10 to 3-7, a wider read.
+- Added **ink-S-sig5**: ink-S with a wider initial gate, gs 5 and gb -1.5 (the same cos cut, 0.3). Only the
+  init changes (InkPool gs0/gb0; the 7 planned arms build exactly as before, checked). Seeds 0 and 1, 10k
+  steps, the same tests, written to output/stage_a/ink/tests_sig5/ so the two test runs cannot overwrite each
+  other's json.
+- It answers one question only: is the sigmoid deficit the init? It is reported apart from the
+  pre-registered comparison.

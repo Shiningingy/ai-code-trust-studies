@@ -1046,3 +1046,7 @@ His ideas behind this round, recorded by Claude from Allen's own words:
 - A learned going-back policy (which step to revisit, which branch to take), by RL or by supervision from T7's single flips.
 - Longer training for ink-S and ink-S-softmax.
 - The context-window variant (the scratch only partly visible), the cube representation test (entry 18), the 4-cube scale.
+
+**His reply to entry 19**, recorded by Claude from Allen's own words: softmax itself may not be the problem; the problem is the mix. Current LLMs mostly mix their inputs with their weights, but in our pool it is the winning cells themselves, with no mixing of the losers. The model does need to know when it is correct, but instead of training that, the teacher can be involved. Humans also do not know when they are correcting a wrong thing, or turning a correct answer wrong; that needs a reference to the standard answer, and the process itself involves reasoning: instead of remembering the answer, understand why and how each step is derived.
+
+Correction by Claude: in the pool the read does mix (a weighted sum over W and the written entries, softmax or sigmoid). Only the hard write keeps the winner alone, and the soft write, which mixes the losers into the entry, scored the same (0.871 vs 0.867). The losers are kept only in the branch record, which the model never reads.

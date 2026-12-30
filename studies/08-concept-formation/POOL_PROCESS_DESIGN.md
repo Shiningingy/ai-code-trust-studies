@@ -160,3 +160,12 @@ the "middle step" he asks for, inside the pool rather than as written words.
   a readable "length of working".
 - Trained asking: the value of a question = how much the answers improve after its outcome.
 - Round 2B: the language views, with this pool as the middle space.
+
+## Added 2026-12-29: correct the first wrong step; wrong working, right answer (his idea, PLAN.md same date)
+
+- **Test 3 becomes iterative (first-error steering).** For a question whose derivation exists: find the first wrong step, i.e. the earliest round, and within it the shallowest premise of the question's derivation that the readout gets wrong. Write the correct fact, rerun the rounds after it, and look again for the first wrong step. Repeat until the final answer is right or 5 fixes have been made. Measures:
+  - the number of fixes needed;
+  - the cascade rate: how often one early fix also repairs later wrong steps that were never touched (his "a wrong initial step will usually lead to a chain of wrong steps");
+  - the same with the fix applied to the last wrong step instead of the first, as the contrast.
+- **Right answer, wrong working.** Count the questions answered right whose derivation has a wrong step in some round (his calculus case). Check with premise ablation whether such answers rest on the derivation at all (right for another reason) or on a wrong path that happens to land on the truth.
+- **Arm S-first (his).** Like S-wrong, but the round loss falls only on each question's first wrong step, and it applies even when the final answer is right: the professor corrects the method, not only the result. It is compared against S-wrong (all wrong steps) and S-all (every step). The number of arms is decided after the blind review, which is still running on the draft without S-first.

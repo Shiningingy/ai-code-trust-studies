@@ -105,10 +105,10 @@ class InkPool(PoolRounds):
         top_p = torch.zeros(B, Q, 3, device=dev)
         not_self = ~torch.eye(Q, dtype=torch.bool, device=dev)[None]
         has_ov = ov_tok is not None
+        ctx = self._begin(B, dev, want)
         if not no_ink:
             for t in range(1, self.T + 1):
-                Kf, Vf = self.kv(fs, fp, o_emb)
-                x, _ = self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self)
+                x, _ = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, t)
                 lg = self.logits(x)
                 p = lg.softmax(-1)
                 conf = p.max(-1).values
@@ -159,10 +159,19 @@ class InkPool(PoolRounds):
         if no_ink:
             x, ws = self.read_ink(M, q0)
         else:
-            Kf, Vf = self.kv(fs, fp, o_emb)
-            x, ws = self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want)
-        return {"exam": self.logits(x), "step": step, "tok": tok, "wround": wround, "top_tok": top_tok,
-                "top_p": top_p, "beta": beta, "weights": ws}
+            x, ws = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, self.T + 1, want=want)
+        out = {"exam": self.logits(x), "step": step, "tok": tok, "wround": wround, "top_tok": top_tok,
+               "top_p": top_p, "beta": beta, "weights": ws}
+        out.update(ctx.get("out", {}))
+        return out
+
+    # hooks for round 2D (model_cmp.CompressPool); here exactly the 2C read over every written entry
+    def _begin(self, B, dev, want):
+        return {}
+
+    def _read(self, ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, tau, want=False):
+        Kf, Vf = self.kv(fs, fp, o_emb)
+        return self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want)
 
 
 ARMS = {
@@ -179,6 +188,18 @@ ARMS = {
 }
 
 
+# round 2D (COMPRESS_POOL_DESIGN.md): ink-S-softmax settings + compression; built by model_cmp.CompressPool
+for _name, _c in {"cmp-win": dict(window="recent", blocks=None, open=False, rule=False),
+                  "cmp": dict(window="recent", blocks="own", open=False, rule=False),
+                  "cmp-open": dict(window="recent", blocks="own", open=True, rule=False),
+                  "cmp-open-mixed": dict(window="recent", blocks="mixed", open=True, rule=False),
+                  "cmp-open-rule": dict(window="recent", blocks="own", open=True, rule=True)}.items():
+    ARMS[_name] = dict(mode="ink", ink="hard", read="softmax", step=True, cmp=_c)
+
+
 def build_ink(arm):
     k = ARMS[arm]
+    if "cmp" in k:
+        from model_cmp import CompressPool
+        return CompressPool(cmp=k["cmp"], read=k["read"], d=128, heads=4, rule="delta", hops=3)
     return InkPool(read=k["read"], gs0=k.get("gs0", 10.0), gb0=k.get("gb0", -3.0), d=128, heads=4, rule="delta", hops=3)

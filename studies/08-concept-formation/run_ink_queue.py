@@ -1,7 +1,7 @@
 """Queue for round 2C (STEP_POOL_DESIGN.md draft 3): 14 runs of 57_ink_train.py (10k steps; compute cut 04:15, see STEP_POOL_DESIGN.md), --par at a time on one GPU. Seed 0 of every arm first, then
 seed 1, then seed 2, so partial results stay balanced. Each run logs to output/stage_a/ink/<tag>/run.log.
 A run whose log has its 'done' line is skipped (resume after a stop).
-usage: python run_ink_queue.py [--par 3] [--device cuda:1]"""
+usage: python run_ink_queue.py [--par 3] [--device cuda:1] [--seeds 2] [--arms cmp-win,cmp,...] (2D)"""
 import argparse
 import os
 import subprocess
@@ -15,7 +15,10 @@ pa = argparse.ArgumentParser()
 pa.add_argument("--par", type=int, default=3)
 pa.add_argument("--device", default="cuda:1")
 pa.add_argument("--seeds", default="", help="e.g. '2': run only these seeds, for every arm (overrides SEEDS)")
+pa.add_argument("--arms", default="", help="round 2D: comma list of arms, run with seeds 0-2 (overrides SEEDS)")
 args = pa.parse_args()
+if args.arms:
+    SEEDS = {a: 3 for a in args.arms.split(",")}
 
 if args.seeds:
     jobs = [(arm, int(s)) for s in args.seeds.split(",") for arm in SEEDS]

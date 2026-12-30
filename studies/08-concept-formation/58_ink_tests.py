@@ -19,9 +19,11 @@ T4 his first-wrong-step correction. Items: wrong scored exam answers with a wron
    derivation tree. Rules: earliest (write round, then closure depth, then index), random, last (largest write round).
    Up to 3 fixes (the chosen entry set to the truth; next pick from the rerun's wrong tree entries); frozen and free.
    Measured: right after k fixes; cascade = other wrong tree entries right after the first fix without being touched.
-T7 where is the wrong turn? Items: wrong scored exam answers, up to --n7. Each written non-shown step of the pass is
+T7 where is the wrong turn? Items: wrong scored exam answers to questions derive reaches (closure round >= 1; a
+   wrong answer to an open question is not a reasoning error), up to --n7. Each written non-shown step of the pass is
    flipped alone to its recorded 2nd choice (null: a random stone outside its top 2), order free, own beta. Reported:
-   share of items one flip fixes (2nd choice vs null); fix rate per flip by write-round tercile within the pass, by
+   share of items one flip fixes (2nd choice vs null); fix rate per flip by flip kind (corrective: a wrong step set
+   to its 2nd choice = the truth; breaking: a right step set wrong; wrong to another wrong), by write-round tercile within the pass, by
    inside / outside the tree, by gap (top-1 minus top-2) tercile; of fixing flips, the share where the flipped step
    went wrong -> right vs right -> wrong; coverage: the truth among the top 3 at wrong written steps.
    Soft arms (ink-soft, pencil, pencil-th): any override also turns the blended entry into a one-hot token (code
@@ -304,7 +306,9 @@ def t7_t8(model, kind, eps, infos, rows, dev, clean, rng, n7):
     conf_clean = np.array([[clean["exam_p"][j, rows[j][1][q]].max() for q in range(8)] for j in range(len(rows))])
     out = {"AUROC exam confidence (right vs wrong)": auroc(conf_clean[sc & right], conf_clean[sc & ~right])}
     tau = float(np.median(conf_clean[sc & right]))
-    items = [(j, q) for j in range(len(rows)) for q in range(8) if sc[j, q] and not right[j, q]]
+    # only questions derive reaches (closure round >= 1): a wrong answer to an open question is not a reasoning error
+    items = [(j, q) for j in range(len(rows)) for q in range(8) if sc[j, q] and not right[j, q] and cr[j, q] >= 1]
+    out["n wrong reachable (all)"] = len(items)
     items = [items[k] for k in rng.permutation(len(items))[:n7]]
     out["n"] = len(items)
     flips, meta = [], []                                     # one row copy per (item, step, kind)
@@ -333,7 +337,7 @@ def t7_t8(model, kind, eps, infos, rows, dev, clean, rng, n7):
         fix[(it, f, fk)] = (a.argmax() == infos[rows[j][0]]["tok"][g], float(a.max()))
     one = {"second": [], "null": [], "own": []}
     rate = {}
-    wr2r, r2w, cover, cover_n = 0, 0, 0, 0
+    wr2r, r2w, cover, cover_n, cover_r, cover_rn = 0, 0, 0, 0, 0, 0
     for it, (j, q) in enumerate(items):
         i, ex, _ = rows[j]
         g = ex[q]
@@ -348,8 +352,12 @@ def t7_t8(model, kind, eps, infos, rows, dev, clean, rng, n7):
         for f in steps:
             ok = fix[(it, f, "second")][0]
             pos = "early" if rank[f] < 1 / 3 else ("middle" if rank[f] < 2 / 3 else "late")
+            step_right = clean["tok"][j][f] == infos[i]["tok"][f]
+            fkind = "breaking (right step made wrong)" if step_right else (
+                "corrective (wrong step made right)" if clean["top_tok"][j, f, 1] == infos[i]["tok"][f]
+                else "wrong to another wrong")
             for key in ("pos " + pos, "tree " + ("in" if tree[f] else "out"),
-                        "gap " + ("small" if gap[f] < 0.2 else ("mid" if gap[f] < 0.6 else "large"))):
+                        "gap " + ("small" if gap[f] < 0.2 else ("mid" if gap[f] < 0.6 else "large")), "flip " + fkind):
                 a = rate.setdefault(key, [0, 0])
                 a[0] += ok
                 a[1] += 1
@@ -360,6 +368,9 @@ def t7_t8(model, kind, eps, infos, rows, dev, clean, rng, n7):
             if clean["tok"][j][f] != infos[i]["tok"][f]:
                 cover_n += 1
                 cover += infos[i]["tok"][f] in clean["top_tok"][j, f, :3]
+                if infos[i]["cr"][f] >= 1:
+                    cover_rn += 1
+                    cover_r += infos[i]["tok"][f] in clean["top_tok"][j, f, :3]
     nfix = sum(v[0] for k, v in rate.items() if k.startswith("pos "))
     out["T7 one flip fixes (2nd choice)"] = float(np.mean(one["second"])) if items else None
     out["T7 one flip fixes (null)"] = float(np.mean(one["null"])) if items else None
@@ -370,6 +381,8 @@ def t7_t8(model, kind, eps, infos, rows, dev, clean, rng, n7):
     out["T7 fixing flips: right->wrong share"] = r2w / max(nfix, 1)
     out["T7 truth in top3 at wrong steps"] = cover / max(cover_n, 1)
     out["T7 wrong steps"] = cover_n
+    out["T7 truth in top3 at wrong reachable steps"] = cover_r / max(cover_rn, 1)
+    out["T7 wrong reachable steps"] = cover_rn
     # T8 from single flips
     res8 = {}
     for strat in ("earliest", "hesitant", "last", "random", "null"):
@@ -407,9 +420,18 @@ def t7_t8(model, kind, eps, infos, rows, dev, clean, rng, n7):
 
 # ------------------------------------------------------------------ T5
 def t5(model, kind, eps, infos, rows, dev, path, n=3):
-    res = IC.run_rows(model, eps, infos, rows[:n], dev, kind, want=True)
+    # three different episodes with at least 10 shown facts, their first pass
+    pick, seen = [], set()
+    for j, (i, ex, scored) in enumerate(rows):
+        if i not in seen and infos[i]["shown"].sum() >= 10:
+            pick.append(j)
+            seen.add(i)
+        if len(pick) == n:
+            break
+    rows = [rows[j] for j in pick]
+    res = IC.run_rows(model, eps, infos, rows, dev, kind, want=True)
     lines = []
-    for j in range(n):
+    for j in range(len(rows)):
         i, ex, scored = rows[j]
         inf = infos[i]
         e = eps[i]

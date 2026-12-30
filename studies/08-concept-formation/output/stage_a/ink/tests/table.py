@@ -91,12 +91,15 @@ def tables(res, label, full=True):
                     agg(res, a, lambda r: r["T4"][k]["cascade"]).strip()))
     L += ["", "T7 where is the wrong turn? (wrong exam answers; single flips)"]
     keys = ["T7 one flip fixes (2nd choice)", "T7 one flip fixes (null)", "T7 one flip fixes (own token, hardening only)",
-            "T7 fixing flips: wrong->right share", "T7 fixing flips: right->wrong share", "T7 truth in top3 at wrong steps"]
+            "T7 fixing flips: wrong->right share", "T7 fixing flips: right->wrong share", "T7 truth in top3 at wrong steps",
+            "T7 truth in top3 at wrong reachable steps"]
     for a in ARMS:
         L.append("  %-14s n %s" % (a, agg(res, a, lambda r: r["T7/T8"]["n"], "%d").strip()))
         for k in keys:
             L.append("      %-48s %s" % (k[3:], agg(res, a, lambda r, k=k: r["T7/T8"].get(k)).strip()))
-        rk = ["pos early", "pos middle", "pos late", "tree in", "tree out", "gap small", "gap mid", "gap large"]
+        rk = ["flip corrective (wrong step made right)", "flip breaking (right step made wrong)",
+              "flip wrong to another wrong", "pos early", "pos middle", "pos late", "tree in", "tree out",
+              "gap small", "gap mid", "gap large"]
         L.append("      fix rate per flip: " + "  ".join("%s %s" % (k, agg(res, a, lambda r, k=k: r["T7/T8"]["T7 fix rate per flip"][k], "%.4f").strip()) for k in rk))
     L += ["", "T8 going back: success within 10 tries / mean tries | stop on confidence: share stopped, right when stopped"]
     for a in ARMS:

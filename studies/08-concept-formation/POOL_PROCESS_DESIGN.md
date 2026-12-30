@@ -169,3 +169,62 @@ the "middle step" he asks for, inside the pool rather than as written words.
   - the same with the fix applied to the last wrong step instead of the first, as the contrast.
 - **Right answer, wrong working.** Count the questions answered right whose derivation has a wrong step in some round (his calculus case). Check with premise ablation whether such answers rest on the derivation at all (right for another reason) or on a wrong path that happens to land on the truth.
 - **Arm S-first (his).** Like S-wrong, but the round loss falls only on each question's first wrong step, and it applies even when the final answer is right: the professor corrects the method, not only the result. It is compared against S-wrong (all wrong steps) and S-all (every step). The number of arms is decided after the blind review, which is still running on the draft without S-first.
+
+## Draft 3: blind review applied (2026-12-29); where this section differs from the sections above, it wins
+
+Review: 4 must-fix, 3 should-fix (checks by the reviewer: fw-delta-h3 is d = 128, 4 heads, so W is 32 x 32 per head; at most 20 real experiments per episode).
+
+**Mechanism (must-fix 2).**
+- The rounds do not write into W. A separate scratch matrix D per head holds the pool's own conclusions. It is reset per episode and **rebuilt each round** from the previous round's readouts: D_r = Σ_f β_f v_f k_fᵀ / (Σ_f β_f + 1). It is a parallel, normalised write, so it is stable. The reviewer measured that a parallel delta write with β near 1 diverges (step size β·λmax(KKᵀ), λmax 4.4-14), and that sequential writes wipe the real events (recall error 0.54 to 1.05-1.59).
+- A fact reads W + D with **its own entry excluded**, so there is no self-echo.
+- Each round's read restarts from q0, so W and D are the only channel between rounds. There is no carried state, unlike step 2a's second route.
+- The write uses the model's own readouts, never the targets. Gradients flow through the rounds (not detached).
+- β = the fact's max probability (softmax).
+- Model round 1 sees no conclusions yet; round r sees the conclusions of round r-1.
+- R = 4 rounds, covering 97.5% of the derived facts (cost).
+
+**Arms (must-fix 1, 3; his S-first added). 16 runs.**
+
+| arm | seeds | rounds | loss on top of the per-event answer loss |
+|---|---|---|---|
+| R0-cut | 3 | 0 | all 48 facts at one random cut, no rounds: the same targets as O, so O vs R0-cut isolates the rounds |
+| O | 3 | 4 | final-round answers for all 48 facts at the cut (outcome only) |
+| S-flat | 2 | 4 | O + every round: every fact the closure reaches by the end gets its target (no order) |
+| S-all | 2 | 4 | O + round r: the facts the closure has by round r (derive's order); S-all vs S-flat = does the order teach anything |
+| S-wrong | 3 | 4 | O + round r: only the facts derived by round r whose readout is wrong |
+| S-first (his) | 3 | 4 | O + round r: per question, only the first wrong step of its derivation, also when the final answer is right |
+
+- The round loss is averaged over **all** facts derived by that round in every S arm, so S-wrong and S-first get less total gradient as they improve. The count of active targets per round is logged; it acts as a curriculum and is reported.
+- Total round-loss weight 0.5. The probe runs the rounds after the last event only.
+- **E-wrong is cut** (must-fix 3): its "not yet derived" KL term would teach low evidence on open facts, a hand-made unknown label against his own principle. It also changed four things at once, and the expected-CE term pushes evidence up even on ambiguous facts (Bengs et al. NeurIPS 2022; Shen et al. NeurIPS 2023, cited from memory by the reviewer).
+- **"I don't know" without a class** is read in every arm instead of trained:
+  - (a) the size of what the pool returns before LayerNorm, ‖(W + D) q‖ (his "amplitude": near 0 when nothing relevant was written);
+  - (b) the entropy of the answer, round by round.
+  - Test 5 uses both.
+  - The evidence / no-normalisation idea moves to the later variants, with the phase pool, where amplitude is part of the representation.
+
+**Steering and first-error tests (must-fix 4).**
+- **Fix vs control, crossed:**
+  - within one episode, the fix for question A is the control for question B;
+  - the control is a fact the readout also got wrong, also derived, from the same closure round;
+  - the question itself is never written.
+- **Premises split** into shown (re-showing evidence) and derived (doing a step for the model). Only the derived case answers "fix a step". Both are reported.
+- **Write strength:** the fix is written into D with β at the arm's typical self-write value (median max-probability), not 1.
+- Both reported: written once (one-shot) and re-written every round, since later rounds can rebuild the old wrong value.
+- **Negative control:**
+  - on questions answered right with right premises, corrupt one derived premise;
+  - score whether the answer becomes derive's output under the corrupted premise (closure recomputed with that fact changed).
+- First-error iterative test (his):
+  - the same rules;
+  - up to 5 fixes;
+  - number of fixes, cascade rate, and first-error vs last-error as the contrast.
+- n reported per arm. With 3 seeds, answer gaps under about 0.02-0.03 are not resolved, and steering n will be small; read it as paired within-arm contrasts.
+
+**Chain or settling (should-fix 1).**
+- A fact's closure round is its smallest depth under derive's rules. Use it, not proof length.
+- Criterion, per closure round d: the model round at which half of the fact's final gain is reached.
+- Stratified by rule.
+- The share of answers changing per round is logged, to catch rounds doing nothing.
+- The model has 3 hops per read and may route outside the rules, so being right before round d is not evidence against a chain.
+
+**Cost (should-fix 3).** Closure takes 0.04 ms per prefix, so it is computed on the fly with no precompute. The parallel write keeps the 1.5x estimate; this is checked by timing the slowest arm on 1000 steps first. 16 runs x 20k steps, estimated 6-8 h.

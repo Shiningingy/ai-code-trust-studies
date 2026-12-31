@@ -39,9 +39,12 @@ from model_pool import PoolRounds
 
 
 class InkPool(PoolRounds):
-    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, gs0=10.0, gb0=-3.0, **kw):
+    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, gs0=10.0, gb0=-3.0, sel="soft", **kw):
         super().__init__(rounds=1, **kw)
-        self.read_kind, self.T, self.theta0, self.theta1 = read, T, theta0, theta1
+        assert sel in ("soft", "hard-head", "hard-shared", "top3-head") and (sel == "soft" or read == "softmax")
+        self.read_kind, self.T, self.theta0, self.theta1, self.sel = read, T, theta0, theta1, sel
+        self.ablate_head = None                      # test hook: zero this head's entry read at the exam read only
+        self.rotate = False                          # test hook (hard-head), exam read only: head a reads head a+1's entry
         self.gs = nn.Parameter(torch.full((self.H,), gs0))
         self.gb = nn.Parameter(torch.full((self.H,), gb0))
         self.gc = nn.Parameter(torch.full((self.H,), 0.125))
@@ -54,9 +57,13 @@ class InkPool(PoolRounds):
         e = self.embed_fact(fs, fp, o_emb)
         return F.normalize(self.wk(e).view(B, Q, self.H, self.dk), dim=-1), self.wv(e).view(B, Q, self.H, self.dv)
 
-    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False):
+    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False, ablate=None, rotate=False):
         """x (B, Q, d); avail (B, g, f) bool: entries reader g may read. Returns x and, if want, the gate weights
-        per hop (B, H, g, f)."""
+        per hop (B, H, g, f). ablate: a head index whose entry read is zeroed at every hop (W kept; test hook).
+        self.sel (softmax read only, SLICE_POOL_DESIGN.md): "soft" (2C), "hard-head" (each head one entry or null),
+        "hard-shared" (one entry or null for all heads, from the summed head logits; surrogate = softmax of the sum),
+        "top3-head" (each head: softmax over null + its 3 best entries; exact gradient); hard = straight-through.
+        rotate (test hook, hard-head): at every hop, head a takes its slice of the entry head a+1 chose."""
         B, Q, _ = x.shape
         ws = []
         for h in range(self.hops):
@@ -71,8 +78,30 @@ class InkPool(PoolRounds):
                 else:
                     lo = self.gs[None, :, None, None] * cos + torch.log(bf.clamp(min=1e-6))[:, None, None, :]
                     lo = lo.masked_fill(~av, float("-inf"))
-                    w = torch.softmax(torch.cat([torch.zeros_like(lo[..., :1]), lo], -1), -1)[..., 1:]
-                r = r + torch.einsum("bhgf,bfhv->bghv", w, Vf)
+                    lo = torch.cat([torch.zeros_like(lo[..., :1]), lo], -1)          # index 0 = null
+                    if self.sel == "soft":
+                        w = torch.softmax(lo, -1)[..., 1:]
+                    elif self.sel == "top3-head":                                   # null + the 3 best entries, renormalised
+                        kth = lo[..., 1:].topk(min(3, lo.shape[-1] - 1), -1).values[..., -1:]
+                        keep = torch.cat([torch.ones_like(lo[..., :1], dtype=torch.bool), lo[..., 1:] >= kth], -1)
+                        w = torch.softmax(lo.masked_fill(~keep, float("-inf")), -1)[..., 1:]
+                    else:
+                        if self.sel == "hard-head":
+                            ws_ = torch.softmax(lo, -1)
+                            idx = lo.argmax(-1)                                     # (B, H, g)
+                            if rotate:                                              # test: head a reads head a+1's choice
+                                idx = idx.roll(-1, dims=1)
+                        else:                                                       # -inf stays -inf in the sum
+                            ls = lo.sum(1, keepdim=True)
+                            ws_ = torch.softmax(ls, -1).expand(-1, self.H, -1, -1)  # shared surrogate (review 5)
+                            idx = ls.argmax(-1).expand(-1, self.H, -1)
+                        oh = F.one_hot(idx, lo.shape[-1]).to(ws_.dtype)
+                        w = (oh + ws_ - ws_.detach())[..., 1:]
+                re = torch.einsum("bhgf,bfhv->bghv", w, Vf)
+                if ablate is not None:
+                    re = re.clone()
+                    re[:, :, ablate] = 0
+                r = r + re
                 if want:
                     ws.append(w)
             x = x + self.wo[h](r.reshape(B, Q, self.H * self.dv))
@@ -171,7 +200,9 @@ class InkPool(PoolRounds):
 
     def _read(self, ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, tau, want=False):
         Kf, Vf = self.kv(fs, fp, o_emb)
-        return self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want)
+        return self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want,
+                             ablate=self.ablate_head if tau == self.T + 1 else None,
+                             rotate=self.rotate and tau == self.T + 1)
 
 
 ARMS = {
@@ -196,10 +227,16 @@ for _name, _c in {"cmp-win": dict(window="recent", blocks=None, open=False, rule
                   "cmp-open-rule": dict(window="recent", blocks="own", open=True, rule=True)}.items():
     ARMS[_name] = dict(mode="ink", ink="hard", read="softmax", step=True, cmp=_c)
 
+# round 2D-s (SLICE_POOL_DESIGN.md): ink-S-softmax with no mixing inside a head
+ARMS["hard-head"] = dict(mode="ink", ink="hard", read="softmax", step=True, sel="hard-head")
+ARMS["hard-shared"] = dict(mode="ink", ink="hard", read="softmax", step=True, sel="hard-shared")
+ARMS["top3-head"] = dict(mode="ink", ink="hard", read="softmax", step=True, sel="top3-head")   # review must-fix 1
+
 
 def build_ink(arm):
     k = ARMS[arm]
     if "cmp" in k:
         from model_cmp import CompressPool
         return CompressPool(cmp=k["cmp"], read=k["read"], d=128, heads=4, rule="delta", hops=3)
-    return InkPool(read=k["read"], gs0=k.get("gs0", 10.0), gb0=k.get("gb0", -3.0), d=128, heads=4, rule="delta", hops=3)
+    return InkPool(read=k["read"], gs0=k.get("gs0", 10.0), gb0=k.get("gb0", -3.0), sel=k.get("sel", "soft"),
+                   d=128, heads=4, rule="delta", hops=3)

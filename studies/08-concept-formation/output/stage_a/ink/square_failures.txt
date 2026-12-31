@@ -1,0 +1,317 @@
+Exploratory (his question after 22c). Items of 67 (510; SQUARE 146, UNDO 73, PAIR 42). Accuracy on g, seed mean (per seed).
+
+ink-S-softmax
+  SQUARE (n 146)
+    clean                                0.874 (0.897 0.849 0.877)
+    shuffled order 0                     0.877 (0.870 0.897 0.863)
+    shuffled order 1                     0.863 (0.884 0.856 0.849)
+    shuffled order 2                     0.872 (0.884 0.870 0.863)
+    premises + 0 other shown             0.642 (0.301 0.829 0.795)
+    premises + 0 other, natural pool     0.258 (0.130 0.295 0.349)
+    premises + 2 other shown             0.626 (0.411 0.726 0.740)
+    premises + 2 other, natural pool     0.331 (0.281 0.390 0.322)
+    premises + 4 other shown             0.580 (0.418 0.658 0.664)
+    premises + 4 other, natural pool     0.422 (0.390 0.397 0.479)
+    premises + 8 other shown             0.582 (0.479 0.616 0.651)
+    premises + 8 other, natural pool     0.623 (0.603 0.623 0.644)
+    premises + all other shown           0.756 (0.753 0.733 0.781)
+    premises + all other, natural pool   0.874 (0.897 0.849 0.877)
+    clean, derived premises set right    0.893 (0.911 0.877 0.890)
+    items with fewer than 8 other shown facts (k=8 = all for them): 2
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.726 (0.344 0.938 0.896)
+      premises + 0 other, natural pool   0.291 (0.136 0.328 0.408)
+      premises + 2 other shown           0.708 (0.472 0.812 0.840)
+      premises + 2 other, natural pool   0.373 (0.312 0.430 0.376)
+      premises + 4 other shown           0.653 (0.480 0.727 0.752)
+      premises + 4 other, natural pool   0.469 (0.432 0.422 0.552)
+      premises + 8 other shown           0.653 (0.536 0.688 0.736)
+      premises + 8 other, natural pool   0.667 (0.648 0.656 0.696)
+      premises + all other shown         0.812 (0.800 0.781 0.856)
+      premises + all other, natural pool 0.902 (0.920 0.867 0.920)
+    causal: items with a derived premise written wrong, clean 0.701 -> premises set right 0.783
+    clean, a derived premise written wrong: 0.701 (share of items 0.14) | all right: 0.902
+    clean, trials 11-14 n  38  0.851
+    clean, trials > 14  n 104  0.897
+    clean, last premise trial in first third  n  18  0.963
+    clean, middle third                       n  52  0.878
+    clean, last third                         n  76  0.851
+  UNDO (n 73)
+    clean                                0.868 (0.904 0.890 0.808)
+    shuffled order 0                     0.890 (0.904 0.904 0.863)
+    shuffled order 1                     0.904 (0.904 0.945 0.863)
+    shuffled order 2                     0.877 (0.863 0.904 0.863)
+    premises + 0 other shown             0.717 (0.767 0.808 0.575)
+    premises + 0 other, natural pool     0.242 (0.151 0.342 0.233)
+    premises + 2 other shown             0.562 (0.603 0.685 0.397)
+    premises + 2 other, natural pool     0.329 (0.274 0.438 0.274)
+    premises + 4 other shown             0.539 (0.589 0.616 0.411)
+    premises + 4 other, natural pool     0.416 (0.384 0.452 0.411)
+    premises + 8 other shown             0.511 (0.562 0.548 0.425)
+    premises + 8 other, natural pool     0.580 (0.562 0.658 0.521)
+    premises + all other shown           0.648 (0.712 0.658 0.575)
+    premises + all other, natural pool   0.868 (0.904 0.890 0.808)
+    clean, derived premises set right    0.886 (0.904 0.932 0.822)
+    items with fewer than 8 other shown facts (k=8 = all for them): 4
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.816 (0.887 0.921 0.641)
+      premises + 0 other, natural pool   0.269 (0.177 0.381 0.250)
+      premises + 2 other shown           0.642 (0.710 0.778 0.438)
+      premises + 2 other, natural pool   0.371 (0.323 0.492 0.297)
+      premises + 4 other shown           0.610 (0.677 0.698 0.453)
+      premises + 4 other, natural pool   0.471 (0.452 0.508 0.453)
+      premises + 8 other shown           0.567 (0.613 0.619 0.469)
+      premises + 8 other, natural pool   0.630 (0.597 0.730 0.562)
+      premises + all other shown         0.699 (0.758 0.730 0.609)
+      premises + all other, natural pool 0.884 (0.887 0.905 0.859)
+    causal: items with a derived premise written wrong, clean 0.748 -> premises set right 0.852
+    clean, a derived premise written wrong: 0.748 (share of items 0.14) | all right: 0.884
+    clean, trials 11-14 n  15  0.867
+    clean, trials > 14  n  52  0.891
+    clean, last premise trial in first third  n  16  0.812
+    clean, middle third                       n  23  0.855
+    clean, last third                         n  34  0.902
+  PAIR (n 42)
+    clean                                0.913 (0.929 0.905 0.905)
+    shuffled order 0                     0.905 (0.881 0.905 0.929)
+    shuffled order 1                     0.849 (0.833 0.810 0.905)
+    shuffled order 2                     0.881 (0.833 0.881 0.929)
+    premises + 0 other shown             0.310 (0.190 0.381 0.357)
+    premises + 0 other, natural pool     0.206 (0.071 0.238 0.310)
+    premises + 2 other shown             0.302 (0.333 0.286 0.286)
+    premises + 2 other, natural pool     0.405 (0.286 0.452 0.476)
+    premises + 4 other shown             0.349 (0.405 0.310 0.333)
+    premises + 4 other, natural pool     0.587 (0.500 0.643 0.619)
+    premises + 8 other shown             0.532 (0.524 0.595 0.476)
+    premises + 8 other, natural pool     0.786 (0.762 0.833 0.762)
+    premises + all other shown           0.706 (0.690 0.738 0.690)
+    premises + all other, natural pool   0.913 (0.929 0.905 0.905)
+    clean, derived premises set right    0.921 (0.929 0.929 0.905)
+    items with fewer than 8 other shown facts (k=8 = all for them): 3
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.311 (0.179 0.410 0.342)
+      premises + 0 other, natural pool   0.208 (0.051 0.256 0.316)
+      premises + 2 other shown           0.310 (0.359 0.308 0.263)
+      premises + 2 other, natural pool   0.414 (0.282 0.487 0.474)
+      premises + 4 other shown           0.353 (0.436 0.333 0.289)
+      premises + 4 other, natural pool   0.595 (0.487 0.692 0.605)
+      premises + 8 other shown           0.534 (0.538 0.641 0.421)
+      premises + 8 other, natural pool   0.818 (0.795 0.897 0.763)
+      premises + all other shown         0.732 (0.718 0.795 0.684)
+      premises + all other, natural pool 0.931 (0.949 0.949 0.895)
+    causal: items with a derived premise written wrong, clean 0.667 -> premises set right 0.778
+    clean, a derived premise written wrong: 0.667 (share of items 0.08) | all right: 0.931
+    clean, trials 11-14 n  13  0.949
+    clean, trials > 14  n  28  0.929
+    clean, last third                         n  40  0.908
+
+top3-head
+  SQUARE (n 146)
+    clean                                0.626 (0.699 0.692 0.486)
+    shuffled order 0                     0.660 (0.712 0.705 0.562)
+    shuffled order 1                     0.655 (0.705 0.712 0.548)
+    shuffled order 2                     0.630 (0.699 0.685 0.507)
+    premises + 0 other shown             0.541 (0.281 0.753 0.589)
+    premises + 0 other, natural pool     0.249 (0.315 0.281 0.151)
+    premises + 2 other shown             0.511 (0.342 0.699 0.493)
+    premises + 2 other, natural pool     0.288 (0.349 0.288 0.226)
+    premises + 4 other shown             0.454 (0.404 0.562 0.397)
+    premises + 4 other, natural pool     0.374 (0.397 0.418 0.308)
+    premises + 8 other shown             0.463 (0.452 0.548 0.390)
+    premises + 8 other, natural pool     0.434 (0.432 0.500 0.370)
+    premises + all other shown           0.546 (0.596 0.637 0.404)
+    premises + all other, natural pool   0.626 (0.699 0.692 0.486)
+    clean, derived premises set right    0.648 (0.726 0.712 0.507)
+    items with fewer than 8 other shown facts (k=8 = all for them): 2
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.689 (0.373 0.973 0.721)
+      premises + 0 other, natural pool   0.323 (0.409 0.369 0.189)
+      premises + 2 other shown           0.650 (0.455 0.892 0.604)
+      premises + 2 other, natural pool   0.365 (0.436 0.369 0.288)
+      premises + 4 other shown           0.581 (0.518 0.721 0.505)
+      premises + 4 other, natural pool   0.464 (0.500 0.523 0.369)
+      premises + 8 other shown           0.557 (0.545 0.667 0.459)
+      premises + 8 other, natural pool   0.509 (0.491 0.613 0.423)
+      premises + all other shown         0.606 (0.645 0.721 0.450)
+      premises + all other, natural pool 0.684 (0.718 0.766 0.568)
+    causal: items with a derived premise written wrong, clean 0.442 -> premises set right 0.498
+    clean, a derived premise written wrong: 0.442 (share of items 0.24) | all right: 0.684
+    clean, trials 11-14 n  38  0.667
+    clean, trials > 14  n 104  0.612
+    clean, last premise trial in first third  n  18  0.685
+    clean, middle third                       n  52  0.654
+    clean, last third                         n  76  0.592
+  UNDO (n 73)
+    clean                                0.685 (0.630 0.726 0.699)
+    shuffled order 0                     0.685 (0.630 0.740 0.685)
+    shuffled order 1                     0.712 (0.671 0.740 0.726)
+    shuffled order 2                     0.667 (0.644 0.726 0.630)
+    premises + 0 other shown             0.447 (0.658 0.575 0.110)
+    premises + 0 other, natural pool     0.219 (0.192 0.219 0.247)
+    premises + 2 other shown             0.388 (0.521 0.425 0.219)
+    premises + 2 other, natural pool     0.256 (0.219 0.315 0.233)
+    premises + 4 other shown             0.406 (0.384 0.438 0.397)
+    premises + 4 other, natural pool     0.347 (0.301 0.384 0.356)
+    premises + 8 other shown             0.457 (0.425 0.466 0.479)
+    premises + 8 other, natural pool     0.457 (0.466 0.479 0.425)
+    premises + all other shown           0.594 (0.575 0.548 0.658)
+    premises + all other, natural pool   0.685 (0.630 0.726 0.699)
+    clean, derived premises set right    0.776 (0.740 0.822 0.767)
+    items with fewer than 8 other shown facts (k=8 = all for them): 4
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.602 (0.896 0.764 0.145)
+      premises + 0 other, natural pool   0.283 (0.250 0.273 0.327)
+      premises + 2 other shown           0.501 (0.667 0.545 0.291)
+      premises + 2 other, natural pool   0.321 (0.271 0.400 0.291)
+      premises + 4 other shown           0.531 (0.521 0.564 0.509)
+      premises + 4 other, natural pool   0.423 (0.396 0.436 0.436)
+      premises + 8 other shown           0.569 (0.562 0.545 0.600)
+      premises + 8 other, natural pool   0.557 (0.562 0.582 0.527)
+      premises + all other shown         0.710 (0.729 0.655 0.745)
+      premises + all other, natural pool 0.758 (0.729 0.782 0.764)
+    causal: items with a derived premise written wrong, clean 0.499 -> premises set right 0.695
+    clean, a derived premise written wrong: 0.499 (share of items 0.28) | all right: 0.758
+    clean, trials 11-14 n  15  0.533
+    clean, trials > 14  n  52  0.712
+    clean, last premise trial in first third  n  16  0.604
+    clean, middle third                       n  23  0.681
+    clean, last third                         n  34  0.725
+  PAIR (n 42)
+    clean                                0.690 (0.738 0.714 0.619)
+    shuffled order 0                     0.706 (0.738 0.762 0.619)
+    shuffled order 1                     0.675 (0.690 0.738 0.595)
+    shuffled order 2                     0.683 (0.667 0.690 0.690)
+    premises + 0 other shown             0.230 (0.238 0.238 0.214)
+    premises + 0 other, natural pool     0.159 (0.167 0.190 0.119)
+    premises + 2 other shown             0.167 (0.071 0.286 0.143)
+    premises + 2 other, natural pool     0.349 (0.262 0.452 0.333)
+    premises + 4 other shown             0.262 (0.167 0.357 0.262)
+    premises + 4 other, natural pool     0.405 (0.333 0.476 0.405)
+    premises + 8 other shown             0.421 (0.429 0.381 0.452)
+    premises + 8 other, natural pool     0.595 (0.571 0.667 0.548)
+    premises + all other shown           0.571 (0.571 0.548 0.595)
+    premises + all other, natural pool   0.690 (0.738 0.714 0.619)
+    clean, derived premises set right    0.690 (0.738 0.738 0.595)
+    items with fewer than 8 other shown facts (k=8 = all for them): 3
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.232 (0.286 0.265 0.147)
+      premises + 0 other, natural pool   0.155 (0.200 0.206 0.059)
+      premises + 2 other shown           0.176 (0.057 0.324 0.147)
+      premises + 2 other, natural pool   0.331 (0.229 0.471 0.294)
+      premises + 4 other shown           0.273 (0.171 0.412 0.235)
+      premises + 4 other, natural pool   0.418 (0.314 0.559 0.382)
+      premises + 8 other shown           0.418 (0.371 0.441 0.441)
+      premises + 8 other, natural pool   0.564 (0.514 0.676 0.500)
+      premises + all other shown         0.573 (0.543 0.588 0.588)
+      premises + all other, natural pool 0.680 (0.686 0.735 0.618)
+    causal: items with a derived premise written wrong, clean 0.750 -> premises set right 0.708
+    clean, a derived premise written wrong: 0.750 (share of items 0.18) | all right: 0.680
+    clean, trials 11-14 n  13  0.590
+    clean, trials > 14  n  28  0.750
+    clean, last third                         n  40  0.708
+
+hard-head
+  SQUARE (n 146)
+    clean                                0.477 (0.507 0.466 0.459)
+    shuffled order 0                     0.516 (0.541 0.548 0.459)
+    shuffled order 1                     0.484 (0.507 0.452 0.493)
+    shuffled order 2                     0.505 (0.486 0.493 0.534)
+    premises + 0 other shown             0.568 (0.603 0.603 0.500)
+    premises + 0 other, natural pool     0.226 (0.288 0.205 0.185)
+    premises + 2 other shown             0.486 (0.521 0.500 0.438)
+    premises + 2 other, natural pool     0.233 (0.267 0.288 0.144)
+    premises + 4 other shown             0.429 (0.418 0.479 0.390)
+    premises + 4 other, natural pool     0.288 (0.349 0.274 0.240)
+    premises + 8 other shown             0.409 (0.418 0.411 0.397)
+    premises + 8 other, natural pool     0.326 (0.342 0.349 0.288)
+    premises + all other shown           0.491 (0.534 0.486 0.452)
+    premises + all other, natural pool   0.477 (0.507 0.466 0.459)
+    clean, derived premises set right    0.553 (0.575 0.514 0.568)
+    items with fewer than 8 other shown facts (k=8 = all for them): 2
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.876 (0.866 0.913 0.850)
+      premises + 0 other, natural pool   0.336 (0.402 0.293 0.312)
+      premises + 2 other shown           0.722 (0.711 0.728 0.725)
+      premises + 2 other, natural pool   0.321 (0.361 0.402 0.200)
+      premises + 4 other shown           0.626 (0.557 0.696 0.625)
+      premises + 4 other, natural pool   0.402 (0.454 0.402 0.350)
+      premises + 8 other shown           0.533 (0.515 0.533 0.550)
+      premises + 8 other, natural pool   0.401 (0.433 0.446 0.325)
+      premises + all other shown         0.594 (0.619 0.587 0.575)
+      premises + all other, natural pool 0.547 (0.619 0.511 0.512)
+    causal: items with a derived premise written wrong, clean 0.356 -> premises set right 0.491
+    clean, a derived premise written wrong: 0.356 (share of items 0.39) | all right: 0.547
+    clean, trials 11-14 n  38  0.535
+    clean, trials > 14  n 104  0.449
+    clean, last premise trial in first third  n  18  0.370
+    clean, middle third                       n  52  0.513
+    clean, last third                         n  76  0.478
+  UNDO (n 73)
+    clean                                0.479 (0.479 0.425 0.534)
+    shuffled order 0                     0.548 (0.521 0.521 0.603)
+    shuffled order 1                     0.562 (0.507 0.603 0.575)
+    shuffled order 2                     0.502 (0.452 0.548 0.507)
+    premises + 0 other shown             0.251 (0.384 0.247 0.123)
+    premises + 0 other, natural pool     0.196 (0.260 0.164 0.164)
+    premises + 2 other shown             0.260 (0.411 0.164 0.205)
+    premises + 2 other, natural pool     0.233 (0.288 0.205 0.205)
+    premises + 4 other shown             0.329 (0.397 0.329 0.260)
+    premises + 4 other, natural pool     0.320 (0.315 0.315 0.329)
+    premises + 8 other shown             0.370 (0.397 0.329 0.384)
+    premises + 8 other, natural pool     0.352 (0.370 0.301 0.384)
+    premises + all other shown           0.434 (0.521 0.315 0.466)
+    premises + all other, natural pool   0.479 (0.479 0.425 0.534)
+    clean, derived premises set right    0.589 (0.630 0.562 0.575)
+    items with fewer than 8 other shown facts (k=8 = all for them): 4
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.390 (0.619 0.359 0.191)
+      premises + 0 other, natural pool   0.282 (0.381 0.231 0.234)
+      premises + 2 other shown           0.398 (0.667 0.231 0.298)
+      premises + 2 other, natural pool   0.323 (0.405 0.308 0.255)
+      premises + 4 other shown           0.470 (0.643 0.385 0.383)
+      premises + 4 other, natural pool   0.416 (0.381 0.462 0.404)
+      premises + 8 other shown           0.474 (0.524 0.410 0.489)
+      premises + 8 other, natural pool   0.483 (0.476 0.462 0.511)
+      premises + all other shown         0.527 (0.690 0.359 0.532)
+      premises + all other, natural pool 0.589 (0.643 0.487 0.638)
+    causal: items with a derived premise written wrong, clean 0.319 -> premises set right 0.510
+    clean, a derived premise written wrong: 0.319 (share of items 0.42) | all right: 0.589
+    clean, trials 11-14 n  15  0.311
+    clean, trials > 14  n  52  0.538
+    clean, last premise trial in first third  n  16  0.312
+    clean, middle third                       n  23  0.565
+    clean, last third                         n  34  0.500
+  PAIR (n 42)
+    clean                                0.460 (0.357 0.571 0.452)
+    shuffled order 0                     0.508 (0.452 0.690 0.381)
+    shuffled order 1                     0.468 (0.429 0.595 0.381)
+    shuffled order 2                     0.429 (0.381 0.548 0.357)
+    premises + 0 other shown             0.119 (0.167 0.048 0.143)
+    premises + 0 other, natural pool     0.040 (0.000 0.024 0.095)
+    premises + 2 other shown             0.159 (0.167 0.190 0.119)
+    premises + 2 other, natural pool     0.119 (0.095 0.119 0.143)
+    premises + 4 other shown             0.222 (0.214 0.238 0.214)
+    premises + 4 other, natural pool     0.214 (0.143 0.238 0.262)
+    premises + 8 other shown             0.341 (0.357 0.381 0.286)
+    premises + 8 other, natural pool     0.357 (0.262 0.452 0.357)
+    premises + all other shown           0.429 (0.381 0.548 0.357)
+    premises + all other, natural pool   0.460 (0.357 0.571 0.452)
+    clean, derived premises set right    0.532 (0.405 0.690 0.500)
+    items with fewer than 8 other shown facts (k=8 = all for them): 3
+    with the derived premises right only (per seed):
+      premises + 0 other shown           0.133 (0.161 0.057 0.182)
+      premises + 0 other, natural pool   0.040 (0.000 0.029 0.091)
+      premises + 2 other shown           0.151 (0.129 0.171 0.152)
+      premises + 2 other, natural pool   0.131 (0.097 0.114 0.182)
+      premises + 4 other shown           0.211 (0.161 0.229 0.242)
+      premises + 4 other, natural pool   0.200 (0.097 0.200 0.303)
+      premises + 8 other shown           0.352 (0.323 0.400 0.333)
+      premises + 8 other, natural pool   0.379 (0.258 0.486 0.394)
+      premises + all other shown         0.450 (0.355 0.600 0.394)
+      premises + all other, natural pool 0.500 (0.355 0.629 0.515)
+    causal: items with a derived premise written wrong, clean 0.291 -> premises set right 0.527
+    clean, a derived premise written wrong: 0.291 (share of items 0.21) | all right: 0.500
+    clean, trials 11-14 n  13  0.359
+    clean, trials > 14  n  28  0.524
+    clean, last third                         n  40  0.475
+

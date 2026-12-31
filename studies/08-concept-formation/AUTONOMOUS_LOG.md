@@ -1603,3 +1603,53 @@ intervals cover episodes, not seeds.
 Should-fix applied: beta fixed with the token (ov_beta), share of right fixed premises and the split by it, claims
 limited to move-answer rules, per-seed values. Not applied: reward-event handling in the trial filter (the probe has
 none).
+
+## Entry 22d (2026-12-31 night): why SQUARE fails: order, extra conditions, earlier errors (exploratory)
+
+His point (recorded by Claude from Allen's own words): with only the three conditions the order of drawing does not
+matter, and with more conditions a solver that draws every condition still solves it; in Alchemy order does not
+matter much. So explore the failures that way. Script 68_square_failures.py (blind-reviewed: no code bug; the
+review's two controls added, not reviewed again); output output/stage_a/ink/square_failures.txt. Items of 67.
+Accuracy on g, softmax (2C ink-S-softmax) first; per-seed values in the output.
+
+**Order: no effect, but uninformative.** Three random orders of the trials: SQUARE 0.863-0.877 vs clean 0.874; UNDO,
+PAIR and the narrowed arms likewise. Training episodes are already randomly ordered (data.make_episode), so the model
+was trained to ignore order; this does not show it draws.
+
+**More conditions.** g's premises kept (shown ones as trials, derived ones fixed to the clean token and beta) plus k
+other shown facts (nested); items whose derived premises are right:
+
+| k other true facts | 0 | 2 | 4 | 8 | all |
+|---|---|---|---|---|---|
+| softmax, other derived entries left out (holes) | 0.73 (seeds 1-2: 0.94 0.90) | 0.71 | 0.65 | 0.65 | 0.81 |
+| softmax, other derived entries written by the model (natural pool) | 0.29 | 0.37 | 0.47 | 0.67 | 0.90 |
+| hard-head, holes | 0.88 | 0.72 | 0.63 | 0.53 | 0.59 |
+| hard-head, natural pool | 0.34 | 0.32 | 0.40 | 0.40 | 0.55 |
+
+- With holes, a few extra true facts lower SQUARE (seeds 1-2 of softmax 0.94/0.90 -> 0.73/0.75 at k = 4), and
+  hard-head falls steadily. A solver that draws every condition would be flat.
+- The review's control (the pool filled as in training: every derived entry the kept facts allow is written) is far
+  worse at small k: 0.29 with only the premises' trials. With two trials, the model writes some 45 other entries,
+  mostly unsupported guesses, and these swamp the read. Accuracy recovers as k grows, reaching clean at "all".
+- So the model is strongly affected by what else sits in the pool: holes help, its own guesses hurt badly, extra
+  true facts with holes hurt somewhat. Its answer is not a function of the three premises alone, as a drawing would
+  be. Which of these matters in clean episodes is not separated here.
+- PAIR is the exception: accuracy rises with k under both pools (0.21 -> 0.93 natural); it needs the episode.
+
+**Earlier errors, causal.** Clean run with the derived premises fixed to their true token (beta 1), on items where
+one was written wrong: softmax SQUARE 0.70 -> 0.78 (14% of items, about 1 point of the overall SQUARE score);
+hard-head 0.36 -> 0.49 (39% of items, about 5 points); UNDO softmax 0.75 -> 0.85, hard-head 0.32 -> 0.51. Wrong
+earlier steps explain a minority of the failures; even with every premise right, hard-head's clean SQUARE is 0.55.
+
+**Reading.** SQUARE fails less from order or from earlier errors than from interference by the rest of the pool:
+other entries, and especially the model's own unsupported writes, compete with the premises in the read. This fits
+2D-s (narrow reads) and 2E (premise teacher) only loosely; it fits the literature's "select, then integrate" picture
+(research/SYNTHESIS.md): the selection step is what is weak here.
+
+Caveats: exploratory; partial episodes and pools with holes are unlike training; the natural-pool control mixes
+"complete" with "full of guesses"; the right-premise subset is chosen from each arm's own output; seed 0 of softmax
+is an outlier at small k.
+
+Also tonight: an LLM-solver comparison on square puzzles was started; its first version asked solvers to write out
+their reasoning and was stopped by a safeguard (category: request for Claude's reasoning); per his instruction it was
+restarted asking only for answers, a method a student could follow, and a definition of the problem type.

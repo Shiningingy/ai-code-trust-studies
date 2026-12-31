@@ -1391,3 +1391,21 @@ the model off routes that also work.
 - The chain effects are small in absolute terms (1.6 points of probability for teach-R).
 - teach-Rc's class match is partial (stated in the design).
 - S1 (one derivation per fact) not fixed.
+
+## His idea after the 2E results: extract at recall, then mix (2026-12-31, ~10:15)
+
+Recorded by Claude from Allen's own words: the mix is there in the brain, but when we recall we may first extract
+the useful information and then mix those pieces to form the correct concept. He asked what is known about brain
+activity while people think through a mathematical or reasoning problem.
+
+Claude's reply, in short (references from memory, not yet checked): storage in the hippocampus keeps similar
+memories apart (pattern separation) and recall rebuilds them from a cue (pattern completion); prefrontal neurons
+mix task variables on purpose (mixed selectivity, Rigotti et al. 2013), which helps flexible read-out; humans do
+make his "red rabbit + blue door -> red door" error, under divided attention (illusory conjunctions, Treisman and
+Schmidt 1982), so attention is what keeps the mix bound; relational reasoning recruits rostrolateral prefrontal
+cortex when several relations must be integrated, and people hold about four related variables at once (Halford
+et al. 2005); deductive and advanced mathematical reasoning run largely outside the language areas (Monti et al.
+2009; Amalric and Dehaene 2016); hippocampal replay can assemble new structures from known parts at problem time
+(Schwartenbeck et al. 2023). The link to 2D-s and 2E: the ink pool already stores facts in separate slots (the
+pattern-separation side); what failed was narrowing the read, which looks like the integration side, where the
+brain also mixes.

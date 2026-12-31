@@ -1513,3 +1513,20 @@ soundness assert, episode bootstrap, alignment assert, counting scope stated as 
 definition", "query stone overlaps premise result on UNDO and SQUARE": all applied above (per-rule error table, wording);
 should-fixes applied: per-rule comparison, stays-item chance, CI conditional on the 3 models, confounds listed. Not
 applied: 66 uses all depth >= 2 items rather than n_der = 1, so it is not matched to section 2 of 65 (stated here).
+
+## His idea after entry 22b: compute the answer, don't retrieve it (2026-12-31, evening)
+
+Recorded by Claude from Allen's own words, in reply to Claude's SQUARE example (A+p1->B, B+p2->C, A+p2->D; asked
+D+p1 -> C), where Claude had said C "is written in the second entry and must be read out": in human reasoning, once
+we see p1 change A to B and the fundamental rule is learned, we know D+p1 directly; we do not need to see C. With the
+"digit machine" (stones as attribute digits rather than cube corners), if p1 changes size from small to large, the
+result is simply D - small + large.
+
+Claude's reply, in short: agreed, and the example overstated retrieval. Two qualifications specific to symbolic
+Alchemy with symbols redrawn every episode: (1) D's attributes are not given; D's position on the cube has to be
+inferred from this episode's entries; (2) the answer must be C's symbol, so the computed position "D with p1's
+dimension flipped" still has to be turned back into a symbol, which needs some entry that ties C to a position (here
+only B+p2->C). So the digit route is compute-then-look-up, and the failure seen in 22b may sit in that last
+position -> symbol step. Evidence that the current models do NOT compute this way: a wrong-dimension flip would give
+another neighbour of D, and those are chosen below chance on SQUARE (0.05-0.11 vs 0.29). Related: TEM-style
+separation of a position code from the symbol (research/D_compositional_replay.md point 3; V1_TEM_DESIGN.md).

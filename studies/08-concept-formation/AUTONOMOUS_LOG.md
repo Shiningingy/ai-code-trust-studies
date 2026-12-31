@@ -1738,3 +1738,12 @@ notes, E:\ideas\AGENT_EXPERIMENT_HANDOFF.md, the reading list's brain-constraine
 Pulvermuller and Tomasello 2023) and suggested linking the hub to tonight's findings: a small limited-capacity
 workspace, keyed by the stone it currently holds, as the "select" step the softmax read lacks, broadcast as the next
 query, and the place a translator would read from to "speak".
+
+His question, recorded by Claude from Allen's own words: could the hub be what makes the model speak; can a modern LLM
+act as the translator, reading the inner states directly and writing a translation, instead of using probes; and what
+a probe is and how it works. Claude's answer, in short: a probe is a small (usually linear) classifier trained on
+held-out episodes to predict a known property (a stone's corner, the rule) from internal states; decodable is not the
+same as used. An LLM cannot read raw activation vectors meaningfully by itself; options are LLM-written explanations
+of tool outputs, LLM auto-interpretation of features (Bills et al. 2023, from memory), or a trained adapter that maps
+the network's states into an LLM's input space, trained on (state, oracle description) pairs, with a faithfulness test:
+the translation must predict the network's own answers, including its mistakes, not the truth.

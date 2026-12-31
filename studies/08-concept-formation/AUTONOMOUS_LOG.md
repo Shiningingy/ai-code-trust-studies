@@ -1537,3 +1537,69 @@ his draft, see that D->C is parallel to A->B, and answer D+p1 = C. He asked whet
 answer from existing evidence: probably not (teach-R pointing the reads at exactly those three entries made SQUARE
 worse, 0.73 vs 0.87; one entry carries little of the answer in 2A/T12; errors are not wrong-face neighbours or the
 wrong corner); proposed test: mask the three premise entries of SQUARE items vs three matched other entries.
+
+## Entry 22c (2026-12-31 evening): does the model answer SQUARE from the three entries, as drawn on a cube? (exploratory)
+
+His question (see the note after 22b): drawing the three entries A+p1->B, B+p2->C, A+p2->D on a cube, D->C is
+parallel to A->B, so D+p1 = C. Does the model do that? Script 67_premise_mask.py; output
+output/stage_a/ink/premise_mask.txt. Items: scored exam facts at depth >= 2 with one derivation, every premise in the
+pool (510; SQUARE 146, UNDO 73, PAIR 42, the rest stays-answer rules). Write rounds frozen to the arm's clean run;
+the clean condition reproduces 58's T1 item by item. Only move-answer rules can show computing (a stays answer is won
+by a default guess), so claims below are about SQUARE, UNDO, PAIR.
+
+Claude first answered "probably not" from older evidence; that evidence (one corrupted premise changes little) only
+touched the pool, not the trials. The first version of this check also had a naming bug (its "only premises, fixed"
+condition kept the trials) and two errors in the ideal; a blind review caught all three before anything was
+committed. Numbers below are from the revised script (fixed tokens and confidences, real trial deletion, an oracle
+ideal); the revision follows the review's fixes and was not reviewed again.
+
+**softmax (2C ink-S-softmax), accuracy on g, seed means (per seed):**
+
+| condition | SQUARE | UNDO | PAIR |
+|---|---|---|---|
+| clean | 0.874 | 0.868 | 0.913 |
+| premises' pool entries removed (trials kept) | 0.845 | 0.744 | 0.770 |
+| 3 matched other entries removed (trials kept) | 0.870 | 0.854 | 0.833 |
+| premises removed, pool AND trials | 0.530 | 0.452 | 0.095 |
+| 3 matched others removed, pool AND trials | 0.845 | 0.822 | 0.730 |
+| oracle: answer still certain after premises removed | 0.90 | 0.79 | 0.57 |
+| only the premises left (trials and pool), derived premises fixed to the clean run | 0.642 (0.30 0.83 0.80) | 0.717 | 0.310 |
+| same, items whose fixed premises are all right (86-92%) | 0.726 | 0.816 | 0.311 |
+
+1. The model needs exactly g's premises, and it reads the shown ones from the event memory (the trials), not from
+   their pool entries: removing the pool entries costs 2.5 points more than the control on SQUARE; removing the
+   trials too costs 31.5 [25.0, 38.0] more. It does not use the longer routes that remain: the oracle could still
+   answer 90% of SQUARE items without those trials; the model answers 53%.
+2. For SQUARE and UNDO, the premises alone go most of the way: with everything else deleted and the derived premises
+   right, softmax answers SQUARE 0.73 and UNDO 0.82 (clean 0.87). This is the drawing he described, at least in its
+   information use: three entries, nothing else needed. Seed 0 is an outlier on SQUARE (0.30 against 0.83 and 0.80).
+3. PAIR is not answered from its textbook premises (0.31 with all seven right). The model needs something else there,
+   or a stripped PAIR episode is too far from training.
+
+**The narrowed arms.** Only premises left, fixed, items whose fixed premises are all right:
+
+| arm | SQUARE clean | SQUARE premises only (right) | share of items with right premises | UNDO clean | UNDO premises only (right) |
+|---|---|---|---|---|---|
+| softmax | 0.874 | 0.726 | 0.86 | 0.868 | 0.816 |
+| teach-S | 0.865 | 0.705 | 0.88 | 0.877 | 0.785 |
+| teach-R | 0.721 | 0.601 | 0.83 | 0.785 | 0.600 |
+| top3-head | 0.626 | 0.689 | 0.76 | 0.685 | 0.602 |
+| hard-head | 0.477 | 0.876 | 0.61 | 0.479 | 0.390 |
+
+hard-head answers SQUARE 0.88 when it is given only the three right entries, against 0.48 in the full episode; but
+its own derived premises are right on only 61% of SQUARE items. Its SQUARE deficit therefore has two parts: its
+earlier steps are often wrong, and among many entries it does not pick the right ones. Given the right three alone,
+it computes SQUARE at least as well as softmax. This does not hold for UNDO (0.39) or PAIR. The split by "premises
+right" selects easier items, so these conditional numbers are upper-leaning. teach-R is worse than teach-S even when
+handed exactly the right premises (SQUARE 0.60 vs 0.71): the teacher did not improve what the model does with its
+premises.
+
+Caveats: exploratory; stripped episodes are unusual (training sees 1-3-trial episodes often, but never a short
+episode whose pool holds confident depth-2 entries that the trials do not support); 3 seeds with a seed-0 outlier;
+intervals cover episodes, not seeds.
+
+**Blind review and handling.** Must-fix: "fixed" condition did not delete trials (TRIALS keyed on the name) -> renamed
+"only premises (M full), fixed", a real "+trials, fixed" added; the closure ideal missed ELIM -> oracle ideal added.
+Should-fix applied: beta fixed with the token (ov_beta), share of right fixed premises and the split by it, claims
+limited to move-answer rules, per-seed values. Not applied: reward-event handling in the trial filter (the probe has
+none).

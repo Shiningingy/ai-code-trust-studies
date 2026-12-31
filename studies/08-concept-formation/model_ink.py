@@ -64,17 +64,24 @@ class InkPool(PoolRounds):
         e = self.embed_fact(fs, fp, o_emb)
         return F.normalize(self.wk(e).view(B, Q, self.H, self.dk), dim=-1), self.wv(e).view(B, Q, self.H, self.dv)
 
-    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False, ablate=None, rotate=False, bias=None):
+    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False, ablate=None, rotate=False, bias=None,
+                 qstart=(), qswap=()):
         """x (B, Q, d); avail (B, g, f) bool: entries reader g may read. Returns x and, if want, the gate weights
         per hop (B, H, g, f). ablate: a head index whose entry read is zeroed at every hop (W kept; test hook).
         self.sel (softmax read only, SLICE_POOL_DESIGN.md): "soft" (2C), "hard-head" (each head one entry or null),
         "hard-shared" (one entry or null for all heads, from the summed head logits; surrogate = softmax of the sum),
         "top3-head" (each head: softmax over null + its 3 best entries; exact gradient); hard = straight-through.
-        rotate (test hook, hard-head): at every hop, head a takes its slice of the entry head a+1 chose."""
+        rotate (test hook, hard-head): at every hop, head a takes its slice of the entry head a+1 chose.
+        qstart (test hook, entry 22e): hops listed here form their query from the read's input x (as hop 0 does),
+        not from the x the earlier hops built; what they read is still added to x as usual.
+        qswap (test hook, entry 22e review): hops listed here form their query from x with hop 0's contribution replaced
+        by hop 0's contribution of another row (rolled by half the batch, so another episode); reads still go to x."""
         B, Q, _ = x.shape
         ws = []
+        x_in = x
         for h in range(self.hops):
-            q = F.normalize(self.wq[h](self.ln[h](x)).view(B, Q, self.H, self.dk), dim=-1)
+            xq = x_in if h in qstart else (x + shift if h in qswap else x)
+            q = F.normalize(self.wq[h](self.ln[h](xq)).view(B, Q, self.H, self.dk), dim=-1)
             r = torch.einsum("bhvk,bqhk->bqhv", M, q)
             if Kf is not None:
                 cos = torch.einsum("bfhk,bghk->bhgf", Kf, q)
@@ -117,6 +124,9 @@ class InkPool(PoolRounds):
             x = x + self.ff[h](x)
             for j in range(self.ff_blocks - 1):
                 x = x + self.ff_extra[h * (self.ff_blocks - 1) + j](x)
+            if h == 0 and qswap:
+                d0 = x - x_in
+                shift = d0.roll(max(1, B // 2), dims=0) - d0
         return x, ws
 
     def logits(self, x):
@@ -249,7 +259,9 @@ class InkPool(PoolRounds):
         Kf, Vf = self.kv(fs, fp, o_emb)
         return self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want,
                              ablate=self.ablate_head if tau == self.T + 1 else None,
-                             rotate=self.rotate and tau == self.T + 1, bias=bias)
+                             rotate=self.rotate and tau == self.T + 1, bias=bias,
+                             qstart=getattr(self, "qstart", ()) if tau == self.T + 1 else (),
+                             qswap=getattr(self, "qswap", ()) if tau == self.T + 1 else ())
 
 
 ARMS = {

@@ -1665,3 +1665,53 @@ stone with the chain is never picked. None assigned coordinates or drew a cube. 
 parallelogram completion (A:B :: D:C). Contrast with the network: extra facts did not affect the solvers (32/32),
 while the network's read has no key tied to the previous step's stone. Same model family as Claude; easy when all
 facts are in view.
+
+## Entry 22e (2026-12-31 night): does hop 2 use what hop 1 found? (exploratory)
+
+His remark, recorded by Claude from Allen's own words: drawing is just the human way of doing commutative-square
+completion; he cannot hold the whole square in his head, and drawing helps. (So the drawing is an external memory for
+the same parallelogram completion the LLM solvers described, not a different method.)
+
+Script 69_hop_chain.py with two exam-read test hooks in model_ink.read_ink (qstart: a hop forms its query from the
+read's input, ignoring earlier hops; qswap: a hop forms its query with hop 1's contribution replaced by hop 1's
+contribution for the same fact in another episode; both identity when off, max diff 0.0 on the 2C/2D-s arms). Blind
+review of the first version: must-fix (uniform share wrong for top3/hard-head; "produces D" not specific; softmax's
+move-vs-stays contrast was a confidence effect) and should-fix (qstart off-distribution -> qswap control; all seeds
+for the attention part) applied; the revision was not reviewed again. Output output/stage_a/ink/hop_chain.txt.
+
+**Causal.** Replacing hop 1's result in hop 2's query by another episode's (swap2) changes 27% of softmax's SQUARE
+answers (0.874 -> 0.678) and 13% of its stays answers; both hops 2 and 3 (swap23) 58%. Among items the clean model got
+right, at matched clean confidence:
+- top3-head and hard-head: move answers flip far more than stays answers in every seed (conf 0.5-0.9: top3 0.36-0.41
+  vs 0.10-0.17; hard-head 0.36-0.49 vs 0.02-0.05). In the narrowed arms, hop 2's use of hop 1's result matters for
+  move answers and hardly at all for stays answers.
+- softmax: no consistent move-specific effect at matched confidence (seed 1 yes, seeds 0 and 2 no). Its later hops
+  depend on hop 1, but not specially for the move answers.
+
+**What each hop reads (SQUARE, pool only, mean mass per entry as a multiple of uniform 0.025, seed means):**
+
+| entry class | softmax hop 1 / 2 / 3 | top3-head | hard-head |
+|---|---|---|---|
+| A+p2->D (produces D) | 3.4 / 1.5 / 0.7 | 3.0 / 0.7 / 0.3 | 5.1 / 1.4 / 3.1 |
+| A+p1->B (parallel edge) | 1.6 / 0.9 / 0.6 | 1.4 / 0.2 / 0.1 | 7.1 / 0.3 / 0.3 |
+| B+p2->C (holds C) | 0.6 / 1.4 / 0.7 | 0.1 / 0.7 / 0.5 | 0.1 / 1.5 / 1.4 |
+| D's other moves | 2.2 / 1.3 / 1.0 | 2.8 / 0.6 / 0.7 | 2.4 / 0.8 / 1.1 |
+| other entries with outcome D | 2.4 / 1.4 / 0.9 | 2.0 / 1.3 / 1.1 | 1.1 / 0.2 / 0.6 |
+| other entries with potion p1 | 0.9 / 1.1 / 0.9 | 1.8 / 1.7 / 0.8 | 2.1 / 2.7 / 1.0 |
+
+- Hop 1, every arm: entries tied to D (moves into D, D's own moves), A+p2->D most; hard-head also picks A+p1->B, the
+  base stone's other move, at hop 1. This is the neighbourhood of the solvers' first lookup ("what produced D"), not
+  that single entry. (The review's seed-0 pooled estimate put "other entries with outcome D" near uniform; this
+  table averages per-item ratios over all seeds, which may explain the difference.)
+- Hop 2: weak preference for B+p2->C (1.4-1.5x) and, in the narrowed arms, for entries with potion p1 (1.7-2.7x),
+  as if applying p1. Softmax's later hops are close to uniform in the pool; shown premises are also read from the
+  event memory M, which has no attention weights, so its later steps may be there.
+
+**Reading.** The network's first hop goes where the solvers' first lookup goes (around D, preferring what produced
+D). After that it does not keep a lookup keyed on the stone just found: softmax spreads, the narrowed arms lean on
+"potion p1" entries. In the narrowed arms, hop 2's dependence on hop 1 is specific to move answers, a weak form of
+chaining; in softmax it is not specific. Together with 22d (interference from the rest of the pool), this is the
+case for trying a read keyed on the stone found in the previous hop (V3 in research/SYNTHESIS.md).
+
+Caveats: exploratory; the pool weights show only part of the read (M has none); swap replaces hop 1's result with
+another episode's, which is in distribution only roughly; seed differences are large in the attention table.

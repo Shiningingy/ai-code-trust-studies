@@ -1,0 +1,80 @@
+Exploratory (entry 22e). Items of 67 (510; SQUARE 146, UNDO 73, PAIR 42). Seed mean (per seed).
+
+ink-S-softmax
+  1. accuracy | answers changed vs clean
+    SQUARE      n 146  clean 0.874 (0.90 0.85 0.88) chg 0.00 | q2 0.674 (0.76 0.60 0.66) chg 0.28 | swap2 0.678 (0.77 0.58 0.69) chg 0.27 | swap23 0.386 (0.50 0.35 0.31) chg 0.58
+    UNDO        n  73  clean 0.868 (0.90 0.89 0.81) chg 0.00 | q2 0.744 (0.75 0.68 0.79) chg 0.24 | swap2 0.717 (0.78 0.59 0.78) chg 0.27 | swap23 0.443 (0.52 0.40 0.41) chg 0.55
+    PAIR        n  42  clean 0.913 (0.93 0.90 0.90) chg 0.00 | q2 0.698 (0.79 0.69 0.62) chg 0.29 | swap2 0.714 (0.79 0.67 0.69) chg 0.28 | swap23 0.349 (0.38 0.38 0.29) chg 0.63
+    stays rules n 249  clean 0.957 (0.94 0.96 0.98) chg 0.00 | q2 0.835 (0.93 0.80 0.78) chg 0.15 | swap2 0.862 (0.89 0.85 0.85) chg 0.13 | swap23 0.660 (0.84 0.57 0.57) chg 0.33
+  answers changed among clean-right items, by clean confidence: move vs stays (per seed)
+    q2      conf 0.50-0.90  0.33/0.13 (n 85/39)  0.47/0.33 (n 72/51)  0.34/0.60 (n 87/45)
+    q2      conf 0.90-0.99  0.10/0.00 (n 94/67)  0.18/0.23 (n 89/56)  0.18/0.22 (n 90/60)
+    q2      conf 0.99-1.00  0.00/0.00 (n 45/122)  0.23/0.05 (n 57/126)  0.05/0.02 (n 41/130)
+    swap2   conf 0.50-0.90  0.26/0.23 (n 85/39)  0.57/0.27 (n 72/51)  0.34/0.40 (n 87/45)
+    swap2   conf 0.90-0.99  0.10/0.04 (n 94/67)  0.26/0.25 (n 89/56)  0.14/0.10 (n 90/60)
+    swap2   conf 0.99-1.00  0.02/0.02 (n 45/122)  0.16/0.02 (n 57/126)  0.02/0.02 (n 41/130)
+    swap23  conf 0.50-0.90  0.64/0.21 (n 85/39)  0.74/0.61 (n 72/51)  0.67/0.51 (n 87/45)
+    swap23  conf 0.90-0.99  0.34/0.21 (n 94/67)  0.48/0.52 (n 89/56)  0.60/0.55 (n 90/60)
+    swap23  conf 0.99-1.00  0.38/0.06 (n 45/122)  0.58/0.27 (n 57/126)  0.56/0.29 (n 41/130)
+  2. SQUARE, clean exam read: mean mass per entry, as a multiple of the uniform share (seed mean)
+    produces D: A+p2->D            hop1 3.38 (4.79 2.41 2.95)  hop2 1.45 (2.13 1.31 0.91)  hop3 0.69 (0.94 0.58 0.54)
+    parallel edge: A+p1->B         hop1 1.62 (0.33 2.15 2.38)  hop2 0.87 (1.12 0.73 0.76)  hop3 0.59 (0.59 0.69 0.50)
+    holds C: B+p2->C               hop1 0.64 (0.65 0.77 0.51)  hop2 1.42 (1.14 1.56 1.56)  hop3 0.70 (0.39 0.81 0.90)
+    D's other moves                hop1 2.24 (3.37 0.94 2.40)  hop2 1.28 (0.40 2.34 1.10)  hop3 1.00 (1.06 0.80 1.15)
+    other entries with outcome D   hop1 2.40 (2.93 1.89 2.38)  hop2 1.41 (1.78 1.18 1.27)  hop3 0.87 (0.90 0.92 0.79)
+    other entries with potion p1   hop1 0.88 (0.25 1.18 1.22)  hop2 1.09 (1.65 0.70 0.91)  hop3 0.93 (0.78 1.14 0.88)
+    rest                           hop1 0.59 (0.56 0.70 0.53)  hop2 0.83 (0.70 0.88 0.90)  hop3 1.03 (1.06 0.99 1.05)
+    uniform share per entry (mean): 0.025
+
+top3-head
+  1. accuracy | answers changed vs clean
+    SQUARE      n 146  clean 0.626 (0.70 0.69 0.49) chg 0.00 | q2 0.411 (0.51 0.49 0.24) chg 0.48 | swap2 0.484 (0.59 0.48 0.38) chg 0.39 | swap23 0.233 (0.36 0.25 0.10) chg 0.70
+    UNDO        n  73  clean 0.685 (0.63 0.73 0.70) chg 0.00 | q2 0.425 (0.48 0.49 0.30) chg 0.42 | swap2 0.475 (0.53 0.52 0.37) chg 0.38 | swap23 0.279 (0.30 0.34 0.19) chg 0.60
+    PAIR        n  42  clean 0.690 (0.74 0.71 0.62) chg 0.00 | q2 0.373 (0.38 0.45 0.29) chg 0.48 | swap2 0.476 (0.43 0.67 0.33) chg 0.38 | swap23 0.238 (0.21 0.36 0.14) chg 0.67
+    stays rules n 249  clean 0.908 (0.88 0.93 0.91) chg 0.00 | q2 0.921 (0.93 0.89 0.95) chg 0.10 | swap2 0.912 (0.90 0.91 0.93) chg 0.10 | swap23 0.801 (0.76 0.74 0.90) chg 0.21
+  answers changed among clean-right items, by clean confidence: move vs stays (per seed)
+    q2      conf 0.50-0.90  0.41/0.06 (n 92/64)  0.45/0.15 (n 104/59)  0.58/0.07 (n 90/59)
+    q2      conf 0.90-0.99  0.19/0.02 (n 58/66)  0.15/0.06 (n 52/66)  0.38/0.02 (n 24/57)
+    q2      conf 0.99-1.00  -/0.00 (n 3/80)  0.23/0.03 (n 13/96)  -/0.00 (n 0/106)
+    swap2   conf 0.50-0.90  0.36/0.12 (n 92/64)  0.41/0.17 (n 104/59)  0.40/0.10 (n 90/59)
+    swap2   conf 0.90-0.99  0.09/0.03 (n 58/66)  0.13/0.03 (n 52/66)  0.29/0.00 (n 24/57)
+    swap2   conf 0.99-1.00  -/0.00 (n 3/80)  0.08/0.01 (n 13/96)  -/0.00 (n 0/106)
+    swap23  conf 0.50-0.90  0.66/0.27 (n 92/64)  0.72/0.46 (n 104/59)  0.83/0.15 (n 90/59)
+    swap23  conf 0.90-0.99  0.38/0.20 (n 58/66)  0.37/0.20 (n 52/66)  0.75/0.04 (n 24/57)
+    swap23  conf 0.99-1.00  -/0.11 (n 3/80)  0.62/0.07 (n 13/96)  -/0.02 (n 0/106)
+  2. SQUARE, clean exam read: mean mass per entry, as a multiple of the uniform share (seed mean)
+    produces D: A+p2->D            hop1 3.03 (5.76 3.18 0.14)  hop2 0.73 (0.66 1.07 0.44)  hop3 0.27 (0.53 0.22 0.05)
+    parallel edge: A+p1->B         hop1 1.35 (0.05 2.76 1.24)  hop2 0.22 (0.17 0.39 0.09)  hop3 0.12 (0.06 0.27 0.03)
+    holds C: B+p2->C               hop1 0.07 (0.09 0.11 0.01)  hop2 0.73 (0.27 0.83 1.09)  hop3 0.48 (0.82 0.13 0.49)
+    D's other moves                hop1 2.80 (3.57 2.41 2.43)  hop2 0.57 (0.23 1.14 0.33)  hop3 0.72 (0.32 1.02 0.82)
+    other entries with outcome D   hop1 2.01 (2.86 1.47 1.70)  hop2 1.29 (1.01 1.36 1.51)  hop3 1.07 (1.50 0.99 0.72)
+    other entries with potion p1   hop1 1.83 (0.63 2.73 2.13)  hop2 1.70 (2.45 0.84 1.80)  hop3 0.80 (0.38 0.80 1.23)
+    rest                           hop1 0.44 (0.43 0.32 0.58)  hop2 0.77 (0.70 0.89 0.71)  hop3 0.94 (0.90 1.02 0.90)
+    uniform share per entry (mean): 0.025
+
+hard-head
+  1. accuracy | answers changed vs clean
+    SQUARE      n 146  clean 0.477 (0.51 0.47 0.46) chg 0.00 | q2 0.297 (0.38 0.21 0.29) chg 0.49 | swap2 0.329 (0.43 0.25 0.31) chg 0.49 | swap23 0.137 (0.12 0.13 0.16) chg 0.71
+    UNDO        n  73  clean 0.479 (0.48 0.42 0.53) chg 0.00 | q2 0.315 (0.27 0.30 0.37) chg 0.40 | swap2 0.324 (0.25 0.36 0.37) chg 0.44 | swap23 0.178 (0.19 0.16 0.18) chg 0.58
+    PAIR        n  42  clean 0.460 (0.36 0.57 0.45) chg 0.00 | q2 0.190 (0.21 0.14 0.21) chg 0.56 | swap2 0.230 (0.26 0.21 0.21) chg 0.48 | swap23 0.119 (0.10 0.14 0.12) chg 0.62
+    stays rules n 249  clean 0.924 (0.92 0.91 0.94) chg 0.00 | q2 0.942 (0.94 0.94 0.95) chg 0.08 | swap2 0.937 (0.90 0.93 0.98) chg 0.08 | swap23 0.949 (0.94 0.94 0.97) chg 0.10
+  answers changed among clean-right items, by clean confidence: move vs stays (per seed)
+    q2      conf 0.50-0.90  0.46/0.03 (n 72/109)  0.52/0.03 (n 73/79)  0.41/0.02 (n 70/95)
+    q2      conf 0.90-0.99  -/0.05 (n 3/57)  -/0.02 (n 7/58)  -/0.00 (n 7/70)
+    q2      conf 0.99-1.00  -/0.00 (n 0/45)  -/0.00 (n 0/68)  -/0.00 (n 0/54)
+    swap2   conf 0.50-0.90  0.39/0.02 (n 72/109)  0.49/0.05 (n 73/79)  0.36/0.03 (n 70/95)
+    swap2   conf 0.90-0.99  -/0.04 (n 3/57)  -/0.03 (n 7/58)  -/0.00 (n 7/70)
+    swap2   conf 0.99-1.00  -/0.00 (n 0/45)  -/0.00 (n 0/68)  -/0.00 (n 0/54)
+    swap23  conf 0.50-0.90  0.75/0.06 (n 72/109)  0.78/0.04 (n 73/79)  0.64/0.05 (n 70/95)
+    swap23  conf 0.90-0.99  -/0.02 (n 3/57)  -/0.05 (n 7/58)  -/0.00 (n 7/70)
+    swap23  conf 0.99-1.00  -/0.00 (n 0/45)  -/0.00 (n 0/68)  -/0.02 (n 0/54)
+  2. SQUARE, clean exam read: mean mass per entry, as a multiple of the uniform share (seed mean)
+    produces D: A+p2->D            hop1 5.11 (4.86 4.38 6.10)  hop2 1.35 (0.00 3.29 0.75)  hop3 3.08 (8.15 1.10 0.00)
+    parallel edge: A+p1->B         hop1 7.10 (6.64 7.40 7.26)  hop2 0.30 (0.75 0.07 0.07)  hop3 0.27 (0.14 0.55 0.14)
+    holds C: B+p2->C               hop1 0.11 (0.34 0.00 0.00)  hop2 1.46 (2.05 2.05 0.27)  hop3 1.35 (1.16 1.23 1.64)
+    D's other moves                hop1 2.35 (6.34 0.48 0.24)  hop2 0.81 (0.10 1.37 0.96)  hop3 1.05 (0.03 0.51 2.60)
+    other entries with outcome D   hop1 1.10 (0.84 0.92 1.55)  hop2 0.24 (0.19 0.47 0.07)  hop3 0.56 (1.14 0.41 0.12)
+    other entries with potion p1   hop1 2.13 (0.79 2.97 2.61)  hop2 2.73 (3.78 1.25 3.16)  hop3 0.98 (0.68 1.12 1.14)
+    rest                           hop1 0.32 (0.39 0.30 0.27)  hop2 0.80 (0.69 0.92 0.81)  hop3 1.00 (0.85 1.10 1.05)
+    uniform share per entry (mean): 0.025
+

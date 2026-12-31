@@ -1,0 +1,173 @@
+{
+ "hard-head_s0": {
+  "T12": {
+   "n": 1373,
+   "answer changed": {
+    "m": 0.08885651857246904,
+    "m ctrl": 0.07236268526591107,
+    "p free": 0.1434814275309541,
+    "p ctrl": 0.17827529021558872,
+    "p frozen": 0.13401310997815002
+   },
+   "mediated share": 0.06598984771573609,
+   "later writes changed: descendants of p": 0.1883399209486166,
+   "later writes changed: non-descendants": 0.14321587687322804,
+   "n descendants / non": [
+    5060,
+    12345
+   ]
+  }
+ },
+ "hard-shared_s0": {
+  "T12": {
+   "n": 1387,
+   "answer changed": {
+    "m": 0.007930785868781542,
+    "m ctrl": 0.00807899461400359,
+    "p free": 0.012977649603460706,
+    "p ctrl": 0.0252167060677699,
+    "p frozen": 0.012256669069935111
+   },
+   "mediated share": 0.05555555555555555,
+   "later writes changed: descendants of p": 0.04206349206349207,
+   "later writes changed: non-descendants": 0.01990632318501171,
+   "n descendants / non": [
+    5040,
+    11956
+   ]
+  }
+ },
+ "top3-head_s0": {
+  "T12": {
+   "n": 1278,
+   "answer changed": {
+    "m": 0.06807511737089202,
+    "m ctrl": 0.07319485657764589,
+    "p free": 0.12206572769953052,
+    "p ctrl": 0.12264922322158626,
+    "p frozen": 0.11032863849765258
+   },
+   "mediated share": 0.09615384615384617,
+   "later writes changed: descendants of p": 0.12815405046480743,
+   "later writes changed: non-descendants": 0.13097595473833099,
+   "n descendants / non": [
+    4518,
+    10605
+   ]
+  }
+ },
+ "hard-head_s1": {
+  "T12": {
+   "n": 1366,
+   "answer changed": {
+    "m": 0.09297218155197658,
+    "m ctrl": 0.05478260869565217,
+    "p free": 0.1259150805270864,
+    "p ctrl": 0.14042207792207792,
+    "p frozen": 0.11932650073206442
+   },
+   "mediated share": 0.05232558139534884,
+   "later writes changed: descendants of p": 0.1925805797689033,
+   "later writes changed: non-descendants": 0.1300278269668606,
+   "n descendants / non": [
+    4933,
+    11859
+   ]
+  }
+ },
+ "hard-shared_s1": {
+  "T12": {
+   "n": 1351,
+   "answer changed": {
+    "m": 0.0007401924500370096,
+    "m ctrl": 0.0028089887640449437,
+    "p free": 0.006661732050333087,
+    "p ctrl": 0.0129136400322841,
+    "p frozen": 0.006661732050333087
+   },
+   "mediated share": 0.0,
+   "later writes changed: descendants of p": 0.015057217426219635,
+   "later writes changed: non-descendants": 0.009946376059505276,
+   "n descendants / non": [
+    4981,
+    11562
+   ]
+  }
+ },
+ "top3-head_s1": {
+  "T12": {
+   "n": 1317,
+   "answer changed": {
+    "m": 0.0979498861047836,
+    "m ctrl": 0.0708215297450425,
+    "p free": 0.13363705391040243,
+    "p ctrl": 0.1336,
+    "p frozen": 0.12908124525436598
+   },
+   "mediated share": 0.03409090909090906,
+   "later writes changed: descendants of p": 0.155705574912892,
+   "later writes changed: non-descendants": 0.12696205046691833,
+   "n descendants / non": [
+    4592,
+    10066
+   ]
+  }
+ },
+ "hard-head_s2": {
+  "T12": {
+   "n": 1383,
+   "answer changed": {
+    "m": 0.09616775126536514,
+    "m ctrl": 0.06590509666080843,
+    "p free": 0.11713665943600868,
+    "p ctrl": 0.13701923076923078,
+    "p frozen": 0.10845986984815618
+   },
+   "mediated share": 0.07407407407407406,
+   "later writes changed: descendants of p": 0.17620605069501227,
+   "later writes changed: non-descendants": 0.10884691848906561,
+   "n descendants / non": [
+    4892,
+    12072
+   ]
+  }
+ },
+ "hard-shared_s2": {
+  "T12": {
+   "n": 1353,
+   "answer changed": {
+    "m": 0.0029563932002956393,
+    "m ctrl": 0.0009398496240601503,
+    "p free": 0.005912786400591279,
+    "p ctrl": 0.007413509060955519,
+    "p frozen": 0.005912786400591279
+   },
+   "mediated share": 0.0,
+   "later writes changed: descendants of p": 0.012379935965848453,
+   "later writes changed: non-descendants": 0.013233651284695369,
+   "n descendants / non": [
+    4685,
+    11637
+   ]
+  }
+ },
+ "top3-head_s2": {
+  "T12": {
+   "n": 1328,
+   "answer changed": {
+    "m": 0.06325301204819277,
+    "m ctrl": 0.062376237623762376,
+    "p free": 0.08810240963855422,
+    "p ctrl": 0.1016260162601626,
+    "p frozen": 0.08509036144578314
+   },
+   "mediated share": 0.03418803418803414,
+   "later writes changed: descendants of p": 0.11955307262569832,
+   "later writes changed: non-descendants": 0.09959368799017292,
+   "n descendants / non": [
+    4475,
+    10583
+   ]
+  }
+ }
+}

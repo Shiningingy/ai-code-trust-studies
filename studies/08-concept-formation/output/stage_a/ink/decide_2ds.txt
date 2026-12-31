@@ -1,0 +1,95 @@
+per-item exams reproduce 58's T1 depth>=2 and depth>=3 exactly for all 12 tags
+
+1. Exam accuracy, probe_norew_300 (seed mean, per seed)
+  depth>=2
+    ink-S-softmax  0.921  (0.930 0.915 0.918)
+    hard-head      0.694  (0.698 0.683 0.700)
+    hard-shared    0.711  (0.715 0.707 0.711)
+    top3-head      0.795  (0.801 0.827 0.755)
+  depth>=3
+    ink-S-softmax  0.879  (0.905 0.864 0.870)
+    hard-head      0.601  (0.597 0.599 0.607)
+    hard-shared    0.594  (0.628 0.583 0.570)
+    top3-head      0.718  (0.736 0.752 0.667)
+  paired differences, depth>=2 (episode bootstrap of the seed mean, 2000 draws)
+    PRIMARY 1 hard-head    - ink-S-softmax  -0.227 [-0.249, -0.205]  seeds -0.232 -0.232 -0.219  -> CLAIMED (suggestive: 3 seeds)
+    PRIMARY 2 hard-head    - hard-shared    -0.018 [-0.036, +0.001]  seeds -0.017 -0.024 -0.011  -> unresolved (CI includes 0, gap < 3 pts)
+    pred 5    hard-shared  - ink-S-softmax  -0.210 [-0.231, -0.188]  seeds -0.215 -0.207 -0.207  -> exploratory: passes the rule
+    pred 6a   top3-head    - hard-head      +0.101 [+0.079, +0.121]  seeds +0.103 +0.144 +0.055  -> exploratory: passes the rule
+    pred 6b   ink-S-softmax - top3-head      +0.126 [+0.105, +0.149]  seeds +0.129 +0.087 +0.163  -> exploratory: passes the rule
+  paired differences, depth>=3 (episode bootstrap of the seed mean, 2000 draws)
+    PRIMARY 1 hard-head    - ink-S-softmax  -0.278 [-0.318, -0.237]  seeds -0.308 -0.264 -0.262  -> (depth>=3 beside)
+    PRIMARY 2 hard-head    - hard-shared    +0.008 [-0.019, +0.035]  seeds -0.031 +0.017 +0.037  -> (depth>=3 beside)
+    pred 5    hard-shared  - ink-S-softmax  -0.286 [-0.325, -0.249]  seeds -0.277 -0.281 -0.300  -> (depth>=3 beside)
+    pred 6a   top3-head    - hard-head      +0.117 [+0.082, +0.153]  seeds +0.138 +0.153 +0.060  -> (depth>=3 beside)
+    pred 6b   ink-S-softmax - top3-head      +0.161 [+0.123, +0.203]  seeds +0.169 +0.112 +0.202  -> (depth>=3 beside)
+
+2. Aggregation test (T13d items: clean, depth>=1): accuracy by direct premises; lead = softmax - arm
+  items per seed: {'1-2': 1091, '3': 939, '>=4': 355}
+    ink-S-softmax  1-2 1.000  3 0.953  >=4 0.959
+    hard-head      1-2 0.998  3 0.752  >=4 0.850
+    hard-shared    1-2 0.999  3 0.810  >=4 0.871
+    top3-head      1-2 0.998  3 0.865  >=4 0.877
+    lead(>=4) - lead(3), hard-head    -0.093 [-0.126, -0.060]  seeds -0.076 -0.113 -0.090   (> 0 = pooling explains the loss)
+    lead(>=4) - lead(3), hard-shared  -0.056 [-0.083, -0.027]  seeds -0.061 -0.062 -0.044   (> 0 = pooling explains the loss)
+    lead(>=4) - lead(3), top3-head    -0.006 [-0.032, +0.018]  seeds -0.000 +0.024 -0.043   (> 0 = pooling explains the loss)
+
+3. T13 (60, clean depth>=1 items), seed means
+  T13a MI bits (head x class, by mass) per hop [floor]; max null mass of any head, any hop
+    ink-S-softmax  hop 0 0.33 [0.000]  hop 1 0.10 [0.000]  hop 2 0.02 [0.000]  null max 0.098  mean entropy 4.50 bits
+    hard-head      hop 0 0.81 [0.001]  hop 1 0.36 [0.001]  hop 2 0.05 [0.001]  null max 0.109  mean entropy 0.00 bits
+    hard-shared    hop 0 0.00 [0.000]  hop 1 0.00 [0.000]  hop 2 0.00 [0.000]  null max 0.000  mean entropy 0.00 bits
+    top3-head      hop 0 0.85 [0.001]  hop 1 0.38 [0.000]  hop 2 0.10 [0.000]  null max 0.299  mean entropy 1.77 bits
+  T13a class with the largest weight mass for each head at hops 0 and 1 (seed 0/1/2: class and its mass)
+    ink-S-softmax  hop 0  0: nei 0.48/nei 0.81/s.stone 0.46 | 1: nei 0.53/nei 0.72/nei 0.81 | 2: nei 0.82/s.potion 0.64/s.potion 0.77 | 3: s.stone 0.58/nei 0.50/nei 0.41
+    ink-S-softmax  hop 1  0: nei 0.58/nei 0.65/nei 0.70 | 1: nei 0.46/nei 0.46/nei 0.66 | 2: s.potion 0.57/nei 0.68/nei 0.48 | 3: nei 0.70/nei 0.77/nei 0.52
+    hard-head      hop 0  0: s.potion 1.00/s.potion 1.00/s.potion 1.00 | 1: nei 0.56/nei 0.51/nei 0.81 | 2: nei 0.84/s.potion 1.00/s.potion 1.00 | 3: s.stone 0.90/nei 0.72/nei 0.53
+    hard-head      hop 1  0: s.potion 0.44/s.potion 0.47/s.potion 0.62 | 1: nei 0.74/nei 0.70/s.potion 0.79 | 2: s.potion 0.98/nei 0.78/nei 0.82 | 3: nei 0.41/nei 0.79/nei 0.83
+    hard-shared    hop 0  0: nei 0.71/s.potion 0.51/nei 0.68 | 1: nei 0.71/s.potion 0.51/nei 0.68 | 2: nei 0.71/s.potion 0.51/nei 0.68 | 3: nei 0.71/s.potion 0.51/nei 0.68
+    hard-shared    hop 1  0: s.potion 0.93/nei 0.71/nei 0.77 | 1: s.potion 0.93/nei 0.71/nei 0.77 | 2: s.potion 0.93/nei 0.71/nei 0.77 | 3: s.potion 0.93/nei 0.71/nei 0.77
+    top3-head      hop 0  0: s.potion 0.54/s.potion 0.98/s.stone 0.97 | 1: nei 0.48/nei 0.80/nei 0.80 | 2: nei 0.74/s.potion 0.55/s.potion 0.99 | 3: s.stone 0.75/nei 0.50/nei 0.68
+    top3-head      hop 1  0: nei 0.52/nei 0.61/nei 0.52 | 1: nei 0.60/s.stone 0.49/s.potion 0.53 | 2: s.potion 0.93/nei 0.87/nei 0.68 | 3: nei 0.62/nei 0.68/nei 0.48
+  T13b coverage of >= 2 premises: last hop [null] | all hops [null]
+    ink-S-softmax  0.016 [0.022] | 0.439 [0.228]  n 522
+    hard-head      0.043 [0.034] | 0.576 [0.338]  n 522
+    hard-shared    0.000 [0.000] | 0.036 [0.053]  n 522
+    top3-head      0.021 [0.027] | 0.304 [0.258]  n 522
+  T13c depth>=2 accuracy: intact | one head ablated (0 1 2 3) | rotated (hard-head only)
+    ink-S-softmax  0.944 | 0.924 0.909 0.866 0.902 | -
+    hard-head      0.735 | 0.709 0.717 0.740 0.732 | 0.553 (0.552 0.538 0.568)
+    hard-shared    0.771 | 0.670 0.741 0.623 0.664 | -
+    top3-head      0.834 | 0.791 0.800 0.803 0.802 | -
+  T13d accuracy by rule (seed mean)
+                     CNT_S    PAIR   PSTAY    SIDE  SQUARE   STAYS    UNDO
+    ink-S-softmax    1.000   0.912   0.967   0.970   0.916   1.000   0.953
+    hard-head        0.961   0.465   0.918   0.912   0.564   0.998   0.683
+    hard-shared      0.996   0.579   0.932   0.919   0.672   0.999   0.754
+    top3-head        0.974   0.658   0.939   0.915   0.751   0.998   0.859
+
+4. T3 'B derive premise' (exploratory here): answer changed, target - control; arm - softmax per seed
+    frozen ink-S-softmax  margin +0.012 (+0.005 +0.014 +0.017)  - softmax +0.000
+    frozen hard-head      margin +0.057 (+0.068 +0.049 +0.055)  - softmax +0.045
+    frozen hard-shared    margin +0.011 (+0.030 +0.002 +0.001)  - softmax -0.001
+    frozen top3-head      margin +0.025 (+0.019 +0.031 +0.025)  - softmax +0.013
+    free   ink-S-softmax  margin +0.023 (+0.022 +0.024 +0.024)  - softmax +0.000
+    free   hard-head      margin +0.056 (+0.066 +0.053 +0.050)  - softmax +0.033
+    free   hard-shared    margin +0.011 (+0.030 +0.002 +0.001)  - softmax -0.012
+    free   top3-head      margin +0.022 (+0.023 +0.019 +0.025)  - softmax -0.001
+  T12 mediation (big probe): mediated = p free - p frozen; over ctrl = p free - p ctrl (item bootstrap)
+    ink-S-softmax  mediated +0.006 [+0.003, +0.010]  over ctrl +0.006 [-0.004, +0.015]
+    hard-head      mediated +0.008 [+0.004, +0.013]  over ctrl -0.023 [-0.037, -0.009]
+    hard-shared    mediated +0.000 [+0.000, +0.001]  over ctrl -0.007 [-0.011, -0.002]
+    top3-head      mediated +0.006 [+0.003, +0.010]  over ctrl -0.005 [-0.017, +0.008]
+  arm - softmax (seed-mean difference; independent item bootstraps per tag, 95% CI; per-seed points)
+    hard-head      mediated  +0.002 [-0.004, +0.008]  seeds +0.003 +0.001 +0.001
+    hard-head      over ctrl -0.029 [-0.046, -0.011]  seeds -0.035 -0.021 -0.030
+    hard-shared    mediated  -0.006 [-0.009, -0.003]  seeds -0.006 -0.005 -0.007
+    hard-shared    over ctrl -0.012 [-0.023, -0.001]  seeds -0.013 -0.013 -0.012
+    top3-head      mediated  +0.000 [-0.005, +0.005]  seeds +0.005 -0.001 -0.004
+    top3-head      over ctrl -0.010 [-0.026, +0.006]  seeds -0.001 -0.006 -0.024
+
+5. gs per head (read gain), per seed
+    ink-S-softmax  6.26 6.73 4.29 7.63  |  3.13 7.49 5.28 6.32  |  5.50 3.24 6.39 6.91
+    hard-head      7.95 9.38 7.67 6.43  |  7.82 8.23 7.82 9.30  |  7.99 7.30 8.72 8.63
+    hard-shared    9.09 9.51 7.18 7.35  |  7.32 9.99 7.38 7.67  |  9.36 10.70 9.52 9.57
+    top3-head      6.92 8.15 3.25 6.46  |  4.02 7.84 4.46 5.60  |  3.14 4.78 6.53 7.35

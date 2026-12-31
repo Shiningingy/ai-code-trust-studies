@@ -1,0 +1,7382 @@
+{
+ "hard-head_s0": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8410901467505241,
+   "acc depth>=2": 0.6660746003552398,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 1.0008516815930715,
+     "MI floor": 0.000880370815216998,
+     "MI without null": 0.9966064133609311,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.121884839839656e-09,
+        "same stone": 0.0,
+        "same potion": 0.9999999908781152,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.6825996041297913,
+       "top weight": 1.0,
+       "entropy bits": 2.3208534116747614e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.771662938020015e-09,
+        "same stone": 0.05911949628054221,
+        "same potion": 0.23689727248385767,
+        "answer stone": 0.058700209093793636,
+        "neither": 0.6452830123701435
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.05911949685534591,
+        "same potion": 0.23689727463312368,
+        "answer stone": 0.05870020964360587,
+        "neither": 0.6452830188679245
+       },
+       "premise mass": 0.29014673829078674,
+       "top weight": 1.0,
+       "entropy bits": 2.486174537352781e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.01677149836622194,
+        "same stone": 0.07169811225787148,
+        "same potion": 0.0,
+        "answer stone": 0.02935010452190535,
+        "neither": 0.8821802848540012
+       },
+       "argmax class": {
+        "null": 0.016771488469601678,
+        "same stone": 0.07169811320754717,
+        "same potion": 0.0,
+        "answer stone": 0.029350104821802937,
+        "neither": 0.8821802935010482
+       },
+       "premise mass": 0.01886792480945587,
+       "top weight": 1.0,
+       "entropy bits": 2.517967061521631e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 8.946944582637252e-09,
+        "same stone": 0.7983228441554295,
+        "same potion": 0.19790356209193136,
+        "answer stone": 0.0,
+        "neither": 0.0037735848056945163
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.7983228511530398,
+        "same potion": 0.1979035639412998,
+        "answer stone": 0.0,
+        "neither": 0.0037735849056603774
+       },
+       "premise mass": 0.1865828037261963,
+       "top weight": 1.0,
+       "entropy bits": 2.2763440199469187e-07
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.45023934244804564,
+     "MI floor": 0.001006549709466638,
+     "MI without null": 0.44343406804928687,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 1.0596381293402778e-08,
+        "same stone": 0.1056603761838917,
+        "same potion": 0.5651991560774029,
+        "answer stone": 0.0012578616102286604,
+        "neither": 0.3278825955320954
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.10566037735849057,
+        "same potion": 0.5651991614255765,
+        "answer stone": 0.0012578616352201257,
+        "neither": 0.3278825995807128
+       },
+       "premise mass": 0.11614255607128143,
+       "top weight": 1.0,
+       "entropy bits": 2.6960051968671905e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.020545084371506792,
+        "same stone": 0.04234800788591493,
+        "same potion": 0.1354297678425627,
+        "answer stone": 0.032704402190834224,
+        "neither": 0.7689727377091814
+       },
+       "argmax class": {
+        "null": 0.020545073375262055,
+        "same stone": 0.042348008385744235,
+        "same potion": 0.13542976939203355,
+        "answer stone": 0.03270440251572327,
+        "neither": 0.7689727463312369
+       },
+       "premise mass": 0.052410900592803955,
+       "top weight": 1.0,
+       "entropy bits": 2.797740989990416e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.29682509704206e-09,
+        "same stone": 0.0012578615852371952,
+        "same potion": 0.9878406617126625,
+        "answer stone": 0.0,
+        "neither": 0.010901467405275228
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0012578616352201257,
+        "same potion": 0.9878406708595387,
+        "answer stone": 0.0,
+        "neither": 0.01090146750524109
+       },
+       "premise mass": 0.24696016311645508,
+       "top weight": 1.0,
+       "entropy bits": 2.3653630876196985e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.0012578722815843497,
+        "same stone": 0.30817609740503177,
+        "same potion": 0.2519916118066016,
+        "answer stone": 0.008385744134834977,
+        "neither": 0.4301886743719473
+       },
+       "argmax class": {
+        "null": 0.0012578616352201257,
+        "same stone": 0.3081761006289308,
+        "same potion": 0.2519916142557652,
+        "answer stone": 0.008385744234800839,
+        "neither": 0.43018867924528303
+       },
+       "premise mass": 0.09433962404727936,
+       "top weight": 1.0,
+       "entropy bits": 2.708721922317636e-07
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.04770143310981535,
+     "MI floor": 0.0008593098293682457,
+     "MI without null": 0.0400352374803844,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.0004192975831981475,
+        "same stone": 0.07044025089755748,
+        "same potion": 0.2557651968372193,
+        "answer stone": 0.036477987046511666,
+        "neither": 0.6368972676355134
+       },
+       "argmax class": {
+        "null": 0.0004192872117400419,
+        "same stone": 0.07044025157232704,
+        "same potion": 0.2557651991614256,
+        "answer stone": 0.03647798742138365,
+        "neither": 0.6368972746331237
+       },
+       "premise mass": 0.28092244267463684,
+       "top weight": 1.0,
+       "entropy bits": 2.6387786533632607e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.00838575548096023,
+        "same stone": 0.06540880415674526,
+        "same potion": 0.10859538669106346,
+        "answer stone": 0.03186582784232853,
+        "neither": 0.7857442258289026
+       },
+       "argmax class": {
+        "null": 0.008385744234800839,
+        "same stone": 0.06540880503144654,
+        "same potion": 0.10859538784067085,
+        "answer stone": 0.031865828092243184,
+        "neither": 0.7857442348008385
+       },
+       "premise mass": 0.03186582773923874,
+       "top weight": 1.0,
+       "entropy bits": 2.861326038328116e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 1.0996244738436845e-08,
+        "same stone": 0.07169811235783735,
+        "same potion": 0.2813417162285411,
+        "answer stone": 0.053668762677870456,
+        "neither": 0.5932913977395063
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.07169811320754717,
+        "same potion": 0.2813417190775681,
+        "answer stone": 0.053668763102725364,
+        "neither": 0.5932914046121593
+       },
+       "premise mass": 0.3819706439971924,
+       "top weight": 1.0,
+       "entropy bits": 2.797740989990416e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.021383658420114898,
+        "same stone": 0.09475890870364208,
+        "same potion": 0.08846960060251584,
+        "answer stone": 0.030607966257091338,
+        "neither": 0.7647798660166358
+       },
+       "argmax class": {
+        "null": 0.021383647798742137,
+        "same stone": 0.09475890985324947,
+        "same potion": 0.08846960167714885,
+        "answer stone": 0.030607966457023062,
+        "neither": 0.7647798742138365
+       },
+       "premise mass": 0.10230608284473419,
+       "top weight": 1.0,
+       "entropy bits": 2.702363417483866e-07
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.08620689655172414,
+    "all hops": 0.5881226053639846,
+    "null last hop": 0.02471264367816092,
+    "null all hops": 0.3371647509578544,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8134171907756813,
+     "acc depth>=2": 0.6341030195381883,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2006,
+        "turned wrong": 0.07776669990029911
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 245,
+        "turned wrong": 0.02857142857142857
+       },
+       "same potion": {
+        "n right": 1126,
+        "turned wrong": 0.07548845470692718
+       },
+       "answer stone": {
+        "n right": 3,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 632,
+        "turned wrong": 0.09968354430379747
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 123,
+        "turned wrong": 0.12195121951219512
+       },
+       "same potion": {
+        "n right": 574,
+        "turned wrong": 0.033101045296167246
+       },
+       "answer stone": {
+        "n right": 52,
+        "turned wrong": 0.4423076923076923
+       },
+       "neither": {
+        "n right": 1256,
+        "turned wrong": 0.07882165605095541
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8368972746331237,
+     "acc depth>=2": 0.6802841918294849,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 116,
+        "turned wrong": 0.05172413793103448
+       },
+       "same potion": {
+        "n right": 535,
+        "turned wrong": 0.014953271028037384
+       },
+       "answer stone": {
+        "n right": 81,
+        "turned wrong": 0.1728395061728395
+       },
+       "neither": {
+        "n right": 1274,
+        "turned wrong": 0.04631083202511774
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 44,
+        "turned wrong": 0.045454545454545456
+       },
+       "same stone": {
+        "n right": 98,
+        "turned wrong": 0.02040816326530612
+       },
+       "same potion": {
+        "n right": 262,
+        "turned wrong": 0.061068702290076333
+       },
+       "answer stone": {
+        "n right": 40,
+        "turned wrong": 0.35
+       },
+       "neither": {
+        "n right": 1562,
+        "turned wrong": 0.03393085787451985
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 20,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 121,
+        "turned wrong": 0.024793388429752067
+       },
+       "same potion": {
+        "n right": 206,
+        "turned wrong": 0.06310679611650485
+       },
+       "answer stone": {
+        "n right": 42,
+        "turned wrong": 0.16666666666666666
+       },
+       "neither": {
+        "n right": 1617,
+        "turned wrong": 0.039579468150896725
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8318658280922432,
+     "acc depth>=2": 0.6642984014209592,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 36,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 148,
+        "turned wrong": 0.05405405405405406
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 38,
+        "turned wrong": 0.21052631578947367
+       },
+       "neither": {
+        "n right": 1784,
+        "turned wrong": 0.05941704035874439
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 1981,
+        "turned wrong": 0.05956587582029278
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 22,
+        "turned wrong": 0.18181818181818182
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 146,
+        "turned wrong": 0.06164383561643835
+       },
+       "same potion": {
+        "n right": 635,
+        "turned wrong": 0.014173228346456693
+       },
+       "answer stone": {
+        "n right": 89,
+        "turned wrong": 0.39325842696629215
+       },
+       "neither": {
+        "n right": 1136,
+        "turned wrong": 0.06073943661971831
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8247379454926624,
+     "acc depth>=2": 0.6269982238010657,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1614,
+        "turned wrong": 0.07372986369268897
+       },
+       "same potion": {
+        "n right": 385,
+        "turned wrong": 0.05714285714285714
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 7,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 711,
+        "turned wrong": 0.02250351617440225
+       },
+       "same potion": {
+        "n right": 463,
+        "turned wrong": 0.11231101511879049
+       },
+       "answer stone": {
+        "n right": 9,
+        "turned wrong": 0.6666666666666666
+       },
+       "neither": {
+        "n right": 820,
+        "turned wrong": 0.08170731707317073
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 51,
+        "turned wrong": 0.0196078431372549
+       },
+       "same stone": {
+        "n right": 202,
+        "turned wrong": 0.0594059405940594
+       },
+       "same potion": {
+        "n right": 184,
+        "turned wrong": 0.06521739130434782
+       },
+       "answer stone": {
+        "n right": 35,
+        "turned wrong": 0.14285714285714285
+       },
+       "neither": {
+        "n right": 1534,
+        "turned wrong": 0.07235984354628422
+       }
+      }
+     }
+    },
+    "rotated": {
+     "acc depth>=1": 0.7345911949685534,
+     "acc depth>=2": 0.5506216696269982
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.948051948051948
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.2894736842105263
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.91324200913242
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.8908629441624365
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.46564885496183206
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.9926672777268561
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.5460526315789473
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.9926672777268561
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.6741214057507987
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8169014084507042
+     }
+    }
+   }
+  },
+  "gs": [
+   8.090580940246582,
+   8.57673454284668,
+   7.394016265869141,
+   7.701114654541016
+  ]
+ },
+ "hard-shared_s0": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8855345911949686,
+   "acc depth>=2": 0.7406749555950266,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.471765354244465e-09,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356393850074626,
+        "answer stone": 0.018448637216595985,
+        "neither": 0.6775681275991524
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356394129979036,
+        "answer stone": 0.018448637316561847,
+        "neither": 0.6775681341719078
+       },
+       "premise mass": 0.021802935749292374,
+       "top weight": 1.0,
+       "entropy bits": 2.409872195130447e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.471765354244465e-09,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356393850074626,
+        "answer stone": 0.018448637216595985,
+        "neither": 0.6775681275991524
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356394129979036,
+        "answer stone": 0.018448637316561847,
+        "neither": 0.6775681341719078
+       },
+       "premise mass": 0.021802935749292374,
+       "top weight": 1.0,
+       "entropy bits": 2.409872195130447e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.471765354244465e-09,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356393850074626,
+        "answer stone": 0.018448637216595985,
+        "neither": 0.6775681275991524
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356394129979036,
+        "answer stone": 0.018448637316561847,
+        "neither": 0.6775681341719078
+       },
+       "premise mass": 0.021802935749292374,
+       "top weight": 1.0,
+       "entropy bits": 2.409872195130447e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.471765354244465e-09,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356393850074626,
+        "answer stone": 0.018448637216595985,
+        "neither": 0.6775681275991524
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0004192872117400419,
+        "same potion": 0.30356394129979036,
+        "answer stone": 0.018448637316561847,
+        "neither": 0.6775681341719078
+       },
+       "premise mass": 0.021802935749292374,
+       "top weight": 1.0,
+       "entropy bits": 2.409872195130447e-07
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 1.1845954559134238e-08,
+        "same stone": 0.008385744159826443,
+        "same potion": 0.9513626722169872,
+        "answer stone": 0.0,
+        "neither": 0.040251571777231786
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.008385744234800839,
+        "same potion": 0.9513626834381551,
+        "answer stone": 0.0,
+        "neither": 0.04025157232704402
+       },
+       "premise mass": 0.2976939082145691,
+       "top weight": 1.0,
+       "entropy bits": 3.0139301543385955e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 1.1845954559134238e-08,
+        "same stone": 0.008385744159826443,
+        "same potion": 0.9513626722169872,
+        "answer stone": 0.0,
+        "neither": 0.040251571777231786
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.008385744234800839,
+        "same potion": 0.9513626834381551,
+        "answer stone": 0.0,
+        "neither": 0.04025157232704402
+       },
+       "premise mass": 0.2976939082145691,
+       "top weight": 1.0,
+       "entropy bits": 3.0139301543385955e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 1.1845954559134238e-08,
+        "same stone": 0.008385744159826443,
+        "same potion": 0.9513626722169872,
+        "answer stone": 0.0,
+        "neither": 0.040251571777231786
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.008385744234800839,
+        "same potion": 0.9513626834381551,
+        "answer stone": 0.0,
+        "neither": 0.04025157232704402
+       },
+       "premise mass": 0.2976939082145691,
+       "top weight": 1.0,
+       "entropy bits": 3.0139301543385955e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 1.1845954559134238e-08,
+        "same stone": 0.008385744159826443,
+        "same potion": 0.9513626722169872,
+        "answer stone": 0.0,
+        "neither": 0.040251571777231786
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.008385744234800839,
+        "same potion": 0.9513626834381551,
+        "answer stone": 0.0,
+        "neither": 0.04025157232704402
+       },
+       "premise mass": 0.2976939082145691,
+       "top weight": 1.0,
+       "entropy bits": 3.0139301543385955e-07
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.696688542076127e-09,
+        "same stone": 0.031446540605597026,
+        "same potion": 0.20167714704757467,
+        "answer stone": 0.023899370869250668,
+        "neither": 0.7429769317808891
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.031446540880503145,
+        "same potion": 0.20167714884696017,
+        "answer stone": 0.02389937106918239,
+        "neither": 0.7429769392033543
+       },
+       "premise mass": 0.02431865781545639,
+       "top weight": 1.0,
+       "entropy bits": 2.467099022851471e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.696688542076127e-09,
+        "same stone": 0.031446540605597026,
+        "same potion": 0.20167714704757467,
+        "answer stone": 0.023899370869250668,
+        "neither": 0.7429769317808891
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.031446540880503145,
+        "same potion": 0.20167714884696017,
+        "answer stone": 0.02389937106918239,
+        "neither": 0.7429769392033543
+       },
+       "premise mass": 0.02431865781545639,
+       "top weight": 1.0,
+       "entropy bits": 2.467099022851471e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.696688542076127e-09,
+        "same stone": 0.031446540605597026,
+        "same potion": 0.20167714704757467,
+        "answer stone": 0.023899370869250668,
+        "neither": 0.7429769317808891
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.031446540880503145,
+        "same potion": 0.20167714884696017,
+        "answer stone": 0.02389937106918239,
+        "neither": 0.7429769392033543
+       },
+       "premise mass": 0.02431865781545639,
+       "top weight": 1.0,
+       "entropy bits": 2.467099022851471e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.696688542076127e-09,
+        "same stone": 0.031446540605597026,
+        "same potion": 0.20167714704757467,
+        "answer stone": 0.023899370869250668,
+        "neither": 0.7429769317808891
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.031446540880503145,
+        "same potion": 0.20167714884696017,
+        "answer stone": 0.02389937106918239,
+        "neither": 0.7429769392033543
+       },
+       "premise mass": 0.02431865781545639,
+       "top weight": 1.0,
+       "entropy bits": 2.467099022851471e-07
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.0,
+    "all hops": 0.04980842911877394,
+    "null last hop": 0.0,
+    "null all hops": 0.06704980842911877,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8813417190775681,
+     "acc depth>=2": 0.738898756660746,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 632,
+        "turned wrong": 0.0379746835443038
+       },
+       "answer stone": {
+        "n right": 22,
+        "turned wrong": 0.09090909090909091
+       },
+       "neither": {
+        "n right": 1457,
+        "turned wrong": 0.030199039121482498
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 20,
+        "turned wrong": 0.05
+       },
+       "same potion": {
+        "n right": 2018,
+        "turned wrong": 0.031714568880079286
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 74,
+        "turned wrong": 0.06756756756756757
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 66,
+        "turned wrong": 0.030303030303030304
+       },
+       "same potion": {
+        "n right": 416,
+        "turned wrong": 0.04567307692307692
+       },
+       "answer stone": {
+        "n right": 35,
+        "turned wrong": 0.11428571428571428
+       },
+       "neither": {
+        "n right": 1595,
+        "turned wrong": 0.02821316614420063
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8779874213836478,
+     "acc depth>=2": 0.7282415630550622,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 632,
+        "turned wrong": 0.03639240506329114
+       },
+       "answer stone": {
+        "n right": 22,
+        "turned wrong": 0.13636363636363635
+       },
+       "neither": {
+        "n right": 1457,
+        "turned wrong": 0.028140013726835965
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 20,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 2018,
+        "turned wrong": 0.030723488602576808
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 74,
+        "turned wrong": 0.06756756756756757
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 66,
+        "turned wrong": 0.07575757575757576
+       },
+       "same potion": {
+        "n right": 416,
+        "turned wrong": 0.057692307692307696
+       },
+       "answer stone": {
+        "n right": 35,
+        "turned wrong": 0.22857142857142856
+       },
+       "neither": {
+        "n right": 1595,
+        "turned wrong": 0.018808777429467086
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.6737945492662474,
+     "acc depth>=2": 0.47957371225577267,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1,
+        "turned wrong": 1.0
+       },
+       "same potion": {
+        "n right": 632,
+        "turned wrong": 0.26424050632911394
+       },
+       "answer stone": {
+        "n right": 22,
+        "turned wrong": 0.9545454545454546
+       },
+       "neither": {
+        "n right": 1457,
+        "turned wrong": 0.24365133836650651
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 20,
+        "turned wrong": 0.2
+       },
+       "same potion": {
+        "n right": 2018,
+        "turned wrong": 0.2566897918731417
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 74,
+        "turned wrong": 0.2972972972972973
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 66,
+        "turned wrong": 0.48484848484848486
+       },
+       "same potion": {
+        "n right": 416,
+        "turned wrong": 0.3125
+       },
+       "answer stone": {
+        "n right": 35,
+        "turned wrong": 0.2857142857142857
+       },
+       "neither": {
+        "n right": 1595,
+        "turned wrong": 0.23322884012539186
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.7886792452830189,
+     "acc depth>=2": 0.6269982238010657,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 632,
+        "turned wrong": 0.1661392405063291
+       },
+       "answer stone": {
+        "n right": 22,
+        "turned wrong": 0.9090909090909091
+       },
+       "neither": {
+        "n right": 1457,
+        "turned wrong": 0.12422786547700755
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 20,
+        "turned wrong": 0.15
+       },
+       "same potion": {
+        "n right": 2018,
+        "turned wrong": 0.14172447968285432
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 74,
+        "turned wrong": 0.22972972972972974
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 66,
+        "turned wrong": 0.16666666666666666
+       },
+       "same potion": {
+        "n right": 416,
+        "turned wrong": 0.1778846153846154
+       },
+       "answer stone": {
+        "n right": 35,
+        "turned wrong": 0.7428571428571429
+       },
+       "neither": {
+        "n right": 1595,
+        "turned wrong": 0.12225705329153605
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.961038961038961
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.6052631578947368
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.8858447488584474
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.9010152284263959
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.648854961832061
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.998166819431714
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.680921052631579
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.998166819431714
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.7625133120340788
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8647887323943662
+     }
+    }
+   }
+  },
+  "gs": [
+   9.069493293762207,
+   9.242640495300293,
+   8.734082221984863,
+   8.558976173400879
+  ]
+ },
+ "top3-head_s0": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8817610062893082,
+   "acc depth>=2": 0.7406749555950266,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.4989785193028981,
+     "MI floor": 0.00043774719518465115,
+     "MI without null": 0.4932615727775017,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.0036431773153740906,
+        "same stone": 0.18934567821538173,
+        "same potion": 0.5309494609431026,
+        "answer stone": 0.03032849861828286,
+        "neither": 0.24573318492504037
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.12285115303983228,
+        "same potion": 0.6461215932914046,
+        "answer stone": 0.0310272536687631,
+        "neither": 0.2
+       },
+       "premise mass": 0.3755807876586914,
+       "top weight": 0.5931824445724487,
+       "entropy bits": 1.2908400297164917
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.03178098234240614,
+        "same stone": 0.011863328183393933,
+        "same potion": 0.26329993603700297,
+        "answer stone": 0.06750295666169445,
+        "neither": 0.6255527963982875
+       },
+       "argmax class": {
+        "null": 0.0016771488469601676,
+        "same stone": 0.0037735849056603774,
+        "same potion": 0.3010482180293501,
+        "answer stone": 0.07966457023060797,
+        "neither": 0.6138364779874214
+       },
+       "premise mass": 0.3617125451564789,
+       "top weight": 0.5715997219085693,
+       "entropy bits": 1.4165420532226562
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.08843762512227024,
+        "same stone": 0.04128409135516584,
+        "same potion": 0.0,
+        "answer stone": 0.025391892435915567,
+        "neither": 0.8448863921487856
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.01761006289308176,
+        "same potion": 0.0,
+        "answer stone": 0.0310272536687631,
+        "neither": 0.9513626834381551
+       },
+       "premise mass": 0.002277052728459239,
+       "top weight": 0.33840787410736084,
+       "entropy bits": 1.8630757331848145
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.013391896238866842,
+        "same stone": 0.6611351681986445,
+        "same potion": 0.06435360905657712,
+        "answer stone": 0.009646674565799082,
+        "neither": 0.2514726522505533
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.7085953878406709,
+        "same potion": 0.06373165618448637,
+        "answer stone": 0.007547169811320755,
+        "neither": 0.22012578616352202
+       },
+       "premise mass": 0.07732546329498291,
+       "top weight": 0.4819939434528351,
+       "entropy bits": 1.533501148223877
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.5910059269010278,
+     "MI floor": 0.0004975896657320217,
+     "MI without null": 0.5856629791792777,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.03950842556463598,
+        "same stone": 0.29865680086256574,
+        "same potion": 0.11360061550571483,
+        "answer stone": 0.03722035931403782,
+        "neither": 0.5110137981095154
+       },
+       "argmax class": {
+        "null": 0.0037735849056603774,
+        "same stone": 0.28176100628930817,
+        "same potion": 0.11530398322851153,
+        "answer stone": 0.04779874213836478,
+        "neither": 0.5513626834381551
+       },
+       "premise mass": 0.14372959733009338,
+       "top weight": 0.47023874521255493,
+       "entropy bits": 1.6086868047714233
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.21113492472866546,
+        "same stone": 0.012145481624130932,
+        "same potion": 0.10089089866899408,
+        "answer stone": 0.022565465094033527,
+        "neither": 0.6532632288583544
+       },
+       "argmax class": {
+        "null": 0.28763102725366874,
+        "same stone": 0.005031446540880503,
+        "same potion": 0.08930817610062892,
+        "answer stone": 0.020964360587002098,
+        "neither": 0.5970649895178197
+       },
+       "premise mass": 0.03397202119231224,
+       "top weight": 0.39579859375953674,
+       "entropy bits": 1.812790870666504
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.0049402811992093456,
+        "same stone": 0.0005565071990030117,
+        "same potion": 0.9823570008297886,
+        "answer stone": 0.0002510789133592722,
+        "neither": 0.011895130882410633
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.0808776468038559,
+       "top weight": 0.45954862236976624,
+       "entropy bits": 1.5000669956207275
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.1114716883225511,
+        "same stone": 0.11023688181078908,
+        "same potion": 0.12758605409124613,
+        "answer stone": 0.018206031604882805,
+        "neither": 0.6324993444188836
+       },
+       "argmax class": {
+        "null": 0.0909853249475891,
+        "same stone": 0.10943396226415095,
+        "same potion": 0.12243186582809225,
+        "answer stone": 0.01761006289308176,
+        "neither": 0.659538784067086
+       },
+       "premise mass": 0.03941462188959122,
+       "top weight": 0.4071257710456848,
+       "entropy bits": 1.7515681982040405
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.08967622963793842,
+     "MI floor": 0.0003288861173210979,
+     "MI without null": 0.059819950415121496,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.1450361997326465,
+        "same stone": 0.2885101039329665,
+        "same potion": 0.06093184551852804,
+        "answer stone": 0.03611868328455859,
+        "neither": 0.46940316817326866
+       },
+       "argmax class": {
+        "null": 0.10649895178197065,
+        "same stone": 0.3014675052410902,
+        "same potion": 0.042348008385744235,
+        "answer stone": 0.044863731656184486,
+        "neither": 0.5048218029350104
+       },
+       "premise mass": 0.06928569823503494,
+       "top weight": 0.40811067819595337,
+       "entropy bits": 1.8051866292953491
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.215059705725256,
+        "same stone": 0.0944926545734613,
+        "same potion": 0.08078176204888325,
+        "answer stone": 0.04090131188838487,
+        "neither": 0.5687645663161698
+       },
+       "argmax class": {
+        "null": 0.2591194968553459,
+        "same stone": 0.06834381551362684,
+        "same potion": 0.06624737945492662,
+        "answer stone": 0.044444444444444446,
+        "neither": 0.5618448637316562
+       },
+       "premise mass": 0.09891781210899353,
+       "top weight": 0.4376445412635803,
+       "entropy bits": 1.7708890438079834
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.025484781695111994,
+        "same stone": 0.18221280173685567,
+        "same potion": 0.0009640925397912911,
+        "answer stone": 0.02401223650018624,
+        "neither": 0.7673260864784133
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.19538784067085954,
+        "same potion": 0.0008385744234800838,
+        "answer stone": 0.023060796645702306,
+        "neither": 0.780712788259958
+       },
+       "premise mass": 0.004999340511858463,
+       "top weight": 0.3961215019226074,
+       "entropy bits": 1.6817010641098022
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.1836725205245508,
+        "same stone": 0.20486670154804829,
+        "same potion": 0.0532510769879543,
+        "answer stone": 0.04801443631544053,
+        "neither": 0.5101952648309667
+       },
+       "argmax class": {
+        "null": 0.1928721174004193,
+        "same stone": 0.15262054507337527,
+        "same potion": 0.03228511530398323,
+        "answer stone": 0.05870020964360587,
+        "neither": 0.5635220125786163
+       },
+       "premise mass": 0.10364840924739838,
+       "top weight": 0.4312720000743866,
+       "entropy bits": 1.7827353477478027
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.0210727969348659,
+    "all hops": 0.2624521072796935,
+    "null last hop": 0.015900383141762453,
+    "null all hops": 0.22739463601532567,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8578616352201258,
+     "acc depth>=2": 0.7264653641207816,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 223,
+        "turned wrong": 0.13452914798206278
+       },
+       "same potion": {
+        "n right": 1431,
+        "turned wrong": 0.03563941299790356
+       },
+       "answer stone": {
+        "n right": 59,
+        "turned wrong": 0.22033898305084745
+       },
+       "neither": {
+        "n right": 390,
+        "turned wrong": 0.09230769230769231
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 9,
+        "turned wrong": 0.1111111111111111
+       },
+       "same stone": {
+        "n right": 609,
+        "turned wrong": 0.06239737274220033
+       },
+       "same potion": {
+        "n right": 257,
+        "turned wrong": 0.0038910505836575876
+       },
+       "answer stone": {
+        "n right": 83,
+        "turned wrong": 0.37349397590361444
+       },
+       "neither": {
+        "n right": 1145,
+        "turned wrong": 0.05152838427947598
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 219,
+        "turned wrong": 0.045662100456621
+       },
+       "same stone": {
+        "n right": 663,
+        "turned wrong": 0.0392156862745098
+       },
+       "same potion": {
+        "n right": 89,
+        "turned wrong": 0.0449438202247191
+       },
+       "answer stone": {
+        "n right": 84,
+        "turned wrong": 0.4166666666666667
+       },
+       "neither": {
+        "n right": 1048,
+        "turned wrong": 0.05248091603053435
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8364779874213837,
+     "acc depth>=2": 0.6802841918294849,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 4,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 7,
+        "turned wrong": 0.2857142857142857
+       },
+       "same potion": {
+        "n right": 704,
+        "turned wrong": 0.015625
+       },
+       "answer stone": {
+        "n right": 133,
+        "turned wrong": 0.18045112781954886
+       },
+       "neither": {
+        "n right": 1255,
+        "turned wrong": 0.09800796812749003
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 622,
+        "turned wrong": 0.05466237942122187
+       },
+       "same stone": {
+        "n right": 10,
+        "turned wrong": 0.1
+       },
+       "same potion": {
+        "n right": 177,
+        "turned wrong": 0.096045197740113
+       },
+       "answer stone": {
+        "n right": 32,
+        "turned wrong": 0.4375
+       },
+       "neither": {
+        "n right": 1262,
+        "turned wrong": 0.07448494453248812
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 550,
+        "turned wrong": 0.06909090909090909
+       },
+       "same stone": {
+        "n right": 145,
+        "turned wrong": 0.027586206896551724
+       },
+       "same potion": {
+        "n right": 131,
+        "turned wrong": 0.061068702290076333
+       },
+       "answer stone": {
+        "n right": 80,
+        "turned wrong": 0.225
+       },
+       "neither": {
+        "n right": 1197,
+        "turned wrong": 0.07685881370091896
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8851153039832285,
+     "acc depth>=2": 0.7317939609236235,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 38,
+        "turned wrong": 0.07894736842105263
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 40,
+        "turned wrong": 0.125
+       },
+       "neither": {
+        "n right": 2025,
+        "turned wrong": 0.030123456790123456
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2103,
+        "turned wrong": 0.03281027104136947
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 414,
+        "turned wrong": 0.026570048309178744
+       },
+       "same potion": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.16666666666666666
+       },
+       "neither": {
+        "n right": 1658,
+        "turned wrong": 0.031966224366706875
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8616352201257862,
+     "acc depth>=2": 0.7229129662522202,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1504,
+        "turned wrong": 0.04720744680851064
+       },
+       "same potion": {
+        "n right": 127,
+        "turned wrong": 0.05511811023622047
+       },
+       "answer stone": {
+        "n right": 10,
+        "turned wrong": 0.7
+       },
+       "neither": {
+        "n right": 462,
+        "turned wrong": 0.023809523809523808
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 201,
+        "turned wrong": 0.024875621890547265
+       },
+       "same stone": {
+        "n right": 249,
+        "turned wrong": 0.012048192771084338
+       },
+       "same potion": {
+        "n right": 244,
+        "turned wrong": 0.06557377049180328
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.1
+       },
+       "neither": {
+        "n right": 1379,
+        "turned wrong": 0.05003625815808557
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 390,
+        "turned wrong": 0.04358974358974359
+       },
+       "same stone": {
+        "n right": 344,
+        "turned wrong": 0.029069767441860465
+       },
+       "same potion": {
+        "n right": 68,
+        "turned wrong": 0.058823529411764705
+       },
+       "answer stone": {
+        "n right": 105,
+        "turned wrong": 0.12380952380952381
+       },
+       "neither": {
+        "n right": 1196,
+        "turned wrong": 0.043478260869565216
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.961038961038961
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.5263157894736842
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9360730593607306
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.8730964467005076
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.6564885496183206
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.9908340971585701
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.680921052631579
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.9908340971585701
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.7742279020234292
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8309859154929577
+     }
+    }
+   }
+  },
+  "gs": [
+   8.783220291137695,
+   9.791354179382324,
+   6.647202491760254,
+   8.375720024108887
+  ]
+ },
+ "hard-head_s1": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8327044025157233,
+   "acc depth>=2": 0.655417406749556,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.7367857761652258,
+     "MI floor": 0.000935148699178655,
+     "MI without null": 0.7037814881773687,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 8.622055533547071e-09,
+        "same stone": 0.0,
+        "same potion": 0.9999999913779445,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.648218035697937,
+       "top weight": 1.0,
+       "entropy bits": 2.193683457107909e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.071901909210397e-09,
+        "same stone": 0.3023060767155773,
+        "same potion": 0.25450733550189675,
+        "answer stone": 0.06624737898008878,
+        "neither": 0.37693919973053525
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.30230607966457024,
+        "same potion": 0.25450733752620547,
+        "answer stone": 0.06624737945492662,
+        "neither": 0.3769392033542977
+       },
+       "premise mass": 0.4872117340564728,
+       "top weight": 1.0,
+       "entropy bits": 2.3081362598986743e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.371799492985947e-09,
+        "same stone": 0.0,
+        "same potion": 0.9999999906282006,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.5790356397628784,
+       "top weight": 1.0,
+       "entropy bits": 2.3844384600124613e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.0976939297572122,
+        "same stone": 0.0054507337276290795,
+        "same potion": 0.13920335292316333,
+        "answer stone": 0.023060796420779118,
+        "neither": 0.7345911871712163
+       },
+       "argmax class": {
+        "null": 0.09769392033542977,
+        "same stone": 0.005450733752620545,
+        "same potion": 0.13920335429769393,
+        "answer stone": 0.023060796645702306,
+        "neither": 0.7345911949685534
+       },
+       "premise mass": 0.028092242777347565,
+       "top weight": 1.0,
+       "entropy bits": 2.397155469680001e-07
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.08679545246332915,
+     "MI floor": 0.0008593796873558742,
+     "MI without null": 0.08021333716077289,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 1.1221167926268507e-08,
+        "same stone": 0.1542976924958219,
+        "same potion": 0.3161425540532206,
+        "answer stone": 0.0004192872117400419,
+        "neither": 0.5291404550180495
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.15429769392033543,
+        "same potion": 0.3161425576519916,
+        "answer stone": 0.0004192872117400419,
+        "neither": 0.529140461215933
+       },
+       "premise mass": 0.11614255607128143,
+       "top weight": 1.0,
+       "entropy bits": 2.854967533494346e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.0004192975831981475,
+        "same stone": 0.21299790141467528,
+        "same potion": 0.054926624138150325,
+        "answer stone": 0.04947589031055538,
+        "neither": 0.6821802865534209
+       },
+       "argmax class": {
+        "null": 0.0004192872117400419,
+        "same stone": 0.2129979035639413,
+        "same potion": 0.05492662473794549,
+        "answer stone": 0.04947589098532495,
+        "neither": 0.6821802935010483
+       },
+       "premise mass": 0.14004193246364594,
+       "top weight": 1.0,
+       "entropy bits": 2.6387786533632607e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 1.0371458105571115e-08,
+        "same stone": 0.05618448562342166,
+        "same potion": 0.20209643408437444,
+        "answer stone": 0.029350104496913887,
+        "neither": 0.7123689654238319
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.056184486373165615,
+        "same potion": 0.2020964360587002,
+        "answer stone": 0.029350104821802937,
+        "neither": 0.7123689727463313
+       },
+       "premise mass": 0.2679245173931122,
+       "top weight": 1.0,
+       "entropy bits": 2.6387786533632607e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.014675063082257156,
+        "same stone": 0.15555555383114444,
+        "same potion": 0.10314465288845998,
+        "answer stone": 0.02264150913406468,
+        "neither": 0.7039832210640737
+       },
+       "argmax class": {
+        "null": 0.014675052410901468,
+        "same stone": 0.15555555555555556,
+        "same potion": 0.10314465408805032,
+        "answer stone": 0.022641509433962263,
+        "neither": 0.7039832285115304
+       },
+       "premise mass": 0.07589098811149597,
+       "top weight": 1.0,
+       "entropy bits": 2.7150807113685005e-07
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.10198249173294327,
+     "MI floor": 0.0009199103127101996,
+     "MI without null": 0.06339535275910022,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.0020964476297486503,
+        "same stone": 0.08805031329080994,
+        "same potion": 0.34171907421927783,
+        "answer stone": 0.0360586996348399,
+        "neither": 0.5320754652253237
+       },
+       "argmax class": {
+        "null": 0.0020964360587002098,
+        "same stone": 0.0880503144654088,
+        "same potion": 0.3417190775681342,
+        "answer stone": 0.03605870020964361,
+        "neither": 0.5320754716981132
+       },
+       "premise mass": 0.3115304112434387,
+       "top weight": 1.0,
+       "entropy bits": 2.9439866011671256e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.09643606934657387,
+        "same stone": 0.03563941262303159,
+        "same potion": 0.10146750399151688,
+        "answer stone": 0.024737945167773424,
+        "neither": 0.7417190688711043
+       },
+       "argmax class": {
+        "null": 0.09643605870020965,
+        "same stone": 0.03563941299790356,
+        "same potion": 0.10146750524109015,
+        "answer stone": 0.024737945492662474,
+        "neither": 0.7417190775681342
+       },
+       "premise mass": 0.0180293507874012,
+       "top weight": 1.0,
+       "entropy bits": 2.7087222065347305e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.00041929760818961283,
+        "same stone": 0.1207547158815076,
+        "same potion": 0.12914045999135113,
+        "answer stone": 0.011320754617015271,
+        "neither": 0.7383647719019364
+       },
+       "argmax class": {
+        "null": 0.0004192872117400419,
+        "same stone": 0.12075471698113208,
+        "same potion": 0.12914046121593292,
+        "answer stone": 0.011320754716981131,
+        "neither": 0.7383647798742138
+       },
+       "premise mass": 0.08930817246437073,
+       "top weight": 1.0,
+       "entropy bits": 2.6451371581970307e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.07756814534309275,
+        "same stone": 0.03689727418327731,
+        "same potion": 0.10649895053239739,
+        "answer stone": 0.0285115300734338,
+        "neither": 0.7505240998677988
+       },
+       "argmax class": {
+        "null": 0.07756813417190776,
+        "same stone": 0.03689727463312369,
+        "same potion": 0.10649895178197065,
+        "answer stone": 0.02851153039832285,
+        "neither": 0.750524109014675
+       },
+       "premise mass": 0.05157232657074928,
+       "top weight": 1.0,
+       "entropy bits": 2.842250523826806e-07
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.034482758620689655,
+    "all hops": 0.5057471264367817,
+    "null last hop": 0.04272030651340996,
+    "null all hops": 0.317816091954023,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8348008385744234,
+     "acc depth>=2": 0.6838365896980462,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 1986,
+        "turned wrong": 0.05337361530715005
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 334,
+        "turned wrong": 0.02694610778443114
+       },
+       "same potion": {
+        "n right": 617,
+        "turned wrong": 0.050243111831442464
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 1035,
+        "turned wrong": 0.06376811594202898
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 173,
+        "turned wrong": 0.10982658959537572
+       },
+       "same potion": {
+        "n right": 763,
+        "turned wrong": 0.01310615989515072
+       },
+       "answer stone": {
+        "n right": 46,
+        "turned wrong": 0.3695652173913043
+       },
+       "neither": {
+        "n right": 1001,
+        "turned wrong": 0.059940059940059943
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8176100628930818,
+     "acc depth>=2": 0.6678507992895204,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 612,
+        "turned wrong": 0.07516339869281045
+       },
+       "same potion": {
+        "n right": 597,
+        "turned wrong": 0.021775544388609715
+       },
+       "answer stone": {
+        "n right": 94,
+        "turned wrong": 0.2978723404255319
+       },
+       "neither": {
+        "n right": 683,
+        "turned wrong": 0.0746705710102489
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 484,
+        "turned wrong": 0.026859504132231406
+       },
+       "same potion": {
+        "n right": 115,
+        "turned wrong": 0.05217391304347826
+       },
+       "answer stone": {
+        "n right": 74,
+        "turned wrong": 0.25675675675675674
+       },
+       "neither": {
+        "n right": 1312,
+        "turned wrong": 0.07621951219512195
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 225,
+        "turned wrong": 0.008888888888888889
+       },
+       "same stone": {
+        "n right": 72,
+        "turned wrong": 0.06944444444444445
+       },
+       "same potion": {
+        "n right": 195,
+        "turned wrong": 0.07179487179487179
+       },
+       "answer stone": {
+        "n right": 23,
+        "turned wrong": 0.2608695652173913
+       },
+       "neither": {
+        "n right": 1471,
+        "turned wrong": 0.07545887151597552
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8301886792452831,
+     "acc depth>=2": 0.6696269982238011,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 1986,
+        "turned wrong": 0.05689828801611279
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 116,
+        "turned wrong": 0.06896551724137931
+       },
+       "same potion": {
+        "n right": 457,
+        "turned wrong": 0.0087527352297593
+       },
+       "answer stone": {
+        "n right": 40,
+        "turned wrong": 0.35
+       },
+       "neither": {
+        "n right": 1373,
+        "turned wrong": 0.06336489439184267
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 274,
+        "turned wrong": 0.014598540145985401
+       },
+       "same potion": {
+        "n right": 245,
+        "turned wrong": 0.08163265306122448
+       },
+       "answer stone": {
+        "n right": 13,
+        "turned wrong": 0.38461538461538464
+       },
+       "neither": {
+        "n right": 1453,
+        "turned wrong": 0.057811424638678596
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8364779874213837,
+     "acc depth>=2": 0.6767317939609236,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 198,
+        "turned wrong": 0.04040404040404041
+       },
+       "same stone": {
+        "n right": 12,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 269,
+        "turned wrong": 0.06319702602230483
+       },
+       "answer stone": {
+        "n right": 23,
+        "turned wrong": 0.34782608695652173
+       },
+       "neither": {
+        "n right": 1484,
+        "turned wrong": 0.02830188679245283
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 32,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 358,
+        "turned wrong": 0.00558659217877095
+       },
+       "same potion": {
+        "n right": 201,
+        "turned wrong": 0.05472636815920398
+       },
+       "answer stone": {
+        "n right": 17,
+        "turned wrong": 0.29411764705882354
+       },
+       "neither": {
+        "n right": 1378,
+        "turned wrong": 0.041364296081277216
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 184,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 70,
+        "turned wrong": 0.014285714285714285
+       },
+       "same potion": {
+        "n right": 203,
+        "turned wrong": 0.04926108374384237
+       },
+       "answer stone": {
+        "n right": 32,
+        "turned wrong": 0.21875
+       },
+       "neither": {
+        "n right": 1497,
+        "turned wrong": 0.03807615230460922
+       }
+      }
+     }
+    },
+    "rotated": {
+     "acc depth>=1": 0.6930817610062893,
+     "acc depth>=2": 0.5008880994671403
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.948051948051948
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.3157894736842105
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9178082191780822
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.868020304568528
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.42366412213740456
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.997250229147571
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.5230263157894737
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.997250229147571
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.6538871139510117
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8
+     }
+    }
+   }
+  },
+  "gs": [
+   7.771416187286377,
+   8.404278755187988,
+   8.031929016113281,
+   8.67604923248291
+  ]
+ },
+ "hard-shared_s1": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8582809224318658,
+   "acc depth>=2": 0.7015985790408525,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.521748284873722e-09,
+        "same stone": 0.0,
+        "same potion": 0.9995807032665117,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 0.99958071278826,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "premise mass": 0.5232704281806946,
+       "top weight": 1.0,
+       "entropy bits": 2.4225897732321755e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.521748284873722e-09,
+        "same stone": 0.0,
+        "same potion": 0.9995807032665117,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 0.99958071278826,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "premise mass": 0.5232704281806946,
+       "top weight": 1.0,
+       "entropy bits": 2.4225897732321755e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.521748284873722e-09,
+        "same stone": 0.0,
+        "same potion": 0.9995807032665117,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 0.99958071278826,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "premise mass": 0.5232704281806946,
+       "top weight": 1.0,
+       "entropy bits": 2.4225897732321755e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.521748284873722e-09,
+        "same stone": 0.0,
+        "same potion": 0.9995807032665117,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 0.99958071278826,
+        "answer stone": 0.0,
+        "neither": 0.0004192872117400419
+       },
+       "premise mass": 0.5232704281806946,
+       "top weight": 1.0,
+       "entropy bits": 2.4225897732321755e-07
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.89662026459316e-09,
+        "same stone": 0.02599580680299355,
+        "same potion": 0.2587002069445276,
+        "answer stone": 0.023060796495753513,
+        "neither": 0.6922431798601051
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0259958071278826,
+        "same potion": 0.25870020964360585,
+        "answer stone": 0.023060796645702306,
+        "neither": 0.6922431865828093
+       },
+       "premise mass": 0.046960167586803436,
+       "top weight": 1.0,
+       "entropy bits": 2.5179667773045367e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.89662026459316e-09,
+        "same stone": 0.02599580680299355,
+        "same potion": 0.2587002069445276,
+        "answer stone": 0.023060796495753513,
+        "neither": 0.6922431798601051
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0259958071278826,
+        "same potion": 0.25870020964360585,
+        "answer stone": 0.023060796645702306,
+        "neither": 0.6922431865828093
+       },
+       "premise mass": 0.046960167586803436,
+       "top weight": 1.0,
+       "entropy bits": 2.5179667773045367e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.89662026459316e-09,
+        "same stone": 0.02599580680299355,
+        "same potion": 0.2587002069445276,
+        "answer stone": 0.023060796495753513,
+        "neither": 0.6922431798601051
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0259958071278826,
+        "same potion": 0.25870020964360585,
+        "answer stone": 0.023060796645702306,
+        "neither": 0.6922431865828093
+       },
+       "premise mass": 0.046960167586803436,
+       "top weight": 1.0,
+       "entropy bits": 2.5179667773045367e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.89662026459316e-09,
+        "same stone": 0.02599580680299355,
+        "same potion": 0.2587002069445276,
+        "answer stone": 0.023060796495753513,
+        "neither": 0.6922431798601051
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0259958071278826,
+        "same potion": 0.25870020964360585,
+        "answer stone": 0.023060796645702306,
+        "neither": 0.6922431865828093
+       },
+       "premise mass": 0.046960167586803436,
+       "top weight": 1.0,
+       "entropy bits": 2.5179667773045367e-07
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.0012578714318745292,
+        "same stone": 0.031865827792345605,
+        "same potion": 0.22054507110103871,
+        "answer stone": 0.017610062768124435,
+        "neither": 0.7287211669066167
+       },
+       "argmax class": {
+        "null": 0.0012578616352201257,
+        "same stone": 0.031865828092243184,
+        "same potion": 0.22054507337526205,
+        "answer stone": 0.01761006289308176,
+        "neither": 0.7287211740041929
+       },
+       "premise mass": 0.023060796782374382,
+       "top weight": 1.0,
+       "entropy bits": 2.492533042186551e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.0012578714318745292,
+        "same stone": 0.031865827792345605,
+        "same potion": 0.22054507110103871,
+        "answer stone": 0.017610062768124435,
+        "neither": 0.7287211669066167
+       },
+       "argmax class": {
+        "null": 0.0012578616352201257,
+        "same stone": 0.031865828092243184,
+        "same potion": 0.22054507337526205,
+        "answer stone": 0.01761006289308176,
+        "neither": 0.7287211740041929
+       },
+       "premise mass": 0.023060796782374382,
+       "top weight": 1.0,
+       "entropy bits": 2.492533042186551e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.0012578714318745292,
+        "same stone": 0.031865827792345605,
+        "same potion": 0.22054507110103871,
+        "answer stone": 0.017610062768124435,
+        "neither": 0.7287211669066167
+       },
+       "argmax class": {
+        "null": 0.0012578616352201257,
+        "same stone": 0.031865828092243184,
+        "same potion": 0.22054507337526205,
+        "answer stone": 0.01761006289308176,
+        "neither": 0.7287211740041929
+       },
+       "premise mass": 0.023060796782374382,
+       "top weight": 1.0,
+       "entropy bits": 2.492533042186551e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.0012578714318745292,
+        "same stone": 0.031865827792345605,
+        "same potion": 0.22054507110103871,
+        "answer stone": 0.017610062768124435,
+        "neither": 0.7287211669066167
+       },
+       "argmax class": {
+        "null": 0.0012578616352201257,
+        "same stone": 0.031865828092243184,
+        "same potion": 0.22054507337526205,
+        "answer stone": 0.01761006289308176,
+        "neither": 0.7287211740041929
+       },
+       "premise mass": 0.023060796782374382,
+       "top weight": 1.0,
+       "entropy bits": 2.492533042186551e-07
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.0,
+    "all hops": 0.07088122605363985,
+    "null last hop": 0.0,
+    "null all hops": 0.08103448275862069,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.7081761006289308,
+     "acc depth>=2": 0.5417406749555951,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2046,
+        "turned wrong": 0.2126099706744868
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 1,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 57,
+        "turned wrong": 0.42105263157894735
+       },
+       "same potion": {
+        "n right": 504,
+        "turned wrong": 0.2619047619047619
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.9
+       },
+       "neither": {
+        "n right": 1456,
+        "turned wrong": 0.17307692307692307
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 61,
+        "turned wrong": 0.2459016393442623
+       },
+       "same potion": {
+        "n right": 445,
+        "turned wrong": 0.23146067415730337
+       },
+       "answer stone": {
+        "n right": 19,
+        "turned wrong": 0.42105263157894735
+       },
+       "neither": {
+        "n right": 1519,
+        "turned wrong": 0.2034233048057933
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8490566037735849,
+     "acc depth>=2": 0.7015985790408525,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2046,
+        "turned wrong": 0.03567937438905181
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 1,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 57,
+        "turned wrong": 0.017543859649122806
+       },
+       "same potion": {
+        "n right": 504,
+        "turned wrong": 0.057539682539682536
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.03333333333333333
+       },
+       "neither": {
+        "n right": 1456,
+        "turned wrong": 0.028846153846153848
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 61,
+        "turned wrong": 0.01639344262295082
+       },
+       "same potion": {
+        "n right": 445,
+        "turned wrong": 0.033707865168539325
+       },
+       "answer stone": {
+        "n right": 19,
+        "turned wrong": 0.05263157894736842
+       },
+       "neither": {
+        "n right": 1519,
+        "turned wrong": 0.03686635944700461
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8272536687631027,
+     "acc depth>=2": 0.6642984014209592,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2046,
+        "turned wrong": 0.06549364613880743
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 1,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 57,
+        "turned wrong": 0.05263157894736842
+       },
+       "same potion": {
+        "n right": 504,
+        "turned wrong": 0.08531746031746032
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.03333333333333333
+       },
+       "neither": {
+        "n right": 1456,
+        "turned wrong": 0.059752747252747256
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 61,
+        "turned wrong": 0.09836065573770492
+       },
+       "same potion": {
+        "n right": 445,
+        "turned wrong": 0.07865168539325842
+       },
+       "answer stone": {
+        "n right": 19,
+        "turned wrong": 0.3684210526315789
+       },
+       "neither": {
+        "n right": 1519,
+        "turned wrong": 0.05661619486504279
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8050314465408805,
+     "acc depth>=2": 0.650088809946714,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2046,
+        "turned wrong": 0.09726295210166178
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 1,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 57,
+        "turned wrong": 0.10526315789473684
+       },
+       "same potion": {
+        "n right": 504,
+        "turned wrong": 0.11507936507936507
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.23333333333333334
+       },
+       "neither": {
+        "n right": 1456,
+        "turned wrong": 0.08791208791208792
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 61,
+        "turned wrong": 0.08196721311475409
+       },
+       "same potion": {
+        "n right": 445,
+        "turned wrong": 0.11910112359550562
+       },
+       "answer stone": {
+        "n right": 19,
+        "turned wrong": 0.5789473684210527
+       },
+       "neither": {
+        "n right": 1519,
+        "turned wrong": 0.08558262014483213
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.961038961038961
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.39473684210526316
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9041095890410958
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.8756345177664975
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.5687022900763359
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.9926672777268561
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.6019736842105263
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.9926672777268561
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.7220447284345048
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8056338028169014
+     }
+    }
+   }
+  },
+  "gs": [
+   8.912165641784668,
+   9.014436721801758,
+   8.154876708984375,
+   8.288623809814453
+  ]
+ },
+ "top3-head_s1": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.9006289308176101,
+   "acc depth>=2": 0.7779751332149201,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.9504716944239435,
+     "MI floor": 0.0005692244879739918,
+     "MI without null": 0.966994099198382,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.0033288812237465657,
+        "same stone": 0.0,
+        "same potion": 0.9966711177765948,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.2913726270198822,
+       "top weight": 0.43863585591316223,
+       "entropy bits": 1.551109790802002
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.0876127924809166,
+        "same stone": 0.0,
+        "same potion": 0.030342832313893477,
+        "answer stone": 0.031204543756301547,
+        "neither": 0.8508398301383984
+       },
+       "argmax class": {
+        "null": 0.05828092243186583,
+        "same stone": 0.0,
+        "same potion": 0.007547169811320755,
+        "answer stone": 0.03605870020964361,
+        "neither": 0.8981132075471698
+       },
+       "premise mass": 0.016044888645410538,
+       "top weight": 0.43045368790626526,
+       "entropy bits": 1.7090322971343994
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.016983938592035067,
+        "same stone": 0.21711054044762,
+        "same potion": 0.7604493284437891,
+        "answer stone": 0.000271895915207373,
+        "neither": 0.00518429683564344
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.18322851153039832,
+        "same potion": 0.8155136268343816,
+        "answer stone": 0.0,
+        "neither": 0.0012578616352201257
+       },
+       "premise mass": 0.3648917078971863,
+       "top weight": 0.5007992386817932,
+       "entropy bits": 1.523751139640808
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.053144370684833644,
+        "same stone": 0.3760348808465514,
+        "same potion": 0.0,
+        "answer stone": 0.04904793410930994,
+        "neither": 0.5217728159087759
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.30440251572327043,
+        "same potion": 0.0,
+        "answer stone": 0.06247379454926625,
+        "neither": 0.6331236897274634
+       },
+       "premise mass": 0.12311311811208725,
+       "top weight": 0.4326837360858917,
+       "entropy bits": 1.7138609886169434
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.28093527900483084,
+     "MI floor": 0.0005352110600574357,
+     "MI without null": 0.2860169861816367,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.018438144200003122,
+        "same stone": 0.026845145512926754,
+        "same potion": 0.4673861798875237,
+        "answer stone": 0.005709581501953756,
+        "neither": 0.4816209495473708
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.025157232704402517,
+        "same potion": 0.5744234800838575,
+        "answer stone": 0.0033542976939203353,
+        "neither": 0.3970649895178197
+       },
+       "premise mass": 0.055383481085300446,
+       "top weight": 0.44313398003578186,
+       "entropy bits": 1.6119190454483032
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.06619999953535868,
+        "same stone": 0.488883153775578,
+        "same potion": 0.04950759085344319,
+        "answer stone": 0.043919891706302734,
+        "neither": 0.3514893643776701
+       },
+       "argmax class": {
+        "null": 0.03522012578616352,
+        "same stone": 0.5002096436058701,
+        "same potion": 0.039412997903563944,
+        "answer stone": 0.05450733752620545,
+        "neither": 0.3706498951781971
+       },
+       "premise mass": 0.1058531180024147,
+       "top weight": 0.4565647840499878,
+       "entropy bits": 1.660595417022705
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.029941700714439218,
+        "same stone": 0.060576534096299976,
+        "same potion": 0.060970131902949615,
+        "answer stone": 0.01555422342985681,
+        "neither": 0.832957409266031
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.05408805031446541,
+        "same potion": 0.06876310272536687,
+        "answer stone": 0.01509433962264151,
+        "neither": 0.8620545073375262
+       },
+       "premise mass": 0.07246168702840805,
+       "top weight": 0.443912148475647,
+       "entropy bits": 1.6420942544937134
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.03896243337315333,
+        "same stone": 0.11421763352440588,
+        "same potion": 0.22688424827167822,
+        "answer stone": 0.005353899840538857,
+        "neither": 0.6145817843779328
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.15723270440251572,
+        "same potion": 0.26373165618448635,
+        "answer stone": 0.0025157232704402514,
+        "neither": 0.5765199161425576
+       },
+       "premise mass": 0.06817919760942459,
+       "top weight": 0.4376085698604584,
+       "entropy bits": 1.6752352714538574
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.05019354072843184,
+     "MI floor": 0.0003488490205172172,
+     "MI without null": 0.04427711766339806,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.02742605006919717,
+        "same stone": 0.13645636906663827,
+        "same potion": 0.0706949086215511,
+        "answer stone": 0.030560451039978044,
+        "neither": 0.7348622212838577
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.1471698113207547,
+        "same potion": 0.0519916142557652,
+        "answer stone": 0.034381551362683435,
+        "neither": 0.7664570230607967
+       },
+       "premise mass": 0.03343995288014412,
+       "top weight": 0.41363096237182617,
+       "entropy bits": 1.6713838577270508
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.0749403949303697,
+        "same stone": 0.24264127628046012,
+        "same potion": 0.09062769735930976,
+        "answer stone": 0.020056209477363644,
+        "neither": 0.5717344219845171
+       },
+       "argmax class": {
+        "null": 0.022222222222222223,
+        "same stone": 0.2708595387840671,
+        "same potion": 0.08846960167714885,
+        "answer stone": 0.02180293501048218,
+        "neither": 0.5966457023060797
+       },
+       "premise mass": 0.059115421026945114,
+       "top weight": 0.4148726761341095,
+       "entropy bits": 1.7345125675201416
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.09595490126739759,
+        "same stone": 0.21588242627539725,
+        "same potion": 0.04475637742121015,
+        "answer stone": 0.01679056483619618,
+        "neither": 0.6266157307339915
+       },
+       "argmax class": {
+        "null": 0.03312368972746331,
+        "same stone": 0.25366876310272535,
+        "same potion": 0.03312368972746331,
+        "answer stone": 0.018029350104821804,
+        "neither": 0.6620545073375262
+       },
+       "premise mass": 0.03898640349507332,
+       "top weight": 0.40443307161331177,
+       "entropy bits": 1.7742658853530884
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.05022936794492933,
+        "same stone": 0.06917148074701397,
+        "same potion": 0.15259304839172702,
+        "answer stone": 0.007972260534888293,
+        "neither": 0.7200338430249716
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.08176100628930817,
+        "same potion": 0.19622641509433963,
+        "answer stone": 0.0067085953878406705,
+        "neither": 0.7153039832285115
+       },
+       "premise mass": 0.04373640567064285,
+       "top weight": 0.41063392162323,
+       "entropy bits": 1.7305715084075928
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.013409961685823755,
+    "all hops": 0.39272030651340994,
+    "null last hop": 0.0210727969348659,
+    "null all hops": 0.31475095785440615,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8603773584905661,
+     "acc depth>=2": 0.6838365896980462,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2148,
+        "turned wrong": 0.07216014897579143
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 55,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 1231,
+        "turned wrong": 0.07798537774167344
+       },
+       "answer stone": {
+        "n right": 4,
+        "turned wrong": 0.5
+       },
+       "neither": {
+        "n right": 858,
+        "turned wrong": 0.06643356643356643
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 327,
+        "turned wrong": 0.0581039755351682
+       },
+       "same potion": {
+        "n right": 118,
+        "turned wrong": 0.0423728813559322
+       },
+       "answer stone": {
+        "n right": 59,
+        "turned wrong": 0.3728813559322034
+       },
+       "neither": {
+        "n right": 1644,
+        "turned wrong": 0.06630170316301703
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.889727463312369,
+     "acc depth>=2": 0.7477797513321492,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 128,
+        "turned wrong": 0.0234375
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 15,
+        "turned wrong": 0.0
+       },
+       "answer stone": {
+        "n right": 61,
+        "turned wrong": 0.09836065573770492
+       },
+       "neither": {
+        "n right": 1944,
+        "turned wrong": 0.029320987654320986
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 83,
+        "turned wrong": 0.024096385542168676
+       },
+       "same stone": {
+        "n right": 1109,
+        "turned wrong": 0.025247971145175834
+       },
+       "same potion": {
+        "n right": 86,
+        "turned wrong": 0.023255813953488372
+       },
+       "answer stone": {
+        "n right": 110,
+        "turned wrong": 0.14545454545454545
+       },
+       "neither": {
+        "n right": 760,
+        "turned wrong": 0.02368421052631579
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 48,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 589,
+        "turned wrong": 0.03225806451612903
+       },
+       "same potion": {
+        "n right": 199,
+        "turned wrong": 0.04522613065326633
+       },
+       "answer stone": {
+        "n right": 37,
+        "turned wrong": 0.08108108108108109
+       },
+       "neither": {
+        "n right": 1275,
+        "turned wrong": 0.027450980392156862
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8767295597484277,
+     "acc depth>=2": 0.7282415630550622,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 396,
+        "turned wrong": 0.05303030303030303
+       },
+       "same potion": {
+        "n right": 1749,
+        "turned wrong": 0.04516866781017725
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 3,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 99,
+        "turned wrong": 0.1111111111111111
+       },
+       "same potion": {
+        "n right": 155,
+        "turned wrong": 0.0064516129032258064
+       },
+       "answer stone": {
+        "n right": 22,
+        "turned wrong": 0.2727272727272727
+       },
+       "neither": {
+        "n right": 1872,
+        "turned wrong": 0.0438034188034188
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 75,
+        "turned wrong": 0.04
+       },
+       "same stone": {
+        "n right": 549,
+        "turned wrong": 0.04371584699453552
+       },
+       "same potion": {
+        "n right": 70,
+        "turned wrong": 0.07142857142857142
+       },
+       "answer stone": {
+        "n right": 33,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 1421,
+        "turned wrong": 0.04011259676284307
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8763102725366876,
+     "acc depth>=2": 0.7282415630550622,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 673,
+        "turned wrong": 0.05200594353640416
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 121,
+        "turned wrong": 0.11570247933884298
+       },
+       "neither": {
+        "n right": 1354,
+        "turned wrong": 0.04948301329394387
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 355,
+        "turned wrong": 0.01971830985915493
+       },
+       "same potion": {
+        "n right": 561,
+        "turned wrong": 0.0766488413547237
+       },
+       "answer stone": {
+        "n right": 4,
+        "turned wrong": 0.25
+       },
+       "neither": {
+        "n right": 1228,
+        "turned wrong": 0.052931596091205214
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 183,
+        "turned wrong": 0.04371584699453552
+       },
+       "same potion": {
+        "n right": 418,
+        "turned wrong": 0.07177033492822966
+       },
+       "answer stone": {
+        "n right": 8,
+        "turned wrong": 0.125
+       },
+       "neither": {
+        "n right": 1539,
+        "turned wrong": 0.050032488628979854
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.922077922077922
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.6052631578947368
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9269406392694064
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.916243654822335
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.6297709923664122
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.999083409715857
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.7730263157894737
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.999083409715857
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.7976570820021299
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8704225352112676
+     }
+    }
+   }
+  },
+  "gs": [
+   6.759887218475342,
+   8.678201675415039,
+   7.288392066955566,
+   6.948404788970947
+  ]
+ },
+ "hard-head_s2": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8473794549266247,
+   "acc depth>=2": 0.6856127886323268,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.7543928291861246,
+     "MI floor": 0.0011241376827144755,
+     "MI without null": 0.7540009012284955,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 8.747012860120218e-09,
+        "same stone": 0.0,
+        "same potion": 0.9999999912529871,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.6255764961242676,
+       "top weight": 1.0,
+       "entropy bits": 2.225476123385306e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.0012578744558418321,
+        "same stone": 0.10649895060737179,
+        "same potion": 0.0,
+        "answer stone": 0.04696016716507246,
+        "neither": 0.845283007771714
+       },
+       "argmax class": {
+        "null": 0.0012578616352201257,
+        "same stone": 0.10649895178197065,
+        "same potion": 0.0,
+        "answer stone": 0.0469601677148847,
+        "neither": 0.8452830188679246
+       },
+       "premise mass": 0.07966457307338715,
+       "top weight": 1.0,
+       "entropy bits": 3.261911842855625e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 7.947285970052083e-09,
+        "same stone": 0.0,
+        "same potion": 0.9999999920527141,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.5446540713310242,
+       "top weight": 1.0,
+       "entropy bits": 2.0220038265961193e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.571731215502981e-09,
+        "same stone": 0.04444444399459807,
+        "same potion": 0.3392033512987181,
+        "answer stone": 0.07798742058392091,
+        "neither": 0.5383647745510317
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.044444444444444446,
+        "same potion": 0.33920335429769394,
+        "answer stone": 0.0779874213836478,
+        "neither": 0.5383647798742138
+       },
+       "premise mass": 0.548846960067749,
+       "top weight": 1.0,
+       "entropy bits": 2.435306498682621e-07
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.22734465757419842,
+     "MI floor": 0.0007923926113269475,
+     "MI without null": 0.22492823452442537,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 1.022150931368334e-08,
+        "same stone": 0.2406708569146802,
+        "same potion": 0.40377358040719663,
+        "answer stone": 0.0008385744234800838,
+        "neither": 0.3547169780331338
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.24067085953878406,
+        "same potion": 0.4037735849056604,
+        "answer stone": 0.0008385744234800838,
+        "neither": 0.35471698113207545
+       },
+       "premise mass": 0.12788259983062744,
+       "top weight": 1.0,
+       "entropy bits": 2.600627624360641e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 1.084629594654907e-08,
+        "same stone": 0.15136268168875255,
+        "same potion": 0.586582803176384,
+        "answer stone": 0.0004192872117400419,
+        "neither": 0.2616352170768274
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.15136268343815515,
+        "same potion": 0.5865828092243187,
+        "answer stone": 0.0004192872117400419,
+        "neither": 0.26163522012578616
+       },
+       "premise mass": 0.12536688148975372,
+       "top weight": 1.0,
+       "entropy bits": 2.7595902452048904e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.0004192967584797921,
+        "same stone": 0.05995807052908204,
+        "same potion": 0.14381551240225257,
+        "answer stone": 0.03899371046690071,
+        "neither": 0.7568134098432848
+       },
+       "argmax class": {
+        "null": 0.0004192872117400419,
+        "same stone": 0.059958071278826,
+        "same potion": 0.14381551362683437,
+        "answer stone": 0.0389937106918239,
+        "neither": 0.7568134171907757
+       },
+       "premise mass": 0.1559748500585556,
+       "top weight": 1.0,
+       "entropy bits": 2.428947993848851e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.00628931862253313,
+        "same stone": 0.028092242911676692,
+        "same potion": 0.1249475877989763,
+        "answer stone": 0.021383647598810417,
+        "neither": 0.8192872030680035
+       },
+       "argmax class": {
+        "null": 0.006289308176100629,
+        "same stone": 0.028092243186582808,
+        "same potion": 0.1249475890985325,
+        "answer stone": 0.021383647798742137,
+        "neither": 0.8192872117400419
+       },
+       "premise mass": 0.026834381744265556,
+       "top weight": 1.0,
+       "entropy bits": 2.6578541678645706e-07
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.032691005989696695,
+     "MI floor": 0.0008838462622924031,
+     "MI without null": 0.015313944825724785,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 1.109621059969536e-08,
+        "same stone": 0.107337524930886,
+        "same potion": 0.15555555370618712,
+        "answer stone": 0.008805031296592089,
+        "neither": 0.7283018789701242
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.10733752620545073,
+        "same potion": 0.15555555555555556,
+        "answer stone": 0.00880503144654088,
+        "neither": 0.7283018867924528
+       },
+       "premise mass": 0.0662473812699318,
+       "top weight": 1.0,
+       "entropy bits": 2.823175009325496e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.00293502212820313,
+        "same stone": 0.13878406536154278,
+        "same potion": 0.14423479911416331,
+        "answer stone": 0.0041928721174004195,
+        "neither": 0.7098532412786903
+       },
+       "argmax class": {
+        "null": 0.0029350104821802936,
+        "same stone": 0.13878406708595387,
+        "same potion": 0.14423480083857443,
+        "answer stone": 0.0041928721174004195,
+        "neither": 0.709853249475891
+       },
+       "premise mass": 0.09853249788284302,
+       "top weight": 1.0,
+       "entropy bits": 2.96306239988553e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.0037735959768795116,
+        "same stone": 0.04612159276658384,
+        "same potion": 0.15387840508415015,
+        "answer stone": 0.01551362673441569,
+        "neither": 0.7807127794379708
+       },
+       "argmax class": {
+        "null": 0.0037735849056603774,
+        "same stone": 0.04612159329140461,
+        "same potion": 0.1538784067085954,
+        "answer stone": 0.01551362683438155,
+        "neither": 0.780712788259958
+       },
+       "premise mass": 0.0628930851817131,
+       "top weight": 1.0,
+       "entropy bits": 2.816816504491726e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.04570231677601173,
+        "same stone": 0.09811320664747707,
+        "same potion": 0.12830188519299904,
+        "answer stone": 0.030607966107142545,
+        "neither": 0.6972746252763696
+       },
+       "argmax class": {
+        "null": 0.04570230607966457,
+        "same stone": 0.09811320754716982,
+        "same potion": 0.12830188679245283,
+        "answer stone": 0.030607966457023062,
+        "neither": 0.6972746331236898
+       },
+       "premise mass": 0.05911949649453163,
+       "top weight": 1.0,
+       "entropy bits": 2.721438931985176e-07
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.028735632183908046,
+    "all hops": 0.524904214559387,
+    "null last hop": 0.034482758620689655,
+    "null all hops": 0.34272030651340996,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8519916142557652,
+     "acc depth>=2": 0.6767317939609236,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2021,
+        "turned wrong": 0.0425531914893617
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 564,
+        "turned wrong": 0.005319148936170213
+       },
+       "same potion": {
+        "n right": 800,
+        "turned wrong": 0.04625
+       },
+       "answer stone": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "neither": {
+        "n right": 656,
+        "turned wrong": 0.0701219512195122
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 248,
+        "turned wrong": 0.008064516129032258
+       },
+       "same potion": {
+        "n right": 314,
+        "turned wrong": 0.044585987261146494
+       },
+       "answer stone": {
+        "n right": 6,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 1453,
+        "turned wrong": 0.04679972470750172
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8331236897274633,
+     "acc depth>=2": 0.6714031971580817,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 212,
+        "turned wrong": 0.05660377358490566
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 79,
+        "turned wrong": 0.20253164556962025
+       },
+       "neither": {
+        "n right": 1727,
+        "turned wrong": 0.059640995946728434
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 341,
+        "turned wrong": 0.03225806451612903
+       },
+       "same potion": {
+        "n right": 1175,
+        "turned wrong": 0.06978723404255319
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 505,
+        "turned wrong": 0.07524752475247524
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 6,
+        "turned wrong": 0.3333333333333333
+       },
+       "same stone": {
+        "n right": 279,
+        "turned wrong": 0.053763440860215055
+       },
+       "same potion": {
+        "n right": 297,
+        "turned wrong": 0.07744107744107744
+       },
+       "answer stone": {
+        "n right": 4,
+        "turned wrong": 0.25
+       },
+       "neither": {
+        "n right": 1435,
+        "turned wrong": 0.0627177700348432
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8427672955974843,
+     "acc depth>=2": 0.6714031971580817,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2021,
+        "turned wrong": 0.0499752597723899
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 125,
+        "turned wrong": 0.016
+       },
+       "same potion": {
+        "n right": 321,
+        "turned wrong": 0.03426791277258567
+       },
+       "answer stone": {
+        "n right": 48,
+        "turned wrong": 0.2708333333333333
+       },
+       "neither": {
+        "n right": 1526,
+        "turned wrong": 0.0491480996068152
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 9,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 108,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 302,
+        "turned wrong": 0.04966887417218543
+       },
+       "answer stone": {
+        "n right": 16,
+        "turned wrong": 0.3125
+       },
+       "neither": {
+        "n right": 1586,
+        "turned wrong": 0.0510718789407314
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8306079664570231,
+     "acc depth>=2": 0.6749555950266429,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 83,
+        "turned wrong": 0.03614457831325301
+       },
+       "same potion": {
+        "n right": 798,
+        "turned wrong": 0.013784461152882205
+       },
+       "answer stone": {
+        "n right": 130,
+        "turned wrong": 0.26153846153846155
+       },
+       "neither": {
+        "n right": 1010,
+        "turned wrong": 0.06534653465346535
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 11,
+        "turned wrong": 0.18181818181818182
+       },
+       "same stone": {
+        "n right": 59,
+        "turned wrong": 0.03389830508474576
+       },
+       "same potion": {
+        "n right": 247,
+        "turned wrong": 0.06882591093117409
+       },
+       "answer stone": {
+        "n right": 27,
+        "turned wrong": 0.14814814814814814
+       },
+       "neither": {
+        "n right": 1677,
+        "turned wrong": 0.05307096004770424
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 105,
+        "turned wrong": 0.009523809523809525
+       },
+       "same stone": {
+        "n right": 217,
+        "turned wrong": 0.02304147465437788
+       },
+       "same potion": {
+        "n right": 250,
+        "turned wrong": 0.06
+       },
+       "answer stone": {
+        "n right": 46,
+        "turned wrong": 0.2608695652173913
+       },
+       "neither": {
+        "n right": 1403,
+        "turned wrong": 0.05773342836778332
+       }
+      }
+     }
+    },
+    "rotated": {
+     "acc depth>=1": 0.7555555555555555,
+     "acc depth>=2": 0.566607460035524
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.948051948051948
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.34210526315789475
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.91324200913242
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.8629441624365483
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.46946564885496184
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.9935838680109991
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.618421052631579
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.9935838680109991
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.6975505857294995
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.7943661971830986
+     }
+    }
+   }
+  },
+  "gs": [
+   8.27086067199707,
+   7.151416301727295,
+   8.913121223449707,
+   8.629740715026855
+  ]
+ },
+ "hard-shared_s2": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8888888888888888,
+   "acc depth>=2": 0.7264653641207816,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 1.0021577591166306e-08,
+        "same stone": 0.003773584880668912,
+        "same potion": 0.368972742682483,
+        "answer stone": 0.012997903264043716,
+        "neither": 0.6142557591512268
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0037735849056603774,
+        "same potion": 0.3689727463312369,
+        "answer stone": 0.0129979035639413,
+        "neither": 0.6142557651991615
+       },
+       "premise mass": 0.03941299766302109,
+       "top weight": 1.0,
+       "entropy bits": 2.549759585690481e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 1.0021577591166306e-08,
+        "same stone": 0.003773584880668912,
+        "same potion": 0.368972742682483,
+        "answer stone": 0.012997903264043716,
+        "neither": 0.6142557591512268
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0037735849056603774,
+        "same potion": 0.3689727463312369,
+        "answer stone": 0.0129979035639413,
+        "neither": 0.6142557651991615
+       },
+       "premise mass": 0.03941299766302109,
+       "top weight": 1.0,
+       "entropy bits": 2.549759585690481e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 1.0021577591166306e-08,
+        "same stone": 0.003773584880668912,
+        "same potion": 0.368972742682483,
+        "answer stone": 0.012997903264043716,
+        "neither": 0.6142557591512268
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0037735849056603774,
+        "same potion": 0.3689727463312369,
+        "answer stone": 0.0129979035639413,
+        "neither": 0.6142557651991615
+       },
+       "premise mass": 0.03941299766302109,
+       "top weight": 1.0,
+       "entropy bits": 2.549759585690481e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 1.0021577591166306e-08,
+        "same stone": 0.003773584880668912,
+        "same potion": 0.368972742682483,
+        "answer stone": 0.012997903264043716,
+        "neither": 0.6142557591512268
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0037735849056603774,
+        "same potion": 0.3689727463312369,
+        "answer stone": 0.0129979035639413,
+        "neither": 0.6142557651991615
+       },
+       "premise mass": 0.03941299766302109,
+       "top weight": 1.0,
+       "entropy bits": 2.549759585690481e-07
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.546739750188352e-09,
+        "same stone": 0.017190775556384392,
+        "same potion": 0.24989517584786725,
+        "answer stone": 0.02096436041206184,
+        "neither": 0.7119496786369468
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.017190775681341718,
+        "same potion": 0.249895178197065,
+        "answer stone": 0.020964360587002098,
+        "neither": 0.7119496855345911
+       },
+       "premise mass": 0.028930816799402237,
+       "top weight": 1.0,
+       "entropy bits": 2.428947709631757e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.546739750188352e-09,
+        "same stone": 0.017190775556384392,
+        "same potion": 0.24989517584786725,
+        "answer stone": 0.02096436041206184,
+        "neither": 0.7119496786369468
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.017190775681341718,
+        "same potion": 0.249895178197065,
+        "answer stone": 0.020964360587002098,
+        "neither": 0.7119496855345911
+       },
+       "premise mass": 0.028930816799402237,
+       "top weight": 1.0,
+       "entropy bits": 2.428947709631757e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.546739750188352e-09,
+        "same stone": 0.017190775556384392,
+        "same potion": 0.24989517584786725,
+        "answer stone": 0.02096436041206184,
+        "neither": 0.7119496786369468
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.017190775681341718,
+        "same potion": 0.249895178197065,
+        "answer stone": 0.020964360587002098,
+        "neither": 0.7119496855345911
+       },
+       "premise mass": 0.028930816799402237,
+       "top weight": 1.0,
+       "entropy bits": 2.428947709631757e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.546739750188352e-09,
+        "same stone": 0.017190775556384392,
+        "same potion": 0.24989517584786725,
+        "answer stone": 0.02096436041206184,
+        "neither": 0.7119496786369468
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.017190775681341718,
+        "same potion": 0.249895178197065,
+        "answer stone": 0.020964360587002098,
+        "neither": 0.7119496855345911
+       },
+       "premise mass": 0.028930816799402237,
+       "top weight": 1.0,
+       "entropy bits": 2.428947709631757e-07
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.0,
+     "MI floor": 0.0,
+     "MI without null": 0.0,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 9.396790958300577e-09,
+        "same stone": 0.04612159271660091,
+        "same potion": 0.16939203214345488,
+        "answer stone": 0.012159328940529493,
+        "neither": 0.7723270368026237
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.04612159329140461,
+        "same potion": 0.16939203354297694,
+        "answer stone": 0.012159329140461216,
+        "neither": 0.7723270440251573
+       },
+       "premise mass": 0.01593291386961937,
+       "top weight": 1.0,
+       "entropy bits": 2.390796680629137e-07
+      },
+      "head 1": {
+       "mass": {
+        "null": 9.396790958300577e-09,
+        "same stone": 0.04612159271660091,
+        "same potion": 0.16939203214345488,
+        "answer stone": 0.012159328940529493,
+        "neither": 0.7723270368026237
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.04612159329140461,
+        "same potion": 0.16939203354297694,
+        "answer stone": 0.012159329140461216,
+        "neither": 0.7723270440251573
+       },
+       "premise mass": 0.01593291386961937,
+       "top weight": 1.0,
+       "entropy bits": 2.390796680629137e-07
+      },
+      "head 2": {
+       "mass": {
+        "null": 9.396790958300577e-09,
+        "same stone": 0.04612159271660091,
+        "same potion": 0.16939203214345488,
+        "answer stone": 0.012159328940529493,
+        "neither": 0.7723270368026237
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.04612159329140461,
+        "same potion": 0.16939203354297694,
+        "answer stone": 0.012159329140461216,
+        "neither": 0.7723270440251573
+       },
+       "premise mass": 0.01593291386961937,
+       "top weight": 1.0,
+       "entropy bits": 2.390796680629137e-07
+      },
+      "head 3": {
+       "mass": {
+        "null": 9.396790958300577e-09,
+        "same stone": 0.04612159271660091,
+        "same potion": 0.16939203214345488,
+        "answer stone": 0.012159328940529493,
+        "neither": 0.7723270368026237
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.04612159329140461,
+        "same potion": 0.16939203354297694,
+        "answer stone": 0.012159329140461216,
+        "neither": 0.7723270440251573
+       },
+       "premise mass": 0.01593291386961937,
+       "top weight": 1.0,
+       "entropy bits": 2.390796680629137e-07
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.0,
+    "all hops": 0.02681992337164751,
+    "null last hop": 0.0,
+    "null all hops": 0.0446360153256705,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8402515723270441,
+     "acc depth>=2": 0.6891651865008881,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 9,
+        "turned wrong": 0.3333333333333333
+       },
+       "same potion": {
+        "n right": 771,
+        "turned wrong": 0.08690012970168612
+       },
+       "answer stone": {
+        "n right": 17,
+        "turned wrong": 0.8823529411764706
+       },
+       "neither": {
+        "n right": 1323,
+        "turned wrong": 0.06198034769463341
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 39,
+        "turned wrong": 0.10256410256410256
+       },
+       "same potion": {
+        "n right": 514,
+        "turned wrong": 0.08754863813229571
+       },
+       "answer stone": {
+        "n right": 32,
+        "turned wrong": 0.40625
+       },
+       "neither": {
+        "n right": 1535,
+        "turned wrong": 0.06840390879478828
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 101,
+        "turned wrong": 0.09900990099009901
+       },
+       "same potion": {
+        "n right": 347,
+        "turned wrong": 0.11239193083573487
+       },
+       "answer stone": {
+        "n right": 14,
+        "turned wrong": 0.14285714285714285
+       },
+       "neither": {
+        "n right": 1658,
+        "turned wrong": 0.06996381182147166
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8490566037735849,
+     "acc depth>=2": 0.6909413854351687,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 9,
+        "turned wrong": 0.1111111111111111
+       },
+       "same potion": {
+        "n right": 771,
+        "turned wrong": 0.0946822308690013
+       },
+       "answer stone": {
+        "n right": 17,
+        "turned wrong": 0.5294117647058824
+       },
+       "neither": {
+        "n right": 1323,
+        "turned wrong": 0.05744520030234316
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 39,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 514,
+        "turned wrong": 0.08949416342412451
+       },
+       "answer stone": {
+        "n right": 32,
+        "turned wrong": 0.375
+       },
+       "neither": {
+        "n right": 1535,
+        "turned wrong": 0.06579804560260587
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 101,
+        "turned wrong": 0.10891089108910891
+       },
+       "same potion": {
+        "n right": 347,
+        "turned wrong": 0.12103746397694524
+       },
+       "answer stone": {
+        "n right": 14,
+        "turned wrong": 0.5
+       },
+       "neither": {
+        "n right": 1658,
+        "turned wrong": 0.05971049457177322
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8469601677148847,
+     "acc depth>=2": 0.6873889875666075,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 9,
+        "turned wrong": 0.2222222222222222
+       },
+       "same potion": {
+        "n right": 771,
+        "turned wrong": 0.08690012970168612
+       },
+       "answer stone": {
+        "n right": 17,
+        "turned wrong": 0.7647058823529411
+       },
+       "neither": {
+        "n right": 1323,
+        "turned wrong": 0.050642479213907785
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 39,
+        "turned wrong": 0.1282051282051282
+       },
+       "same potion": {
+        "n right": 514,
+        "turned wrong": 0.06614785992217899
+       },
+       "answer stone": {
+        "n right": 32,
+        "turned wrong": 0.0625
+       },
+       "neither": {
+        "n right": 1535,
+        "turned wrong": 0.07035830618892508
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 101,
+        "turned wrong": 0.10891089108910891
+       },
+       "same potion": {
+        "n right": 347,
+        "turned wrong": 0.09510086455331412
+       },
+       "answer stone": {
+        "n right": 14,
+        "turned wrong": 0.42857142857142855
+       },
+       "neither": {
+        "n right": 1658,
+        "turned wrong": 0.05971049457177322
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8511530398322851,
+     "acc depth>=2": 0.6873889875666075,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 9,
+        "turned wrong": 0.1111111111111111
+       },
+       "same potion": {
+        "n right": 771,
+        "turned wrong": 0.058365758754863814
+       },
+       "answer stone": {
+        "n right": 17,
+        "turned wrong": 0.29411764705882354
+       },
+       "neither": {
+        "n right": 1323,
+        "turned wrong": 0.05668934240362812
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 39,
+        "turned wrong": 0.1282051282051282
+       },
+       "same potion": {
+        "n right": 514,
+        "turned wrong": 0.07003891050583658
+       },
+       "answer stone": {
+        "n right": 32,
+        "turned wrong": 0.125
+       },
+       "neither": {
+        "n right": 1535,
+        "turned wrong": 0.05276872964169381
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 101,
+        "turned wrong": 0.06930693069306931
+       },
+       "same potion": {
+        "n right": 347,
+        "turned wrong": 0.0893371757925072
+       },
+       "answer stone": {
+        "n right": 14,
+        "turned wrong": 0.07142857142857142
+       },
+       "neither": {
+        "n right": 1658,
+        "turned wrong": 0.05247285886610374
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.974025974025974
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.6052631578947368
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.908675799086758
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.9035532994923858
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.6030534351145038
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.998166819431714
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.7236842105263158
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.998166819431714
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.7699680511182109
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8676056338028169
+     }
+    }
+   }
+  },
+  "gs": [
+   9.336419105529785,
+   9.709698677062988,
+   9.500629425048828,
+   9.105639457702637
+  ]
+ },
+ "top3-head_s2": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.8825995807127882,
+   "acc depth>=2": 0.7442273534635879,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 1.2086323783287474,
+     "MI floor": 0.0007304137703975073,
+     "MI without null": 1.2205848184753954,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.003725526367843276,
+        "same stone": 0.9957691813165037,
+        "same potion": 0.00027887030979091267,
+        "answer stone": 0.0,
+        "neither": 0.00022642182057383675
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 1.0,
+        "same potion": 0.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.06536011397838593,
+       "top weight": 0.425245076417923,
+       "entropy bits": 1.559224009513855
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.06158624987432292,
+        "same stone": 0.06625920312334656,
+        "same potion": 0.0,
+        "answer stone": 0.024350551851640458,
+        "neither": 0.8478039962628102
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.052830188679245285,
+        "same potion": 0.0,
+        "answer stone": 0.026415094339622643,
+        "neither": 0.9207547169811321
+       },
+       "premise mass": 0.0023447575513273478,
+       "top weight": 0.375125914812088,
+       "entropy bits": 1.7928762435913086
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.0014633873473673246,
+        "same stone": 0.0,
+        "same potion": 0.9985366128275729,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 1.0,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.3745753765106201,
+       "top weight": 0.5123488903045654,
+       "entropy bits": 1.44331693649292
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.0404695292438851,
+        "same stone": 0.08144824354981602,
+        "same potion": 0.15658816026242556,
+        "answer stone": 0.027170241708072602,
+        "neither": 0.6943238245866084
+       },
+       "argmax class": {
+        "null": 0.022222222222222223,
+        "same stone": 0.07589098532494759,
+        "same potion": 0.15849056603773584,
+        "answer stone": 0.030607966457023062,
+        "neither": 0.7127882599580713
+       },
+       "premise mass": 0.07507014274597168,
+       "top weight": 0.4499191343784332,
+       "entropy bits": 1.5898005962371826
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.26159856434283435,
+     "MI floor": 0.0004315482941727367,
+     "MI without null": 0.21435529305412776,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.06905364527892267,
+        "same stone": 0.2564572673517453,
+        "same potion": 0.09469555611068098,
+        "answer stone": 0.02160423418635842,
+        "neither": 0.5581892975752458
+       },
+       "argmax class": {
+        "null": 0.0020964360587002098,
+        "same stone": 0.27882599580712786,
+        "same potion": 0.08888888888888889,
+        "answer stone": 0.02389937106918239,
+        "neither": 0.6062893081761006
+       },
+       "premise mass": 0.06740720570087433,
+       "top weight": 0.4059024751186371,
+       "entropy bits": 1.7528060674667358
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.017228851678236474,
+        "same stone": 0.03609909025690591,
+        "same potion": 0.5433324819747007,
+        "answer stone": 0.004274454412970153,
+        "neither": 0.39906512185993687
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.029350104821802937,
+        "same potion": 0.7119496855345911,
+        "answer stone": 0.0020964360587002098,
+        "neither": 0.25660377358490566
+       },
+       "premise mass": 0.05559824779629707,
+       "top weight": 0.4730656147003174,
+       "entropy bits": 1.5652906894683838
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.2589809476954382,
+        "same stone": 0.05157797405461095,
+        "same potion": 0.06291794113080706,
+        "answer stone": 0.02143577960489681,
+        "neither": 0.6050873572112254
+       },
+       "argmax class": {
+        "null": 0.3953878406708595,
+        "same stone": 0.0389937106918239,
+        "same potion": 0.03605870020964361,
+        "answer stone": 0.02180293501048218,
+        "neither": 0.5077568134171908
+       },
+       "premise mass": 0.018839944154024124,
+       "top weight": 0.4199441969394684,
+       "entropy bits": 1.807071328163147
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.0411666251578421,
+        "same stone": 0.25044409158157355,
+        "same potion": 0.10750240903246203,
+        "answer stone": 0.07703178758953602,
+        "neither": 0.5238550854655494
+       },
+       "argmax class": {
+        "null": 0.009643605870020965,
+        "same stone": 0.17735849056603772,
+        "same potion": 0.0909853249475891,
+        "answer stone": 0.10524109014675052,
+        "neither": 0.6167714884696017
+       },
+       "premise mass": 0.19445407390594482,
+       "top weight": 0.5110774040222168,
+       "entropy bits": 1.539595127105713
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.0886416987363825,
+     "MI floor": 0.0002758657487415397,
+     "MI without null": 0.052688233067862265,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.09402865843702912,
+        "same stone": 0.06948416563418676,
+        "same potion": 0.12653387319804238,
+        "answer stone": 0.024813079171710543,
+        "neither": 0.6851402243509482
+       },
+       "argmax class": {
+        "null": 0.02180293501048218,
+        "same stone": 0.07840670859538784,
+        "same potion": 0.1471698113207547,
+        "answer stone": 0.025157232704402517,
+        "neither": 0.7274633123689728
+       },
+       "premise mass": 0.0364258773624897,
+       "top weight": 0.3819383978843689,
+       "entropy bits": 1.8026893138885498
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.02803840434776162,
+        "same stone": 0.05766855995610075,
+        "same potion": 0.2507180913501815,
+        "answer stone": 0.004413146117948136,
+        "neither": 0.6591617971596228
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.06373165618448637,
+        "same potion": 0.33542976939203356,
+        "answer stone": 0.0033542976939203353,
+        "neither": 0.5974842767295597
+       },
+       "premise mass": 0.03175735101103783,
+       "top weight": 0.39508503675460815,
+       "entropy bits": 1.690814733505249
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.2313318449746138,
+        "same stone": 0.025024059208684,
+        "same potion": 0.038436738724978464,
+        "answer stone": 0.011582269983471564,
+        "neither": 0.6936250862366748
+       },
+       "argmax class": {
+        "null": 0.3270440251572327,
+        "same stone": 0.021383647798742137,
+        "same potion": 0.02348008385744235,
+        "answer stone": 0.009224318658280923,
+        "neither": 0.6188679245283019
+       },
+       "premise mass": 0.015588779002428055,
+       "top weight": 0.38189658522605896,
+       "entropy bits": 1.8724247217178345
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.18073195254027968,
+        "same stone": 0.11630910463178183,
+        "same potion": 0.11423224342608164,
+        "answer stone": 0.023032661376274983,
+        "neither": 0.5656940373976713
+       },
+       "argmax class": {
+        "null": 0.20838574423480083,
+        "same stone": 0.09937106918238994,
+        "same potion": 0.1018867924528302,
+        "answer stone": 0.020964360587002098,
+        "neither": 0.569392033542977
+       },
+       "premise mass": 0.07827816903591156,
+       "top weight": 0.4179041385650635,
+       "entropy bits": 1.7757726907730103
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.03065134099616858,
+    "all hops": 0.2567049808429119,
+    "null last hop": 0.037547892720306515,
+    "null all hops": 0.2555555555555556,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.8591194968553459,
+     "acc depth>=2": 0.7051509769094139,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 2105,
+        "turned wrong": 0.048931116389548696
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 5,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 648,
+        "turned wrong": 0.021604938271604937
+       },
+       "same potion": {
+        "n right": 179,
+        "turned wrong": 0.07262569832402235
+       },
+       "answer stone": {
+        "n right": 34,
+        "turned wrong": 0.29411764705882354
+       },
+       "neither": {
+        "n right": 1239,
+        "turned wrong": 0.053268765133171914
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 50,
+        "turned wrong": 0.02
+       },
+       "same stone": {
+        "n right": 169,
+        "turned wrong": 0.01775147928994083
+       },
+       "same potion": {
+        "n right": 300,
+        "turned wrong": 0.05
+       },
+       "answer stone": {
+        "n right": 43,
+        "turned wrong": 0.3023255813953488
+       },
+       "neither": {
+        "n right": 1543,
+        "turned wrong": 0.04601425793907971
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.8750524109014675,
+     "acc depth>=2": 0.7069271758436945,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 102,
+        "turned wrong": 0.0392156862745098
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 40,
+        "turned wrong": 0.15
+       },
+       "neither": {
+        "n right": 1963,
+        "turned wrong": 0.035150280183392765
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 69,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 1492,
+        "turned wrong": 0.040214477211796246
+       },
+       "answer stone": {
+        "n right": 3,
+        "turned wrong": 0.6666666666666666
+       },
+       "neither": {
+        "n right": 541,
+        "turned wrong": 0.031423290203327174
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 142,
+        "turned wrong": 0.014084507042253521
+       },
+       "same potion": {
+        "n right": 699,
+        "turned wrong": 0.044349070100143065
+       },
+       "answer stone": {
+        "n right": 4,
+        "turned wrong": 0.25
+       },
+       "neither": {
+        "n right": 1260,
+        "turned wrong": 0.03571428571428571
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8410901467505241,
+     "acc depth>=2": 0.7033747779751333,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2105,
+        "turned wrong": 0.07648456057007126
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 861,
+        "turned wrong": 0.07549361207897794
+       },
+       "same stone": {
+        "n right": 77,
+        "turned wrong": 0.1038961038961039
+       },
+       "same potion": {
+        "n right": 74,
+        "turned wrong": 0.0945945945945946
+       },
+       "answer stone": {
+        "n right": 34,
+        "turned wrong": 0.47058823529411764
+       },
+       "neither": {
+        "n right": 1059,
+        "turned wrong": 0.061378659112370164
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 724,
+        "turned wrong": 0.07320441988950276
+       },
+       "same stone": {
+        "n right": 37,
+        "turned wrong": 0.1891891891891892
+       },
+       "same potion": {
+        "n right": 52,
+        "turned wrong": 0.11538461538461539
+       },
+       "answer stone": {
+        "n right": 11,
+        "turned wrong": 0.09090909090909091
+       },
+       "neither": {
+        "n right": 1281,
+        "turned wrong": 0.07338017174082748
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.8545073375262054,
+     "acc depth>=2": 0.7140319715808171,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 43,
+        "turned wrong": 0.023255813953488372
+       },
+       "same stone": {
+        "n right": 164,
+        "turned wrong": 0.07317073170731707
+       },
+       "same potion": {
+        "n right": 350,
+        "turned wrong": 0.04
+       },
+       "answer stone": {
+        "n right": 47,
+        "turned wrong": 0.1702127659574468
+       },
+       "neither": {
+        "n right": 1501,
+        "turned wrong": 0.05729513657561625
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 23,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 394,
+        "turned wrong": 0.03299492385786802
+       },
+       "same potion": {
+        "n right": 207,
+        "turned wrong": 0.03864734299516908
+       },
+       "answer stone": {
+        "n right": 197,
+        "turned wrong": 0.2893401015228426
+       },
+       "neither": {
+        "n right": 1284,
+        "turned wrong": 0.03348909657320872
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 438,
+        "turned wrong": 0.0684931506849315
+       },
+       "same stone": {
+        "n right": 223,
+        "turned wrong": 0.017937219730941704
+       },
+       "same potion": {
+        "n right": 215,
+        "turned wrong": 0.037209302325581395
+       },
+       "answer stone": {
+        "n right": 34,
+        "turned wrong": 0.47058823529411764
+       },
+       "neither": {
+        "n right": 1195,
+        "turned wrong": 0.052719665271966525
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.922077922077922
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.631578947368421
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9406392694063926
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.9187817258883249
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.5725190839694656
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.995417048579285
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.6776315789473685
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.995417048579285
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.7539936102236422
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8760563380281691
+     }
+    }
+   }
+  },
+  "gs": [
+   6.5755205154418945,
+   6.726943016052246,
+   8.390534400939941,
+   8.984026908874512
+  ]
+ },
+ "ink-S-softmax_s0": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.949685534591195,
+   "acc depth>=2": 0.8880994671403197,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.12300173375966926,
+     "MI floor": 8.918990857480054e-05,
+     "MI without null": 0.11362531329297955,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.007569580008148897,
+        "same stone": 0.2742920999565558,
+        "same potion": 0.22480523924121684,
+        "answer stone": 0.053172257327498085,
+        "neither": 0.44016082276057145
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.05450733752620545,
+        "same potion": 0.3580712788259958,
+        "answer stone": 0.08343815513626834,
+        "neither": 0.5039832285115304
+       },
+       "premise mass": 0.27562299370765686,
+       "top weight": 0.3700948655605316,
+       "entropy bits": 3.059476613998413
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.04997186365867311,
+        "same stone": 0.15604767853364743,
+        "same potion": 0.2091311025509388,
+        "answer stone": 0.05126929797507448,
+        "neither": 0.5335800577150326
+       },
+       "argmax class": {
+        "null": 0.005870020964360587,
+        "same stone": 0.023060796645702306,
+        "same potion": 0.319916142557652,
+        "answer stone": 0.09182389937106918,
+        "neither": 0.559329140461216
+       },
+       "premise mass": 0.24175885319709778,
+       "top weight": 0.3127376437187195,
+       "entropy bits": 3.5683302879333496
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.02264407385820113,
+        "same stone": 0.12091327190664704,
+        "same potion": 0.002409025856202949,
+        "answer stone": 0.029816936289177,
+        "neither": 0.8242166911031216
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.08385744234800839,
+        "same potion": 0.0,
+        "answer stone": 0.025576519916142557,
+        "neither": 0.8905660377358491
+       },
+       "premise mass": 0.033705100417137146,
+       "top weight": 0.04643561691045761,
+       "entropy bits": 5.075443267822266
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.003210055553188364,
+        "same stone": 0.3249564725655742,
+        "same potion": 0.15833809864721934,
+        "answer stone": 0.033524735183167065,
+        "neither": 0.479970638288392
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.38742138364779877,
+        "same potion": 0.18364779874213835,
+        "answer stone": 0.04989517819706499,
+        "neither": 0.3790356394129979
+       },
+       "premise mass": 0.16734087467193604,
+       "top weight": 0.2645767331123352,
+       "entropy bits": 3.567295551300049
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.24965364316806488,
+     "MI floor": 0.0001845983840978325,
+     "MI without null": 0.2478063847242361,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.03506181804888903,
+        "same stone": 0.2263679812941505,
+        "same potion": 0.1682760020514923,
+        "answer stone": 0.03158261273056269,
+        "neither": 0.5387115861978421
+       },
+       "argmax class": {
+        "null": 0.020964360587002098,
+        "same stone": 0.24067085953878406,
+        "same potion": 0.17148846960167716,
+        "answer stone": 0.03773584905660377,
+        "neither": 0.529140461215933
+       },
+       "premise mass": 0.11131048947572708,
+       "top weight": 0.19065488874912262,
+       "entropy bits": 4.181565284729004
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.008477305791163094,
+        "same stone": 0.4047513925806723,
+        "same potion": 0.1783695599038849,
+        "answer stone": 0.02972293155222928,
+        "neither": 0.3786788098560939
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.5249475890985325,
+        "same potion": 0.20964360587002095,
+        "answer stone": 0.022641509433962263,
+        "neither": 0.24276729559748428
+       },
+       "premise mass": 0.16199268400669098,
+       "top weight": 0.28268539905548096,
+       "entropy bits": 3.347163200378418
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.01173874682100564,
+        "same stone": 0.03607944705878898,
+        "same potion": 0.7058215054950874,
+        "answer stone": 0.007773911706084069,
+        "neither": 0.23858638859551157
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0,
+        "same potion": 0.9932914046121594,
+        "answer stone": 0.0,
+        "neither": 0.0067085953878406705
+       },
+       "premise mass": 0.11177939176559448,
+       "top weight": 0.20420382916927338,
+       "entropy bits": 3.937223196029663
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.04906922603803111,
+        "same stone": 0.08027115904758303,
+        "same potion": 0.15660869782981882,
+        "answer stone": 0.024068010658898492,
+        "neither": 0.6899829048967961
+       },
+       "argmax class": {
+        "null": 0.10230607966457023,
+        "same stone": 0.07547169811320754,
+        "same potion": 0.14926624737945493,
+        "answer stone": 0.017190775681341718,
+        "neither": 0.6557651991614256
+       },
+       "premise mass": 0.04601848125457764,
+       "top weight": 0.1273636370897293,
+       "entropy bits": 4.550420761108398
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.009023973070152584,
+     "MI floor": 2.9021326219693266e-05,
+     "MI without null": 0.006877795194388997,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.02097829147954657,
+        "same stone": 0.09718149150067655,
+        "same potion": 0.10923460727592685,
+        "answer stone": 0.017594998278918694,
+        "neither": 0.7550106119309831
+       },
+       "argmax class": {
+        "null": 0.011320754716981131,
+        "same stone": 0.10733752620545073,
+        "same potion": 0.06624737945492662,
+        "answer stone": 0.009643605870020965,
+        "neither": 0.8054507337526206
+       },
+       "premise mass": 0.051649779081344604,
+       "top weight": 0.10912416875362396,
+       "entropy bits": 4.796603679656982
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.044086220579327276,
+        "same stone": 0.08060420260791992,
+        "same potion": 0.109198428853659,
+        "answer stone": 0.020074828620219066,
+        "neither": 0.7460363200000747
+       },
+       "argmax class": {
+        "null": 0.09643605870020965,
+        "same stone": 0.05911949685534591,
+        "same potion": 0.06540880503144654,
+        "answer stone": 0.01090146750524109,
+        "neither": 0.7681341719077568
+       },
+       "premise mass": 0.043003298342227936,
+       "top weight": 0.11488662660121918,
+       "entropy bits": 4.768709659576416
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.021618231037627725,
+        "same stone": 0.10609641912231219,
+        "same potion": 0.06630842856070968,
+        "answer stone": 0.030270755405789652,
+        "neither": 0.7757061640921379
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.03605870020964361,
+        "same potion": 0.0067085953878406705,
+        "answer stone": 0.01090146750524109,
+        "neither": 0.9463312368972746
+       },
+       "premise mass": 0.04297363758087158,
+       "top weight": 0.10006100684404373,
+       "entropy bits": 4.878990650177002
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.03661298681854952,
+        "same stone": 0.10479264817048309,
+        "same potion": 0.13594246014749603,
+        "answer stone": 0.020829108754071395,
+        "neither": 0.7018227972699411
+       },
+       "argmax class": {
+        "null": 0.0830188679245283,
+        "same stone": 0.14842767295597484,
+        "same potion": 0.11614255765199162,
+        "answer stone": 0.015932914046121592,
+        "neither": 0.6364779874213836
+       },
+       "premise mass": 0.027629338204860687,
+       "top weight": 0.10886948555707932,
+       "entropy bits": 4.6382155418396
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.0038314176245210726,
+    "all hops": 0.2567049808429119,
+    "null last hop": 0.018199233716475097,
+    "null all hops": 0.2360153256704981,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.9278825995807128,
+     "acc depth>=2": 0.8596802841918295,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 114,
+        "turned wrong": 0.02631578947368421
+       },
+       "same potion": {
+        "n right": 847,
+        "turned wrong": 0.0059031877213695395
+       },
+       "answer stone": {
+        "n right": 182,
+        "turned wrong": 0.15934065934065933
+       },
+       "neither": {
+        "n right": 1122,
+        "turned wrong": 0.0285204991087344
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 46,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 557,
+        "turned wrong": 0.03411131059245961
+       },
+       "same potion": {
+        "n right": 394,
+        "turned wrong": 0.025380710659898477
+       },
+       "answer stone": {
+        "n right": 78,
+        "turned wrong": 0.1282051282051282
+       },
+       "neither": {
+        "n right": 1190,
+        "turned wrong": 0.025210084033613446
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 27,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 246,
+        "turned wrong": 0.044715447154471545
+       },
+       "same potion": {
+        "n right": 153,
+        "turned wrong": 0.026143790849673203
+       },
+       "answer stone": {
+        "n right": 18,
+        "turned wrong": 0.2777777777777778
+       },
+       "neither": {
+        "n right": 1821,
+        "turned wrong": 0.026908292147171883
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.9064989517819706,
+     "acc depth>=2": 0.8188277087033747,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 12,
+        "turned wrong": 0.16666666666666666
+       },
+       "same stone": {
+        "n right": 45,
+        "turned wrong": 0.06666666666666667
+       },
+       "same potion": {
+        "n right": 761,
+        "turned wrong": 0.011826544021024968
+       },
+       "answer stone": {
+        "n right": 196,
+        "turned wrong": 0.07142857142857142
+       },
+       "neither": {
+        "n right": 1251,
+        "turned wrong": 0.08073541167066348
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1185,
+        "turned wrong": 0.056540084388185655
+       },
+       "same potion": {
+        "n right": 500,
+        "turned wrong": 0.02
+       },
+       "answer stone": {
+        "n right": 47,
+        "turned wrong": 0.06382978723404255
+       },
+       "neither": {
+        "n right": 533,
+        "turned wrong": 0.09193245778611632
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 226,
+        "turned wrong": 0.022123893805309734
+       },
+       "same stone": {
+        "n right": 131,
+        "turned wrong": 0.07633587786259542
+       },
+       "same potion": {
+        "n right": 138,
+        "turned wrong": 0.08695652173913043
+       },
+       "answer stone": {
+        "n right": 21,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 1749,
+        "turned wrong": 0.05431675242995998
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.9018867924528302,
+     "acc depth>=2": 0.7761989342806395,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 191,
+        "turned wrong": 0.07329842931937172
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 56,
+        "turned wrong": 0.3392857142857143
+       },
+       "neither": {
+        "n right": 2018,
+        "turned wrong": 0.05252725470763132
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same potion": {
+        "n right": 2252,
+        "turned wrong": 0.05950266429840142
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 13,
+        "turned wrong": 0.38461538461538464
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 86,
+        "turned wrong": 0.011627906976744186
+       },
+       "same potion": {
+        "n right": 14,
+        "turned wrong": 0.21428571428571427
+       },
+       "answer stone": {
+        "n right": 24,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 2141,
+        "turned wrong": 0.059318075665576835
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.9358490566037736,
+     "acc depth>=2": 0.8703374777975134,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 889,
+        "turned wrong": 0.020247469066366704
+       },
+       "same potion": {
+        "n right": 433,
+        "turned wrong": 0.009237875288683603
+       },
+       "answer stone": {
+        "n right": 104,
+        "turned wrong": 0.19230769230769232
+       },
+       "neither": {
+        "n right": 839,
+        "turned wrong": 0.027413587604290822
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 239,
+        "turned wrong": 0.0041841004184100415
+       },
+       "same stone": {
+        "n right": 175,
+        "turned wrong": 0.005714285714285714
+       },
+       "same potion": {
+        "n right": 334,
+        "turned wrong": 0.03592814371257485
+       },
+       "answer stone": {
+        "n right": 36,
+        "turned wrong": 0.2777777777777778
+       },
+       "neither": {
+        "n right": 1481,
+        "turned wrong": 0.027683997299122215
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 197,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 340,
+        "turned wrong": 0.023529411764705882
+       },
+       "same potion": {
+        "n right": 258,
+        "turned wrong": 0.027131782945736434
+       },
+       "answer stone": {
+        "n right": 30,
+        "turned wrong": 0.06666666666666667
+       },
+       "neither": {
+        "n right": 1440,
+        "turned wrong": 0.03333333333333333
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.987012987012987
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.8421052631578947
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9223744292237442
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.9314720812182741
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.8778625954198473
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.999083409715857
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.881578947368421
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.999083409715857
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.9052183173588925
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.9154929577464789
+     }
+    }
+   }
+  },
+  "gs": [
+   7.999429225921631,
+   7.862176418304443,
+   5.605154991149902,
+   8.278555870056152
+  ]
+ },
+ "ink-S-softmax_s1": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.9387840670859539,
+   "acc depth>=2": 0.8632326820603907,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.6056180859597571,
+     "MI floor": 0.0002876384969755113,
+     "MI without null": 0.6042375335058157,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.020608009757235864,
+        "same stone": 0.13230675045533624,
+        "same potion": 0.002731842356094548,
+        "answer stone": 0.028295154297876657,
+        "neither": 0.8160582420710998
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.37945492662473795,
+        "same potion": 0.0,
+        "answer stone": 0.01761006289308176,
+        "neither": 0.6029350104821803
+       },
+       "premise mass": 0.032814573496580124,
+       "top weight": 0.061989735811948776,
+       "entropy bits": 5.005847930908203
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.06397281730200009,
+        "same stone": 0.016635040710322034,
+        "same potion": 0.1411514910326517,
+        "answer stone": 0.029144643566989002,
+        "neither": 0.749096007139053
+       },
+       "argmax class": {
+        "null": 0.20125786163522014,
+        "same stone": 0.03270440251572327,
+        "same potion": 0.1018867924528302,
+        "answer stone": 0.03018867924528302,
+        "neither": 0.6339622641509434
+       },
+       "premise mass": 0.04645504802465439,
+       "top weight": 0.19334076344966888,
+       "entropy bits": 4.078690528869629
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.005356527174543785,
+        "same stone": 0.06397030028871864,
+        "same potion": 0.8370333395913961,
+        "answer stone": 0.004287088706121005,
+        "neither": 0.08935274410860093
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0012578616352201257,
+        "same potion": 0.9987421383647799,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.313713014125824,
+       "top weight": 0.3337264657020569,
+       "entropy bits": 3.1764702796936035
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.006254923568581635,
+        "same stone": 0.4526722599379328,
+        "same potion": 0.006749219047992912,
+        "answer stone": 0.04054298969322476,
+        "neither": 0.4937806074693018
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.46750524109014674,
+        "same potion": 0.0,
+        "answer stone": 0.0649895178197065,
+        "neither": 0.46750524109014674
+       },
+       "premise mass": 0.09793666750192642,
+       "top weight": 0.3067666292190552,
+       "entropy bits": 3.1310312747955322
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.1270685590172395,
+     "MI floor": 0.00018000882977135422,
+     "MI without null": 0.1279791218173595,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.011552139048306447,
+        "same stone": 0.08603705681999071,
+        "same potion": 0.25818574920109233,
+        "answer stone": 0.01696037961642572,
+        "neither": 0.6272646768038128
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.05408805031446541,
+        "same potion": 0.4188679245283019,
+        "answer stone": 0.0025157232704402514,
+        "neither": 0.5245283018867924
+       },
+       "premise mass": 0.06533905863761902,
+       "top weight": 0.1420801430940628,
+       "entropy bits": 4.60882568359375
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.01987612784783545,
+        "same stone": 0.4321518728534927,
+        "same potion": 0.11630166996371946,
+        "answer stone": 0.04194500310247885,
+        "neither": 0.3897253254057539
+       },
+       "argmax class": {
+        "null": 0.0033542976939203353,
+        "same stone": 0.5542976939203355,
+        "same potion": 0.08259958071278826,
+        "answer stone": 0.06540880503144654,
+        "neither": 0.2943396226415094
+       },
+       "premise mass": 0.12284805625677109,
+       "top weight": 0.24971099197864532,
+       "entropy bits": 3.717289924621582
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.01358943587828982,
+        "same stone": 0.11740003102019711,
+        "same potion": 0.06861583014434708,
+        "answer stone": 0.019832068535673042,
+        "neither": 0.7805626341756785
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.16771488469601678,
+        "same potion": 0.009643605870020965,
+        "answer stone": 0.0025157232704402514,
+        "neither": 0.820125786163522
+       },
+       "premise mass": 0.05608418211340904,
+       "top weight": 0.14964871108531952,
+       "entropy bits": 4.6544318199157715
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.009156756780932284,
+        "same stone": 0.09172029031387655,
+        "same potion": 0.14480943428987025,
+        "answer stone": 0.010937874743019854,
+        "neither": 0.7433756436972998
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.1312368972746331,
+        "same potion": 0.1379454926624738,
+        "answer stone": 0.0012578616352201257,
+        "neither": 0.7295597484276729
+       },
+       "premise mass": 0.0784527137875557,
+       "top weight": 0.21599481999874115,
+       "entropy bits": 4.099966049194336
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.013888146382444072,
+     "MI floor": 5.1707116624779385e-05,
+     "MI without null": 0.011729833874204136,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.021880459435580913,
+        "same stone": 0.10369954758462353,
+        "same potion": 0.13199286446896863,
+        "answer stone": 0.02530593608332255,
+        "neither": 0.7171211925067742
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.10985324947589098,
+        "same potion": 0.10859538784067085,
+        "answer stone": 0.02348008385744235,
+        "neither": 0.7580712788259958
+       },
+       "premise mass": 0.05427319183945656,
+       "top weight": 0.10041272640228271,
+       "entropy bits": 4.919917583465576
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.028467898423816675,
+        "same stone": 0.1321712779126714,
+        "same potion": 0.13994683393353374,
+        "answer stone": 0.03340826700646547,
+        "neither": 0.6660057224723778
+       },
+       "argmax class": {
+        "null": 0.014255765199161425,
+        "same stone": 0.20545073375262055,
+        "same potion": 0.1262054507337526,
+        "answer stone": 0.04360587002096436,
+        "neither": 0.6104821802935011
+       },
+       "premise mass": 0.04353942349553108,
+       "top weight": 0.12561452388763428,
+       "entropy bits": 4.60880708694458
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.03901448922087312,
+        "same stone": 0.13743111917698284,
+        "same potion": 0.09401596577709201,
+        "answer stone": 0.023089614301232672,
+        "neither": 0.7064488115175716
+       },
+       "argmax class": {
+        "null": 0.07547169811320754,
+        "same stone": 0.2507337526205451,
+        "same potion": 0.01090146750524109,
+        "answer stone": 0.018448637316561847,
+        "neither": 0.6444444444444445
+       },
+       "premise mass": 0.04024003446102142,
+       "top weight": 0.09283433109521866,
+       "entropy bits": 4.955211639404297
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.013932989528344113,
+        "same stone": 0.07629033525301578,
+        "same potion": 0.1858783148432178,
+        "answer stone": 0.0141959836846608,
+        "neither": 0.7097023766995476
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0930817610062893,
+        "same potion": 0.24276729559748428,
+        "answer stone": 0.0067085953878406705,
+        "neither": 0.6574423480083857
+       },
+       "premise mass": 0.04748202860355377,
+       "top weight": 0.16971637308597565,
+       "entropy bits": 4.356707572937012
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.017241379310344827,
+    "all hops": 0.5,
+    "null last hop": 0.02911877394636015,
+    "null all hops": 0.27854406130268206,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.9329140461215933,
+     "acc depth>=2": 0.8543516873889876,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 869,
+        "turned wrong": 0.02761795166858458
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 35,
+        "turned wrong": 0.0
+       },
+       "neither": {
+        "n right": 1335,
+        "turned wrong": 0.024719101123595506
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 126,
+        "turned wrong": 0.015873015873015872
+       },
+       "same potion": {
+        "n right": 960,
+        "turned wrong": 0.020833333333333332
+       },
+       "answer stone": {
+        "n right": 6,
+        "turned wrong": 0.0
+       },
+       "neither": {
+        "n right": 1147,
+        "turned wrong": 0.03051438535309503
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 241,
+        "turned wrong": 0.029045643153526972
+       },
+       "same potion": {
+        "n right": 247,
+        "turned wrong": 0.03643724696356275
+       },
+       "answer stone": {
+        "n right": 43,
+        "turned wrong": 0.16279069767441862
+       },
+       "neither": {
+        "n right": 1708,
+        "turned wrong": 0.01990632318501171
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.9333333333333333,
+     "acc depth>=2": 0.8383658969804618,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 452,
+        "turned wrong": 0.017699115044247787
+       },
+       "same stone": {
+        "n right": 75,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 226,
+        "turned wrong": 0.022123893805309734
+       },
+       "answer stone": {
+        "n right": 63,
+        "turned wrong": 0.015873015873015872
+       },
+       "neither": {
+        "n right": 1423,
+        "turned wrong": 0.027406886858749122
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 8,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 1257,
+        "turned wrong": 0.02386634844868735
+       },
+       "same potion": {
+        "n right": 185,
+        "turned wrong": 0.02702702702702703
+       },
+       "answer stone": {
+        "n right": 141,
+        "turned wrong": 0.06382978723404255
+       },
+       "neither": {
+        "n right": 648,
+        "turned wrong": 0.013888888888888888
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 32,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 468,
+        "turned wrong": 0.023504273504273504
+       },
+       "same potion": {
+        "n right": 282,
+        "turned wrong": 0.02127659574468085
+       },
+       "answer stone": {
+        "n right": 93,
+        "turned wrong": 0.10752688172043011
+       },
+       "neither": {
+        "n right": 1364,
+        "turned wrong": 0.01906158357771261
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8742138364779874,
+     "acc depth>=2": 0.7619893428063943,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 2236,
+        "turned wrong": 0.08586762075134168
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 366,
+        "turned wrong": 0.12021857923497267
+       },
+       "same potion": {
+        "n right": 21,
+        "turned wrong": 0.047619047619047616
+       },
+       "answer stone": {
+        "n right": 6,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 1846,
+        "turned wrong": 0.07854821235102925
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 179,
+        "turned wrong": 0.08379888268156424
+       },
+       "same stone": {
+        "n right": 570,
+        "turned wrong": 0.08596491228070176
+       },
+       "same potion": {
+        "n right": 23,
+        "turned wrong": 0.08695652173913043
+       },
+       "answer stone": {
+        "n right": 36,
+        "turned wrong": 0.3333333333333333
+       },
+       "neither": {
+        "n right": 1431,
+        "turned wrong": 0.07966457023060797
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.9186582809224318,
+     "acc depth>=2": 0.822380106571936,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 1064,
+        "turned wrong": 0.03007518796992481
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 140,
+        "turned wrong": 0.07857142857142857
+       },
+       "neither": {
+        "n right": 1035,
+        "turned wrong": 0.030917874396135265
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 312,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 318,
+        "turned wrong": 0.02830188679245283
+       },
+       "answer stone": {
+        "n right": 2,
+        "turned wrong": 0.0
+       },
+       "neither": {
+        "n right": 1607,
+        "turned wrong": 0.04107031736154325
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 217,
+        "turned wrong": 0.02304147465437788
+       },
+       "same potion": {
+        "n right": 535,
+        "turned wrong": 0.05046728971962617
+       },
+       "answer stone": {
+        "n right": 15,
+        "turned wrong": 0.06666666666666667
+       },
+       "neither": {
+        "n right": 1472,
+        "turned wrong": 0.028532608695652172
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.974025974025974
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.7368421052631579
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9452054794520548
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.9060913705583756
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.8244274809160306
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 0.999083409715857
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.875
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 0.999083409715857
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.8892438764643238
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.8845070422535212
+     }
+    }
+   }
+  },
+  "gs": [
+   5.696662902832031,
+   8.182821273803711,
+   6.767666339874268,
+   7.77875280380249
+  ]
+ },
+ "ink-S-softmax_s2": {
+  "T13": {
+   "n": 2385,
+   "acc depth>=1": 0.9383647798742139,
+   "acc depth>=2": 0.8703374777975134,
+   "overlap answer stone & same potion, share of readable": 0.005209643605870022,
+   "class share of readable entries": {
+    "same stone": 0.10692872117400419,
+    "same potion": 0.150125786163522,
+    "answer stone": 0.026677148846960166,
+    "neither": 0.7162683438155136
+   },
+   "T13a": {
+    "hop 0": {
+     "MI bits": 0.523577415495959,
+     "MI floor": 0.0002920111104566878,
+     "MI without null": 0.5242489387775293,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.002028290205781565,
+        "same stone": 0.5538774495479696,
+        "same potion": 0.07505112212362154,
+        "answer stone": 0.012099950352539182,
+        "neither": 0.35694318741747416
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.9962264150943396,
+        "same potion": 0.0012578616352201257,
+        "answer stone": 0.0004192872117400419,
+        "neither": 0.0020964360587002098
+       },
+       "premise mass": 0.06147705391049385,
+       "top weight": 0.24535252153873444,
+       "entropy bits": 4.029528617858887
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.022877969356952722,
+        "same stone": 0.11962629051203498,
+        "same potion": 0.002704009874060016,
+        "answer stone": 0.029237394904877905,
+        "neither": 0.8255543357421267
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.05115303983228511,
+        "same potion": 0.0,
+        "answer stone": 0.029769392033542976,
+        "neither": 0.919077568134172
+       },
+       "premise mass": 0.029859377071261406,
+       "top weight": 0.051786791533231735,
+       "entropy bits": 5.045459270477295
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.0064426274919409925,
+        "same stone": 0.05500641916810185,
+        "same potion": 0.8521856510289311,
+        "answer stone": 0.006369283534020217,
+        "neither": 0.0799960183529808
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.0012578616352201257,
+        "same potion": 0.9987421383647799,
+        "answer stone": 0.0,
+        "neither": 0.0
+       },
+       "premise mass": 0.4054671823978424,
+       "top weight": 0.46429938077926636,
+       "entropy bits": 2.728670358657837
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.007056518170818593,
+        "same stone": 0.2847186750149309,
+        "same potion": 0.2160468598022819,
+        "answer stone": 0.054149475387996554,
+        "neither": 0.4380284699240399
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.042767295597484274,
+        "same potion": 0.3178197064989518,
+        "answer stone": 0.08637316561844864,
+        "neither": 0.5530398322851153
+       },
+       "premise mass": 0.29543784260749817,
+       "top weight": 0.3971831798553467,
+       "entropy bits": 2.4370760917663574
+      }
+     }
+    },
+    "hop 1": {
+     "MI bits": 0.10960480323634383,
+     "MI floor": 0.00013763639726693716,
+     "MI without null": 0.1077064837268826,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.015339484529675177,
+        "same stone": 0.187351263117873,
+        "same potion": 0.11659039941419158,
+        "answer stone": 0.028192106642383512,
+        "neither": 0.652526746562192
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.3161425576519916,
+        "same potion": 0.06457023060796646,
+        "answer stone": 0.026415094339622643,
+        "neither": 0.5928721174004193
+       },
+       "premise mass": 0.05853700265288353,
+       "top weight": 0.13561300933361053,
+       "entropy bits": 4.640937805175781
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.012388409408633314,
+        "same stone": 0.07428038217502195,
+        "same potion": 0.35106974850473166,
+        "answer stone": 0.015820177667139713,
+        "neither": 0.5464412818352381
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.01928721174004193,
+        "same potion": 0.6385744234800839,
+        "answer stone": 0.0004192872117400419,
+        "neither": 0.3417190775681342
+       },
+       "premise mass": 0.06953448802232742,
+       "top weight": 0.15283110737800598,
+       "entropy bits": 4.541696548461914
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.04394530252840534,
+        "same stone": 0.4024439561182723,
+        "same potion": 0.06772384243993873,
+        "answer stone": 0.03558860368532689,
+        "neither": 0.4502982947249083
+       },
+       "argmax class": {
+        "null": 0.031865828092243184,
+        "same stone": 0.6339622641509434,
+        "same potion": 0.01928721174004193,
+        "answer stone": 0.04863731656184486,
+        "neither": 0.2662473794549266
+       },
+       "premise mass": 0.08580856025218964,
+       "top weight": 0.21325254440307617,
+       "entropy bits": 4.049764156341553
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.031318283855790115,
+        "same stone": 0.2918270249091542,
+        "same potion": 0.1626264747263438,
+        "answer stone": 0.04818280291025072,
+        "neither": 0.46604541372703057
+       },
+       "argmax class": {
+        "null": 0.008385744234800839,
+        "same stone": 0.31907756813417193,
+        "same potion": 0.11446540880503145,
+        "answer stone": 0.0880503144654088,
+        "neither": 0.470020964360587
+       },
+       "premise mass": 0.14179500937461853,
+       "top weight": 0.24993158876895905,
+       "entropy bits": 3.7890682220458984
+      }
+     }
+    },
+    "hop 2": {
+     "MI bits": 0.00691050521017139,
+     "MI floor": 2.6069344635934076e-05,
+     "MI without null": 0.002054604801866853,
+     "per head": {
+      "head 0": {
+       "mass": {
+        "null": 0.05872010057577297,
+        "same stone": 0.09170693879277374,
+        "same potion": 0.11330850893705771,
+        "answer stone": 0.029767605023306307,
+        "neither": 0.7064968470694883
+       },
+       "argmax class": {
+        "null": 0.11823899371069183,
+        "same stone": 0.0930817610062893,
+        "same potion": 0.08343815513626834,
+        "answer stone": 0.03312368972746331,
+        "neither": 0.6721174004192872
+       },
+       "premise mass": 0.042784854769706726,
+       "top weight": 0.12283992767333984,
+       "entropy bits": 4.696568489074707
+      },
+      "head 1": {
+       "mass": {
+        "null": 0.01661491409037848,
+        "same stone": 0.1058156199802096,
+        "same potion": 0.14078691893450493,
+        "answer stone": 0.01709384230264234,
+        "neither": 0.719688704978495
+       },
+       "argmax class": {
+        "null": 0.0,
+        "same stone": 0.21174004192872117,
+        "same potion": 0.13039832285115305,
+        "answer stone": 0.0020964360587002098,
+        "neither": 0.6557651991614256
+       },
+       "premise mass": 0.045567311346530914,
+       "top weight": 0.1011091023683548,
+       "entropy bits": 4.871638774871826
+      },
+      "head 2": {
+       "mass": {
+        "null": 0.034720489438974635,
+        "same stone": 0.09075178708490649,
+        "same potion": 0.11646254069329995,
+        "answer stone": 0.02184567410280182,
+        "neither": 0.7362195103298443
+       },
+       "argmax class": {
+        "null": 0.070020964360587,
+        "same stone": 0.09224318658280922,
+        "same potion": 0.055345911949685536,
+        "answer stone": 0.016352201257861635,
+        "neither": 0.7660377358490567
+       },
+       "premise mass": 0.04171315208077431,
+       "top weight": 0.08941095322370529,
+       "entropy bits": 4.9247870445251465
+      },
+      "head 3": {
+       "mass": {
+        "null": 0.04497056464729069,
+        "same stone": 0.07896651454121988,
+        "same potion": 0.12079014671767282,
+        "answer stone": 0.021819662841415694,
+        "neither": 0.7334531115161048
+       },
+       "argmax class": {
+        "null": 0.07631027253668764,
+        "same stone": 0.05157232704402516,
+        "same potion": 0.08008385744234801,
+        "answer stone": 0.018029350104821804,
+        "neither": 0.7740041928721174
+       },
+       "premise mass": 0.06258756667375565,
+       "top weight": 0.11309579014778137,
+       "entropy bits": 4.7884955406188965
+      }
+     }
+    }
+   },
+   "T13b": {
+    "last hop": 0.01532567049808429,
+    "all hops": 0.4731800766283525,
+    "null last hop": 0.024137931034482762,
+    "null all hops": 0.2614942528735632,
+    "n": 522
+   },
+   "T13c": {
+    "head 0": {
+     "acc depth>=1": 0.9140461215932913,
+     "acc depth>=2": 0.7992895204262878,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 2230,
+        "turned wrong": 0.04394618834080718
+       },
+       "same potion": {
+        "n right": 2,
+        "turned wrong": 0.0
+       },
+       "answer stone": {
+        "n right": 1,
+        "turned wrong": 0.0
+       },
+       "neither": {
+        "n right": 5,
+        "turned wrong": 0.0
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 743,
+        "turned wrong": 0.016150740242261104
+       },
+       "same potion": {
+        "n right": 138,
+        "turned wrong": 0.043478260869565216
+       },
+       "answer stone": {
+        "n right": 51,
+        "turned wrong": 0.21568627450980393
+       },
+       "neither": {
+        "n right": 1306,
+        "turned wrong": 0.052833078101071976
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 279,
+        "turned wrong": 0.025089605734767026
+       },
+       "same stone": {
+        "n right": 219,
+        "turned wrong": 0.0091324200913242
+       },
+       "same potion": {
+        "n right": 169,
+        "turned wrong": 0.0650887573964497
+       },
+       "answer stone": {
+        "n right": 67,
+        "turned wrong": 0.16417910447761194
+       },
+       "neither": {
+        "n right": 1504,
+        "turned wrong": 0.04454787234042553
+       }
+      }
+     }
+    },
+    "head 1": {
+     "acc depth>=1": 0.9140461215932913,
+     "acc depth>=2": 0.8294849023090586,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 112,
+        "turned wrong": 0.03571428571428571
+       },
+       "same potion": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "answer stone": {
+        "n right": 54,
+        "turned wrong": 0.12962962962962962
+       },
+       "neither": {
+        "n right": 2072,
+        "turned wrong": 0.03861003861003861
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 44,
+        "turned wrong": 0.045454545454545456
+       },
+       "same potion": {
+        "n right": 1466,
+        "turned wrong": 0.017735334242837655
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 728,
+        "turned wrong": 0.08653846153846154
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 481,
+        "turned wrong": 0.02702702702702703
+       },
+       "same potion": {
+        "n right": 297,
+        "turned wrong": 0.010101010101010102
+       },
+       "answer stone": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "neither": {
+        "n right": 1457,
+        "turned wrong": 0.05147563486616335
+       }
+      }
+     }
+    },
+    "head 2": {
+     "acc depth>=1": 0.8955974842767296,
+     "acc depth>=2": 0.8099467140319716,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 3,
+        "turned wrong": 0.0
+       },
+       "same potion": {
+        "n right": 2235,
+        "turned wrong": 0.059507829977628636
+       },
+       "answer stone": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "neither": {
+        "n right": 0,
+        "turned wrong": null
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 73,
+        "turned wrong": 0.0821917808219178
+       },
+       "same stone": {
+        "n right": 1443,
+        "turned wrong": 0.05405405405405406
+       },
+       "same potion": {
+        "n right": 45,
+        "turned wrong": 0.022222222222222223
+       },
+       "answer stone": {
+        "n right": 99,
+        "turned wrong": 0.15151515151515152
+       },
+       "neither": {
+        "n right": 578,
+        "turned wrong": 0.05709342560553633
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 165,
+        "turned wrong": 0.030303030303030304
+       },
+       "same stone": {
+        "n right": 203,
+        "turned wrong": 0.06896551724137931
+       },
+       "same potion": {
+        "n right": 124,
+        "turned wrong": 0.08870967741935484
+       },
+       "answer stone": {
+        "n right": 33,
+        "turned wrong": 0.21212121212121213
+       },
+       "neither": {
+        "n right": 1713,
+        "turned wrong": 0.05604203152364273
+       }
+      }
+     }
+    },
+    "head 3": {
+     "acc depth>=1": 0.9010482180293501,
+     "acc depth>=2": 0.7886323268206039,
+     "by argmax class in the intact run": {
+      "hop 0": {
+       "null": {
+        "n right": 0,
+        "turned wrong": null
+       },
+       "same stone": {
+        "n right": 85,
+        "turned wrong": 0.16470588235294117
+       },
+       "same potion": {
+        "n right": 757,
+        "turned wrong": 0.005284015852047556
+       },
+       "answer stone": {
+        "n right": 178,
+        "turned wrong": 0.056179775280898875
+       },
+       "neither": {
+        "n right": 1218,
+        "turned wrong": 0.07389162561576355
+       }
+      },
+      "hop 1": {
+       "null": {
+        "n right": 20,
+        "turned wrong": 0.05
+       },
+       "same stone": {
+        "n right": 741,
+        "turned wrong": 0.0310391363022942
+       },
+       "same potion": {
+        "n right": 259,
+        "turned wrong": 0.02702702702702703
+       },
+       "answer stone": {
+        "n right": 190,
+        "turned wrong": 0.10526315789473684
+       },
+       "neither": {
+        "n right": 1028,
+        "turned wrong": 0.0651750972762646
+       }
+      },
+      "hop 2": {
+       "null": {
+        "n right": 181,
+        "turned wrong": 0.0
+       },
+       "same stone": {
+        "n right": 115,
+        "turned wrong": 0.05217391304347826
+       },
+       "same potion": {
+        "n right": 178,
+        "turned wrong": 0.033707865168539325
+       },
+       "answer stone": {
+        "n right": 36,
+        "turned wrong": 0.1111111111111111
+       },
+       "neither": {
+        "n right": 1728,
+        "turned wrong": 0.059027777777777776
+       }
+      }
+     }
+    }
+   },
+   "T13d": {
+    "by rule": {
+     "CNT_S": {
+      "n": 77,
+      "acc": 0.987012987012987
+     },
+     "PAIR": {
+      "n": 38,
+      "acc": 0.6578947368421053
+     },
+     "PSTAY": {
+      "n": 219,
+      "acc": 0.9360730593607306
+     },
+     "SIDE": {
+      "n": 394,
+      "acc": 0.9441624365482234
+     },
+     "SQUARE": {
+      "n": 262,
+      "acc": 0.8244274809160306
+     },
+     "STAYS": {
+      "n": 1091,
+      "acc": 1.0
+     },
+     "UNDO": {
+      "n": 304,
+      "acc": 0.8322368421052632
+     }
+    },
+    "by premises": {
+     "1-2": {
+      "n": 1091,
+      "acc": 1.0
+     },
+     "3": {
+      "n": 939,
+      "acc": 0.8796592119275826
+     },
+     ">=4": {
+      "n": 355,
+      "acc": 0.9042253521126761
+     }
+    }
+   }
+  },
+  "gs": [
+   7.29329252243042,
+   5.276001453399658,
+   8.115212440490723,
+   8.310661315917969
+  ]
+ }
+}

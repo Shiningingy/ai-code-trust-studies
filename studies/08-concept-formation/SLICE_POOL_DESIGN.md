@@ -43,7 +43,7 @@ Everything else is secondary and labelled exploratory. There is no multiplicity 
 - the 95% CI excludes 0. The CI comes from a bootstrap over episodes: resample the probe's episodes, which are the same set for every seed, and average the per-seed paired differences;
 - the seed-mean gap is at least 3 points.
 
-The bootstrap ignores the variation between seeds. With 3 seeds, all three having the same sign happens by chance with probability 1/4 per direction, so a claim stays "suggestive" (review). A gap under 3 points is reported as unresolved.
+The bootstrap ignores the variation between seeds. With 3 seeds, all three having the same sign happens by chance with probability 1/4 per direction (correction 2026-12-31, after the runs: 1/8 per direction, 1/4 for either direction), so a claim stays "suggestive" (review). A gap under 3 points is reported as unresolved.
 
 **The aggregation confound (review must-fix 1).** The softmax read is mostly broad pooling: at the exam read a head's top weight averages 0.04-0.32 and its entropy is 3.3-5.1 bits (about 10-35 entries). It is not a blend of two memories. The counting rules (CNT_S, CNT_P, PAIR) and SIDE pool many premises. A loss of hard-head against softmax therefore says "pooling helps" before it says "blending helps". The test is stated in advance: if pooling is the cause, hard-head's loss against softmax is larger on items with >= 4 direct premises than on items with 3 (T13d). top3-head reads at most 3 entries per head and blends only those.
 

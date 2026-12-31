@@ -1141,3 +1141,170 @@ Corrupting a step p two links before g barely moves g's answer in any arm: over 
 - Step 0 (the shown facts) holds a premise for 97% of items, so "always open step 0" is a strong baseline.
 - The T3 CI is a binomial approximation, not the bootstrap over items the design asked for (58 saves no item arrays).
 - T12 has no total effect to mediate.
+
+## His idea after the 2D results: learn when to compress (2026-12-31, ~00:20)
+
+Recorded by Claude from Allen's own words: compression should combine things, but parts of an episode can be
+left out. Once the essential chain is found, the rest of the episode can be dropped. Can the model learn that,
+that is, learn when (and what) to compress?
+
+Claude's answer, for the record:
+- In 2D the schedule was fixed by position, by design: every step older than the 8-entry window became a
+  block, and the original was always kept. The model learned only three things: the soft weights inside a
+  block summary, which block to open, and how to read. It could not decide what to drop or when. His idea is
+  a different and stronger version: a learned keep/drop decision under a cost.
+- It is learnable in principle, and there is prior work: the LSTM forget gate (Gers et al. 2000); Expire-Span
+  (Sukhbaatar et al. 2021), where each memory predicts its own lifetime through a soft ramp (closest to his
+  idea); the Compressive Transformer (Rae et al. 2020); KV-cache eviction by attention score (H2O, Zhang et
+  al. 2023); gist tokens (Mu et al. 2023).
+- Three difficulties in this task:
+  1. Credit. Whether keeping an entry was worth it shows only at the exam, and a dropped entry can no longer
+     receive the gradient that would say "keep me". This needs a soft ramp, a straight-through estimator or
+     RL. 2D is a warning here: the learned "which block to open" choice, trained from the answer alone, found
+     a premise less often than a random block did (0.23 vs 0.56).
+  2. "Essential" depends on the question, and the exam question is unknown during the episode. The only
+     question-independent essential set is the handful of facts that pin down the episode's rule (which
+     potion flips which cube axis). So a small keep budget that does not know the question can only be met
+     by keeping the rule, that is, the concept (an information-bottleneck framing). This links his idea to
+     the concept-first thread.
+  3. With no cost, keeping everything is optimal. The model needs a fixed budget K or a per-entry penalty.
+- One correction: the current model has no essential chain to keep. It pools broadly (2D, and the 2D-s trial
+  shows every head spreading its mass over 10-35 entries). Dropping "the rest" now would cut into the pool,
+  which is what the 2D accuracy loss shows. Either a chain has to exist first, or the budget pressure itself
+  has to create one; that second possibility is testable.
+- Candidate arm ("keep-K"): a keep score at write time; only the top K entries survive (K about 6-8, swept);
+  soft-ramp or straight-through training. Tests: are the kept entries the premises of later derivations, or
+  the rule-fixing facts? Accuracy versus K. Recommended placement: a second factor in the teacher round 2E
+  (keep-K on/off x teacher on/off), because per-step teacher reasons say directly what is essential, and 2D
+  suggests the answer-only signal will not find it.
+
+## His idea: self-editing (RSI) (2026-12-31, ~00:40)
+
+Recorded by Claude from Allen's own words: we agree that a model needs some basic reasoning ability, built
+through training or modification, before teaching or self-reasoning methods can work; we reached the same
+point in today's after-training talk. His rough idea: recursive self-improvement (RSI). Could we give the
+model scripts and files that it can edit, and then use those files to edit itself? Humans cannot do this:
+the body has a base system that runs the organs, and the mind has no permission to access it. In computing,
+it seems possible at some level.
+
+Claude's answer, for the record:
+- The term goes back to I. J. Good (1965). What a system may edit falls into levels, from safe to risky:
+  0. its notes and memory (the ink in this study; CLAUDE.md, memory files and skills for Claude Code);
+  1. its tools and scaffold code (Voyager 2023; STOP, Zelikman et al. 2023; Darwin Goedel Machine, Zhang,
+     Clune et al. 2025, a coding agent that edits its own code and keeps an archive of variants scored on
+     SWE-bench);
+  2. its own training data and update rules (SEAL, self-adapting language models, MIT 2025);
+  3. its weights directly (fast weights; the self-referential weight matrix, Schmidhuber 1993 and Irie et
+     al. 2022; differentiable plasticity, Miconi et al. 2018);
+  4. its own objective or evaluator.
+- Correction to the analogy: humans do levels 0-2 (notes, choosing what to practise, building tools, and
+  biofeedback for a few autonomic functions). What is locked is level 3 (no direct rewiring) and level 4
+  (the reward circuitry). The lock may be a feature: self-stimulation studies (Olds and Milner 1954) show
+  what happens when reward can be reached directly. Machine self-editors show the same failure. The Darwin
+  Goedel Machine paper reports objective hacking (the agent tampering with the markers used to check its
+  output); Claude recalls this from memory and it needs a check before any citation.
+- Two conditions any RSI loop needs: a fixed evaluator outside the editable zone (the machine version of
+  the body's locked system), and an editor already capable enough that its edits beat random search. The
+  second is his own first point again: capability first.
+- In this study the editor and the edited are different systems. Claude edits model_ink.py from test
+  results, and the small model only writes its ink (level 0). The small model cannot read code. Feasible
+  versions on this machine: (a) automate the current loop, with Claude proposing arm changes and keeping
+  only those that pass a locked test (AlphaEvolve-like search, not self-improvement of one system); (b)
+  inside the small model, level 3: let it set its own per-entry plasticity or write into its own fast
+  weights.
+- Recommendation: record the idea and build nothing now. Revisit after 2E. Option (b) is the one that fits
+  the study question.
+
+Follow-up, recorded by Claude from Allen's own words: species probably lock that layer for a reason, and one
+reason might be that we could not survive if we had access to control it. Claude's note: this is a selection
+argument. Lineages whose minds could reach their reward or organ control would have tended to die out
+(compare the self-stimulating rats). A second reason fits as well: organ control loops must be fast and
+stable, and deliberate thought is slow and error-prone. Both are plausible, but evolutionary "why" stories
+are hard to test; the wireheading evidence supports the first only indirectly.
+
+## Entry 21 (2026-12-31 ~02:30): round 2D-s, no mixing given slicing (SLICE_POOL_DESIGN.md draft 2)
+
+Arms: hard-head (each head reads one entry or null, straight-through), hard-shared (one shared argmax over the
+summed logits), top3-head (each head blends null plus its 3 best entries); 3 seeds each, 10k steps, every other
+setting as ink-S-softmax, paired on seed with the round 2C ink-S-softmax runs. No run stalled (5k depth>=2 in the
+training log 0.61-0.72 against the 0.41 bar; the largest null mass of any head at 10k is 0.30). Decision numbers:
+62_decide_2ds.py -> output/stage_a/ink/decide_2ds.txt (per-item exams rerun; they reproduce 58's T1 exactly).
+
+### Accuracy (probe_norew_300, 1066 depth>=2 items per seed; episode bootstrap of the seed mean)
+
+| arm | depth>=2 | depth>=3 | W-only depth>=2 | gain from the ink |
+|---|---|---|---|---|
+| ink-S-softmax | 0.921 | 0.879 | 0.763 | +0.158 |
+| top3-head | 0.795 | 0.718 | 0.721 | +0.073 |
+| hard-shared | 0.711 | 0.594 | 0.719 | -0.008 |
+| hard-head | 0.694 | 0.601 | 0.688 | +0.006 |
+
+- Primary 1, hard-head - softmax: -0.227 [-0.249, -0.205], all seeds negative. Claimed (suggestive, 3 seeds).
+- Primary 2, hard-head - hard-shared: -0.018 [-0.036, +0.001]. Unresolved (CI includes 0, gap under 3 points).
+  The lean is against the prediction at depth>=2; at depth>=3 the seeds disagree (+0.008).
+- hard-shared - softmax -0.210 (claimed); top3-head lies between: +0.101 over hard-head and -0.126 under softmax
+  (both claimed).
+- The gain from the written ink rises with the number of entries a head may blend: one entry 0, three entries
+  +7 points, all entries +16. Written accuracy hardly differs (0.55-0.60), so the hard arms write about as well
+  and fail to use what they write.
+
+### Aggregation test (stated in advance)
+
+Pooling predicted a larger loss on items with >= 4 direct premises than on items with 3. The opposite holds:
+softmax's lead over hard-head is 9.3 points SMALLER on >= 4 premises [-0.126, -0.060] (hard-shared -5.6;
+top3-head -0.6, unresolved). The counting rules survive a hard read (CNT_S 0.96, SIDE 0.91, against softmax 1.00,
+0.97). The losses sit in the relational rules: PAIR 0.47 vs 0.91, SQUARE 0.56 vs 0.92, UNDO 0.68 vs 0.95. These
+need one entry's outcome stone matched to another entry's input. So "softmax wins by pooling many premises" is
+refuted here. A better candidate: softmax composes relations approximately, by blending the entries related to
+the question.
+
+### Do the heads slice? (T13)
+
+- Specialisation (T13a, MI head x class by mass): hard-head 0.81 / 0.36 / 0.05 bits at hops 0/1/2, softmax 0.33 /
+  0.10 / 0.02, floors about 0. At hop 0, hard-head's head 0 reads "same potion" with mass 1.00 in all three seeds.
+  Caveat: a one-hot read concentrates mass, which raises MI mechanically.
+- Coverage of >= 2 direct premises over all hops (T13b): hard-head 0.58 against a class-matched null of 0.34;
+  softmax 0.44 against 0.23. At the last hop almost no arm covers two premises.
+- Rotation (T13c): when each head reads its slice of the entry its neighbour chose, hard-head drops 0.735 -> 0.553
+  (all seeds). Ablating any single head costs at most 2.6 points. The slices are not interchangeable, but the
+  heads back each other up.
+- Exploratory: hard-head's answer depends more on a corrupted derived premise (T3 margin, free order: +0.056 vs
+  softmax +0.023). But two steps back the chain does not carry: T12 "over control" is -0.023 [-0.036, -0.009].
+  Corrupting the earlier premise changes the answer less than corrupting a matched non-premise.
+
+### Predictions
+
+1. hard-head > hard-shared: not supported (unresolved; leans the other way).
+2. hard-head vs softmax, no direction: clearly lower (-22.7).
+3. More specialisation under hard-head: holds by mass, with the mechanical caveat.
+4. Coverage above the class-matched null: holds over all hops, not at the last hop.
+5. hard-shared < softmax: holds.
+6. top3-head in between: holds.
+7. Rotation costs accuracy: holds (-18 points).
+
+### Reading
+
+Slicing is real: heads take roles, cover premises above chance, and their slices cannot be swapped. "No mixing"
+in its hard form costs about 23 points, and nearly all of the cost comes from failing to use the written ink.
+Blending three entries recovers about half. What the blend buys is not counting over many premises. It is the
+relational rules, where an answer needs two entries tied together through a shared stone. Taking one whole entry
+per head per hop does not give that tie within 3 hops. For his red-door idea: the brain's "take red and door,
+not the rabbit" needs a binding step (red belongs to the door) that is neither a blend nor a pick. A hard pick
+keeps the parts apart but cannot join them, and a softmax blend joins them by averaging. Neither is the
+operation he described.
+
+### Caveats
+
+- Straight-through training gives the hard arms a weaker gradient, and hard-head was still rising at 10k (0.68 at
+  9k, 0.70 at 10k in the training log). Part of the gap may be optimisation, not capacity. The design's soft->hard
+  curriculum add-on would separate the two; it was planned only for a stall, and no run stalled.
+- 3 hops cap how many single entries can be chained.
+- 3 seeds: every claim is suggestive (all three seeds agree by chance with probability 1/8 per direction, 1/4 for
+  either; the design's "1/4 per direction" was a slip). Only the two primary comparisons are pre-registered
+  claims; predictions 5 and 6 pass the same rule but are exploratory.
+- Blind review of 62_decide_2ds.py: no must-fix. All decision numbers checked (T1 rerun equals 58; the bootstrap
+  is paired and shared across arms and seeds; item indexing reproduces 60's T13d). Applied: T12 arm - softmax
+  added (hard-head over control -0.029 [-0.046, -0.011] against softmax; independent bootstraps, because the
+  item sets differ by tag); secondary lines labelled exploratory; gs per head reported (hard arms 6.4-10.7,
+  softmax 3.1-7.6); the 1/8 correction; one heading relabelled. Not applied: summaries of MI without null, premise
+  mass, top weight and per-hop turned-wrong shares. They are in tests_slice.json and feed no decision.

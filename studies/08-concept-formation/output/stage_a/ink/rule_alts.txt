@@ -1,0 +1,84 @@
+Exploratory (asked for after 2E). probe_norew_300, scored exam items at closure depth >= 2: 1066 items.
+rule = the rule of the derivation derive.closure keeps = the FIRST rule in its code order that fires (STAYS, UNDO,
+  PSTAY, SQUARE, CNT_S, CNT_P, SIDE, PAIR); 'multi' = share of items another rule also derives.
+n_der = distinct one-step derivations from facts known before the fact's closure round: (rule, core premises),
+  where several witnesses of the same partnership (UNDO, PSTAY) or of 'not partners' (SIDE) count once;
+  n_evid = the same with every witness counted (the first version's n_alt; blind review: it counts evidence).
+Accuracy = seed mean of each arm's per-item right/wrong (the arrays behind 58's T1).
+CI = episode bootstrap of the seed mean (2000 draws, the same draws for every seed and comparison).
+
+1. Per rule (depth >= 2): items, mean n_der, mean n_evid, share with n_der = 1, multi
+   rule        n  n_der  n_evid  der=1  multi |   teach-S   teach-R  teach-Rc teach-R-l teach-S-l ink-S-sof top3-head hard-head hard-shar
+   STAYS      58   2.84    7.02   0.00   1.00 |     0.994     1.000     0.994     0.989     0.994     0.994     0.977     0.966     0.977
+   PSTAY      95   1.67    5.28   0.55   0.45 |     0.933     0.933     0.940     0.937     0.947     0.933     0.909     0.912     0.874
+   SIDE      333   1.11    4.25   0.89   0.00 |     0.947     0.946     0.947     0.946     0.936     0.955     0.899     0.915     0.895
+   CNT_S      57   1.65    3.33   0.49   0.51 |     0.971     0.971     0.977     0.959     0.947     0.994     0.947     0.947     0.971
+   UNDO      181   1.68    2.62   0.51   0.49 |     0.893     0.797     0.757     0.866     0.906     0.886     0.738     0.517     0.538
+   SQUARE    246   1.21    1.21   0.83   0.15 |     0.870     0.728     0.642     0.825     0.892     0.881     0.630     0.431     0.496
+   PAIR       96   1.00    1.00   1.00   0.00 |     0.840     0.799     0.701     0.819     0.872     0.872     0.646     0.399     0.476
+
+2. Rule type with the number of derivations held fixed: items with exactly one derivation (n_der = 1),
+   relational rules (UNDO, SQUARE, PAIR) vs the rest; gap = arm - baseline
+   teach-R - teach-S, n_der=1, relational   -0.102 [-0.138, -0.064]  seeds -0.183 -0.043 -0.081  n 394 (85 episodes)
+   teach-R - teach-S, n_der=1, other rules  -0.002 [-0.016, +0.013]  seeds +0.005 +0.019 -0.029  n 376 (117 episodes)
+   teach-Rc - teach-S, n_der=1, relational  -0.173 [-0.215, -0.133]  seeds -0.178 -0.142 -0.201  n 394 (85 episodes)
+   teach-Rc - teach-S, n_der=1, other rules +0.003 [-0.012, +0.019]  seeds +0.000 +0.003 +0.005  n 376 (117 episodes)
+   teach-R-left - teach-S-left, n_der=1, relational -0.052 [-0.082, -0.024]  seeds -0.104 -0.015 -0.038  n 394 (85 episodes)
+   teach-R-left - teach-S-left, n_der=1, other rules +0.001 [-0.013, +0.016]  seeds +0.021 +0.000 -0.019  n 376 (117 episodes)
+   top3-head - ink-S-softmax, n_der=1, relational -0.227 [-0.272, -0.183]  seeds -0.231 -0.162 -0.287  n 394 (85 episodes)
+   top3-head - ink-S-softmax, n_der=1, other rules -0.045 [-0.064, -0.026]  seeds -0.051 -0.032 -0.053  n 376 (117 episodes)
+   hard-head - ink-S-softmax, n_der=1, relational -0.424 [-0.465, -0.380]  seeds -0.467 -0.414 -0.391  n 394 (85 episodes)
+   hard-head - ink-S-softmax, n_der=1, other rules -0.029 [-0.048, -0.011]  seeds -0.011 -0.037 -0.040  n 376 (117 episodes)
+   hard-shared - ink-S-softmax, n_der=1, relational -0.366 [-0.407, -0.326]  seeds -0.378 -0.353 -0.368  n 394 (85 episodes)
+   hard-shared - ink-S-softmax, n_der=1, other rules -0.040 [-0.058, -0.024]  seeds -0.035 -0.048 -0.037  n 376 (117 episodes)
+
+3. Number of derivations within a rule (n_der 1 vs 2+), where both bins have >= 15 items
+   UNDO teach-R - teach-S, n_der=1          -0.072 [-0.138, -0.010]  seeds -0.118 -0.086 -0.011  n 93 (50 episodes)
+   UNDO teach-R - teach-S, n_der>=2         -0.121 [-0.173, -0.073]  seeds -0.159 -0.057 -0.148  n 88 (54 episodes)
+   UNDO teach-Rc - teach-S, n_der=1         -0.093 [-0.149, -0.040]  seeds -0.108 -0.118 -0.054  n 93 (50 episodes)
+   UNDO teach-Rc - teach-S, n_der>=2        -0.182 [-0.252, -0.117]  seeds -0.205 -0.159 -0.182  n 88 (54 episodes)
+   UNDO teach-R-left - teach-S-left, n_der=1 -0.036 [-0.090, +0.020]  seeds -0.054 -0.054 +0.000  n 93 (50 episodes)
+   UNDO teach-R-left - teach-S-left, n_der>=2 -0.045 [-0.080, -0.011]  seeds -0.068 -0.045 -0.023  n 88 (54 episodes)
+   UNDO top3-head - ink-S-softmax, n_der=1  -0.158 [-0.237, -0.084]  seeds -0.237 -0.151 -0.086  n 93 (50 episodes)
+   UNDO top3-head - ink-S-softmax, n_der>=2 -0.136 [-0.198, -0.081]  seeds -0.125 -0.091 -0.193  n 88 (54 episodes)
+   UNDO hard-head - ink-S-softmax, n_der=1  -0.366 [-0.432, -0.301]  seeds -0.398 -0.441 -0.258  n 93 (50 episodes)
+   UNDO hard-head - ink-S-softmax, n_der>=2 -0.371 [-0.438, -0.304]  seeds -0.341 -0.409 -0.364  n 88 (54 episodes)
+   UNDO hard-shared - ink-S-softmax, n_der=1 -0.344 [-0.427, -0.269]  seeds -0.355 -0.333 -0.344  n 93 (50 episodes)
+   UNDO hard-shared - ink-S-softmax, n_der>=2 -0.352 [-0.431, -0.275]  seeds -0.341 -0.352 -0.364  n 88 (54 episodes)
+   SQUARE teach-R - teach-S, n_der=1        -0.145 [-0.186, -0.100]  seeds -0.234 -0.063 -0.137  n 205 (81 episodes)
+   SQUARE teach-R - teach-S, n_der>=2       -0.130 [-0.228, -0.046]  seeds -0.220 +0.024 -0.195  n 41 (28 episodes)
+   SQUARE teach-Rc - teach-S, n_der=1       -0.226 [-0.280, -0.173]  seeds -0.205 -0.190 -0.283  n 205 (81 episodes)
+   SQUARE teach-Rc - teach-S, n_der>=2      -0.236 [-0.333, -0.136]  seeds -0.073 -0.293 -0.341  n 41 (28 episodes)
+   SQUARE teach-R-left - teach-S-left, n_der=1 -0.060 [-0.098, -0.021]  seeds -0.117 -0.010 -0.054  n 205 (81 episodes)
+   SQUARE teach-R-left - teach-S-left, n_der>=2 -0.098 [-0.167, -0.035]  seeds -0.146 -0.049 -0.098  n 41 (28 episodes)
+   SQUARE top3-head - ink-S-softmax, n_der=1 -0.259 [-0.314, -0.204]  seeds -0.220 -0.166 -0.390  n 205 (81 episodes)
+   SQUARE top3-head - ink-S-softmax, n_der>=2 -0.211 [-0.302, -0.116]  seeds -0.195 -0.049 -0.390  n 41 (28 episodes)
+   SQUARE hard-head - ink-S-softmax, n_der=1 -0.428 [-0.481, -0.368]  seeds -0.439 -0.400 -0.444  n 205 (81 episodes)
+   SQUARE hard-head - ink-S-softmax, n_der>=2 -0.561 [-0.648, -0.474]  seeds -0.512 -0.610 -0.561  n 41 (28 episodes)
+   SQUARE hard-shared - ink-S-softmax, n_der=1 -0.363 [-0.420, -0.305]  seeds -0.380 -0.361 -0.346  n 205 (81 episodes)
+   SQUARE hard-shared - ink-S-softmax, n_der>=2 -0.496 [-0.604, -0.378]  seeds -0.585 -0.415 -0.488  n 41 (28 episodes)
+   PSTAY teach-R - teach-S, n_der=1         +0.006 [-0.052, +0.066]  seeds +0.019 +0.038 -0.038  n 52 (41 episodes)
+   PSTAY teach-R - teach-S, n_der>=2        -0.008 [-0.048, +0.030]  seeds -0.023 +0.023 -0.023  n 43 (36 episodes)
+   PSTAY teach-Rc - teach-S, n_der=1        +0.019 [-0.039, +0.083]  seeds +0.000 +0.038 +0.019  n 52 (41 episodes)
+   PSTAY teach-Rc - teach-S, n_der>=2       -0.008 [-0.048, +0.033]  seeds -0.023 +0.023 -0.023  n 43 (36 episodes)
+   PSTAY teach-R-left - teach-S-left, n_der=1 -0.045 [-0.095, +0.000]  seeds -0.019 -0.077 -0.038  n 52 (41 episodes)
+   PSTAY teach-R-left - teach-S-left, n_der>=2 +0.031 [-0.019, +0.091]  seeds +0.070 +0.000 +0.023  n 43 (36 episodes)
+   PSTAY top3-head - ink-S-softmax, n_der=1 -0.006 [-0.070, +0.061]  seeds -0.019 +0.019 -0.019  n 52 (41 episodes)
+   PSTAY top3-head - ink-S-softmax, n_der>=2 -0.047 [-0.083, -0.015]  seeds -0.023 -0.023 -0.093  n 43 (36 episodes)
+   PSTAY hard-head - ink-S-softmax, n_der=1 +0.006 [-0.049, +0.055]  seeds +0.058 -0.038 +0.000  n 52 (41 episodes)
+   PSTAY hard-head - ink-S-softmax, n_der>=2 -0.054 [-0.090, -0.021]  seeds +0.000 -0.023 -0.140  n 43 (36 episodes)
+   PSTAY hard-shared - ink-S-softmax, n_der=1 -0.032 [-0.091, +0.021]  seeds +0.000 -0.058 -0.038  n 52 (41 episodes)
+   PSTAY hard-shared - ink-S-softmax, n_der>=2 -0.093 [-0.152, -0.042]  seeds -0.070 -0.140 -0.070  n 43 (36 episodes)
+   SIDE teach-R - teach-S, n_der=1          +0.000 [-0.015, +0.015]  seeds +0.003 +0.020 -0.024  n 296 (114 episodes)
+   SIDE teach-R - teach-S, n_der>=2         -0.009 [-0.077, +0.053]  seeds -0.081 +0.054 +0.000  n 37 (33 episodes)
+   SIDE teach-Rc - teach-S, n_der=1         +0.002 [-0.013, +0.018]  seeds +0.007 -0.003 +0.003  n 296 (114 episodes)
+   SIDE teach-Rc - teach-S, n_der>=2        -0.018 [-0.094, +0.051]  seeds -0.108 +0.027 +0.027  n 37 (33 episodes)
+   SIDE teach-R-left - teach-S-left, n_der=1 +0.008 [-0.008, +0.025]  seeds +0.030 +0.010 -0.017  n 296 (114 episodes)
+   SIDE teach-R-left - teach-S-left, n_der>=2 +0.027 [-0.021, +0.083]  seeds +0.081 +0.081 -0.081  n 37 (33 episodes)
+   SIDE top3-head - ink-S-softmax, n_der=1  -0.052 [-0.071, -0.032]  seeds -0.054 -0.037 -0.064  n 296 (114 episodes)
+   SIDE top3-head - ink-S-softmax, n_der>=2 -0.090 [-0.167, -0.014]  seeds -0.135 -0.054 -0.081  n 37 (33 episodes)
+   SIDE hard-head - ink-S-softmax, n_der=1  -0.032 [-0.053, -0.011]  seeds -0.017 -0.030 -0.047  n 296 (114 episodes)
+   SIDE hard-head - ink-S-softmax, n_der>=2 -0.108 [-0.190, -0.035]  seeds -0.135 -0.108 -0.081  n 37 (33 episodes)
+   SIDE hard-shared - ink-S-softmax, n_der=1 -0.045 [-0.065, -0.026]  seeds -0.044 -0.051 -0.041  n 296 (114 episodes)
+   SIDE hard-shared - ink-S-softmax, n_der>=2 -0.180 [-0.286, -0.083]  seeds -0.216 -0.162 -0.162  n 37 (33 episodes)
+

@@ -1,0 +1,48 @@
+Exploratory. Wrong answers at closure depth >= 2, probe_norew_300; shares of the wrong answers, seed mean.
+move items: 523, stays items: 543
+
+chance (uniform over the 7 wrong stones), move items: said stays (query stone) 0.14; a premise's result 0.24; other neighbour 0.25; other stone 0.36; not a stone 0.00
+
+teach-S        accuracy move 0.873 (0.885 0.880 0.853) | stays 0.952 (0.954 0.952 0.950)
+   wrong on move items (n/seed 60 63 77): said stays (query stone) 0.39; a premise's result 0.18; other neighbour 0.05; other stone 0.38; not a stone 0.00
+   wrong on stays items (n/seed 25 26 27): a neighbour 0.85; other stone 0.15; not a stone 0.00
+teach-R        accuracy move 0.765 (0.704 0.839 0.751) | stays 0.952 (0.952 0.972 0.932)
+   wrong on move items (n/seed 155 84 130): said stays (query stone) 0.28; a premise's result 0.13; other neighbour 0.08; other stone 0.51; not a stone 0.00
+   wrong on stays items (n/seed 26 15 37): a neighbour 0.91; other stone 0.09; not a stone 0.00
+teach-Rc       accuracy move 0.693 (0.711 0.723 0.644) | stays 0.954 (0.948 0.958 0.956)
+   wrong on move items (n/seed 151 145 186): said stays (query stone) 0.26; a premise's result 0.20; other neighbour 0.05; other stone 0.49; not a stone 0.00
+   wrong on stays items (n/seed 28 23 24): a neighbour 0.84; other stone 0.16; not a stone 0.00
+ink-S-softmax  accuracy move 0.881 (0.912 0.870 0.860) | stays 0.959 (0.947 0.958 0.974)
+   wrong on move items (n/seed 46 68 73): said stays (query stone) 0.36; a premise's result 0.17; other neighbour 0.11; other stone 0.37; not a stone 0.00
+   wrong on stays items (n/seed 29 23 14): a neighbour 0.80; other stone 0.20; not a stone 0.00
+top3-head      accuracy move 0.670 (0.702 0.728 0.581) | stays 0.914 (0.897 0.923 0.923)
+   wrong on move items (n/seed 156 142 219): said stays (query stone) 0.31; a premise's result 0.21; other neighbour 0.08; other stone 0.40; not a stone 0.00
+   wrong on stays items (n/seed 56 42 42): a neighbour 0.84; other stone 0.16; not a stone 0.00
+hard-head      accuracy move 0.455 (0.463 0.442 0.461) | stays 0.923 (0.924 0.915 0.930)
+   wrong on move items (n/seed 281 292 282): said stays (query stone) 0.41; a premise's result 0.18; other neighbour 0.08; other stone 0.34; not a stone 0.00
+   wrong on stays items (n/seed 41 46 38): a neighbour 0.87; other stone 0.13; not a stone 0.00
+
+Per rule, move items (flags: q = query stone; pr = a premise's result other than the query stone; nb = other
+neighbour; ot = other stone); share of wrong answers, seed mean; chance in brackets; n wrong per seed
+  UNDO (181 items; query stone is also a premise's result in 100%) chance q 0.14 pr 0.29 nb 0.18 ot 0.39
+    teach-S        q 0.38 pr 0.27 nb 0.05 ot 0.31   n 16 16 26
+    teach-R        q 0.34 pr 0.15 nb 0.11 ot 0.40   n 41 29 40
+    teach-Rc       q 0.28 pr 0.30 nb 0.06 ot 0.37   n 44 41 47
+    ink-S-softmax  q 0.34 pr 0.24 nb 0.16 ot 0.27   n 15 18 29
+    top3-head      q 0.34 pr 0.27 nb 0.07 ot 0.31   n 48 40 54
+    hard-head      q 0.42 pr 0.19 nb 0.10 ot 0.30   n 82 95 85
+  SQUARE (246 items; query stone is also a premise's result in 100%) chance q 0.14 pr 0.14 nb 0.29 ot 0.43
+    teach-S        q 0.26 pr 0.07 nb 0.06 ot 0.62   n 33 28 35
+    teach-R        q 0.14 pr 0.06 nb 0.07 ot 0.72   n 90 40 71
+    teach-Rc       q 0.15 pr 0.07 nb 0.05 ot 0.72   n 78 79 107
+    ink-S-softmax  q 0.25 pr 0.06 nb 0.11 ot 0.59   n 22 38 28
+    top3-head      q 0.20 pr 0.10 nb 0.09 ot 0.60   n 75 74 124
+    hard-head      q 0.32 pr 0.08 nb 0.09 ot 0.50   n 133 145 142
+  PAIR (96 items; query stone is also a premise's result in 0%) chance q 0.14 pr 0.43 nb 0.29 ot 0.14
+    teach-S        q 0.69 pr 0.29 nb 0.02 ot 0.00   n 11 19 16
+    teach-R        q 0.64 pr 0.34 nb 0.02 ot 0.00   n 24 15 19
+    teach-Rc       q 0.56 pr 0.43 nb 0.01 ot 0.00   n 29 25 32
+    ink-S-softmax  q 0.66 pr 0.31 nb 0.03 ot 0.00   n 9 12 16
+    top3-head      q 0.54 pr 0.39 nb 0.07 ot 0.00   n 33 28 41
+    hard-head      q 0.60 pr 0.38 nb 0.02 ot 0.00   n 66 52 55
+stays items: chance that a wrong answer is a neighbour = 3/7 = 0.43

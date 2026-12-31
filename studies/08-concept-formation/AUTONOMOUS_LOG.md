@@ -1309,7 +1309,7 @@ operation he described.
   softmax 3.1-7.6); the 1/8 correction; one heading relabelled. Not applied: summaries of MI without null, premise
   mass, top weight and per-hop turned-wrong shares. They are in tests_slice.json and feed no decision.
 
-## Entry 22 (2026-12-31 ~09:50): round 2E, the teacher (TEACHER_POOL_DESIGN.md draft 2)
+## Entry 22 (2026-12-31 ~09:40): round 2E, the teacher (TEACHER_POOL_DESIGN.md draft 2)
 
 Arms (3 seeds, 10k steps, softmax read, hard ink): ink-O-softmax (exam answers only), teach-RW (right/wrong of
 each written token + check head), teach-S (= ink-S-softmax rerun: step CE), teach-R (step CE + read hinge toward
@@ -1392,7 +1392,7 @@ the model off routes that also work.
 - teach-Rc's class match is partial (stated in the design).
 - S1 (one derivation per fact) not fixed.
 
-## His idea after the 2E results: extract at recall, then mix (2026-12-31, ~10:15)
+## His idea after the 2E results: extract at recall, then mix (2026-12-31, ~15:50)
 
 Recorded by Claude from Allen's own words: the mix is there in the brain, but when we recall we may first extract
 the useful information and then mix those pieces to form the correct concept. He asked what is known about brain
@@ -1409,3 +1409,107 @@ et al. 2005); deductive and advanced mathematical reasoning run largely outside 
 (Schwartenbeck et al. 2023). The link to 2D-s and 2E: the ink pool already stores facts in separate slots (the
 pattern-separation side); what failed was narrowing the read, which looks like the integration side, where the
 brain also mixes.
+
+## Entry 22b (2026-12-31 ~16:30): which rules lose, alternative derivations, and error types (exploratory)
+
+Asked for by him after entry 22 ("go ahead with the rule tests and update the log"). Not pre-registered. Scripts
+65_rule_alts.py (blind-reviewed; the review's must-fixes applied, see below) and 66_error_type.py (both blind-reviewed;
+handling at the end); outputs output/stage_a/ink/rule_alts.txt, error_type.txt, tests_teach/rule_alts_items.npz.
+
+**Per rule.** "Rule" = the rule of the derivation derive.closure keeps, which is the FIRST rule in its code order
+that fires (review: 49% of UNDO items and all depth >= 2 STAYS items are also derivable by another rule). On the big
+probe (60's T13d) and on probe_norew_300 alike, teach-R and teach-Rc lose on UNDO, SQUARE and PAIR and nowhere else;
+the same rules where 2D-s's hard reads lost most (entry 21).
+
+**Hypothesis 1, "the losing rules have many valid derivations, so a one-derivation teacher or a narrow read misses
+usable routes": refuted.** n_der = distinct one-step derivations from facts known before the fact's closure round,
+with several witnesses of the same partnership or "not partners" counted once (the first version counted every
+witness and so measured evidence, not derivations; the blind review caught it):
+
+| rule | n | n_der | share with one derivation | teach-S | teach-R | teach-Rc | softmax (2C) | top3-head | hard-head |
+|---|---|---|---|---|---|---|---|---|---|
+| STAYS | 58 | 2.84 | 0.00 | 0.994 | 1.000 | 0.994 | 0.994 | 0.977 | 0.966 |
+| PSTAY | 95 | 1.67 | 0.55 | 0.933 | 0.933 | 0.940 | 0.933 | 0.909 | 0.912 |
+| SIDE | 333 | 1.11 | 0.89 | 0.947 | 0.946 | 0.947 | 0.955 | 0.899 | 0.915 |
+| CNT_S | 57 | 1.65 | 0.49 | 0.971 | 0.971 | 0.977 | 0.994 | 0.947 | 0.947 |
+| UNDO | 181 | 1.68 | 0.51 | 0.893 | 0.797 | 0.757 | 0.886 | 0.738 | 0.517 |
+| SQUARE | 246 | 1.21 | 0.83 | 0.870 | 0.728 | 0.642 | 0.881 | 0.630 | 0.431 |
+| PAIR | 96 | 1.00 | 1.00 | 0.840 | 0.799 | 0.701 | 0.872 | 0.646 | 0.399 |
+
+Holding the count at one derivation (episode bootstrap of the seed mean):
+
+| gap | UNDO / SQUARE / PAIR, n_der = 1 (394 items) | other rules, n_der = 1 (376 items) |
+|---|---|---|
+| teach-R - teach-S | -10.2 [-13.8, -6.4] | -0.2 [-1.6, +1.3] |
+| teach-Rc - teach-S | -17.3 [-21.5, -13.3] | +0.3 [-1.2, +1.9] |
+| teach-R-left - teach-S-left | -5.2 [-8.2, -2.4] | +0.1 [-1.3, +1.6] |
+| top3-head - softmax | -22.7 [-27.2, -18.3] | -4.5 [-6.4, -2.6] |
+| hard-head - softmax | -42.4 [-46.5, -38.0] | -2.9 [-4.8, -1.1] |
+
+Within a rule, one vs two or more derivations makes no consistent difference (e.g. SQUARE teach-R -14.5 vs -13.0;
+UNDO hard-head -36.6 vs -37.1; the two-or-more bins are 37-88 items). For SQUARE and PAIR the teacher's target IS
+the only derivation, yet teach-R loses 10-15 points there. So caveat S1 (one derivation per fact) does not explain
+the 2E cost, and the softer teacher two literature reviews suggested (accept any valid premise set) would change
+little.
+
+Section 2 is conditional on these 3 models per arm: the bootstrap covers episodes, not training seeds (teach-R's
+per-seed gaps on the relational items are -18.3, -4.3, -8.1). The 2E teacher arms lose only on UNDO / SQUARE / PAIR;
+the 2D-s arms lose mostly there but also 3-5 points on the other rules (CIs exclude 0; SIDE alone loses 3-5).
+Unchecked confounds in section 2: baseline difficulty (about 0.87 vs 0.95), premise count (PAIR 7, SQUARE 3), depth
+mix, different episodes (85 vs 117), and "other rules" being 79% SIDE.
+
+**What the losing rules share.** UNDO, SQUARE and PAIR are, by definition of the rules, exactly the rules whose
+answer is a MOVE (the stone goes to another stone); every other rule's answer is STAYS (the result is the query
+stone): 523 move items, 543 stays items. "Relational rule" and "move answer" are the same split here, so 65 cannot
+tell a failure to tie entries together from a failure to read a stone's identity out of an entry. (SIDE also ties
+several entries through a shared stone and the teacher arms lose nothing on it, which leans toward the second
+reading, but SIDE's answer is a stays answer, so this is the same confound again.)
+
+**Error types (66).** Accuracy at depth >= 2, move vs stays answers (seed means): softmax 0.881 / 0.959, teach-S
+0.873 / 0.952, teach-R 0.765 / 0.952, teach-Rc 0.693 / 0.954, top3-head 0.670 / 0.914, hard-head 0.455 / 0.923. Every
+narrowed arm keeps the stays answers (teacher arms exactly, 2D-s arms within 4 points) and loses the move answers.
+
+Wrong answers on move items, per rule (the pooled table first written here was misleading: on UNDO and SQUARE the
+query stone is itself a premise's result, so "answered stays" and "copied a premise's result" cannot be separated
+there; only PAIR separates them). Shares of wrong answers, seed means, chance = a uniform pick among the 7 wrong
+stones:
+
+| rule | wrong answer is | chance | softmax | teach-S | teach-R | teach-Rc | top3-head | hard-head |
+|---|---|---|---|---|---|---|---|---|
+| PAIR | the query stone ("stays") | 0.14 | 0.66 | 0.69 | 0.64 | 0.56 | 0.54 | 0.60 |
+| PAIR | another premise's result | 0.43 | 0.31 | 0.29 | 0.34 | 0.43 | 0.39 | 0.38 |
+| PAIR | neighbour / other stone | 0.43 | 0.03 | 0.02 | 0.02 | 0.01 | 0.07 | 0.02 |
+| SQUARE | the query stone (also a premise's result) | 0.14 | 0.25 | 0.26 | 0.14 | 0.15 | 0.20 | 0.32 |
+| SQUARE | another premise's result | 0.14 | 0.06 | 0.07 | 0.06 | 0.07 | 0.10 | 0.08 |
+| SQUARE | another stone, not a neighbour | 0.43 | 0.59 | 0.62 | 0.72 | 0.72 | 0.60 | 0.50 |
+| UNDO | the query stone (also a premise's result) | 0.14 | 0.34 | 0.38 | 0.34 | 0.28 | 0.34 | 0.42 |
+| UNDO | another premise's result | 0.29 | 0.24 | 0.27 | 0.15 | 0.30 | 0.27 | 0.19 |
+
+Wrong answers per seed range from 9-29 (softmax, per rule) to 82-145 (hard-head); the small cells are noisy.
+
+- No swap signature: a premise's result other than the query stone is chosen at or below chance in every rule and
+  every arm. The "red rabbit + blue door -> red door" error (taking a stone that was read, from the wrong entry) is
+  not what these models do, at this coarse level.
+- On PAIR the errors stay inside the right candidate set (the query stone or the premises' stones, never another
+  stone) and fall back to "stays" four to five times above chance. Uniform chance is a weak null for this, since
+  half the depth >= 2 answers are stays; a model that knows that base rate would pick the query stone often.
+- On SQUARE the teacher arms move the errors away from the query stone toward stones that are neither premise results
+  nor neighbours (0.72 vs 0.62 for teach-S): their wrong answer is often not any stone that was read.
+- On stays items, wrong answers are a neighbour 0.80-0.91 of the time (chance 3/7 = 0.43): errors there are
+  "moves" to a plausible next stone.
+
+**Reading.** Every narrowed or teacher-pushed read keeps the stays answers and loses the move answers. The errors do
+not look like mis-bound entries; they look like failing to get the target stone out at all: falling back to "stays"
+(clean on PAIR) or, for the teacher arms on SQUARE, landing on a stone that no read entry supplied. This is a
+narrower claim than "binding fails". Why the full softmax blend gets the target stone out better than a hard pick of
+the right entry is still open; "retrieve, then integrate over several cycles" (research/SYNTHESIS.md) is one
+candidate.
+
+**Blind reviews and handling.** 65, first review: must-fix "n_alt counts evidence (each witness of a partnership or
+of 'not partners'), not derivations" and "n_alt is confounded with rule": applied (n_der with collapsed witnesses;
+analysis within rule and at n_der = 1 only); should-fixes applied (first-in-code-order label stated, converse
+soundness assert, episode bootstrap, alignment assert, counting scope stated as one-step derivations). Second review
+(65 revised, 66): must-fix "'only' is false for the 2D-s arms", "rule and answer type are the same split by
+definition", "query stone overlaps premise result on UNDO and SQUARE": all applied above (per-rule error table, wording);
+should-fixes applied: per-rule comparison, stays-item chance, CI conditional on the 3 models, confounds listed. Not
+applied: 66 uses all depth >= 2 items rather than n_der = 1, so it is not matched to section 2 of 65 (stated here).

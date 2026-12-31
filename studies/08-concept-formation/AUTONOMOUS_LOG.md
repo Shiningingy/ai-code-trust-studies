@@ -1715,3 +1715,18 @@ case for trying a read keyed on the stone found in the previous hop (V3 in resea
 
 Caveats: exploratory; the pool weights show only part of the read (M has none); swap replaces hop 1's result with
 another episode's, which is in distribution only roughly; seed differences are large in the attention table.
+
+## His idea: the minimum for a small model to "speak" (2026-12-31, night)
+
+Recorded by Claude from Allen's own words: DeepSeek-R1-Distill-Qwen-1.5B is a good subject because it is weaker than
+current models but has some basic intelligence. The interesting question on a small model is the minimum requirement
+to make it speak: at least show some level of intelligence, such as explaining the Alchemy, and have some scaling
+potential. He asked whether what we are doing is something like simulating biology.
+
+Claude's reply, in short: two different minimums are in view. Our ~1M-parameter network solves (0.9 at depth >= 2)
+but cannot explain; the 1.5B model can talk but fails at binding (it split "QC" into two stones) and loops. The gap
+between "binds" and "explains" is the interesting part (his 12-24 idea of concept cells plus a translator;
+MULTIVIEW_LANGUAGE_DESIGN.md). On biology: we borrow it as a source of testable hypotheses (pattern separation,
+select-then-integrate, a shared index for binding, drawing as external memory) and compare at the level of function
+and algorithm, not by simulating neurons. Scaling potential can be tested at the algorithm level: whether a mechanism
+that works on the 3-cube holds on larger cubes (HYPERCUBE_FAMILY_DESIGN.md).

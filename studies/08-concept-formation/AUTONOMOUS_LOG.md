@@ -1530,3 +1530,10 @@ only B+p2->C). So the digit route is compute-then-look-up, and the failure seen 
 position -> symbol step. Evidence that the current models do NOT compute this way: a wrong-dimension flip would give
 another neighbour of D, and those are chosen below chance on SQUARE (0.05-0.11 vs 0.29). Related: TEM-style
 separation of a position code from the symbol (research/D_compositional_replay.md point 3; V1_TEM_DESIGN.md).
+
+Follow-up, recorded by Claude from Allen's own words: moving from attributes to symbols is what took away the digit
+machine and left the cube as the only route. Solving it on the cube, he would place the three entries one by one in
+his draft, see that D->C is parallel to A->B, and answer D+p1 = C. He asked whether the model does that. Claude's
+answer from existing evidence: probably not (teach-R pointing the reads at exactly those three entries made SQUARE
+worse, 0.73 vs 0.87; one entry carries little of the answer in 2A/T12; errors are not wrong-face neighbours or the
+wrong corner); proposed test: mask the three premise entries of SQUARE items vs three matched other entries.

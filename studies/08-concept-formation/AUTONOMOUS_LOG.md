@@ -1730,3 +1730,11 @@ MULTIVIEW_LANGUAGE_DESIGN.md). On biology: we borrow it as a source of testable 
 select-then-integrate, a shared index for binding, drawing as external memory) and compare at the level of function
 and algorithm, not by simulating neurons. Scaling potential can be tested at the algorithm level: whether a mechanism
 that works on the 3-cube holds on larger cubes (HYPERCUBE_FAMILY_DESIGN.md).
+
+His follow-up the same night, recorded by Claude from Allen's own words: do we have earlier records exploring brain-area
+pathways; he has seen recent spiking-neural-network research; and we may need a connection among models with a central
+hub to reach the goal. Claude pointed to the existing records (PLAN.md stage (c) hub-and-spokes, the 12-24 discussion
+notes, E:\ideas\AGENT_EXPERIMENT_HANDOFF.md, the reading list's brain-constrained spiking model of Constant,
+Pulvermuller and Tomasello 2023) and suggested linking the hub to tonight's findings: a small limited-capacity
+workspace, keyed by the stone it currently holds, as the "select" step the softmax read lacks, broadcast as the next
+query, and the place a translator would read from to "speak".

@@ -1,0 +1,38 @@
+{
+ "arm": "teach-Rc-left",
+ "step_w": 0.5,
+ "repeat_frac": 0.5,
+ "easy_steps": 0,
+ "bs": 128,
+ "lr": 0.001,
+ "seed": 2,
+ "data_seed": 102,
+ "batches": 2500,
+ "eval_every": 1000,
+ "snapshot_at": "",
+ "device": "cuda:1",
+ "threads": 2,
+ "tag": "teach-Rc-left_s2",
+ "cache_dir": "E:/alchemy-s08/ink",
+ "probe_dir": "E:/alchemy-s08/transfer",
+ "init": "E:/alchemy-s08/ink\\teach-Rc_s2.pt",
+ "read_w": 0.5,
+ "read_tau": 0.5,
+ "rule_w": 0.1,
+ "check_w": 0.1,
+ "hint_b": 3.0,
+ "hint_end": 7500,
+ "kind": {
+  "mode": "ink",
+  "ink": "hard",
+  "read": "softmax",
+  "step": false,
+  "teach": null,
+  "extra": [
+   "rule"
+  ],
+  "left_of": "teach-Rc"
+ },
+ "n_params": 585624,
+ "torch": "2.15.0+rocm10.2.0"
+}

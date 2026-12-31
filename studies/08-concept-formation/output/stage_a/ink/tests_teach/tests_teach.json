@@ -1,0 +1,1538 @@
+{
+ "teach-S_s0": {
+  "T14": {
+   "step premise share": 0.20297619700431824,
+   "step premise floor (uniform)": 0.13644635677337646,
+   "step n": 9905,
+   "steps: n / n wrong": [
+    48900,
+    19512
+   ],
+   "AUROC conf steps": 0.7308415770530701,
+   "exam premise share": 0.10211466252803802,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    115,
+    59
+   ],
+   "AUROC conf depth>=1": 0.9526835083961487,
+   "AUROC conf odd depth>=1": 0.9465440511703491,
+   "AUROC posthoc odd depth>=1": 0.8381216526031494,
+   "AUROC conf depth>=2": 0.9209809899330139,
+   "AUROC conf odd depth>=2": 0.9099631309509277,
+   "AUROC posthoc odd depth>=2": 0.752098798751831
+  },
+  "T15": {
+   "n": 2101,
+   "changed p free": 0.053307948595906714,
+   "drop p free": 0.024292729794979095,
+   "changed p frozen": 0.04854831032841504,
+   "drop p frozen": 0.018615487962961197,
+   "changed p ctrl": 0.06579583938074504,
+   "drop p ctrl": 0.03407897427678108,
+   "chain (drop free - frozen)": 0.0056772418320178986,
+   "chain (changed free - frozen)": 0.004759638267491671,
+   "over ctrl (drop, valid items)": -0.009676522575318813,
+   "n ctrl valid": 2067
+  }
+ },
+ "teach-R_s0": {
+  "T14": {
+   "step premise share": 0.503123939037323,
+   "step premise floor (uniform)": 0.13525763154029846,
+   "step n": 9915,
+   "steps: n / n wrong": [
+    48900,
+    20924
+   ],
+   "AUROC conf steps": 0.71369469165802,
+   "exam premise share": 0.34162765741348267,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    251,
+    130
+   ],
+   "AUROC conf depth>=1": 0.9144317507743835,
+   "AUROC conf odd depth>=1": 0.9096965789794922,
+   "AUROC posthoc odd depth>=1": 0.8411300778388977,
+   "AUROC conf depth>=2": 0.8398008346557617,
+   "AUROC conf odd depth>=2": 0.8142263889312744,
+   "AUROC posthoc odd depth>=2": 0.7334717512130737
+  },
+  "T15": {
+   "n": 2391,
+   "changed p free": 0.109577582601422,
+   "drop p free": 0.04185780510306358,
+   "changed p frozen": 0.08322877457130907,
+   "drop p frozen": 0.027219586074352264,
+   "changed p ctrl": 0.12965396408234778,
+   "drop p ctrl": 0.048818428069353104,
+   "chain (drop free - frozen)": 0.014638219028711319,
+   "chain (changed free - frozen)": 0.026348808030112927,
+   "over ctrl (drop, valid items)": -0.006634860765188932,
+   "n ctrl valid": 2283
+  }
+ },
+ "teach-Rc_s0": {
+  "T14": {
+   "step premise share": 0.1809912770986557,
+   "step premise floor (uniform)": 0.13510194420814514,
+   "step n": 9910,
+   "steps: n / n wrong": [
+    48900,
+    20747
+   ],
+   "AUROC conf steps": 0.6949769854545593,
+   "exam premise share": 0.1074909046292305,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    235,
+    121
+   ],
+   "AUROC conf depth>=1": 0.9113616943359375,
+   "AUROC conf odd depth>=1": 0.908911406993866,
+   "AUROC posthoc odd depth>=1": 0.7728975415229797,
+   "AUROC conf depth>=2": 0.8265133500099182,
+   "AUROC conf odd depth>=2": 0.8220295310020447,
+   "AUROC posthoc odd depth>=2": 0.6281108856201172
+  },
+  "T15": {
+   "n": 2382,
+   "changed p free": 0.0709487825356843,
+   "drop p free": 0.016260318458080292,
+   "changed p frozen": 0.0654911838790932,
+   "drop p frozen": 0.013782014138996601,
+   "changed p ctrl": 0.0855470508779829,
+   "drop p ctrl": 0.02069239877164364,
+   "chain (drop free - frozen)": 0.0024783043190836906,
+   "chain (changed free - frozen)": 0.005457598656591109,
+   "over ctrl (drop, valid items)": -0.0037868956569582224,
+   "n ctrl valid": 2221
+  }
+ },
+ "teach-H_s0": {
+  "T14": {
+   "step premise share": 0.25651922821998596,
+   "step premise floor (uniform)": 0.13726896047592163,
+   "step n": 9910,
+   "steps: n / n wrong": [
+    48900,
+    20122
+   ],
+   "AUROC conf steps": 0.6997660398483276,
+   "exam premise share": 0.1276843249797821,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    162,
+    79
+   ],
+   "AUROC conf depth>=1": 0.9369967579841614,
+   "AUROC conf odd depth>=1": 0.9299798607826233,
+   "AUROC posthoc odd depth>=1": 0.7625870108604431,
+   "AUROC conf depth>=2": 0.8942644596099854,
+   "AUROC conf odd depth>=2": 0.8786702156066895,
+   "AUROC posthoc odd depth>=2": 0.6465357542037964
+  },
+  "T15": {
+   "n": 2386,
+   "changed p free": 0.06328583403185248,
+   "drop p free": 0.029800107702612877,
+   "changed p frozen": 0.053646269907795474,
+   "drop p frozen": 0.019881226122379303,
+   "changed p ctrl": 0.07210300429184549,
+   "drop p ctrl": 0.033101435750722885,
+   "chain (drop free - frozen)": 0.009918881580233574,
+   "chain (changed free - frozen)": 0.009639564124057004,
+   "over ctrl (drop, valid items)": -0.0036891798954457045,
+   "n ctrl valid": 2330
+  }
+ },
+ "teach-RW_s0": {
+  "T14": {
+   "step premise share": 0.18258340656757355,
+   "step premise floor (uniform)": 0.13558334112167358,
+   "step n": 9903,
+   "steps: n / n wrong": [
+    48900,
+    19680
+   ],
+   "AUROC conf steps": 0.7195287346839905,
+   "AUROC check steps": 0.580968976020813,
+   "exam premise share": 0.09130817651748657,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    145,
+    57
+   ],
+   "AUROC conf depth>=1": 0.933128833770752,
+   "AUROC conf odd depth>=1": 0.9195666313171387,
+   "AUROC posthoc odd depth>=1": 0.8229562640190125,
+   "AUROC check depth>=1": 0.8432021141052246,
+   "AUROC check odd depth>=1": 0.8416162133216858,
+   "AUROC conf depth>=2": 0.8803799748420715,
+   "AUROC conf odd depth>=2": 0.8420723080635071,
+   "AUROC posthoc odd depth>=2": 0.7191005945205688,
+   "AUROC check depth>=2": 0.7450370192527771,
+   "AUROC check odd depth>=2": 0.735856294631958
+  },
+  "T15": {
+   "n": 2217,
+   "changed p free": 0.061795218764095626,
+   "drop p free": 0.024554461240768433,
+   "changed p frozen": 0.05277401894451962,
+   "drop p frozen": 0.020500630140304565,
+   "changed p ctrl": 0.06988505747126436,
+   "drop p ctrl": 0.030717328190803528,
+   "chain (drop free - frozen)": 0.004053831100463867,
+   "chain (changed free - frozen)": 0.009021199819576005,
+   "over ctrl (drop, valid items)": -0.006164202466607094,
+   "n ctrl valid": 2175
+  }
+ },
+ "ink-O-softmax_s0": {
+  "T14": {
+   "step premise share": 0.15200673043727875,
+   "step premise floor (uniform)": 0.12376529723405838,
+   "step n": 9923,
+   "steps: n / n wrong": [
+    48900,
+    21469
+   ],
+   "AUROC conf steps": 0.7079968452453613,
+   "exam premise share": 0.07798231393098831,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    283,
+    147
+   ],
+   "AUROC conf depth>=1": 0.9043108224868774,
+   "AUROC conf odd depth>=1": 0.9112138152122498,
+   "AUROC posthoc odd depth>=1": 0.7878008484840393,
+   "AUROC conf depth>=2": 0.8327062726020813,
+   "AUROC conf odd depth>=2": 0.8434879779815674,
+   "AUROC posthoc odd depth>=2": 0.669454038143158
+  },
+  "T15": {
+   "n": 2319,
+   "changed p free": 0.07028891763691246,
+   "drop p free": 0.014547393657267094,
+   "changed p frozen": 0.06985769728331177,
+   "drop p frozen": 0.01400152500718832,
+   "changed p ctrl": 0.07590306355738455,
+   "drop p ctrl": 0.013922266662120819,
+   "chain (drop free - frozen)": 0.0005458686500787735,
+   "chain (changed free - frozen)": 0.00043122035360068645,
+   "over ctrl (drop, valid items)": 0.00036553453537635505,
+   "n ctrl valid": 2187
+  }
+ },
+ "teach-S_s1": {
+  "T14": {
+   "step premise share": 0.17898638546466827,
+   "step premise floor (uniform)": 0.14115366339683533,
+   "step n": 9912,
+   "steps: n / n wrong": [
+    48900,
+    19400
+   ],
+   "AUROC conf steps": 0.7125825881958008,
+   "exam premise share": 0.0874590277671814,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    113,
+    60
+   ],
+   "AUROC conf depth>=1": 0.9541066884994507,
+   "AUROC conf odd depth>=1": 0.9538084864616394,
+   "AUROC posthoc odd depth>=1": 0.836897075176239,
+   "AUROC conf depth>=2": 0.9142410159111023,
+   "AUROC conf odd depth>=2": 0.9047619104385376,
+   "AUROC posthoc odd depth>=2": 0.7100928425788879
+  },
+  "T15": {
+   "n": 2144,
+   "changed p free": 0.05783582089552239,
+   "drop p free": 0.022278103977441788,
+   "changed p frozen": 0.05177238805970149,
+   "drop p frozen": 0.01732492633163929,
+   "changed p ctrl": 0.06095238095238095,
+   "drop p ctrl": 0.024653658270835876,
+   "chain (drop free - frozen)": 0.004953177645802498,
+   "chain (changed free - frozen)": 0.006063432835820899,
+   "over ctrl (drop, valid items)": -0.0026756664738059044,
+   "n ctrl valid": 2100
+  }
+ },
+ "teach-R_s1": {
+  "T14": {
+   "step premise share": 0.5027371644973755,
+   "step premise floor (uniform)": 0.1385587751865387,
+   "step n": 9913,
+   "steps: n / n wrong": [
+    48900,
+    20154
+   ],
+   "AUROC conf steps": 0.7166037559509277,
+   "exam premise share": 0.3442164659500122,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    143,
+    77
+   ],
+   "AUROC conf depth>=1": 0.9442801475524902,
+   "AUROC conf odd depth>=1": 0.934914231300354,
+   "AUROC posthoc odd depth>=1": 0.8235405087471008,
+   "AUROC conf depth>=2": 0.8875518441200256,
+   "AUROC conf odd depth>=2": 0.8553147315979004,
+   "AUROC posthoc odd depth>=2": 0.689246654510498
+  },
+  "T15": {
+   "n": 2307,
+   "changed p free": 0.09232769830949285,
+   "drop p free": 0.04841075465083122,
+   "changed p frozen": 0.07152145643693109,
+   "drop p frozen": 0.029727963730692863,
+   "changed p ctrl": 0.11230425055928411,
+   "drop p ctrl": 0.05670975148677826,
+   "chain (drop free - frozen)": 0.01868279092013836,
+   "chain (changed free - frozen)": 0.020806241872561762,
+   "over ctrl (drop, valid items)": -0.009401561692357063,
+   "n ctrl valid": 2235
+  }
+ },
+ "teach-Rc_s1": {
+  "T14": {
+   "step premise share": 0.1707623302936554,
+   "step premise floor (uniform)": 0.135406494140625,
+   "step n": 9898,
+   "steps: n / n wrong": [
+    48900,
+    20691
+   ],
+   "AUROC conf steps": 0.6973631978034973,
+   "exam premise share": 0.10876408219337463,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    229,
+    129
+   ],
+   "AUROC conf depth>=1": 0.9288089871406555,
+   "AUROC conf odd depth>=1": 0.931079626083374,
+   "AUROC posthoc odd depth>=1": 0.8411378264427185,
+   "AUROC conf depth>=2": 0.8581305146217346,
+   "AUROC conf odd depth>=2": 0.8570892214775085,
+   "AUROC posthoc odd depth>=2": 0.6763967275619507
+  },
+  "T15": {
+   "n": 2282,
+   "changed p free": 0.06704645048203331,
+   "drop p free": 0.017254604026675224,
+   "changed p frozen": 0.06266432953549518,
+   "drop p frozen": 0.013986886478960514,
+   "changed p ctrl": 0.07915690866510539,
+   "drop p ctrl": 0.019588368013501167,
+   "chain (drop free - frozen)": 0.0032677175477147102,
+   "chain (changed free - frozen)": 0.004382120946538129,
+   "over ctrl (drop, valid items)": -0.002258215332403779,
+   "n ctrl valid": 2135
+  }
+ },
+ "teach-H_s1": {
+  "T14": {
+   "step premise share": 0.24327664077281952,
+   "step premise floor (uniform)": 0.13603998720645905,
+   "step n": 9917,
+   "steps: n / n wrong": [
+    48900,
+    20102
+   ],
+   "AUROC conf steps": 0.698215126991272,
+   "exam premise share": 0.12222538143396378,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    173,
+    83
+   ],
+   "AUROC conf depth>=1": 0.937355101108551,
+   "AUROC conf odd depth>=1": 0.9368193745613098,
+   "AUROC posthoc odd depth>=1": 0.8024464845657349,
+   "AUROC conf depth>=2": 0.8979526162147522,
+   "AUROC conf odd depth>=2": 0.8891953825950623,
+   "AUROC posthoc odd depth>=2": 0.6809240579605103
+  },
+  "T15": {
+   "n": 2310,
+   "changed p free": 0.05411255411255411,
+   "drop p free": 0.025742365047335625,
+   "changed p frozen": 0.04458874458874459,
+   "drop p frozen": 0.01755388267338276,
+   "changed p ctrl": 0.06457399103139014,
+   "drop p ctrl": 0.028001606464385986,
+   "chain (drop free - frozen)": 0.008188482373952866,
+   "chain (changed free - frozen)": 0.009523809523809525,
+   "over ctrl (drop, valid items)": -0.0022212560288608074,
+   "n ctrl valid": 2230
+  }
+ },
+ "teach-RW_s1": {
+  "T14": {
+   "step premise share": 0.15623244643211365,
+   "step premise floor (uniform)": 0.13531503081321716,
+   "step n": 9891,
+   "steps: n / n wrong": [
+    48900,
+    20489
+   ],
+   "AUROC conf steps": 0.7233684062957764,
+   "AUROC check steps": 0.6301910281181335,
+   "exam premise share": 0.08113525807857513,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    229,
+    112
+   ],
+   "AUROC conf depth>=1": 0.9185546040534973,
+   "AUROC conf odd depth>=1": 0.9212372303009033,
+   "AUROC posthoc odd depth>=1": 0.844989001750946,
+   "AUROC check depth>=1": 0.8454421162605286,
+   "AUROC check odd depth>=1": 0.8476961255073547,
+   "AUROC conf depth>=2": 0.8379226922988892,
+   "AUROC conf odd depth>=2": 0.8204975128173828,
+   "AUROC posthoc odd depth>=2": 0.7206708788871765,
+   "AUROC check depth>=2": 0.7405784130096436,
+   "AUROC check odd depth>=2": 0.7522721886634827
+  },
+  "T15": {
+   "n": 2369,
+   "changed p free": 0.05571971295905445,
+   "drop p free": 0.014753742143511772,
+   "changed p frozen": 0.050232165470662726,
+   "drop p frozen": 0.011276825331151485,
+   "changed p ctrl": 0.07276785714285715,
+   "drop p ctrl": 0.014990518800914288,
+   "chain (drop free - frozen)": 0.0034769168123602867,
+   "chain (changed free - frozen)": 0.005487547488391725,
+   "over ctrl (drop, valid items)": -0.0004723329620901495,
+   "n ctrl valid": 2240
+  }
+ },
+ "ink-O-softmax_s1": {
+  "T14": {
+   "step premise share": 0.13382801413536072,
+   "step premise floor (uniform)": 0.12213858962059021,
+   "step n": 9908,
+   "steps: n / n wrong": [
+    48900,
+    21929
+   ],
+   "AUROC conf steps": 0.7012854814529419,
+   "exam premise share": 0.07729014754295349,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    357,
+    183
+   ],
+   "AUROC conf depth>=1": 0.9086952209472656,
+   "AUROC conf odd depth>=1": 0.9039745330810547,
+   "AUROC posthoc odd depth>=1": 0.8166844844818115,
+   "AUROC conf depth>=2": 0.8224745392799377,
+   "AUROC conf odd depth>=2": 0.8101232647895813,
+   "AUROC posthoc odd depth>=2": 0.6768948435783386
+  },
+  "T15": {
+   "n": 2340,
+   "changed p free": 0.07564102564102564,
+   "drop p free": 0.0102322306483984,
+   "changed p frozen": 0.07264957264957266,
+   "drop p frozen": 0.00946440827101469,
+   "changed p ctrl": 0.06685108344859382,
+   "drop p ctrl": 0.005268070846796036,
+   "chain (drop free - frozen)": 0.000767822377383709,
+   "chain (changed free - frozen)": 0.002991452991452981,
+   "over ctrl (drop, valid items)": 0.004803109914064407,
+   "n ctrl valid": 2169
+  }
+ },
+ "teach-S_s2": {
+  "T14": {
+   "step premise share": 0.19298143684864044,
+   "step premise floor (uniform)": 0.13844028115272522,
+   "step n": 9914,
+   "steps: n / n wrong": [
+    48900,
+    20015
+   ],
+   "AUROC conf steps": 0.7071399688720703,
+   "exam premise share": 0.09993577748537064,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    133,
+    79
+   ],
+   "AUROC conf depth>=1": 0.9541121125221252,
+   "AUROC conf odd depth>=1": 0.9557191729545593,
+   "AUROC posthoc odd depth>=1": 0.8147228956222534,
+   "AUROC conf depth>=2": 0.9213777184486389,
+   "AUROC conf odd depth>=2": 0.9182562232017517,
+   "AUROC posthoc odd depth>=2": 0.7146915793418884
+  },
+  "T15": {
+   "n": 2203,
+   "changed p free": 0.05628688152519292,
+   "drop p free": 0.023830734193325043,
+   "changed p frozen": 0.04584657285519746,
+   "drop p frozen": 0.016087112948298454,
+   "changed p ctrl": 0.07410881801125703,
+   "drop p ctrl": 0.025506898760795593,
+   "chain (drop free - frozen)": 0.0077436212450265884,
+   "chain (changed free - frozen)": 0.010440308669995464,
+   "over ctrl (drop, valid items)": -0.001576402923092246,
+   "n ctrl valid": 2132
+  }
+ },
+ "teach-R_s2": {
+  "T14": {
+   "step premise share": 0.5003085136413574,
+   "step premise floor (uniform)": 0.13414527475833893,
+   "step n": 9912,
+   "steps: n / n wrong": [
+    48900,
+    20536
+   ],
+   "AUROC conf steps": 0.7122089266777039,
+   "exam premise share": 0.3369028866291046,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    239,
+    136
+   ],
+   "AUROC conf depth>=1": 0.9328601360321045,
+   "AUROC conf odd depth>=1": 0.9369596838951111,
+   "AUROC posthoc odd depth>=1": 0.842446506023407,
+   "AUROC conf depth>=2": 0.8829504251480103,
+   "AUROC conf odd depth>=2": 0.8736948370933533,
+   "AUROC posthoc odd depth>=2": 0.7116578221321106
+  },
+  "T15": {
+   "n": 2391,
+   "changed p free": 0.09953994144709327,
+   "drop p free": 0.04071347415447235,
+   "changed p frozen": 0.07820995399414471,
+   "drop p frozen": 0.026327555999159813,
+   "changed p ctrl": 0.11577551922227132,
+   "drop p ctrl": 0.04086869955062866,
+   "chain (drop free - frozen)": 0.014385918155312538,
+   "chain (changed free - frozen)": 0.021329987452948562,
+   "over ctrl (drop, valid items)": -7.972810271894559e-05,
+   "n ctrl valid": 2263
+  }
+ },
+ "teach-Rc_s2": {
+  "T14": {
+   "step premise share": 0.18308421969413757,
+   "step premise floor (uniform)": 0.13363125920295715,
+   "step n": 9904,
+   "steps: n / n wrong": [
+    48900,
+    20932
+   ],
+   "AUROC conf steps": 0.7116044759750366,
+   "exam premise share": 0.11282163858413696,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    286,
+    137
+   ],
+   "AUROC conf depth>=1": 0.9325653314590454,
+   "AUROC conf odd depth>=1": 0.9373281002044678,
+   "AUROC posthoc odd depth>=1": 0.8305451273918152,
+   "AUROC conf depth>=2": 0.8637516498565674,
+   "AUROC conf odd depth>=2": 0.8750487565994263,
+   "AUROC posthoc odd depth>=2": 0.6936812996864319
+  },
+  "T15": {
+   "n": 2380,
+   "changed p free": 0.041176470588235294,
+   "drop p free": 0.00593458442017436,
+   "changed p frozen": 0.03907563025210084,
+   "drop p frozen": 0.0052275038324296474,
+   "changed p ctrl": 0.07162162162162163,
+   "drop p ctrl": 0.01516058947890997,
+   "chain (drop free - frozen)": 0.0007070805877447128,
+   "chain (changed free - frozen)": 0.0021008403361344533,
+   "over ctrl (drop, valid items)": -0.009206987917423248,
+   "n ctrl valid": 2220
+  }
+ },
+ "teach-H_s2": {
+  "T14": {
+   "step premise share": 0.1922059953212738,
+   "step premise floor (uniform)": 0.13608747720718384,
+   "step n": 9913,
+   "steps: n / n wrong": [
+    48900,
+    19822
+   ],
+   "AUROC conf steps": 0.7159355282783508,
+   "exam premise share": 0.09628529846668243,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    152,
+    87
+   ],
+   "AUROC conf depth>=1": 0.9455529451370239,
+   "AUROC conf odd depth>=1": 0.9468023180961609,
+   "AUROC posthoc odd depth>=1": 0.8572034239768982,
+   "AUROC conf depth>=2": 0.9005166292190552,
+   "AUROC conf odd depth>=2": 0.9025691747665405,
+   "AUROC posthoc odd depth>=2": 0.7504446506500244
+  },
+  "T15": {
+   "n": 2275,
+   "changed p free": 0.05714285714285714,
+   "drop p free": 0.025051068514585495,
+   "changed p frozen": 0.04483516483516484,
+   "drop p frozen": 0.015439801849424839,
+   "changed p ctrl": 0.05898366606170599,
+   "drop p ctrl": 0.02692873403429985,
+   "chain (drop free - frozen)": 0.009611266665160656,
+   "chain (changed free - frozen)": 0.012307692307692304,
+   "over ctrl (drop, valid items)": -0.002418247750028968,
+   "n ctrl valid": 2204
+  }
+ },
+ "teach-RW_s2": {
+  "T14": {
+   "step premise share": 0.2069445699453354,
+   "step premise floor (uniform)": 0.13625584542751312,
+   "step n": 9909,
+   "steps: n / n wrong": [
+    48900,
+    19784
+   ],
+   "AUROC conf steps": 0.7248232960700989,
+   "AUROC check steps": 0.6257236003875732,
+   "exam premise share": 0.10383329540491104,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    164,
+    89
+   ],
+   "AUROC conf depth>=1": 0.9436266422271729,
+   "AUROC conf odd depth>=1": 0.9401789903640747,
+   "AUROC posthoc odd depth>=1": 0.8444555997848511,
+   "AUROC check depth>=1": 0.8636040091514587,
+   "AUROC check odd depth>=1": 0.8597601652145386,
+   "AUROC conf depth>=2": 0.91095370054245,
+   "AUROC conf odd depth>=2": 0.9057495594024658,
+   "AUROC posthoc odd depth>=2": 0.7214981317520142,
+   "AUROC check depth>=2": 0.7669421434402466,
+   "AUROC check odd depth>=2": 0.7601243257522583
+  },
+  "T15": {
+   "n": 2158,
+   "changed p free": 0.06209453197405004,
+   "drop p free": 0.022357532754540443,
+   "changed p frozen": 0.051899907321594066,
+   "drop p frozen": 0.01847684755921364,
+   "changed p ctrl": 0.06399235912129896,
+   "drop p ctrl": 0.023769360035657883,
+   "chain (drop free - frozen)": 0.003880685195326805,
+   "chain (changed free - frozen)": 0.010194624652455977,
+   "over ctrl (drop, valid items)": -0.001316042267717421,
+   "n ctrl valid": 2094
+  }
+ },
+ "ink-O-softmax_s2": {
+  "T14": {
+   "step premise share": 0.14227630198001862,
+   "step premise floor (uniform)": 0.12819640338420868,
+   "step n": 9920,
+   "steps: n / n wrong": [
+    48900,
+    20826
+   ],
+   "AUROC conf steps": 0.7036948800086975,
+   "exam premise share": 0.07445863634347916,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    262,
+    155
+   ],
+   "AUROC conf depth>=1": 0.9061004519462585,
+   "AUROC conf odd depth>=1": 0.9039597511291504,
+   "AUROC posthoc odd depth>=1": 0.7884109020233154,
+   "AUROC conf depth>=2": 0.8380335569381714,
+   "AUROC conf odd depth>=2": 0.8257797360420227,
+   "AUROC posthoc odd depth>=2": 0.673954427242279
+  },
+  "T15": {
+   "n": 2286,
+   "changed p free": 0.0699912510936133,
+   "drop p free": 0.01566147431731224,
+   "changed p frozen": 0.07042869641294838,
+   "drop p frozen": 0.014541719108819962,
+   "changed p ctrl": 0.06489945155393052,
+   "drop p ctrl": 0.012107880786061287,
+   "chain (drop free - frozen)": 0.001119755208492279,
+   "chain (changed free - frozen)": -0.0004374453193350808,
+   "over ctrl (drop, valid items)": 0.003256711410358548,
+   "n ctrl valid": 2188
+  }
+ },
+ "teach-S-left_s0": {
+  "T14": {
+   "step premise share": 0.1795007586479187,
+   "step premise floor (uniform)": 0.13272824883460999,
+   "step n": 9924,
+   "steps: n / n wrong": [
+    48900,
+    19720
+   ],
+   "AUROC conf steps": 0.7204834222793579,
+   "exam premise share": 0.08961521834135056,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    138,
+    75
+   ],
+   "AUROC conf depth>=1": 0.9400474429130554,
+   "AUROC conf odd depth>=1": 0.9339512586593628,
+   "AUROC posthoc odd depth>=1": 0.8154477477073669,
+   "AUROC conf depth>=2": 0.9026542901992798,
+   "AUROC conf odd depth>=2": 0.8903852701187134,
+   "AUROC posthoc odd depth>=2": 0.7299512028694153
+  },
+  "T15": {
+   "n": 1785,
+   "changed p free": 0.05938375350140056,
+   "drop p free": 0.020013367757201195,
+   "changed p frozen": 0.05322128851540616,
+   "drop p frozen": 0.017079608514904976,
+   "changed p ctrl": 0.06442417331812998,
+   "drop p ctrl": 0.023291638121008873,
+   "chain (drop free - frozen)": 0.002933759242296219,
+   "chain (changed free - frozen)": 0.006162464985994397,
+   "over ctrl (drop, valid items)": -0.0034503142815083265,
+   "n ctrl valid": 1754
+  }
+ },
+ "teach-R-left_s0": {
+  "T14": {
+   "step premise share": 0.35912322998046875,
+   "step premise floor (uniform)": 0.13434600830078125,
+   "step n": 9905,
+   "steps: n / n wrong": [
+    48900,
+    20504
+   ],
+   "AUROC conf steps": 0.7102659940719604,
+   "exam premise share": 0.19378145039081573,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    199,
+    103
+   ],
+   "AUROC conf depth>=1": 0.9178955554962158,
+   "AUROC conf odd depth>=1": 0.9123128056526184,
+   "AUROC posthoc odd depth>=1": 0.8408139944076538,
+   "AUROC conf depth>=2": 0.8522995114326477,
+   "AUROC conf odd depth>=2": 0.8267486095428467,
+   "AUROC posthoc odd depth>=2": 0.7401554584503174
+  },
+  "T15": {
+   "n": 2228,
+   "changed p free": 0.08842010771992818,
+   "drop p free": 0.0339653454720974,
+   "changed p frozen": 0.07540394973070018,
+   "drop p frozen": 0.024288367480039597,
+   "changed p ctrl": 0.0919701213818861,
+   "drop p ctrl": 0.03348427638411522,
+   "chain (drop free - frozen)": 0.0096769779920578,
+   "chain (changed free - frozen)": 0.013016157989228005,
+   "over ctrl (drop, valid items)": 0.000697003270033747,
+   "n ctrl valid": 2142
+  }
+ },
+ "teach-Rc-left_s0": {
+  "T14": {
+   "step premise share": 0.15832926332950592,
+   "step premise floor (uniform)": 0.11823906749486923,
+   "step n": 9915,
+   "steps: n / n wrong": [
+    48900,
+    20463
+   ],
+   "AUROC conf steps": 0.7030406594276428,
+   "exam premise share": 0.09651961177587509,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    245,
+    137
+   ],
+   "AUROC conf depth>=1": 0.9256040453910828,
+   "AUROC conf odd depth>=1": 0.9238529801368713,
+   "AUROC posthoc odd depth>=1": 0.7967604398727417,
+   "AUROC conf depth>=2": 0.8555794954299927,
+   "AUROC conf odd depth>=2": 0.8552936911582947,
+   "AUROC posthoc odd depth>=2": 0.6808645725250244
+  },
+  "T15": {
+   "n": 2289,
+   "changed p free": 0.06028833551769332,
+   "drop p free": 0.013612491078674793,
+   "changed p frozen": 0.055919615552643076,
+   "drop p frozen": 0.011287694796919823,
+   "changed p ctrl": 0.07142857142857142,
+   "drop p ctrl": 0.017125848680734634,
+   "chain (drop free - frozen)": 0.0023247962817549706,
+   "chain (changed free - frozen)": 0.004368719965050241,
+   "over ctrl (drop, valid items)": -0.0034529189579188824,
+   "n ctrl valid": 2170
+  }
+ },
+ "teach-H-left_s0": {
+  "T14": {
+   "step premise share": 0.23331646621227264,
+   "step premise floor (uniform)": 0.13674215972423553,
+   "step n": 9900,
+   "steps: n / n wrong": [
+    48900,
+    19961
+   ],
+   "AUROC conf steps": 0.7064369916915894,
+   "exam premise share": 0.1159931868314743,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    170,
+    102
+   ],
+   "AUROC conf depth>=1": 0.9243236780166626,
+   "AUROC conf odd depth>=1": 0.9166232347488403,
+   "AUROC posthoc odd depth>=1": 0.7718814015388489,
+   "AUROC conf depth>=2": 0.881215512752533,
+   "AUROC conf odd depth>=2": 0.8790473341941833,
+   "AUROC posthoc odd depth>=2": 0.6951764822006226
+  },
+  "T15": {
+   "n": 2147,
+   "changed p free": 0.0568234746157429,
+   "drop p free": 0.026169415563344955,
+   "changed p frozen": 0.04890544946436889,
+   "drop p frozen": 0.0174038615077734,
+   "changed p ctrl": 0.06842105263157895,
+   "drop p ctrl": 0.027285151183605194,
+   "chain (drop free - frozen)": 0.008765554055571556,
+   "chain (changed free - frozen)": 0.007918025151374013,
+   "over ctrl (drop, valid items)": -0.001998394960537553,
+   "n ctrl valid": 2090
+  }
+ },
+ "teach-S-cont_s0": {
+  "T14": {
+   "step premise share": 0.19884540140628815,
+   "step premise floor (uniform)": 0.13868047297000885,
+   "step n": 9917,
+   "steps: n / n wrong": [
+    48900,
+    19235
+   ],
+   "AUROC conf steps": 0.727385938167572,
+   "exam premise share": 0.09715628623962402,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    105,
+    60
+   ],
+   "AUROC conf depth>=1": 0.958848774433136,
+   "AUROC conf odd depth>=1": 0.9489254951477051,
+   "AUROC posthoc odd depth>=1": 0.8152041435241699,
+   "AUROC conf depth>=2": 0.9318389892578125,
+   "AUROC conf odd depth>=2": 0.9122942090034485,
+   "AUROC posthoc odd depth>=2": 0.7317901253700256
+  },
+  "T15": {
+   "n": 1937,
+   "changed p free": 0.05420753742901394,
+   "drop p free": 0.02461453713476658,
+   "changed p frozen": 0.048528652555498195,
+   "drop p frozen": 0.01937628723680973,
+   "changed p ctrl": 0.05697856769472034,
+   "drop p ctrl": 0.026919376105070114,
+   "chain (drop free - frozen)": 0.005238249897956848,
+   "chain (changed free - frozen)": 0.005678884873515748,
+   "over ctrl (drop, valid items)": -0.0022923096548765898,
+   "n ctrl valid": 1913
+  }
+ },
+ "teach-R-cont_s0": {
+  "T14": {
+   "step premise share": 0.5053946375846863,
+   "step premise floor (uniform)": 0.13582076132297516,
+   "step n": 9908,
+   "steps: n / n wrong": [
+    48900,
+    20581
+   ],
+   "AUROC conf steps": 0.7132759690284729,
+   "exam premise share": 0.34461313486099243,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    221,
+    120
+   ],
+   "AUROC conf depth>=1": 0.9320741295814514,
+   "AUROC conf odd depth>=1": 0.929222822189331,
+   "AUROC posthoc odd depth>=1": 0.8421282172203064,
+   "AUROC conf depth>=2": 0.88108229637146,
+   "AUROC conf odd depth>=2": 0.874008297920227,
+   "AUROC posthoc odd depth>=2": 0.7420469522476196
+  },
+  "T15": {
+   "n": 2437,
+   "changed p free": 0.09684037751333607,
+   "drop p free": 0.04124397784471512,
+   "changed p frozen": 0.07837505129257284,
+   "drop p frozen": 0.02889087423682213,
+   "changed p ctrl": 0.11561433447098976,
+   "drop p ctrl": 0.049231335520744324,
+   "chain (drop free - frozen)": 0.01235310360789299,
+   "chain (changed free - frozen)": 0.01846532622076323,
+   "over ctrl (drop, valid items)": -0.00732796685770154,
+   "n ctrl valid": 2344
+  }
+ },
+ "teach-S-left_s1": {
+  "T14": {
+   "step premise share": 0.17123126983642578,
+   "step premise floor (uniform)": 0.137806236743927,
+   "step n": 9896,
+   "steps: n / n wrong": [
+    48900,
+    19193
+   ],
+   "AUROC conf steps": 0.7223820686340332,
+   "exam premise share": 0.0846947729587555,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    112,
+    61
+   ],
+   "AUROC conf depth>=1": 0.9554054141044617,
+   "AUROC conf odd depth>=1": 0.9492802023887634,
+   "AUROC posthoc odd depth>=1": 0.8327633738517761,
+   "AUROC conf depth>=2": 0.9185978770256042,
+   "AUROC conf odd depth>=2": 0.9089925289154053,
+   "AUROC posthoc odd depth>=2": 0.7392266988754272
+  },
+  "T15": {
+   "n": 2005,
+   "changed p free": 0.04588528678304239,
+   "drop p free": 0.023745058104395866,
+   "changed p frozen": 0.03790523690773067,
+   "drop p frozen": 0.01713735982775688,
+   "changed p ctrl": 0.05122950819672131,
+   "drop p ctrl": 0.0232622679322958,
+   "chain (drop free - frozen)": 0.006607698276638985,
+   "chain (changed free - frozen)": 0.007980049875311722,
+   "over ctrl (drop, valid items)": 0.0005355894681997597,
+   "n ctrl valid": 1952
+  }
+ },
+ "teach-R-left_s1": {
+  "T14": {
+   "step premise share": 0.3319026827812195,
+   "step premise floor (uniform)": 0.1309473216533661,
+   "step n": 9916,
+   "steps: n / n wrong": [
+    48900,
+    19943
+   ],
+   "AUROC conf steps": 0.7208997011184692,
+   "exam premise share": 0.1705145686864853,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    146,
+    68
+   ],
+   "AUROC conf depth>=1": 0.9570581316947937,
+   "AUROC conf odd depth>=1": 0.9564650654792786,
+   "AUROC posthoc odd depth>=1": 0.8704017400741577,
+   "AUROC conf depth>=2": 0.9186930656433105,
+   "AUROC conf odd depth>=2": 0.9100308418273926,
+   "AUROC posthoc odd depth>=2": 0.7415637969970703
+  },
+  "T15": {
+   "n": 2004,
+   "changed p free": 0.062375249500998,
+   "drop p free": 0.033364806324243546,
+   "changed p frozen": 0.05189620758483034,
+   "drop p frozen": 0.023082410916686058,
+   "changed p ctrl": 0.08505154639175258,
+   "drop p ctrl": 0.03410758450627327,
+   "chain (drop free - frozen)": 0.010282395407557487,
+   "chain (changed free - frozen)": 0.010479041916167664,
+   "over ctrl (drop, valid items)": -0.0002582707384135574,
+   "n ctrl valid": 1940
+  }
+ },
+ "teach-Rc-left_s1": {
+  "T14": {
+   "step premise share": 0.1373840719461441,
+   "step premise floor (uniform)": 0.12776339054107666,
+   "step n": 9913,
+   "steps: n / n wrong": [
+    48900,
+    20560
+   ],
+   "AUROC conf steps": 0.7106065154075623,
+   "exam premise share": 0.08116846531629562,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    222,
+    106
+   ],
+   "AUROC conf depth>=1": 0.9295364618301392,
+   "AUROC conf odd depth>=1": 0.935625433921814,
+   "AUROC posthoc odd depth>=1": 0.8358910083770752,
+   "AUROC conf depth>=2": 0.8627083897590637,
+   "AUROC conf odd depth>=2": 0.8719512224197388,
+   "AUROC posthoc odd depth>=2": 0.7076741456985474
+  },
+  "T15": {
+   "n": 2120,
+   "changed p free": 0.060849056603773585,
+   "drop p free": 0.019251786172389984,
+   "changed p frozen": 0.0589622641509434,
+   "drop p frozen": 0.017260517925024033,
+   "changed p ctrl": 0.07329070339399901,
+   "drop p ctrl": 0.01867091841995716,
+   "chain (drop free - frozen)": 0.0019912682473659515,
+   "chain (changed free - frozen)": 0.0018867924528301883,
+   "over ctrl (drop, valid items)": 0.0008693616255186498,
+   "n ctrl valid": 2033
+  }
+ },
+ "teach-H-left_s1": {
+  "T14": {
+   "step premise share": 0.22397559881210327,
+   "step premise floor (uniform)": 0.13418133556842804,
+   "step n": 9909,
+   "steps: n / n wrong": [
+    48900,
+    19871
+   ],
+   "AUROC conf steps": 0.7080910205841064,
+   "exam premise share": 0.11111985146999359,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    160,
+    60
+   ],
+   "AUROC conf depth>=1": 0.9448084831237793,
+   "AUROC conf odd depth>=1": 0.94898521900177,
+   "AUROC posthoc odd depth>=1": 0.8496298789978027,
+   "AUROC conf depth>=2": 0.9132452011108398,
+   "AUROC conf odd depth>=2": 0.9145833253860474,
+   "AUROC posthoc odd depth>=2": 0.7574048638343811
+  },
+  "T15": {
+   "n": 2139,
+   "changed p free": 0.056100981767180924,
+   "drop p free": 0.01842648908495903,
+   "changed p frozen": 0.053763440860215055,
+   "drop p frozen": 0.013426980003714561,
+   "changed p ctrl": 0.0643302928468555,
+   "drop p ctrl": 0.017939744517207146,
+   "chain (drop free - frozen)": 0.004999509081244469,
+   "chain (changed free - frozen)": 0.0023375409069658695,
+   "over ctrl (drop, valid items)": 0.0004054069286212325,
+   "n ctrl valid": 2083
+  }
+ },
+ "teach-S-cont_s1": {
+  "T14": {
+   "step premise share": 0.1788364201784134,
+   "step premise floor (uniform)": 0.14046956598758698,
+   "step n": 9905,
+   "steps: n / n wrong": [
+    48900,
+    18959
+   ],
+   "AUROC conf steps": 0.7218228578567505,
+   "exam premise share": 0.08700207620859146,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    88,
+    48
+   ],
+   "AUROC conf depth>=1": 0.9584293961524963,
+   "AUROC conf odd depth>=1": 0.9541755318641663,
+   "AUROC posthoc odd depth>=1": 0.8382753133773804,
+   "AUROC conf depth>=2": 0.9274091124534607,
+   "AUROC conf odd depth>=2": 0.917195200920105,
+   "AUROC posthoc odd depth>=2": 0.738201916217804
+  },
+  "T15": {
+   "n": 2149,
+   "changed p free": 0.04001861330851559,
+   "drop p free": 0.02503637969493866,
+   "changed p frozen": 0.037691949744067005,
+   "drop p frozen": 0.01808374933898449,
+   "changed p ctrl": 0.050424128180961356,
+   "drop p ctrl": 0.027651885524392128,
+   "chain (drop free - frozen)": 0.00695263035595417,
+   "chain (changed free - frozen)": 0.0023266635644485847,
+   "over ctrl (drop, valid items)": -0.0029994265642017126,
+   "n ctrl valid": 2122
+  }
+ },
+ "teach-R-cont_s1": {
+  "T14": {
+   "step premise share": 0.5045722126960754,
+   "step premise floor (uniform)": 0.1377500742673874,
+   "step n": 9914,
+   "steps: n / n wrong": [
+    48900,
+    20109
+   ],
+   "AUROC conf steps": 0.7156804800033569,
+   "exam premise share": 0.3470160961151123,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    101,
+    51
+   ],
+   "AUROC conf depth>=1": 0.9439050555229187,
+   "AUROC conf odd depth>=1": 0.941008985042572,
+   "AUROC posthoc odd depth>=1": 0.8183099627494812,
+   "AUROC conf depth>=2": 0.8988705277442932,
+   "AUROC conf odd depth>=2": 0.8837358355522156,
+   "AUROC posthoc odd depth>=2": 0.7237125635147095
+  },
+  "T15": {
+   "n": 2258,
+   "changed p free": 0.07794508414526129,
+   "drop p free": 0.04886934161186218,
+   "changed p frozen": 0.0562444641275465,
+   "drop p frozen": 0.028191903606057167,
+   "changed p ctrl": 0.08938294010889292,
+   "drop p ctrl": 0.04839085415005684,
+   "chain (drop free - frozen)": 0.020677438005805016,
+   "chain (changed free - frozen)": 0.021700620017714785,
+   "over ctrl (drop, valid items)": -0.000607589608989656,
+   "n ctrl valid": 2204
+  }
+ },
+ "teach-S-left_s2": {
+  "T14": {
+   "step premise share": 0.18607088923454285,
+   "step premise floor (uniform)": 0.13795828819274902,
+   "step n": 9912,
+   "steps: n / n wrong": [
+    48900,
+    19703
+   ],
+   "AUROC conf steps": 0.71463543176651,
+   "exam premise share": 0.09607495367527008,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    132,
+    76
+   ],
+   "AUROC conf depth>=1": 0.9370079636573792,
+   "AUROC conf odd depth>=1": 0.9357074499130249,
+   "AUROC posthoc odd depth>=1": 0.8159706592559814,
+   "AUROC conf depth>=2": 0.8989677429199219,
+   "AUROC conf odd depth>=2": 0.8796199560165405,
+   "AUROC posthoc odd depth>=2": 0.7384065389633179
+  },
+  "T15": {
+   "n": 2044,
+   "changed p free": 0.05577299412915851,
+   "drop p free": 0.019359873607754707,
+   "changed p frozen": 0.0474559686888454,
+   "drop p frozen": 0.013726786710321903,
+   "changed p ctrl": 0.057242409158785465,
+   "drop p ctrl": 0.02303512766957283,
+   "chain (drop free - frozen)": 0.005633086897432804,
+   "chain (changed free - frozen)": 0.008317025440313111,
+   "over ctrl (drop, valid items)": -0.003954709507524967,
+   "n ctrl valid": 2009
+  }
+ },
+ "teach-R-left_s2": {
+  "T14": {
+   "step premise share": 0.36243441700935364,
+   "step premise floor (uniform)": 0.13265511393547058,
+   "step n": 9916,
+   "steps: n / n wrong": [
+    48900,
+    20281
+   ],
+   "AUROC conf steps": 0.7191634774208069,
+   "exam premise share": 0.19439131021499634,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    185,
+    98
+   ],
+   "AUROC conf depth>=1": 0.9388187527656555,
+   "AUROC conf odd depth>=1": 0.9373703598976135,
+   "AUROC posthoc odd depth>=1": 0.8209326267242432,
+   "AUROC conf depth>=2": 0.8857259750366211,
+   "AUROC conf odd depth>=2": 0.8906471133232117,
+   "AUROC posthoc odd depth>=2": 0.6957862973213196
+  },
+  "T15": {
+   "n": 2265,
+   "changed p free": 0.07461368653421634,
+   "drop p free": 0.029531799256801605,
+   "changed p frozen": 0.06269315673289183,
+   "drop p frozen": 0.019715379923582077,
+   "changed p ctrl": 0.08891928864569083,
+   "drop p ctrl": 0.033355459570884705,
+   "chain (drop free - frozen)": 0.009816419333219528,
+   "chain (changed free - frozen)": 0.011920529801324506,
+   "over ctrl (drop, valid items)": -0.003951627761125565,
+   "n ctrl valid": 2193
+  }
+ },
+ "teach-Rc-left_s2": {
+  "T14": {
+   "step premise share": 0.16979487240314484,
+   "step premise floor (uniform)": 0.12699399888515472,
+   "step n": 9919,
+   "steps: n / n wrong": [
+    48900,
+    20423
+   ],
+   "AUROC conf steps": 0.7191608548164368,
+   "exam premise share": 0.09632778912782669,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    240,
+    124
+   ],
+   "AUROC conf depth>=1": 0.920310914516449,
+   "AUROC conf odd depth>=1": 0.9213043451309204,
+   "AUROC posthoc odd depth>=1": 0.848747968673706,
+   "AUROC conf depth>=2": 0.8565528988838196,
+   "AUROC conf odd depth>=2": 0.864881694316864,
+   "AUROC posthoc odd depth>=2": 0.723770260810852
+  },
+  "T15": {
+   "n": 2287,
+   "changed p free": 0.06034105815478793,
+   "drop p free": 0.011090892367064953,
+   "changed p frozen": 0.057717533887188456,
+   "drop p frozen": 0.009218927472829819,
+   "changed p ctrl": 0.06574712643678161,
+   "drop p ctrl": 0.010204663500189781,
+   "chain (drop free - frozen)": 0.0018719648942351341,
+   "chain (changed free - frozen)": 0.0026235242675994724,
+   "over ctrl (drop, valid items)": 0.0011760300258174539,
+   "n ctrl valid": 2175
+  }
+ },
+ "teach-H-left_s2": {
+  "T14": {
+   "step premise share": 0.17960746586322784,
+   "step premise floor (uniform)": 0.13249841332435608,
+   "step n": 9914,
+   "steps: n / n wrong": [
+    48900,
+    19601
+   ],
+   "AUROC conf steps": 0.7233471274375916,
+   "exam premise share": 0.08995763212442398,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    126,
+    59
+   ],
+   "AUROC conf depth>=1": 0.9255399107933044,
+   "AUROC conf odd depth>=1": 0.9353092908859253,
+   "AUROC posthoc odd depth>=1": 0.8364048600196838,
+   "AUROC conf depth>=2": 0.8730294704437256,
+   "AUROC conf odd depth>=2": 0.8907492160797119,
+   "AUROC posthoc odd depth>=2": 0.7170010209083557
+  },
+  "T15": {
+   "n": 2060,
+   "changed p free": 0.04563106796116505,
+   "drop p free": 0.018519744277000427,
+   "changed p frozen": 0.036893203883495145,
+   "drop p frozen": 0.012439914979040623,
+   "changed p ctrl": 0.05864811133200795,
+   "drop p ctrl": 0.02195565029978752,
+   "chain (drop free - frozen)": 0.0060798292979598045,
+   "chain (changed free - frozen)": 0.008737864077669903,
+   "over ctrl (drop, valid items)": -0.0033634419087320566,
+   "n ctrl valid": 2012
+  }
+ },
+ "teach-S-cont_s2": {
+  "T14": {
+   "step premise share": 0.1930842399597168,
+   "step premise floor (uniform)": 0.13883714377880096,
+   "step n": 9908,
+   "steps: n / n wrong": [
+    48900,
+    19394
+   ],
+   "AUROC conf steps": 0.7132439613342285,
+   "exam premise share": 0.09864572435617447,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    96,
+    53
+   ],
+   "AUROC conf depth>=1": 0.9473420977592468,
+   "AUROC conf odd depth>=1": 0.9530789852142334,
+   "AUROC posthoc odd depth>=1": 0.8549738526344299,
+   "AUROC conf depth>=2": 0.9172690510749817,
+   "AUROC conf odd depth>=2": 0.922129213809967,
+   "AUROC posthoc odd depth>=2": 0.7631232738494873
+  },
+  "T15": {
+   "n": 2187,
+   "changed p free": 0.04755372656607224,
+   "drop p free": 0.024031411856412888,
+   "changed p frozen": 0.038866026520347506,
+   "drop p frozen": 0.01675327494740486,
+   "changed p ctrl": 0.059841047218326324,
+   "drop p ctrl": 0.027046501636505127,
+   "chain (drop free - frozen)": 0.007278136909008026,
+   "chain (changed free - frozen)": 0.008687700045724736,
+   "over ctrl (drop, valid items)": -0.002861182438209653,
+   "n ctrl valid": 2139
+  }
+ },
+ "teach-R-cont_s2": {
+  "T14": {
+   "step premise share": 0.5022736191749573,
+   "step premise floor (uniform)": 0.13484621047973633,
+   "step n": 9909,
+   "steps: n / n wrong": [
+    48900,
+    20241
+   ],
+   "AUROC conf steps": 0.7109590172767639,
+   "exam premise share": 0.33974212408065796,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    184,
+    90
+   ],
+   "AUROC conf depth>=1": 0.9331566095352173,
+   "AUROC conf odd depth>=1": 0.9294127225875854,
+   "AUROC posthoc odd depth>=1": 0.8348462581634521,
+   "AUROC conf depth>=2": 0.8914573788642883,
+   "AUROC conf odd depth>=2": 0.8765990138053894,
+   "AUROC posthoc odd depth>=2": 0.7342880964279175
+  },
+  "T15": {
+   "n": 2384,
+   "changed p free": 0.09857382550335571,
+   "drop p free": 0.04606712982058525,
+   "changed p frozen": 0.07550335570469799,
+   "drop p frozen": 0.02846049703657627,
+   "changed p ctrl": 0.1099521946979574,
+   "drop p ctrl": 0.050572916865348816,
+   "chain (drop free - frozen)": 0.01760663278400898,
+   "chain (changed free - frozen)": 0.02307046979865772,
+   "over ctrl (drop, valid items)": -0.004624164197593927,
+   "n ctrl valid": 2301
+  }
+ },
+ "ink-S-softmax_s0": {
+  "T14": {
+   "step premise share": 0.20086757838726044,
+   "step premise floor (uniform)": 0.13697461783885956,
+   "step n": 9895,
+   "steps: n / n wrong": [
+    48900,
+    19404
+   ],
+   "AUROC conf steps": 0.7310466170310974,
+   "exam premise share": 0.1011250913143158,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    102,
+    49
+   ],
+   "AUROC conf depth>=1": 0.95623779296875,
+   "AUROC conf odd depth>=1": 0.9454041719436646,
+   "AUROC posthoc odd depth>=1": 0.8083126544952393,
+   "AUROC conf depth>=2": 0.9276017546653748,
+   "AUROC conf odd depth>=2": 0.9032775163650513,
+   "AUROC posthoc odd depth>=2": 0.6992207169532776
+  },
+  "T15": {
+   "n": 2054,
+   "changed p free": 0.05598831548198637,
+   "drop p free": 0.023753752931952477,
+   "changed p frozen": 0.04771178188899708,
+   "drop p frozen": 0.01783115416765213,
+   "changed p ctrl": 0.06792265741199802,
+   "drop p ctrl": 0.031208030879497528,
+   "chain (drop free - frozen)": 0.005922598764300346,
+   "chain (changed free - frozen)": 0.008276533592989292,
+   "over ctrl (drop, valid items)": -0.007588008884340525,
+   "n ctrl valid": 2017
+  }
+ },
+ "ink-S-softmax_s1": {
+  "T14": {
+   "step premise share": 0.18007823824882507,
+   "step premise floor (uniform)": 0.14165018498897552,
+   "step n": 9908,
+   "steps: n / n wrong": [
+    48900,
+    19449
+   ],
+   "AUROC conf steps": 0.7082306146621704,
+   "exam premise share": 0.08756792545318604,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    117,
+    60
+   ],
+   "AUROC conf depth>=1": 0.9562316536903381,
+   "AUROC conf odd depth>=1": 0.9575573205947876,
+   "AUROC posthoc odd depth>=1": 0.8144221305847168,
+   "AUROC conf depth>=2": 0.9204057455062866,
+   "AUROC conf odd depth>=2": 0.9128623008728027,
+   "AUROC posthoc odd depth>=2": 0.6775362491607666
+  },
+  "T15": {
+   "n": 2106,
+   "changed p free": 0.0584045584045584,
+   "drop p free": 0.02628171443939209,
+   "changed p frozen": 0.04843304843304843,
+   "drop p frozen": 0.019571613520383835,
+   "changed p ctrl": 0.051715804736587725,
+   "drop p ctrl": 0.02298813872039318,
+   "chain (drop free - frozen)": 0.006710100919008255,
+   "chain (changed free - frozen)": 0.009971509971509973,
+   "over ctrl (drop, valid items)": 0.0036261032801121473,
+   "n ctrl valid": 2069
+  }
+ },
+ "ink-S-softmax_s2": {
+  "T14": {
+   "step premise share": 0.19272828102111816,
+   "step premise floor (uniform)": 0.1379948854446411,
+   "step n": 9906,
+   "steps: n / n wrong": [
+    48900,
+    19814
+   ],
+   "AUROC conf steps": 0.6986101865768433,
+   "exam premise share": 0.1001340001821518,
+   "exam premise floor (uniform)": 0.06016550585627556,
+   "exam n": 2870,
+   "exam: n / n wrong (all, odd)": [
+    2888,
+    117,
+    64
+   ],
+   "AUROC conf depth>=1": 0.9477432370185852,
+   "AUROC conf odd depth>=1": 0.938847005367279,
+   "AUROC posthoc odd depth>=1": 0.8261550664901733,
+   "AUROC conf depth>=2": 0.9015533328056335,
+   "AUROC conf odd depth>=2": 0.8775629997253418,
+   "AUROC posthoc odd depth>=2": 0.713760495185852
+  },
+  "T15": {
+   "n": 2076,
+   "changed p free": 0.049132947976878616,
+   "drop p free": 0.021299656480550766,
+   "changed p frozen": 0.042870905587668595,
+   "drop p frozen": 0.015112790279090405,
+   "changed p ctrl": 0.062376237623762376,
+   "drop p ctrl": 0.024847902357578278,
+   "chain (drop free - frozen)": 0.0061868662014603615,
+   "chain (changed free - frozen)": 0.006262042389210021,
+   "over ctrl (drop, valid items)": -0.00311094056814909,
+   "n ctrl valid": 2020
+  }
+ }
+}

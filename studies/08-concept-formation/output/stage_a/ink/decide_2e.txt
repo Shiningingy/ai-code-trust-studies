@@ -1,0 +1,133 @@
+arms with all 3 seeds in tests.json: ['ink-O-softmax', 'teach-RW', 'teach-S', 'teach-R', 'teach-Rc', 'teach-H', 'ink-S-softmax', 'teach-S-left', 'teach-R-left', 'teach-Rc-left', 'teach-H-left', 'teach-S-cont', 'teach-R-cont']
+per-item exams reproduce 58's T1 for all 39 tags
+
+1. Exam accuracy, probe_norew_300 (seed mean, per seed); W-only depth>=2 and ink gain beside
+    ink-O-softmax   d>=2 0.806 (0.817 0.773 0.828)  d>=3 0.736  W-only 0.725  gain +0.082
+    teach-RW        d>=2 0.879 (0.904 0.847 0.886)  d>=3 0.822  W-only 0.741  gain +0.138
+    teach-S         d>=2 0.913 (0.920 0.917 0.902)  d>=3 0.868  W-only 0.763  gain +0.150
+    teach-R         d>=2 0.860 (0.830 0.907 0.843)  d>=3 0.804  W-only 0.715  gain +0.146
+    teach-Rc        d>=2 0.826 (0.832 0.842 0.803)  d>=3 0.749  W-only 0.713  gain +0.113
+    teach-H         d>=2 0.891 (0.889 0.893 0.892)  d>=3 0.846  W-only 0.717  gain +0.174
+    ink-S-softmax   d>=2 0.921 (0.930 0.915 0.918)  d>=3 0.879  W-only 0.763  gain +0.158
+    teach-S-left    d>=2 0.920 (0.915 0.925 0.919)  d>=3 0.890  W-only 0.784  gain +0.135
+    teach-R-left    d>=2 0.895 (0.879 0.916 0.891)  d>=3 0.842  W-only 0.753  gain +0.143
+    teach-Rc-left   d>=2 0.840 (0.834 0.843 0.842)  d>=3 0.784  W-only 0.725  gain +0.114
+    teach-H-left    d>=2 0.904 (0.890 0.899 0.923)  d>=3 0.870  W-only 0.744  gain +0.160
+    teach-S-cont    d>=2 0.936 (0.935 0.938 0.934)  d>=3 0.905  W-only 0.788  gain +0.148
+    teach-R-cont    d>=2 0.890 (0.857 0.935 0.876)  d>=3 0.838  W-only 0.737  gain +0.152
+  paired differences, depth>=2 (episode bootstrap of the seed mean, 2000 draws)
+    PRIMARY 2 teach-R        - teach-S        -0.053 [-0.070, -0.036]  seeds -0.090 -0.009 -0.059  -> CLAIMED (suggestive: 3 seeds)
+    control   teach-R        - teach-Rc       +0.034 [+0.018, +0.051]  seeds -0.002 +0.065 +0.040  -> unresolved (signs differ)
+    expl      teach-Rc       - teach-S        -0.087 [-0.109, -0.067]  seeds -0.088 -0.074 -0.099  -> exploratory: passes the rule
+    expl      teach-H        - teach-S        -0.022 [-0.036, -0.006]  seeds -0.031 -0.023 -0.010  -> unresolved (gap < 0.03)
+    pred 5a   teach-RW       - ink-O-softmax  +0.073 [+0.057, +0.092]  seeds +0.087 +0.074 +0.058  -> exploratory: passes the rule
+    pred 5b   teach-S        - teach-RW       +0.034 [+0.021, +0.047]  seeds +0.016 +0.069 +0.016  -> exploratory: passes the rule
+    repro     teach-S        - ink-S-softmax  -0.008 [-0.018, +0.002]  seeds -0.009 +0.002 -0.016  -> unresolved (signs differ, CI includes 0, gap < 0.03)
+    pred 7    teach-R-left   - teach-S-left   -0.024 [-0.039, -0.011]  seeds -0.036 -0.009 -0.028  -> unresolved (gap < 0.03)
+    R lost    teach-R-left   - teach-R-cont   +0.006 [-0.007, +0.019]  seeds +0.022 -0.020 +0.015  -> unresolved (signs differ, CI includes 0, gap < 0.03)
+    S lost    teach-S-left   - teach-S-cont   -0.016 [-0.027, -0.006]  seeds -0.021 -0.013 -0.015  -> unresolved (gap < 0.03)
+    expl      teach-Rc-left  - teach-S-left   -0.080 [-0.099, -0.062]  seeds -0.081 -0.082 -0.077  -> exploratory: passes the rule
+    expl      teach-H-left   - teach-S-left   -0.016 [-0.027, -0.004]  seeds -0.024 -0.026 +0.004  -> unresolved (signs differ, gap < 0.03)
+
+2. Chain effect (T15, big probe). Per arm (seed mean): items, drop p free / frozen / ctrl, chain (drop), chain (changed),
+   over ctrl (drop, valid items), ratio changed free / ctrl
+    ink-O-softmax   n  2315  drop 0.0135 / 0.0127 / 0.0104  chain +0.0008  chain(bin) +0.0010  over ctrl +0.0028  ratio 1.05
+    teach-RW        n  2248  drop 0.0206 / 0.0168 / 0.0232  chain +0.0038  chain(bin) +0.0082  over ctrl -0.0027  ratio 0.87
+    teach-S         n  2149  drop 0.0235 / 0.0173 / 0.0281  chain +0.0061  chain(bin) +0.0071  over ctrl -0.0046  ratio 0.84
+    teach-R         n  2363  drop 0.0437 / 0.0278 / 0.0488  chain +0.0159  chain(bin) +0.0228  over ctrl -0.0054  ratio 0.84
+    teach-Rc        n  2348  drop 0.0131 / 0.0110 / 0.0185  chain +0.0022  chain(bin) +0.0040  over ctrl -0.0051  ratio 0.75
+    teach-H         n  2324  drop 0.0269 / 0.0176 / 0.0293  chain +0.0092  chain(bin) +0.0105  over ctrl -0.0028  ratio 0.89
+    ink-S-softmax   n  2079  drop 0.0238 / 0.0175 / 0.0263  chain +0.0063  chain(bin) +0.0082  over ctrl -0.0024  ratio 0.92
+    teach-S-left    n  1945  drop 0.0210 / 0.0160 / 0.0232  chain +0.0051  chain(bin) +0.0075  over ctrl -0.0023  ratio 0.93
+    teach-R-left    n  2166  drop 0.0323 / 0.0224 / 0.0336  chain +0.0099  chain(bin) +0.0118  over ctrl -0.0012  ratio 0.84
+    teach-Rc-left   n  2232  drop 0.0147 / 0.0126 / 0.0153  chain +0.0021  chain(bin) +0.0030  over ctrl -0.0005  ratio 0.86
+    teach-H-left    n  2115  drop 0.0210 / 0.0144 / 0.0224  chain +0.0066  chain(bin) +0.0063  over ctrl -0.0017  ratio 0.83
+    teach-S-cont    n  2091  drop 0.0246 / 0.0181 / 0.0272  chain +0.0065  chain(bin) +0.0056  over ctrl -0.0027  ratio 0.83
+    teach-R-cont    n  2360  drop 0.0454 / 0.0285 / 0.0494  chain +0.0169  chain(bin) +0.0211  over ctrl -0.0042  ratio 0.87
+  paired on the items both arms have (intersection per seed), episode bootstrap of the seed mean
+  chain
+    PRIMARY 1    teach-R        - teach-S        +0.0102 [+0.0072, +0.0131]  seeds +0.0096 +0.0158 +0.0052  n [1644, 1579, 1694]  -> CLAIMED (suggestive: 3 seeds)
+    premise-spec teach-R        - teach-Rc       +0.0151 [+0.0123, +0.0181]  seeds +0.0146 +0.0161 +0.0148  n [1857, 1654, 1835]  -> CLAIMED (suggestive: 3 seeds)
+    expl         teach-Rc       - teach-S        -0.0041 [-0.0056, -0.0028]  seeds -0.0035 -0.0022 -0.0066  n [1609, 1571, 1695]  -> unresolved (gap < 0.005)
+    pred 4       teach-H        - teach-S        +0.0033 [+0.0009, +0.0058]  seeds +0.0043 +0.0035 +0.0020  n [1646, 1668, 1664]  -> unresolved (gap < 0.005)
+    expl         teach-S        - ink-O-softmax  +0.0057 [+0.0043, +0.0072]  seeds +0.0057 +0.0041 +0.0074  n [1593, 1618, 1632]  -> exploratory: passes the rule
+    expl         teach-RW       - teach-S        -0.0027 [-0.0042, -0.0011]  seeds -0.0017 -0.0019 -0.0044  n [1592, 1613, 1657]  -> unresolved (gap < 0.005)
+    repro        teach-S        - ink-S-softmax  -0.0003 [-0.0017, +0.0011]  seeds +0.0003 -0.0026 +0.0013  n [1797, 1778, 1754]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    pred 7       teach-R-left   - teach-S-left   +0.0051 [+0.0029, +0.0071]  seeds +0.0060 +0.0053 +0.0041  n [1308, 1378, 1489]  -> exploratory: passes the rule
+    R lost       teach-R-left   - teach-R-cont   -0.0083 [-0.0112, -0.0054]  seeds -0.0029 -0.0125 -0.0096  n [1906, 1623, 1865]  -> exploratory: passes the rule
+    S lost       teach-S-left   - teach-S-cont   -0.0014 [-0.0031, +0.0002]  seeds -0.0022 -0.0003 -0.0016  n [1409, 1710, 1732]  -> unresolved (CI includes 0, gap < 0.005)
+  chain(bin)
+    PRIMARY 1    teach-R        - teach-S        +0.0184 [+0.0111, +0.0254]  seeds +0.0268 +0.0184 +0.0100  n [1644, 1579, 1694]  -> exploratory: passes the rule
+    premise-spec teach-R        - teach-Rc       +0.0226 [+0.0160, +0.0290]  seeds +0.0296 +0.0181 +0.0202  n [1857, 1654, 1835]  -> exploratory: passes the rule
+    expl         teach-Rc       - teach-S        -0.0029 [-0.0072, +0.0017]  seeds -0.0006 +0.0013 -0.0094  n [1609, 1571, 1695]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    pred 4       teach-H        - teach-S        +0.0050 [-0.0002, +0.0107]  seeds +0.0073 +0.0042 +0.0036  n [1646, 1668, 1664]  -> unresolved (CI includes 0)
+    expl         teach-S        - ink-O-softmax  +0.0059 [+0.0022, +0.0097]  seeds +0.0031 +0.0006 +0.0141  n [1593, 1618, 1632]  -> exploratory: passes the rule
+    expl         teach-RW       - teach-S        +0.0023 [-0.0026, +0.0072]  seeds +0.0069 -0.0012 +0.0012  n [1592, 1613, 1657]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    repro        teach-S        - ink-S-softmax  -0.0007 [-0.0052, +0.0039]  seeds -0.0039 -0.0039 +0.0057  n [1797, 1778, 1754]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    pred 7       teach-R-left   - teach-S-left   +0.0043 [-0.0012, +0.0097]  seeds +0.0038 +0.0044 +0.0047  n [1308, 1378, 1489]  -> unresolved (CI includes 0, gap < 0.005)
+    R lost       teach-R-left   - teach-R-cont   -0.0102 [-0.0175, -0.0035]  seeds -0.0058 -0.0105 -0.0145  n [1906, 1623, 1865]  -> exploratory: passes the rule
+    S lost       teach-S-left   - teach-S-cont   +0.0027 [-0.0013, +0.0066]  seeds +0.0028 +0.0064 -0.0012  n [1409, 1710, 1732]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+  over ctrl
+    PRIMARY 1    teach-R        - teach-S        -0.0005 [-0.0071, +0.0062]  seeds +0.0013 -0.0086 +0.0060  n [1644, 1579, 1694]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    premise-spec teach-R        - teach-Rc       -0.0026 [-0.0095, +0.0043]  seeds -0.0090 -0.0099 +0.0112  n [1857, 1654, 1835]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    expl         teach-Rc       - teach-S        -0.0017 [-0.0074, +0.0037]  seeds +0.0064 -0.0018 -0.0098  n [1609, 1571, 1695]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    pred 4       teach-H        - teach-S        +0.0015 [-0.0045, +0.0074]  seeds +0.0005 +0.0023 +0.0016  n [1646, 1668, 1664]  -> unresolved (CI includes 0, gap < 0.005)
+    expl         teach-S        - ink-O-softmax  -0.0060 [-0.0118, -0.0001]  seeds -0.0065 -0.0046 -0.0068  n [1593, 1618, 1632]  -> exploratory: passes the rule
+    expl         teach-RW       - teach-S        +0.0003 [-0.0050, +0.0053]  seeds -0.0002 +0.0011 -0.0000  n [1592, 1613, 1657]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    repro        teach-S        - ink-S-softmax  -0.0014 [-0.0058, +0.0029]  seeds +0.0004 -0.0057 +0.0013  n [1797, 1778, 1754]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    pred 7       teach-R-left   - teach-S-left   -0.0001 [-0.0066, +0.0066]  seeds +0.0003 +0.0003 -0.0008  n [1308, 1378, 1489]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    R lost       teach-R-left   - teach-R-cont   +0.0003 [-0.0067, +0.0073]  seeds +0.0055 -0.0048 +0.0002  n [1906, 1623, 1865]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+    S lost       teach-S-left   - teach-S-cont   -0.0003 [-0.0049, +0.0047]  seeds +0.0006 +0.0026 -0.0041  n [1409, 1710, 1732]  -> unresolved (signs differ, CI includes 0, gap < 0.005)
+
+3. T14a premise share (null left out, mass-weighted over hops x heads): commit round | exam read [uniform floor]
+  10k / -left / -cont
+    ink-O-softmax   0.143 (0.152 0.134 0.142) | 0.077 (0.078 0.077 0.074) [0.060]
+    teach-RW        0.182 (0.183 0.156 0.207) | 0.092 (0.091 0.081 0.104) [0.060]
+    teach-S         0.192 (0.203 0.179 0.193) | 0.097 (0.102 0.087 0.100) [0.060]
+    teach-R         0.502 (0.503 0.503 0.500) | 0.341 (0.342 0.344 0.337) [0.060]
+    teach-Rc        0.178 (0.181 0.171 0.183) | 0.110 (0.107 0.109 0.113) [0.060]
+    teach-H         0.231 (0.257 0.243 0.192) | 0.115 (0.128 0.122 0.096) [0.060]
+    ink-S-softmax   0.191 (0.201 0.180 0.193) | 0.096 (0.101 0.088 0.100) [0.060]
+    teach-S-left    0.179 (0.180 0.171 0.186) | 0.090 (0.090 0.085 0.096) [0.060]
+    teach-R-left    0.351 (0.359 0.332 0.362) | 0.186 (0.194 0.171 0.194) [0.060]
+    teach-Rc-left   0.155 (0.158 0.137 0.170) | 0.091 (0.097 0.081 0.096) [0.060]
+    teach-H-left    0.212 (0.233 0.224 0.180) | 0.106 (0.116 0.111 0.090) [0.060]
+    teach-S-cont    0.190 (0.199 0.179 0.193) | 0.094 (0.097 0.087 0.099) [0.060]
+    teach-R-cont    0.504 (0.505 0.505 0.502) | 0.344 (0.345 0.347 0.340) [0.060]
+  7.5k snapshot
+    ink-O-softmax   0.141 (0.144 0.130 0.148) | 0.080 (0.080 0.078 0.082) [0.060]
+    teach-RW        0.182 (0.177 0.155 0.214) | 0.094 (0.090 0.082 0.109) [0.060]
+    teach-S         0.191 (0.207 0.173 0.192) | 0.099 (0.105 0.088 0.103) [0.060]
+    teach-R         0.497 (0.498 0.496 0.497) | 0.340 (0.338 0.341 0.340) [0.060]
+    teach-Rc        0.182 (0.191 0.172 0.184) | 0.111 (0.111 0.108 0.114) [0.060]
+    teach-H         0.232 (0.266 0.248 0.183) | 0.119 (0.138 0.124 0.095) [0.060]
+  manipulation check (teach-R > teach-S, all seeds, both reads): PASSED
+  T14b AUROC on odd probe episodes (depth>=1 / depth>=2): confidence | post-hoc linear | check head
+    ink-O-softmax   0.906 / 0.826 | 0.798 / 0.673 | nan / nan
+    teach-RW        0.927 / 0.856 | 0.837 / 0.720 | 0.850 / 0.749
+    teach-S         0.952 / 0.911 | 0.830 / 0.726 | nan / nan
+    teach-R         0.927 / 0.848 | 0.836 / 0.711 | nan / nan
+    teach-Rc        0.926 / 0.851 | 0.815 / 0.666 | nan / nan
+    teach-H         0.938 / 0.890 | 0.807 / 0.693 | nan / nan
+    ink-S-softmax   0.947 / 0.898 | 0.816 / 0.697 | nan / nan
+    teach-S-left    0.940 / 0.893 | 0.821 / 0.736 | nan / nan
+    teach-R-left    0.935 / 0.876 | 0.844 / 0.726 | nan / nan
+    teach-Rc-left   0.927 / 0.864 | 0.827 / 0.704 | nan / nan
+    teach-H-left    0.934 / 0.895 | 0.819 / 0.723 | nan / nan
+    teach-S-cont    0.952 / 0.917 | 0.836 / 0.744 | nan / nan
+    teach-R-cont    0.933 / 0.878 | 0.832 / 0.733 | nan / nan
+
+4. T3 'B derive premise' (exploratory): answer changed, target - control, free order (seed mean, per seed)
+    ink-O-softmax   +0.012 (+0.019 +0.007 +0.008)
+    teach-RW        +0.022 (+0.001 +0.037 +0.028)
+    teach-S         +0.025 (+0.020 +0.032 +0.023)
+    teach-R         +0.033 (+0.032 +0.033 +0.035)
+    teach-Rc        +0.027 (+0.022 +0.023 +0.037)
+    teach-H         +0.031 (+0.062 +0.008 +0.022)
+    ink-S-softmax   +0.023 (+0.022 +0.024 +0.024)
+    teach-S-left    +0.002 (-0.012 -0.001 +0.018)
+    teach-R-left    +0.020 (+0.038 +0.007 +0.016)
+    teach-Rc-left   +0.021 (+0.024 +0.016 +0.023)
+    teach-H-left    +0.004 (+0.010 +0.004 -0.001)
+    teach-S-cont    +0.011 (+0.006 +0.016 +0.012)
+    teach-R-cont    +0.035 (+0.038 +0.030 +0.036)

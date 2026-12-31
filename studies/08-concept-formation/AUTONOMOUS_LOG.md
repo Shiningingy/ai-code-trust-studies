@@ -1222,7 +1222,7 @@ argument. Lineages whose minds could reach their reward or organ control would h
 stable, and deliberate thought is slow and error-prone. Both are plausible, but evolutionary "why" stories
 are hard to test; the wireheading evidence supports the first only indirectly.
 
-## Entry 21 (2026-12-31 ~02:30): round 2D-s, no mixing given slicing (SLICE_POOL_DESIGN.md draft 2)
+## Entry 21 (2026-12-31 ~01:55): round 2D-s, no mixing given slicing (SLICE_POOL_DESIGN.md draft 2)
 
 Arms: hard-head (each head reads one entry or null, straight-through), hard-shared (one shared argmax over the
 summed logits), top3-head (each head blends null plus its 3 best entries); 3 seeds each, 10k steps, every other
@@ -1308,3 +1308,86 @@ operation he described.
   item sets differ by tag); secondary lines labelled exploratory; gs per head reported (hard arms 6.4-10.7,
   softmax 3.1-7.6); the 1/8 correction; one heading relabelled. Not applied: summaries of MI without null, premise
   mass, top weight and per-hop turned-wrong shares. They are in tests_slice.json and feed no decision.
+
+## Entry 22 (2026-12-31 ~09:50): round 2E, the teacher (TEACHER_POOL_DESIGN.md draft 2)
+
+Arms (3 seeds, 10k steps, softmax read, hard ink): ink-O-softmax (exam answers only), teach-RW (right/wrong of
+each written token + check head), teach-S (= ink-S-softmax rerun: step CE), teach-R (step CE + read hinge toward
+the step's premises + rule CE), teach-Rc (teach-R with matched non-premise targets), teach-H (step CE + a premise
+hint on the read logits, faded 3 -> 0 by batch 7500). Then 2.5k-batch continuations with fresh Adam: `-left` (the
+teacher leaves: answers only) for S, R, Rc, H, and `-cont` (teacher stays) for S and R. Training 02:13-09:07, tests
+09:08-09:36, all exits 0. Output: output/stage_a/ink/decide_2e.txt, tests_teach/, tests/ (tests.json, snap 5000,
+snap7500/).
+
+Reproduction: teach-S - ink-S-softmax = -0.008 [-0.018, +0.002] in accuracy and -0.0003 in chain effect,
+unresolved both: the rerun under the new code matches 2C.
+
+### Primaries
+
+| | result | verdict |
+|---|---|---|
+| Primary 1, chain effect teach-R - teach-S | +1.02 points [+0.72, +1.31], seeds +0.96 +1.58 +0.52 | claimed (suggestive) |
+| premise-specific: teach-R - teach-Rc | +1.51 points [+1.23, +1.81], seeds +1.46 +1.61 +1.48 | claimed (suggestive) |
+| Primary 2, depth>=2 accuracy teach-R - teach-S | -5.3 points [-7.0, -3.6], seeds -9.0 -0.9 -5.9 | claimed (suggestive) |
+| manipulation check: T14a premise share teach-R > teach-S, all seeds, both reads | 0.50 vs 0.19 (commit), 0.34 vs 0.10 (exam) | passed |
+
+Chain effect = drop in P(clean answer) when a grand-premise p is corrupted with the premise m free, minus the same
+with m frozen (token and beta): the part of p's effect that travels through m. Seed means: ink-O 0.08, teach-RW
+0.38, teach-S 0.61, teach-H 0.92, teach-R 1.59 points; teach-Rc 0.22. The binary version agrees (teach-R - teach-S
++1.84 points, passes the rule).
+
+Accuracy, depth>=2 (seed mean): ink-O-softmax 0.806, teach-Rc 0.826, teach-R 0.860, teach-RW 0.879, teach-H 0.891,
+teach-S 0.913. teach-R - teach-Rc +3.4 points but seed 0 is -0.2: unresolved.
+
+### Predictions
+
+| # | prediction | result |
+|---|---|---|
+| 1 | teach-R > teach-S on chain, and > teach-Rc | held (both claimed) |
+| 2 | accuracy R vs S: no direction | R is 5.3 points lower (claimed) |
+| 3 | teach-R's T3 margin above teach-S's | +0.033 vs +0.025, above in all 3 seeds, small (no bootstrap) |
+| 4 | teach-H premise share above S at 7.5k; lower at 10k than 7.5k, still above S | partly: above S on the mean (0.232 vs 0.191 commit, 0.119 vs 0.099 exam) but seed 2 is below; no drop from 7.5k to 10k (0.232 -> 0.231, 0.119 -> 0.115). The hint left a small share that did not fade in 2.5k batches |
+| 5 | ink-O-softmax < teach-RW < teach-S | held: 0.806 < 0.879 < 0.913, both pairs pass the rule (exploratory) |
+| 6 | teach-RW's check head beats a post-hoc linear head on teach-S | held narrowly against the pre-registered baseline (AUROC 0.850 vs 0.830 at depth>=1, 0.749 vs 0.726 at depth>=2, no CI). But every arm's own answer confidence beats both (teach-RW 0.927, teach-S 0.952): the check head adds nothing a reader of the confidence does not already have |
+| 7 | teach-R-left keeps share and chain above teach-S-left; R-left - R-cont smaller than R - S | held. Share 0.351 vs 0.179 (commit), 0.186 vs 0.090 (exam); chain +0.51 points over S-left (passes, exploratory); lost on leaving -0.83 points vs gain +1.02. About half the extra premise share (0.55 at commit, 0.38 at exam, against -cont) and about 45% of the extra chain survive 2.5k batches without the teacher |
+
+### Other readings (exploratory)
+
+- Leaving does not give back the accuracy: teach-R-left 0.895, teach-R-cont 0.890 (+0.006, unresolved); the gap
+  to teach-S-left / -cont stays (-2.4 / -4.6 points). The accuracy cost is not just the teacher's pull during
+  training; the model the teacher shaped stays slower to learn the exam.
+- Wrong read targets cost more: teach-Rc - teach-S = -8.7 points (passes), teach-Rc-left - teach-S-left -8.0.
+- Over-control (p's drop above a corrupted written entry outside g's tree, valid items, paired) is about 0 or
+  negative in every arm, and teach-R does not move it (-0.05 points vs teach-S, unresolved). Corrupting a
+  grand-premise does not hurt more than corrupting an unrelated written entry of the same round. What teach-R
+  changes is the route of p's effect (more of it through m), not p's total weight. Part of the "unrelated" entries
+  may be premises of another valid derivation (caveat S1), so this null is weak.
+- T13 (seed means): MI between read and slot 0.81 bits teach-R vs 0.44 teach-S; premise coverage over all hops
+  0.63 vs 0.44; the last hop reads premises 0.26 vs 0.02 (teach-S's last hop barely reads them). teach-R-left
+  keeps most of it (0.62 bits, 0.61 coverage). teach-H coverage 0.61 with MI 0.50.
+- T14b: teaching reasons lowers how well raw confidence separates right from wrong: AUROC at depth>=2 0.848 teach-R
+  vs 0.911 teach-S.
+- Gradient norms (unweighted, every 500 batches): answer ~1.0, step ~0.9, read ~0.27, rule ~4.7 and rising (the
+  rule head's own parameters included). Weighted (x0.1) the rule term is about half the answer term all through
+  training. teach-Rc shares it.
+
+### Reading
+
+Telling the model where its reasons are works in the narrow sense asked: its reads land on the premises (0.50 of
+the mass, floor 0.14), and a corrupted grand-premise now travels through the premise about 2.6 times more than in
+teach-S, more than with matched wrong targets. About half of that stays after the teacher leaves. But the same
+model answers 5 points worse, and leaving does not repair it. The model's own way of reading (teach-S: 0.19 on the
+premises, 0.44 coverage) is more accurate than reading the textbook's premises. This lines up with 2D-s, where
+every arm that narrowed the read lost accuracy: in both rounds the accurate model spreads its read beyond one
+derivation's premises. The teacher's derivation is one of several valid ones (S1), so a read held to it may push
+the model off routes that also work.
+
+### Caveats
+
+- 10k steps, not converged; 3 seeds, so "claimed" means suggestive (1/8 per direction by chance).
+- teach-R - teach-S changes two things at once: the read hinge and the rule CE. teach-Rc has both, so R - Rc
+  isolates the read target, but the accuracy cost of R vs S cannot be split between read and rule. A teach-R arm
+  without rule CE would split it (not run).
+- The chain effects are small in absolute terms (1.6 points of probability for teach-R).
+- teach-Rc's class match is partial (stated in the design).
+- S1 (one derivation per fact) not fixed.

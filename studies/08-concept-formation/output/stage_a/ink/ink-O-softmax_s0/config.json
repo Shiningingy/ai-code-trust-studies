@@ -1,0 +1,33 @@
+{
+ "arm": "ink-O-softmax",
+ "step_w": 0.5,
+ "repeat_frac": 0.5,
+ "easy_steps": 500,
+ "bs": 128,
+ "lr": 0.001,
+ "seed": 0,
+ "data_seed": null,
+ "batches": 10000,
+ "eval_every": 1000,
+ "snapshot_at": "5000,7500",
+ "device": "cuda:1",
+ "threads": 2,
+ "tag": "ink-O-softmax_s0",
+ "cache_dir": "E:/alchemy-s08/ink",
+ "probe_dir": "E:/alchemy-s08/transfer",
+ "init": "",
+ "read_w": 0.5,
+ "read_tau": 0.5,
+ "rule_w": 0.1,
+ "check_w": 0.1,
+ "hint_b": 3.0,
+ "hint_end": 7500,
+ "kind": {
+  "mode": "ink",
+  "ink": "hard",
+  "read": "softmax",
+  "step": false
+ },
+ "n_params": 584592,
+ "torch": "2.15.0+rocm10.2.0"
+}

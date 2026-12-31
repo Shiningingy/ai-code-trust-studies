@@ -1,0 +1,93 @@
+P01
+  CR + p8 -> CF
+  CF + p1 -> BB
+  CR + p1 -> GW
+  Question: GW + p8 -> ?
+
+P02
+  XR + p6 -> XR
+  SR + p4 -> XR
+  SR + p3 -> TG
+  XR + p3 -> RB
+  RB + p8 -> TG
+  FX + p3 -> RD
+  RD + p6 -> TG
+  DT + p7 -> DT
+  RD + p7 -> FX
+  TG + p1 -> RD
+  DT + p6 -> XR
+  PR + p1 -> PR
+  FX + p1 -> FX
+  Question: TG + p4 -> ?
+
+P03
+  DJ + p9 -> DL
+  FC + p5 -> FC
+  QR + p3 -> WD
+  KJ + p6 -> MW
+  LR + p3 -> LR
+  KJ + p2 -> FC
+  FC + p6 -> DL
+  Question: MW + p2 -> ?
+
+P04
+  XW + p5 -> XW
+  WM + p6 -> MQ
+  WM + p9 -> JQ
+  MQ + p3 -> WM
+  MQ + p2 -> XW
+  WM + p2 -> VC
+  RG + p4 -> RG
+  Question: VC + p6 -> ?
+
+P05
+  (Note: Each potion has an opposite potion that undoes its move.)
+  QK + p2 -> MZ
+  WF + p2 -> QC
+  QC + p6 -> WF
+  KW + p6 -> CC
+  KW + p8 -> MZ
+  Question: CC + p8 -> ?
+
+P06
+  QD + p1 -> WZ
+  KF + p7 -> QD
+  KF + p1 -> LP
+  Question: LP + p7 -> ?
+
+P07
+  VP + p8 -> NC
+  NC + p9 -> ZZ
+  VP + p9 -> CP
+  Question: CP + p8 -> ?
+
+P08
+  (Note: Each potion has an opposite potion that undoes its move.)
+  TJ + p1 -> LR
+  TJ + p5 -> MM
+  XK + p1 -> PJ
+  TR + p8 -> MM
+  PJ + p8 -> XK
+  Question: LR + p5 -> ?
+
+P09
+  DR + p1 -> BR
+  JX + p1 -> JC
+  JX + p6 -> DR
+  Question: JC + p6 -> ?
+
+P10
+  LB + p3 -> LB
+  QT + p7 -> QT
+  LB + p6 -> FF
+  HB + p1 -> QT
+  HB + p9 -> LB
+  SV + p3 -> HB
+  GV + p6 -> GV
+  FF + p3 -> LB
+  QT + p1 -> QT
+  FM + p6 -> NG
+  QT + p9 -> FM
+  FF + p1 -> NG
+  FM + p5 -> LB
+  Question: LB + p1 -> ?

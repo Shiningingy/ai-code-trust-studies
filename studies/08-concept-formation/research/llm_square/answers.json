@@ -1,0 +1,402 @@
+{
+ "S1.P01": {
+  "cond": "k10",
+  "answer": "ND",
+  "D": "PF"
+ },
+ "S1.P02": {
+  "cond": "k4",
+  "answer": "WS",
+  "D": "CS"
+ },
+ "S1.P03": {
+  "cond": "shuf",
+  "answer": "JF",
+  "D": "RP"
+ },
+ "S1.P04": {
+  "cond": "derive",
+  "answer": "PB",
+  "D": "PW"
+ },
+ "S1.P05": {
+  "cond": "k4",
+  "answer": "SN",
+  "D": "JR"
+ },
+ "S1.P06": {
+  "cond": "k10",
+  "answer": "XV",
+  "D": "SH"
+ },
+ "S1.P07": {
+  "cond": "derive",
+  "answer": "JJ",
+  "D": "XR"
+ },
+ "S1.P08": {
+  "cond": "min",
+  "answer": "KC",
+  "D": "BS"
+ },
+ "S1.P09": {
+  "cond": "shuf",
+  "answer": "SH",
+  "D": "PG"
+ },
+ "S1.P10": {
+  "cond": "min",
+  "answer": "NV",
+  "D": "VV"
+ },
+ "S2.P01": {
+  "cond": "min",
+  "answer": "KQ",
+  "D": "GN"
+ },
+ "S2.P02": {
+  "cond": "k10",
+  "answer": "SK",
+  "D": "ZK"
+ },
+ "S2.P03": {
+  "cond": "derive",
+  "answer": "KJ",
+  "D": "MK"
+ },
+ "S2.P04": {
+  "cond": "k4",
+  "answer": "TF",
+  "D": "JX"
+ },
+ "S2.P05": {
+  "cond": "min",
+  "answer": "PX",
+  "D": "BV"
+ },
+ "S2.P06": {
+  "cond": "k4",
+  "answer": "JB",
+  "D": "GL"
+ },
+ "S2.P07": {
+  "cond": "k10",
+  "answer": "VF",
+  "D": "VG"
+ },
+ "S2.P08": {
+  "cond": "derive",
+  "answer": "SN",
+  "D": "FW"
+ },
+ "S2.P09": {
+  "cond": "shuf",
+  "answer": "KC",
+  "D": "ST"
+ },
+ "S2.P10": {
+  "cond": "shuf",
+  "answer": "XB",
+  "D": "XF"
+ },
+ "S3.P01": {
+  "cond": "min",
+  "answer": "BB",
+  "D": "GW"
+ },
+ "S3.P02": {
+  "cond": "k10",
+  "answer": "RB",
+  "D": "TG"
+ },
+ "S3.P03": {
+  "cond": "k4",
+  "answer": "DL",
+  "D": "MW"
+ },
+ "S3.P04": {
+  "cond": "k4",
+  "answer": "XW",
+  "D": "VC"
+ },
+ "S3.P05": {
+  "cond": "derive",
+  "answer": "QK",
+  "D": "CC"
+ },
+ "S3.P06": {
+  "cond": "shuf",
+  "answer": "WZ",
+  "D": "LP"
+ },
+ "S3.P07": {
+  "cond": "min",
+  "answer": "ZZ",
+  "D": "CP"
+ },
+ "S3.P08": {
+  "cond": "derive",
+  "answer": "TR",
+  "D": "LR"
+ },
+ "S3.P09": {
+  "cond": "shuf",
+  "answer": "BR",
+  "D": "JC"
+ },
+ "S3.P10": {
+  "cond": "k10",
+  "answer": "FM",
+  "D": "LB"
+ },
+ "S4.P01": {
+  "cond": "k4",
+  "answer": "LK",
+  "D": "KX"
+ },
+ "S4.P02": {
+  "cond": "min",
+  "answer": "MB",
+  "D": "FW"
+ },
+ "S4.P03": {
+  "cond": "k10",
+  "answer": "NG",
+  "D": "VC"
+ },
+ "S4.P04": {
+  "cond": "derive",
+  "answer": "LD",
+  "D": "XW"
+ },
+ "S4.P05": {
+  "cond": "shuf",
+  "answer": "HP",
+  "D": "PD"
+ },
+ "S4.P06": {
+  "cond": "k10",
+  "answer": "PC",
+  "D": "HM"
+ },
+ "S4.P07": {
+  "cond": "min",
+  "answer": "JJ",
+  "D": "RL"
+ },
+ "S4.P08": {
+  "cond": "derive",
+  "answer": "QX",
+  "D": "TK"
+ },
+ "S4.P09": {
+  "cond": "shuf",
+  "answer": "FT",
+  "D": "MW"
+ },
+ "S4.P10": {
+  "cond": "k4",
+  "answer": "JN",
+  "D": "DK"
+ },
+ "S5.P01": {
+  "cond": "derive",
+  "answer": "RH",
+  "D": "MW"
+ },
+ "S5.P02": {
+  "cond": "k10",
+  "answer": "CV",
+  "D": "GF"
+ },
+ "S5.P03": {
+  "cond": "k4",
+  "answer": "FX",
+  "D": "MQ"
+ },
+ "S5.P04": {
+  "cond": "shuf",
+  "answer": "GB",
+  "D": "BN"
+ },
+ "S5.P05": {
+  "cond": "k4",
+  "answer": "KF",
+  "D": "HC"
+ },
+ "S5.P06": {
+  "cond": "min",
+  "answer": "MS",
+  "D": "ND"
+ },
+ "S5.P07": {
+  "cond": "min",
+  "answer": "QJ",
+  "D": "WN"
+ },
+ "S5.P08": {
+  "cond": "derive",
+  "answer": "FR",
+  "D": "GL"
+ },
+ "S5.P09": {
+  "cond": "k10",
+  "answer": "HD",
+  "D": "QS"
+ },
+ "S5.P10": {
+  "cond": "shuf",
+  "answer": "NZ",
+  "D": "DG"
+ },
+ "S6.P01": {
+  "cond": "shuf",
+  "answer": "GQ",
+  "D": "HP"
+ },
+ "S6.P02": {
+  "cond": "min",
+  "answer": "QC",
+  "D": "DH"
+ },
+ "S6.P03": {
+  "cond": "derive",
+  "answer": "NW",
+  "D": "SL"
+ },
+ "S6.P04": {
+  "cond": "k10",
+  "answer": "HM",
+  "D": "CJ"
+ },
+ "S6.P05": {
+  "cond": "min",
+  "answer": "QB",
+  "D": "PN"
+ },
+ "S6.P06": {
+  "cond": "derive",
+  "answer": "FH",
+  "D": "ZD"
+ },
+ "S6.P07": {
+  "cond": "k10",
+  "answer": "PT",
+  "D": "QB"
+ },
+ "S6.P08": {
+  "cond": "k4",
+  "answer": "ZN",
+  "D": "FW"
+ },
+ "S6.P09": {
+  "cond": "k4",
+  "answer": "PV",
+  "D": "MH"
+ },
+ "S6.P10": {
+  "cond": "shuf",
+  "answer": "NJ",
+  "D": "NZ"
+ },
+ "S7.P01": {
+  "cond": "shuf",
+  "answer": "SF",
+  "D": "LK"
+ },
+ "S7.P02": {
+  "cond": "k10",
+  "answer": "ZJ",
+  "D": "DX"
+ },
+ "S7.P03": {
+  "cond": "derive",
+  "answer": "HQ",
+  "D": "KF"
+ },
+ "S7.P04": {
+  "cond": "min",
+  "answer": "NL",
+  "D": "WK"
+ },
+ "S7.P05": {
+  "cond": "k4",
+  "answer": "TW",
+  "D": "LS"
+ },
+ "S7.P06": {
+  "cond": "derive",
+  "answer": "FC",
+  "D": "VR"
+ },
+ "S7.P07": {
+  "cond": "min",
+  "answer": "ZR",
+  "D": "JF"
+ },
+ "S7.P08": {
+  "cond": "k4",
+  "answer": "LJ",
+  "D": "FR"
+ },
+ "S7.P09": {
+  "cond": "k10",
+  "answer": "KH",
+  "D": "SV"
+ },
+ "S7.P10": {
+  "cond": "shuf",
+  "answer": "KQ",
+  "D": "KX"
+ },
+ "S8.P01": {
+  "cond": "shuf",
+  "answer": "NS",
+  "D": "BW"
+ },
+ "S8.P02": {
+  "cond": "shuf",
+  "answer": "DM",
+  "D": "HM"
+ },
+ "S8.P03": {
+  "cond": "k10",
+  "answer": "NS",
+  "D": "QM"
+ },
+ "S8.P04": {
+  "cond": "k4",
+  "answer": "HR",
+  "D": "CH"
+ },
+ "S8.P05": {
+  "cond": "derive",
+  "answer": "QT",
+  "D": "JN"
+ },
+ "S8.P06": {
+  "cond": "k4",
+  "answer": "HT",
+  "D": "CF"
+ },
+ "S8.P07": {
+  "cond": "min",
+  "answer": "JM",
+  "D": "VV"
+ },
+ "S8.P08": {
+  "cond": "derive",
+  "answer": "CF",
+  "D": "ZS"
+ },
+ "S8.P09": {
+  "cond": "min",
+  "answer": "FV",
+  "D": "TK"
+ },
+ "S8.P10": {
+  "cond": "k10",
+  "answer": "BF",
+  "D": "KP"
+ }
+}

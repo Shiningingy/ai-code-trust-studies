@@ -1653,3 +1653,15 @@ is an outlier at small k.
 Also tonight: an LLM-solver comparison on square puzzles was started; its first version asked solvers to write out
 their reasoning and was stopped by a safeguard (category: request for Claude's reasoning); per his instruction it was
 restarted asking only for answers, a method a student could follow, and a definition of the problem type.
+
+LLM-solver comparison (research/E_llm_solvers_square.md, raw files in research/llm_square/): 8 solver agents (4 told
+the cube rules, 4 told only "stone + potion -> stone"), 10 square puzzles each (minimal, shuffled, +4 and +10 extra
+true facts, one premise to rebuild from an opposite-potion pair); every puzzle checked by brute force to have one
+answer. All 80 answers right (ceiling), so no error pattern; confidence about 95 (rules known) vs 74 (unknown); the
+rules-unknown solvers assumed commuting moves rather than say "cannot be determined". All eight stated the same
+method: from the question stone, find the fact that produced it from a base stone, take the base stone's other move,
+read off the fourth corner; each lookup keyed on the stone found in the step before, so an extra fact that shares no
+stone with the chain is never picked. None assigned coordinates or drew a cube. All named it commutative-square /
+parallelogram completion (A:B :: D:C). Contrast with the network: extra facts did not affect the solvers (32/32),
+while the network's read has no key tied to the previous step's stone. Same model family as Claude; easy when all
+facts are in view.

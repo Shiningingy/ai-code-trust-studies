@@ -1,0 +1,3618 @@
+[
+ {
+  "cond": "k10",
+  "facts": [
+   "DD + p3 -> ND",
+   "CQ + p3 -> CB",
+   "TB + p2 -> CQ",
+   "HZ + p6 -> HZ",
+   "HZ + p3 -> PF",
+   "CQ + p8 -> TB",
+   "HZ + p8 -> DD",
+   "PF + p6 -> PF",
+   "CB + p8 -> QL",
+   "PF + p5 -> CB",
+   "TB + p3 -> QL",
+   "TB + p5 -> TB",
+   "CB + p5 -> CB"
+  ],
+  "query": "PF + p8 -> ?",
+  "answer": "ND",
+  "D": "PF",
+  "A": "HZ",
+  "B": "DD",
+  "p1": "p8",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "HZ + p8 -> DD",
+   "DD + p3 -> ND",
+   "HZ + p3 -> PF"
+  ],
+  "true_coords": {
+   "CQ": "111",
+   "QL": "001",
+   "CB": "101",
+   "HZ": "110",
+   "DD": "010",
+   "TB": "011",
+   "ND": "000",
+   "PF": "100"
+  },
+  "true_potions": {
+   "p3": "axis1=0",
+   "p2": "axis0=1",
+   "p1": "axis1=1",
+   "p8": "axis0=0",
+   "p6": "axis2=0",
+   "p5": "axis2=1"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P01"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "WD + p4 -> VT",
+   "MD + p4 -> ZB",
+   "VT + p2 -> WD",
+   "WS + p6 -> WS",
+   "CS + p8 -> CS",
+   "MD + p8 -> CS",
+   "ZB + p8 -> WS"
+  ],
+  "query": "CS + p4 -> ?",
+  "answer": "WS",
+  "D": "CS",
+  "A": "MD",
+  "B": "ZB",
+  "p1": "p4",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "MD + p4 -> ZB",
+   "ZB + p8 -> WS",
+   "MD + p8 -> CS"
+  ],
+  "true_coords": {
+   "WD": "110",
+   "ZB": "101",
+   "RJ": "010",
+   "VT": "111",
+   "CS": "000",
+   "BN": "011",
+   "WS": "001",
+   "MD": "100"
+  },
+  "true_potions": {
+   "p6": "axis1=0",
+   "p5": "axis0=1",
+   "p8": "axis0=0",
+   "p2": "axis2=0",
+   "p4": "axis2=1",
+   "p9": "axis1=1"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P02"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "SW + p7 -> RP",
+   "DM + p7 -> JF",
+   "SW + p5 -> DM"
+  ],
+  "query": "RP + p5 -> ?",
+  "answer": "JF",
+  "D": "RP",
+  "A": "SW",
+  "B": "DM",
+  "p1": "p5",
+  "p2": "p7",
+  "note": "",
+  "premises": [
+   "SW + p5 -> DM",
+   "DM + p7 -> JF",
+   "SW + p7 -> RP"
+  ],
+  "true_coords": {
+   "DM": "110",
+   "JF": "100",
+   "PQ": "011",
+   "GJ": "111",
+   "JG": "101",
+   "SW": "010",
+   "CL": "001",
+   "RP": "000"
+  },
+  "true_potions": {
+   "p6": "axis2=0",
+   "p9": "axis2=1",
+   "p1": "axis1=1",
+   "p5": "axis0=1",
+   "p4": "axis0=0",
+   "p7": "axis1=0"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P03"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "FK + p2 -> JC",
+   "TB + p1 -> DJ",
+   "DJ + p7 -> TB",
+   "PB + p7 -> JC",
+   "FK + p1 -> PW"
+  ],
+  "query": "PW + p2 -> ?",
+  "answer": "PB",
+  "D": "PW",
+  "A": "FK",
+  "B": "JC",
+  "p1": "p2",
+  "p2": "p1",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "FK + p2 -> JC",
+   "JC + p1 -> PB",
+   "FK + p1 -> PW"
+  ],
+  "true_coords": {
+   "PW": "100",
+   "PB": "000",
+   "FK": "101",
+   "JC": "001",
+   "TB": "011",
+   "DJ": "010",
+   "BC": "110",
+   "LF": "111"
+  },
+  "true_potions": {
+   "p1": "axis2=0",
+   "p2": "axis0=0",
+   "p6": "axis1=0",
+   "p7": "axis2=1",
+   "p3": "axis1=1",
+   "p9": "axis0=1"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P04"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "JX + p8 -> SN",
+   "LV + p9 -> JX",
+   "QR + p7 -> JX",
+   "LV + p8 -> JR",
+   "BR + p8 -> BR",
+   "VX + p2 -> VX",
+   "JW + p7 -> JR"
+  ],
+  "query": "JR + p9 -> ?",
+  "answer": "SN",
+  "D": "JR",
+  "A": "LV",
+  "B": "JX",
+  "p1": "p9",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "LV + p9 -> JX",
+   "JX + p8 -> SN",
+   "LV + p8 -> JR"
+  ],
+  "true_coords": {
+   "BR": "100",
+   "LV": "011",
+   "JR": "111",
+   "JX": "010",
+   "SN": "110",
+   "QR": "000",
+   "JW": "101",
+   "VX": "001"
+  },
+  "true_potions": {
+   "p2": "axis1=0",
+   "p8": "axis0=1",
+   "p7": "axis1=1",
+   "p3": "axis2=1",
+   "p9": "axis2=0",
+   "p1": "axis0=0"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P05"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "CB + p9 -> NP",
+   "BR + p4 -> XV",
+   "NM + p4 -> PP",
+   "NM + p3 -> NM",
+   "XG + p4 -> SH",
+   "SH + p9 -> XG",
+   "NP + p6 -> NP",
+   "SH + p5 -> SH",
+   "XV + p9 -> BR",
+   "BR + p9 -> BR",
+   "CB + p5 -> SH",
+   "XG + p3 -> BR",
+   "NM + p7 -> NP"
+  ],
+  "query": "SH + p3 -> ?",
+  "answer": "XV",
+  "D": "SH",
+  "A": "XG",
+  "B": "BR",
+  "p1": "p3",
+  "p2": "p4",
+  "note": "",
+  "premises": [
+   "XG + p3 -> BR",
+   "BR + p4 -> XV",
+   "XG + p4 -> SH"
+  ],
+  "true_coords": {
+   "SH": "110",
+   "PP": "000",
+   "NM": "001",
+   "NP": "101",
+   "XG": "111",
+   "CB": "100",
+   "XV": "010",
+   "BR": "011"
+  },
+  "true_potions": {
+   "p7": "axis0=1",
+   "p9": "axis2=1",
+   "p5": "axis1=1",
+   "p6": "axis1=0",
+   "p4": "axis2=0",
+   "p3": "axis0=0"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P06"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "MJ + p1 -> BV",
+   "LB + p3 -> NJ",
+   "BV + p9 -> MJ",
+   "JJ + p1 -> NJ",
+   "LB + p9 -> XR"
+  ],
+  "query": "XR + p3 -> ?",
+  "answer": "JJ",
+  "D": "XR",
+  "A": "LB",
+  "B": "NJ",
+  "p1": "p3",
+  "p2": "p9",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "LB + p3 -> NJ",
+   "NJ + p9 -> JJ",
+   "LB + p9 -> XR"
+  ],
+  "true_coords": {
+   "XR": "111",
+   "BV": "000",
+   "LB": "101",
+   "XM": "011",
+   "JJ": "110",
+   "MJ": "010",
+   "NJ": "100",
+   "PZ": "001"
+  },
+  "true_potions": {
+   "p4": "axis0=1",
+   "p8": "axis0=0",
+   "p9": "axis1=1",
+   "p7": "axis2=1",
+   "p1": "axis1=0",
+   "p3": "axis2=0"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P07"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "PH + p2 -> XL",
+   "XL + p8 -> KC",
+   "PH + p8 -> BS"
+  ],
+  "query": "BS + p2 -> ?",
+  "answer": "KC",
+  "D": "BS",
+  "A": "PH",
+  "B": "XL",
+  "p1": "p2",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "PH + p2 -> XL",
+   "XL + p8 -> KC",
+   "PH + p8 -> BS"
+  ],
+  "true_coords": {
+   "PB": "001",
+   "GS": "101",
+   "XL": "110",
+   "KC": "100",
+   "KS": "111",
+   "FV": "011",
+   "PH": "010",
+   "BS": "000"
+  },
+  "true_potions": {
+   "p8": "axis1=0",
+   "p1": "axis0=0",
+   "p2": "axis0=1",
+   "p9": "axis2=1",
+   "p6": "axis2=0",
+   "p3": "axis1=1"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P08"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "MN + p2 -> SH",
+   "FX + p4 -> MN",
+   "FX + p2 -> PG"
+  ],
+  "query": "PG + p4 -> ?",
+  "answer": "SH",
+  "D": "PG",
+  "A": "FX",
+  "B": "MN",
+  "p1": "p4",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "FX + p4 -> MN",
+   "MN + p2 -> SH",
+   "FX + p2 -> PG"
+  ],
+  "true_coords": {
+   "FX": "101",
+   "SH": "110",
+   "PG": "111",
+   "MN": "100",
+   "LT": "011",
+   "LQ": "001",
+   "JV": "000",
+   "KB": "010"
+  },
+  "true_potions": {
+   "p8": "axis2=1",
+   "p1": "axis0=1",
+   "p4": "axis2=0",
+   "p6": "axis1=0",
+   "p5": "axis0=0",
+   "p2": "axis1=1"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P09"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "LP + p3 -> XK",
+   "XK + p8 -> NV",
+   "LP + p8 -> VV"
+  ],
+  "query": "VV + p3 -> ?",
+  "answer": "NV",
+  "D": "VV",
+  "A": "LP",
+  "B": "XK",
+  "p1": "p3",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "LP + p3 -> XK",
+   "XK + p8 -> NV",
+   "LP + p8 -> VV"
+  ],
+  "true_coords": {
+   "NV": "110",
+   "FB": "111",
+   "JG": "001",
+   "FV": "011",
+   "LP": "000",
+   "XM": "101",
+   "XK": "010",
+   "VV": "100"
+  },
+  "true_potions": {
+   "p4": "axis1=0",
+   "p6": "axis2=0",
+   "p3": "axis1=1",
+   "p7": "axis0=0",
+   "p1": "axis2=1",
+   "p8": "axis0=1"
+  },
+  "solver": "S1",
+  "group": "known",
+  "pid": "P10"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "SV + p4 -> QG",
+   "QG + p5 -> KQ",
+   "SV + p5 -> GN"
+  ],
+  "query": "GN + p4 -> ?",
+  "answer": "KQ",
+  "D": "GN",
+  "A": "SV",
+  "B": "QG",
+  "p1": "p4",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "SV + p4 -> QG",
+   "QG + p5 -> KQ",
+   "SV + p5 -> GN"
+  ],
+  "true_coords": {
+   "TM": "100",
+   "SV": "010",
+   "KD": "110",
+   "GN": "000",
+   "KQ": "001",
+   "QG": "011",
+   "SL": "111",
+   "RJ": "101"
+  },
+  "true_potions": {
+   "p1": "axis0=0",
+   "p3": "axis1=1",
+   "p5": "axis1=0",
+   "p8": "axis0=1",
+   "p4": "axis2=1",
+   "p6": "axis2=0"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P01"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "VL + p4 -> SK",
+   "MB + p2 -> MB",
+   "ZK + p5 -> WD",
+   "WW + p8 -> ZK",
+   "XL + p5 -> XL",
+   "XL + p9 -> XL",
+   "DK + p4 -> MB",
+   "WD + p4 -> ZK",
+   "SK + p2 -> MB",
+   "XL + p2 -> XL",
+   "WD + p1 -> VL",
+   "WW + p5 -> XL",
+   "MB + p9 -> WW"
+  ],
+  "query": "ZK + p1 -> ?",
+  "answer": "SK",
+  "D": "ZK",
+  "A": "WD",
+  "B": "VL",
+  "p1": "p1",
+  "p2": "p4",
+  "note": "",
+  "premises": [
+   "WD + p1 -> VL",
+   "VL + p4 -> SK",
+   "WD + p4 -> ZK"
+  ],
+  "true_coords": {
+   "MB": "011",
+   "DK": "001",
+   "WW": "111",
+   "ZK": "110",
+   "XL": "101",
+   "SK": "010",
+   "VL": "000",
+   "WD": "100"
+  },
+  "true_potions": {
+   "p2": "axis2=1",
+   "p8": "axis2=0",
+   "p9": "axis0=1",
+   "p1": "axis0=0",
+   "p5": "axis1=0",
+   "p4": "axis1=1"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P02"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "FB + p5 -> DQ",
+   "FR + p4 -> LK",
+   "FB + p8 -> MK",
+   "LK + p8 -> FR",
+   "KJ + p4 -> DQ"
+  ],
+  "query": "MK + p5 -> ?",
+  "answer": "KJ",
+  "D": "MK",
+  "A": "FB",
+  "B": "DQ",
+  "p1": "p5",
+  "p2": "p8",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "FB + p5 -> DQ",
+   "DQ + p8 -> KJ",
+   "FB + p8 -> MK"
+  ],
+  "true_coords": {
+   "DQ": "100",
+   "LK": "101",
+   "FB": "110",
+   "JQ": "111",
+   "KJ": "000",
+   "MK": "010",
+   "FM": "011",
+   "FR": "001"
+  },
+  "true_potions": {
+   "p6": "axis2=1",
+   "p4": "axis0=1",
+   "p7": "axis1=1",
+   "p5": "axis1=0",
+   "p8": "axis0=0",
+   "p1": "axis2=0"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P03"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "FJ + p7 -> FJ",
+   "FJ + p1 -> HQ",
+   "MG + p2 -> QQ",
+   "HQ + p5 -> QQ",
+   "FJ + p9 -> JX",
+   "HQ + p9 -> TF",
+   "GJ + p7 -> GJ"
+  ],
+  "query": "JX + p1 -> ?",
+  "answer": "TF",
+  "D": "JX",
+  "A": "FJ",
+  "B": "HQ",
+  "p1": "p1",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "FJ + p1 -> HQ",
+   "HQ + p9 -> TF",
+   "FJ + p9 -> JX"
+  ],
+  "true_coords": {
+   "QR": "011",
+   "FJ": "111",
+   "HQ": "101",
+   "JX": "110",
+   "GJ": "010",
+   "TF": "100",
+   "MG": "000",
+   "QQ": "001"
+  },
+  "true_potions": {
+   "p5": "axis0=0",
+   "p2": "axis2=1",
+   "p1": "axis1=0",
+   "p7": "axis1=1",
+   "p9": "axis2=0",
+   "p3": "axis0=1"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P04"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "TF + p2 -> PK",
+   "PK + p8 -> PX",
+   "TF + p8 -> BV"
+  ],
+  "query": "BV + p2 -> ?",
+  "answer": "PX",
+  "D": "BV",
+  "A": "TF",
+  "B": "PK",
+  "p1": "p2",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "TF + p2 -> PK",
+   "PK + p8 -> PX",
+   "TF + p8 -> BV"
+  ],
+  "true_coords": {
+   "BV": "000",
+   "TS": "011",
+   "TF": "100",
+   "JH": "110",
+   "PX": "001",
+   "ZL": "111",
+   "HH": "010",
+   "PK": "101"
+  },
+  "true_potions": {
+   "p4": "axis0=1",
+   "p2": "axis2=1",
+   "p8": "axis0=0",
+   "p5": "axis1=1",
+   "p1": "axis1=0",
+   "p3": "axis2=0"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P05"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "HQ + p7 -> HQ",
+   "SL + p7 -> BF",
+   "GT + p5 -> GL",
+   "ND + p1 -> ND",
+   "MK + p1 -> JB",
+   "GT + p8 -> ND",
+   "ND + p5 -> JB"
+  ],
+  "query": "GL + p8 -> ?",
+  "answer": "JB",
+  "D": "GL",
+  "A": "GT",
+  "B": "ND",
+  "p1": "p8",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "GT + p8 -> ND",
+   "ND + p5 -> JB",
+   "GT + p5 -> GL"
+  ],
+  "true_coords": {
+   "GT": "111",
+   "SL": "100",
+   "MK": "000",
+   "GL": "011",
+   "HQ": "010",
+   "ND": "101",
+   "JB": "001",
+   "BF": "110"
+  },
+  "true_potions": {
+   "p1": "axis2=1",
+   "p6": "axis0=1",
+   "p4": "axis2=0",
+   "p5": "axis0=0",
+   "p7": "axis1=1",
+   "p8": "axis1=0"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P06"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "JV + p1 -> VF",
+   "CD + p8 -> ZJ",
+   "VG + p7 -> CD",
+   "GV + p6 -> VF",
+   "VG + p8 -> MF",
+   "JV + p7 -> JV",
+   "MF + p8 -> MF",
+   "MF + p5 -> GV",
+   "MF + p2 -> MF",
+   "VF + p7 -> JV",
+   "MF + p6 -> VG",
+   "MF + p7 -> ZJ",
+   "VF + p5 -> VF"
+  ],
+  "query": "VG + p5 -> ?",
+  "answer": "VF",
+  "D": "VG",
+  "A": "MF",
+  "B": "GV",
+  "p1": "p5",
+  "p2": "p6",
+  "note": "",
+  "premises": [
+   "MF + p5 -> GV",
+   "GV + p6 -> VF",
+   "MF + p6 -> VG"
+  ],
+  "true_coords": {
+   "JV": "100",
+   "VG": "010",
+   "CD": "000",
+   "GV": "111",
+   "MF": "011",
+   "FV": "101",
+   "VF": "110",
+   "ZJ": "001"
+  },
+  "true_potions": {
+   "p7": "axis1=0",
+   "p2": "axis0=0",
+   "p6": "axis2=0",
+   "p5": "axis0=1",
+   "p8": "axis2=1",
+   "p1": "axis1=1"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P07"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "DN + p7 -> MF",
+   "SN + p1 -> MF",
+   "CB + p9 -> DJ",
+   "DJ + p1 -> CB",
+   "DN + p9 -> FW"
+  ],
+  "query": "FW + p7 -> ?",
+  "answer": "SN",
+  "D": "FW",
+  "A": "DN",
+  "B": "MF",
+  "p1": "p7",
+  "p2": "p9",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "DN + p7 -> MF",
+   "MF + p9 -> SN",
+   "DN + p9 -> FW"
+  ],
+  "true_coords": {
+   "DN": "100",
+   "WL": "000",
+   "SN": "111",
+   "VH": "001",
+   "MF": "110",
+   "CB": "010",
+   "FW": "101",
+   "DJ": "011"
+  },
+  "true_potions": {
+   "p1": "axis2=0",
+   "p8": "axis0=0",
+   "p5": "axis1=0",
+   "p7": "axis1=1",
+   "p4": "axis0=1",
+   "p9": "axis2=1"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P08"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "LP + p5 -> ST",
+   "MD + p5 -> KC",
+   "LP + p1 -> MD"
+  ],
+  "query": "ST + p1 -> ?",
+  "answer": "KC",
+  "D": "ST",
+  "A": "LP",
+  "B": "MD",
+  "p1": "p1",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "LP + p1 -> MD",
+   "MD + p5 -> KC",
+   "LP + p5 -> ST"
+  ],
+  "true_coords": {
+   "XV": "111",
+   "KC": "101",
+   "MD": "001",
+   "KD": "110",
+   "VX": "011",
+   "MM": "010",
+   "LP": "000",
+   "ST": "100"
+  },
+  "true_potions": {
+   "p1": "axis2=1",
+   "p8": "axis2=0",
+   "p6": "axis0=0",
+   "p7": "axis1=1",
+   "p3": "axis1=0",
+   "p5": "axis0=1"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P09"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "VN + p6 -> HT",
+   "VN + p1 -> XF",
+   "HT + p1 -> XB"
+  ],
+  "query": "XF + p6 -> ?",
+  "answer": "XB",
+  "D": "XF",
+  "A": "VN",
+  "B": "HT",
+  "p1": "p6",
+  "p2": "p1",
+  "note": "",
+  "premises": [
+   "VN + p6 -> HT",
+   "HT + p1 -> XB",
+   "VN + p1 -> XF"
+  ],
+  "true_coords": {
+   "XJ": "000",
+   "HT": "100",
+   "XX": "011",
+   "DW": "001",
+   "RK": "010",
+   "XF": "111",
+   "XB": "110",
+   "VN": "101"
+  },
+  "true_potions": {
+   "p9": "axis2=1",
+   "p7": "axis1=0",
+   "p2": "axis0=1",
+   "p1": "axis1=1",
+   "p6": "axis2=0",
+   "p4": "axis0=0"
+  },
+  "solver": "S2",
+  "group": "unknown",
+  "pid": "P10"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "CR + p8 -> CF",
+   "CF + p1 -> BB",
+   "CR + p1 -> GW"
+  ],
+  "query": "GW + p8 -> ?",
+  "answer": "BB",
+  "D": "GW",
+  "A": "CR",
+  "B": "CF",
+  "p1": "p8",
+  "p2": "p1",
+  "note": "",
+  "premises": [
+   "CR + p8 -> CF",
+   "CF + p1 -> BB",
+   "CR + p1 -> GW"
+  ],
+  "true_coords": {
+   "SB": "010",
+   "CF": "100",
+   "DD": "001",
+   "CR": "101",
+   "BB": "110",
+   "GW": "111",
+   "NG": "011",
+   "WJ": "000"
+  },
+  "true_potions": {
+   "p8": "axis2=0",
+   "p2": "axis0=0",
+   "p5": "axis2=1",
+   "p7": "axis0=1",
+   "p1": "axis1=1",
+   "p9": "axis1=0"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P01"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "XR + p6 -> XR",
+   "SR + p4 -> XR",
+   "SR + p3 -> TG",
+   "XR + p3 -> RB",
+   "RB + p8 -> TG",
+   "FX + p3 -> RD",
+   "RD + p6 -> TG",
+   "DT + p7 -> DT",
+   "RD + p7 -> FX",
+   "TG + p1 -> RD",
+   "DT + p6 -> XR",
+   "PR + p1 -> PR",
+   "FX + p1 -> FX"
+  ],
+  "query": "TG + p4 -> ?",
+  "answer": "RB",
+  "D": "TG",
+  "A": "SR",
+  "B": "XR",
+  "p1": "p4",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "SR + p4 -> XR",
+   "XR + p3 -> RB",
+   "SR + p3 -> TG"
+  ],
+  "true_coords": {
+   "SR": "110",
+   "RD": "000",
+   "TG": "010",
+   "XR": "111",
+   "RB": "011",
+   "PR": "001",
+   "FX": "100",
+   "DT": "101"
+  },
+  "true_potions": {
+   "p6": "axis1=1",
+   "p3": "axis0=0",
+   "p4": "axis2=1",
+   "p1": "axis1=0",
+   "p8": "axis2=0",
+   "p7": "axis0=1"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P02"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "DJ + p9 -> DL",
+   "FC + p5 -> FC",
+   "QR + p3 -> WD",
+   "KJ + p6 -> MW",
+   "LR + p3 -> LR",
+   "KJ + p2 -> FC",
+   "FC + p6 -> DL"
+  ],
+  "query": "MW + p2 -> ?",
+  "answer": "DL",
+  "D": "MW",
+  "A": "KJ",
+  "B": "FC",
+  "p1": "p2",
+  "p2": "p6",
+  "note": "",
+  "premises": [
+   "KJ + p2 -> FC",
+   "FC + p6 -> DL",
+   "KJ + p6 -> MW"
+  ],
+  "true_coords": {
+   "DL": "010",
+   "LR": "111",
+   "WD": "101",
+   "KJ": "001",
+   "FC": "000",
+   "DJ": "110",
+   "MW": "011",
+   "QR": "100"
+  },
+  "true_potions": {
+   "p6": "axis1=1",
+   "p9": "axis0=0",
+   "p5": "axis1=0",
+   "p2": "axis2=0",
+   "p8": "axis0=1",
+   "p3": "axis2=1"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P03"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "XW + p5 -> XW",
+   "WM + p6 -> MQ",
+   "WM + p9 -> JQ",
+   "MQ + p3 -> WM",
+   "MQ + p2 -> XW",
+   "WM + p2 -> VC",
+   "RG + p4 -> RG"
+  ],
+  "query": "VC + p6 -> ?",
+  "answer": "XW",
+  "D": "VC",
+  "A": "WM",
+  "B": "MQ",
+  "p1": "p6",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "WM + p6 -> MQ",
+   "MQ + p2 -> XW",
+   "WM + p2 -> VC"
+  ],
+  "true_coords": {
+   "VC": "111",
+   "KB": "100",
+   "JQ": "010",
+   "NP": "110",
+   "XW": "101",
+   "RG": "000",
+   "MQ": "001",
+   "WM": "011"
+  },
+  "true_potions": {
+   "p3": "axis1=1",
+   "p6": "axis1=0",
+   "p9": "axis2=0",
+   "p5": "axis2=1",
+   "p2": "axis0=1",
+   "p4": "axis0=0"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P04"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "QK + p2 -> MZ",
+   "WF + p2 -> QC",
+   "QC + p6 -> WF",
+   "KW + p6 -> CC",
+   "KW + p8 -> MZ"
+  ],
+  "query": "CC + p8 -> ?",
+  "answer": "QK",
+  "D": "CC",
+  "A": "KW",
+  "B": "MZ",
+  "p1": "p8",
+  "p2": "p6",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "KW + p8 -> MZ",
+   "MZ + p6 -> QK",
+   "KW + p6 -> CC"
+  ],
+  "true_coords": {
+   "QK": "100",
+   "HR": "111",
+   "CC": "110",
+   "MZ": "000",
+   "KW": "010",
+   "WM": "011",
+   "QC": "001",
+   "WF": "101"
+  },
+  "true_potions": {
+   "p6": "axis0=1",
+   "p8": "axis1=0",
+   "p2": "axis0=0",
+   "p4": "axis1=1",
+   "p7": "axis2=1",
+   "p1": "axis2=0"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P05"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "QD + p1 -> WZ",
+   "KF + p7 -> QD",
+   "KF + p1 -> LP"
+  ],
+  "query": "LP + p7 -> ?",
+  "answer": "WZ",
+  "D": "LP",
+  "A": "KF",
+  "B": "QD",
+  "p1": "p7",
+  "p2": "p1",
+  "note": "",
+  "premises": [
+   "KF + p7 -> QD",
+   "QD + p1 -> WZ",
+   "KF + p1 -> LP"
+  ],
+  "true_coords": {
+   "WZ": "110",
+   "LP": "010",
+   "NB": "100",
+   "QD": "111",
+   "KF": "011",
+   "CZ": "101",
+   "MX": "001",
+   "TK": "000"
+  },
+  "true_potions": {
+   "p5": "axis1=1",
+   "p9": "axis2=1",
+   "p7": "axis0=1",
+   "p6": "axis1=0",
+   "p1": "axis2=0",
+   "p4": "axis0=0"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P06"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "VP + p8 -> NC",
+   "NC + p9 -> ZZ",
+   "VP + p9 -> CP"
+  ],
+  "query": "CP + p8 -> ?",
+  "answer": "ZZ",
+  "D": "CP",
+  "A": "VP",
+  "B": "NC",
+  "p1": "p8",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "VP + p8 -> NC",
+   "NC + p9 -> ZZ",
+   "VP + p9 -> CP"
+  ],
+  "true_coords": {
+   "XC": "110",
+   "VP": "001",
+   "ZH": "100",
+   "CP": "000",
+   "NC": "011",
+   "ZZ": "010",
+   "GQ": "111",
+   "WP": "101"
+  },
+  "true_potions": {
+   "p7": "axis0=1",
+   "p5": "axis2=1",
+   "p2": "axis1=0",
+   "p9": "axis2=0",
+   "p3": "axis0=0",
+   "p8": "axis1=1"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P07"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "TJ + p1 -> LR",
+   "TJ + p5 -> MM",
+   "XK + p1 -> PJ",
+   "TR + p8 -> MM",
+   "PJ + p8 -> XK"
+  ],
+  "query": "LR + p5 -> ?",
+  "answer": "TR",
+  "D": "LR",
+  "A": "TJ",
+  "B": "MM",
+  "p1": "p5",
+  "p2": "p1",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "TJ + p5 -> MM",
+   "MM + p1 -> TR",
+   "TJ + p1 -> LR"
+  ],
+  "true_coords": {
+   "LR": "001",
+   "PJ": "000",
+   "XK": "010",
+   "MM": "111",
+   "TK": "100",
+   "TJ": "011",
+   "TR": "101",
+   "DB": "110"
+  },
+  "true_potions": {
+   "p3": "axis0=0",
+   "p7": "axis2=1",
+   "p1": "axis1=0",
+   "p2": "axis2=0",
+   "p5": "axis0=1",
+   "p8": "axis1=1"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P08"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "DR + p1 -> BR",
+   "JX + p1 -> JC",
+   "JX + p6 -> DR"
+  ],
+  "query": "JC + p6 -> ?",
+  "answer": "BR",
+  "D": "JC",
+  "A": "JX",
+  "B": "DR",
+  "p1": "p6",
+  "p2": "p1",
+  "note": "",
+  "premises": [
+   "JX + p6 -> DR",
+   "DR + p1 -> BR",
+   "JX + p1 -> JC"
+  ],
+  "true_coords": {
+   "DR": "010",
+   "PL": "101",
+   "JX": "110",
+   "BR": "000",
+   "NQ": "001",
+   "JC": "100",
+   "FC": "011",
+   "MC": "111"
+  },
+  "true_potions": {
+   "p3": "axis0=1",
+   "p2": "axis2=1",
+   "p1": "axis1=0",
+   "p6": "axis0=0",
+   "p5": "axis2=0",
+   "p9": "axis1=1"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P09"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "LB + p3 -> LB",
+   "QT + p7 -> QT",
+   "LB + p6 -> FF",
+   "HB + p1 -> QT",
+   "HB + p9 -> LB",
+   "SV + p3 -> HB",
+   "GV + p6 -> GV",
+   "FF + p3 -> LB",
+   "QT + p1 -> QT",
+   "FM + p6 -> NG",
+   "QT + p9 -> FM",
+   "FF + p1 -> NG",
+   "FM + p5 -> LB"
+  ],
+  "query": "LB + p1 -> ?",
+  "answer": "FM",
+  "D": "LB",
+  "A": "HB",
+  "B": "QT",
+  "p1": "p1",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "HB + p1 -> QT",
+   "QT + p9 -> FM",
+   "HB + p9 -> LB"
+  ],
+  "true_coords": {
+   "NG": "011",
+   "SV": "000",
+   "FM": "111",
+   "FF": "010",
+   "GV": "001",
+   "LB": "110",
+   "QT": "101",
+   "HB": "100"
+  },
+  "true_potions": {
+   "p3": "axis0=1",
+   "p6": "axis0=0",
+   "p5": "axis2=0",
+   "p7": "axis1=0",
+   "p9": "axis1=1",
+   "p1": "axis2=1"
+  },
+  "solver": "S3",
+  "group": "known",
+  "pid": "P10"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "KX + p1 -> KX",
+   "TC + p1 -> TC",
+   "SL + p1 -> LK",
+   "SW + p3 -> SG",
+   "LD + p8 -> SG",
+   "SW + p5 -> SL",
+   "SW + p1 -> KX"
+  ],
+  "query": "KX + p5 -> ?",
+  "answer": "LK",
+  "D": "KX",
+  "A": "SW",
+  "B": "SL",
+  "p1": "p5",
+  "p2": "p1",
+  "note": "",
+  "premises": [
+   "SW + p5 -> SL",
+   "SL + p1 -> LK",
+   "SW + p1 -> KX"
+  ],
+  "true_coords": {
+   "LD": "111",
+   "WM": "100",
+   "TC": "110",
+   "SL": "000",
+   "KX": "011",
+   "SG": "101",
+   "SW": "001",
+   "LK": "010"
+  },
+  "true_potions": {
+   "p5": "axis2=0",
+   "p1": "axis1=1",
+   "p9": "axis2=1",
+   "p3": "axis0=1",
+   "p8": "axis1=0",
+   "p4": "axis0=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P01"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "SV + p5 -> QZ",
+   "QZ + p4 -> MB",
+   "SV + p4 -> FW"
+  ],
+  "query": "FW + p5 -> ?",
+  "answer": "MB",
+  "D": "FW",
+  "A": "SV",
+  "B": "QZ",
+  "p1": "p5",
+  "p2": "p4",
+  "note": "",
+  "premises": [
+   "SV + p5 -> QZ",
+   "QZ + p4 -> MB",
+   "SV + p4 -> FW"
+  ],
+  "true_coords": {
+   "QZ": "110",
+   "TC": "111",
+   "SV": "010",
+   "FW": "000",
+   "KG": "101",
+   "SH": "011",
+   "MB": "100",
+   "XW": "001"
+  },
+  "true_potions": {
+   "p3": "axis0=0",
+   "p8": "axis2=1",
+   "p4": "axis1=0",
+   "p5": "axis0=1",
+   "p2": "axis1=1",
+   "p6": "axis2=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P02"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "BN + p8 -> NG",
+   "XK + p7 -> NG",
+   "CT + p3 -> CT",
+   "BN + p4 -> BN",
+   "BN + p9 -> QC",
+   "FK + p4 -> BN",
+   "XK + p8 -> XK",
+   "FK + p8 -> VC",
+   "NG + p4 -> NG",
+   "CT + p8 -> MJ",
+   "MJ + p7 -> VC",
+   "CT + p7 -> FK",
+   "XK + p3 -> MJ"
+  ],
+  "query": "VC + p4 -> ?",
+  "answer": "NG",
+  "D": "VC",
+  "A": "FK",
+  "B": "BN",
+  "p1": "p4",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "FK + p4 -> BN",
+   "BN + p8 -> NG",
+   "FK + p8 -> VC"
+  ],
+  "true_coords": {
+   "FK": "101",
+   "QC": "110",
+   "MJ": "000",
+   "NG": "011",
+   "XK": "010",
+   "VC": "001",
+   "CT": "100",
+   "BN": "111"
+  },
+  "true_potions": {
+   "p7": "axis2=1",
+   "p9": "axis2=0",
+   "p8": "axis0=0",
+   "p3": "axis1=0",
+   "p2": "axis0=1",
+   "p4": "axis1=1"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P03"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "WQ + p6 -> RX",
+   "WQ + p2 -> XW",
+   "LD + p7 -> RX",
+   "SQ + p2 -> JT",
+   "JT + p7 -> SQ"
+  ],
+  "query": "XW + p6 -> ?",
+  "answer": "LD",
+  "D": "XW",
+  "A": "WQ",
+  "B": "RX",
+  "p1": "p6",
+  "p2": "p2",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "WQ + p6 -> RX",
+   "RX + p2 -> LD",
+   "WQ + p2 -> XW"
+  ],
+  "true_coords": {
+   "JT": "110",
+   "SQ": "100",
+   "RX": "001",
+   "CM": "000",
+   "XW": "111",
+   "LD": "011",
+   "MM": "010",
+   "WQ": "101"
+  },
+  "true_potions": {
+   "p2": "axis1=1",
+   "p8": "axis2=1",
+   "p4": "axis2=0",
+   "p6": "axis0=0",
+   "p7": "axis1=0",
+   "p9": "axis0=1"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P04"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "BZ + p4 -> PD",
+   "CJ + p4 -> HP",
+   "BZ + p2 -> CJ"
+  ],
+  "query": "PD + p2 -> ?",
+  "answer": "HP",
+  "D": "PD",
+  "A": "BZ",
+  "B": "CJ",
+  "p1": "p2",
+  "p2": "p4",
+  "note": "",
+  "premises": [
+   "BZ + p2 -> CJ",
+   "CJ + p4 -> HP",
+   "BZ + p4 -> PD"
+  ],
+  "true_coords": {
+   "HP": "001",
+   "TQ": "110",
+   "BZ": "111",
+   "PD": "011",
+   "BK": "100",
+   "ZR": "000",
+   "CJ": "101",
+   "FZ": "010"
+  },
+  "true_potions": {
+   "p1": "axis2=1",
+   "p4": "axis0=0",
+   "p9": "axis1=1",
+   "p2": "axis1=0",
+   "p5": "axis0=1",
+   "p6": "axis2=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P05"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "RT + p5 -> JK",
+   "FB + p1 -> FB",
+   "ZQ + p2 -> HM",
+   "FB + p2 -> PC",
+   "PC + p2 -> PC",
+   "HM + p7 -> ZQ",
+   "HM + p1 -> HM",
+   "VN + p1 -> ZQ",
+   "ZQ + p8 -> FB",
+   "HM + p9 -> JK",
+   "PC + p7 -> FB",
+   "ZQ + p7 -> ZQ",
+   "PC + p9 -> RT"
+  ],
+  "query": "HM + p8 -> ?",
+  "answer": "PC",
+  "D": "HM",
+  "A": "ZQ",
+  "B": "FB",
+  "p1": "p8",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "ZQ + p8 -> FB",
+   "FB + p2 -> PC",
+   "ZQ + p2 -> HM"
+  ],
+  "true_coords": {
+   "RT": "101",
+   "ZR": "111",
+   "PC": "100",
+   "HM": "000",
+   "ZQ": "010",
+   "JK": "001",
+   "VN": "011",
+   "FB": "110"
+  },
+  "true_potions": {
+   "p9": "axis2=1",
+   "p1": "axis2=0",
+   "p5": "axis0=0",
+   "p8": "axis0=1",
+   "p7": "axis1=1",
+   "p2": "axis1=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P06"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "MM + p2 -> GX",
+   "GX + p7 -> JJ",
+   "MM + p7 -> RL"
+  ],
+  "query": "RL + p2 -> ?",
+  "answer": "JJ",
+  "D": "RL",
+  "A": "MM",
+  "B": "GX",
+  "p1": "p2",
+  "p2": "p7",
+  "note": "",
+  "premises": [
+   "MM + p2 -> GX",
+   "GX + p7 -> JJ",
+   "MM + p7 -> RL"
+  ],
+  "true_coords": {
+   "JJ": "010",
+   "SN": "001",
+   "MM": "100",
+   "DP": "101",
+   "RL": "000",
+   "CJ": "011",
+   "GX": "110",
+   "RD": "111"
+  },
+  "true_potions": {
+   "p4": "axis0=1",
+   "p8": "axis2=1",
+   "p3": "axis2=0",
+   "p2": "axis1=1",
+   "p9": "axis1=0",
+   "p7": "axis0=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P07"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "BS + p5 -> TK",
+   "KW + p1 -> FX",
+   "FX + p5 -> KW",
+   "BS + p7 -> SJ",
+   "QX + p1 -> SJ"
+  ],
+  "query": "TK + p7 -> ?",
+  "answer": "QX",
+  "D": "TK",
+  "A": "BS",
+  "B": "SJ",
+  "p1": "p7",
+  "p2": "p5",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "BS + p7 -> SJ",
+   "SJ + p5 -> QX",
+   "BS + p5 -> TK"
+  ],
+  "true_coords": {
+   "QX": "010",
+   "JD": "100",
+   "FX": "111",
+   "KW": "110",
+   "TK": "000",
+   "FK": "101",
+   "BS": "001",
+   "SJ": "011"
+  },
+  "true_potions": {
+   "p7": "axis1=1",
+   "p3": "axis1=0",
+   "p6": "axis0=0",
+   "p4": "axis0=1",
+   "p1": "axis2=1",
+   "p5": "axis2=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P08"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "XX + p9 -> DM",
+   "XX + p7 -> MW",
+   "DM + p7 -> FT"
+  ],
+  "query": "MW + p9 -> ?",
+  "answer": "FT",
+  "D": "MW",
+  "A": "XX",
+  "B": "DM",
+  "p1": "p9",
+  "p2": "p7",
+  "note": "",
+  "premises": [
+   "XX + p9 -> DM",
+   "DM + p7 -> FT",
+   "XX + p7 -> MW"
+  ],
+  "true_coords": {
+   "FT": "010",
+   "GF": "101",
+   "ZW": "100",
+   "DM": "011",
+   "MH": "110",
+   "XX": "001",
+   "MW": "000",
+   "QJ": "111"
+  },
+  "true_potions": {
+   "p8": "axis0=0",
+   "p1": "axis2=1",
+   "p6": "axis0=1",
+   "p4": "axis1=0",
+   "p9": "axis1=1",
+   "p7": "axis2=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P09"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "JT + p8 -> DK",
+   "DK + p1 -> DK",
+   "PJ + p1 -> FN",
+   "DG + p9 -> DG",
+   "DK + p9 -> FN",
+   "JT + p7 -> GF",
+   "GF + p8 -> JN"
+  ],
+  "query": "DK + p7 -> ?",
+  "answer": "JN",
+  "D": "DK",
+  "A": "JT",
+  "B": "GF",
+  "p1": "p7",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "JT + p7 -> GF",
+   "GF + p8 -> JN",
+   "JT + p8 -> DK"
+  ],
+  "true_coords": {
+   "PJ": "001",
+   "JN": "000",
+   "DK": "010",
+   "CD": "111",
+   "FN": "011",
+   "GF": "100",
+   "DG": "101",
+   "JT": "110"
+  },
+  "true_potions": {
+   "p5": "axis2=0",
+   "p9": "axis2=1",
+   "p8": "axis0=0",
+   "p4": "axis0=1",
+   "p1": "axis1=1",
+   "p7": "axis1=0"
+  },
+  "solver": "S4",
+  "group": "unknown",
+  "pid": "P10"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "CS + p6 -> MW",
+   "RH + p1 -> FD",
+   "QL + p6 -> CR",
+   "CR + p1 -> QL",
+   "CS + p4 -> FD"
+  ],
+  "query": "MW + p4 -> ?",
+  "answer": "RH",
+  "D": "MW",
+  "A": "CS",
+  "B": "FD",
+  "p1": "p4",
+  "p2": "p6",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "CS + p4 -> FD",
+   "FD + p6 -> RH",
+   "CS + p6 -> MW"
+  ],
+  "true_coords": {
+   "QL": "001",
+   "CC": "000",
+   "RH": "111",
+   "DR": "100",
+   "CR": "101",
+   "CS": "010",
+   "FD": "011",
+   "MW": "110"
+  },
+  "true_potions": {
+   "p4": "axis2=1",
+   "p8": "axis1=0",
+   "p2": "axis2=0",
+   "p7": "axis1=1",
+   "p1": "axis0=0",
+   "p6": "axis0=1"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P01"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "RR + p9 -> BH",
+   "KN + p7 -> TM",
+   "TM + p9 -> CV",
+   "CV + p1 -> LL",
+   "CV + p7 -> CV",
+   "BH + p8 -> BH",
+   "KN + p9 -> GF",
+   "BH + p9 -> BH",
+   "LL + p4 -> CV",
+   "RR + p8 -> RR",
+   "GF + p1 -> BH",
+   "GF + p6 -> KN",
+   "LG + p8 -> RR"
+  ],
+  "query": "GF + p7 -> ?",
+  "answer": "CV",
+  "D": "GF",
+  "A": "KN",
+  "B": "TM",
+  "p1": "p7",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "KN + p7 -> TM",
+   "TM + p9 -> CV",
+   "KN + p9 -> GF"
+  ],
+  "true_coords": {
+   "LL": "011",
+   "LG": "111",
+   "KN": "100",
+   "GF": "000",
+   "CV": "001",
+   "BH": "010",
+   "RR": "110",
+   "TM": "101"
+  },
+  "true_potions": {
+   "p1": "axis1=1",
+   "p8": "axis2=0",
+   "p6": "axis0=1",
+   "p4": "axis1=0",
+   "p9": "axis0=0",
+   "p7": "axis2=1"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P02"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "NZ + p2 -> QS",
+   "PG + p2 -> MQ",
+   "GG + p2 -> FX",
+   "FX + p4 -> MQ",
+   "PG + p4 -> PG",
+   "PG + p9 -> GG",
+   "NZ + p9 -> NZ"
+  ],
+  "query": "MQ + p9 -> ?",
+  "answer": "FX",
+  "D": "MQ",
+  "A": "PG",
+  "B": "GG",
+  "p1": "p9",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "PG + p9 -> GG",
+   "GG + p2 -> FX",
+   "PG + p2 -> MQ"
+  ],
+  "true_coords": {
+   "PG": "011",
+   "QS": "100",
+   "MQ": "111",
+   "RZ": "101",
+   "NZ": "000",
+   "NH": "001",
+   "FX": "110",
+   "GG": "010"
+  },
+  "true_potions": {
+   "p3": "axis0=0",
+   "p4": "axis2=1",
+   "p2": "axis0=1",
+   "p5": "axis1=1",
+   "p9": "axis2=0",
+   "p1": "axis1=0"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P03"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "DX + p3 -> BN",
+   "DV + p3 -> GB",
+   "DX + p1 -> DV"
+  ],
+  "query": "BN + p1 -> ?",
+  "answer": "GB",
+  "D": "BN",
+  "A": "DX",
+  "B": "DV",
+  "p1": "p1",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "DX + p1 -> DV",
+   "DV + p3 -> GB",
+   "DX + p3 -> BN"
+  ],
+  "true_coords": {
+   "GB": "010",
+   "FS": "101",
+   "BN": "011",
+   "WJ": "111",
+   "KQ": "110",
+   "DV": "000",
+   "NJ": "100",
+   "DX": "001"
+  },
+  "true_potions": {
+   "p4": "axis0=0",
+   "p1": "axis2=0",
+   "p8": "axis1=0",
+   "p6": "axis2=1",
+   "p3": "axis1=1",
+   "p2": "axis0=1"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P04"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "ZP + p2 -> HC",
+   "FQ + p1 -> FQ",
+   "ZP + p8 -> ZX",
+   "KF + p7 -> ZX",
+   "ZP + p3 -> ZP",
+   "ZX + p2 -> KF",
+   "FQ + p4 -> ZP"
+  ],
+  "query": "HC + p8 -> ?",
+  "answer": "KF",
+  "D": "HC",
+  "A": "ZP",
+  "B": "ZX",
+  "p1": "p8",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "ZP + p8 -> ZX",
+   "ZX + p2 -> KF",
+   "ZP + p2 -> HC"
+  ],
+  "true_coords": {
+   "ZP": "110",
+   "HC": "010",
+   "RC": "011",
+   "ZX": "100",
+   "KF": "000",
+   "FQ": "111",
+   "JS": "001",
+   "KL": "101"
+  },
+  "true_potions": {
+   "p4": "axis2=0",
+   "p2": "axis0=0",
+   "p1": "axis2=1",
+   "p8": "axis1=0",
+   "p3": "axis1=1",
+   "p7": "axis0=1"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P05"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "GK + p1 -> VC",
+   "VC + p5 -> MS",
+   "GK + p5 -> ND"
+  ],
+  "query": "ND + p1 -> ?",
+  "answer": "MS",
+  "D": "ND",
+  "A": "GK",
+  "B": "VC",
+  "p1": "p1",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "GK + p1 -> VC",
+   "VC + p5 -> MS",
+   "GK + p5 -> ND"
+  ],
+  "true_coords": {
+   "JR": "101",
+   "VC": "011",
+   "ND": "110",
+   "SZ": "000",
+   "BT": "100",
+   "KG": "001",
+   "MS": "111",
+   "GK": "010"
+  },
+  "true_potions": {
+   "p5": "axis0=1",
+   "p1": "axis2=1",
+   "p7": "axis2=0",
+   "p3": "axis0=0",
+   "p9": "axis1=1",
+   "p6": "axis1=0"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P06"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "DF + p7 -> KC",
+   "KC + p5 -> QJ",
+   "DF + p5 -> WN"
+  ],
+  "query": "WN + p7 -> ?",
+  "answer": "QJ",
+  "D": "WN",
+  "A": "DF",
+  "B": "KC",
+  "p1": "p7",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "DF + p7 -> KC",
+   "KC + p5 -> QJ",
+   "DF + p5 -> WN"
+  ],
+  "true_coords": {
+   "FM": "011",
+   "TX": "111",
+   "KC": "000",
+   "HC": "110",
+   "WN": "101",
+   "QJ": "001",
+   "DF": "100",
+   "XM": "010"
+  },
+  "true_potions": {
+   "p6": "axis1=1",
+   "p7": "axis0=0",
+   "p4": "axis0=1",
+   "p3": "axis1=0",
+   "p5": "axis2=1",
+   "p8": "axis2=0"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P07"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "RR + p1 -> RJ",
+   "FR + p1 -> ZN",
+   "TJ + p2 -> GL",
+   "RJ + p2 -> RR",
+   "TJ + p8 -> ZN"
+  ],
+  "query": "GL + p8 -> ?",
+  "answer": "FR",
+  "D": "GL",
+  "A": "TJ",
+  "B": "ZN",
+  "p1": "p8",
+  "p2": "p2",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "TJ + p8 -> ZN",
+   "ZN + p2 -> FR",
+   "TJ + p2 -> GL"
+  ],
+  "true_coords": {
+   "RJ": "011",
+   "TJ": "101",
+   "QZ": "111",
+   "FR": "000",
+   "JD": "110",
+   "RR": "010",
+   "ZN": "001",
+   "GL": "100"
+  },
+  "true_potions": {
+   "p1": "axis2=1",
+   "p2": "axis2=0",
+   "p9": "axis1=0",
+   "p7": "axis1=1",
+   "p5": "axis0=1",
+   "p8": "axis0=0"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P08"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "QS + p1 -> QS",
+   "QS + p7 -> MF",
+   "HD + p7 -> ZH",
+   "HD + p8 -> VR",
+   "XF + p1 -> QS",
+   "RP + p4 -> RP",
+   "HD + p4 -> QS",
+   "ZH + p4 -> MF",
+   "RP + p6 -> FF",
+   "XF + p4 -> XF",
+   "VR + p1 -> HD",
+   "XF + p6 -> VR",
+   "QS + p4 -> QS"
+  ],
+  "query": "QS + p6 -> ?",
+  "answer": "HD",
+  "D": "QS",
+  "A": "XF",
+  "B": "VR",
+  "p1": "p6",
+  "p2": "p1",
+  "note": "",
+  "premises": [
+   "XF + p6 -> VR",
+   "VR + p1 -> HD",
+   "XF + p1 -> QS"
+  ],
+  "true_coords": {
+   "MF": "011",
+   "HD": "101",
+   "FF": "000",
+   "RP": "010",
+   "QS": "111",
+   "XF": "110",
+   "VR": "100",
+   "ZH": "001"
+  },
+  "true_potions": {
+   "p5": "axis0=1",
+   "p1": "axis2=1",
+   "p6": "axis1=0",
+   "p4": "axis1=1",
+   "p7": "axis0=0",
+   "p8": "axis2=0"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P09"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "GZ + p6 -> NZ",
+   "FZ + p6 -> DG",
+   "FZ + p3 -> GZ"
+  ],
+  "query": "DG + p3 -> ?",
+  "answer": "NZ",
+  "D": "DG",
+  "A": "FZ",
+  "B": "GZ",
+  "p1": "p3",
+  "p2": "p6",
+  "note": "",
+  "premises": [
+   "FZ + p3 -> GZ",
+   "GZ + p6 -> NZ",
+   "FZ + p6 -> DG"
+  ],
+  "true_coords": {
+   "GH": "110",
+   "FZ": "001",
+   "RS": "011",
+   "GZ": "101",
+   "NZ": "100",
+   "SG": "111",
+   "RZ": "010",
+   "DG": "000"
+  },
+  "true_potions": {
+   "p3": "axis0=1",
+   "p9": "axis1=0",
+   "p7": "axis0=0",
+   "p4": "axis1=1",
+   "p2": "axis2=1",
+   "p6": "axis2=0"
+  },
+  "solver": "S5",
+  "group": "known",
+  "pid": "P10"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "PV + p6 -> HP",
+   "HW + p6 -> GQ",
+   "PV + p1 -> HW"
+  ],
+  "query": "HP + p1 -> ?",
+  "answer": "GQ",
+  "D": "HP",
+  "A": "PV",
+  "B": "HW",
+  "p1": "p1",
+  "p2": "p6",
+  "note": "",
+  "premises": [
+   "PV + p1 -> HW",
+   "HW + p6 -> GQ",
+   "PV + p6 -> HP"
+  ],
+  "true_coords": {
+   "FH": "000",
+   "WC": "011",
+   "BH": "010",
+   "DQ": "001",
+   "HP": "100",
+   "PV": "110",
+   "GQ": "101",
+   "HW": "111"
+  },
+  "true_potions": {
+   "p1": "axis2=1",
+   "p9": "axis2=0",
+   "p2": "axis0=1",
+   "p3": "axis0=0",
+   "p8": "axis1=1",
+   "p6": "axis1=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P01"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "PS + p7 -> CL",
+   "CL + p2 -> QC",
+   "PS + p2 -> DH"
+  ],
+  "query": "DH + p7 -> ?",
+  "answer": "QC",
+  "D": "DH",
+  "A": "PS",
+  "B": "CL",
+  "p1": "p7",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "PS + p7 -> CL",
+   "CL + p2 -> QC",
+   "PS + p2 -> DH"
+  ],
+  "true_coords": {
+   "CL": "000",
+   "DH": "011",
+   "XJ": "111",
+   "QJ": "110",
+   "XB": "101",
+   "QC": "010",
+   "SS": "100",
+   "PS": "001"
+  },
+  "true_potions": {
+   "p7": "axis2=0",
+   "p2": "axis1=1",
+   "p8": "axis2=1",
+   "p5": "axis0=1",
+   "p1": "axis1=0",
+   "p4": "axis0=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P02"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "NZ + p9 -> NK",
+   "NW + p9 -> LL",
+   "NK + p5 -> NZ",
+   "NS + p5 -> SL",
+   "NS + p6 -> LL"
+  ],
+  "query": "SL + p6 -> ?",
+  "answer": "NW",
+  "D": "SL",
+  "A": "NS",
+  "B": "LL",
+  "p1": "p6",
+  "p2": "p5",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "NS + p6 -> LL",
+   "LL + p5 -> NW",
+   "NS + p5 -> SL"
+  ],
+  "true_coords": {
+   "NW": "011",
+   "TM": "100",
+   "LL": "010",
+   "NK": "000",
+   "NS": "110",
+   "WS": "101",
+   "SL": "111",
+   "NZ": "001"
+  },
+  "true_potions": {
+   "p3": "axis0=1",
+   "p5": "axis2=1",
+   "p6": "axis0=0",
+   "p1": "axis1=1",
+   "p4": "axis1=0",
+   "p9": "axis2=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P03"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "RX + p9 -> CZ",
+   "BJ + p9 -> HM",
+   "QH + p9 -> CJ",
+   "QH + p2 -> BJ",
+   "QH + p5 -> QH",
+   "KN + p7 -> KN",
+   "RK + p3 -> BJ",
+   "HM + p5 -> CJ",
+   "HM + p9 -> HM",
+   "CZ + p1 -> RX",
+   "CZ + p9 -> CZ",
+   "BJ + p5 -> QH",
+   "CZ + p2 -> KN"
+  ],
+  "query": "CJ + p2 -> ?",
+  "answer": "HM",
+  "D": "CJ",
+  "A": "QH",
+  "B": "BJ",
+  "p1": "p2",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "QH + p2 -> BJ",
+   "BJ + p9 -> HM",
+   "QH + p9 -> CJ"
+  ],
+  "true_coords": {
+   "BJ": "011",
+   "KN": "110",
+   "RX": "101",
+   "HM": "010",
+   "RK": "111",
+   "CJ": "000",
+   "QH": "001",
+   "CZ": "100"
+  },
+  "true_potions": {
+   "p7": "axis0=1",
+   "p9": "axis2=0",
+   "p1": "axis2=1",
+   "p2": "axis1=1",
+   "p3": "axis0=0",
+   "p5": "axis1=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P04"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "CZ + p4 -> ZD",
+   "ZD + p8 -> QB",
+   "CZ + p8 -> PN"
+  ],
+  "query": "PN + p4 -> ?",
+  "answer": "QB",
+  "D": "PN",
+  "A": "CZ",
+  "B": "ZD",
+  "p1": "p4",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "CZ + p4 -> ZD",
+   "ZD + p8 -> QB",
+   "CZ + p8 -> PN"
+  ],
+  "true_coords": {
+   "PN": "110",
+   "CZ": "010",
+   "RL": "111",
+   "GJ": "101",
+   "ZD": "000",
+   "ZX": "011",
+   "QB": "100",
+   "SG": "001"
+  },
+  "true_potions": {
+   "p4": "axis1=0",
+   "p9": "axis2=0",
+   "p2": "axis1=1",
+   "p8": "axis0=1",
+   "p3": "axis0=0",
+   "p7": "axis2=1"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P05"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "NH + p5 -> NZ",
+   "FN + p6 -> DJ",
+   "DJ + p9 -> FN",
+   "FH + p9 -> NZ",
+   "NH + p6 -> ZD"
+  ],
+  "query": "ZD + p5 -> ?",
+  "answer": "FH",
+  "D": "ZD",
+  "A": "NH",
+  "B": "NZ",
+  "p1": "p5",
+  "p2": "p6",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "NH + p5 -> NZ",
+   "NZ + p6 -> FH",
+   "NH + p6 -> ZD"
+  ],
+  "true_coords": {
+   "DJ": "011",
+   "NZ": "101",
+   "SW": "110",
+   "NH": "100",
+   "FN": "111",
+   "FH": "001",
+   "ZD": "000",
+   "VH": "010"
+  },
+  "true_potions": {
+   "p5": "axis2=1",
+   "p9": "axis0=1",
+   "p1": "axis2=0",
+   "p6": "axis0=0",
+   "p7": "axis1=0",
+   "p2": "axis1=1"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P06"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "LM + p1 -> MF",
+   "CJ + p8 -> CJ",
+   "PT + p4 -> LM",
+   "CJ + p3 -> RN",
+   "RN + p9 -> PT",
+   "MF + p2 -> RN",
+   "XQ + p9 -> TZ",
+   "CJ + p9 -> QB",
+   "LM + p2 -> PT",
+   "TZ + p2 -> QB",
+   "LM + p9 -> LM",
+   "RN + p2 -> RN",
+   "XQ + p1 -> XQ"
+  ],
+  "query": "QB + p3 -> ?",
+  "answer": "PT",
+  "D": "QB",
+  "A": "CJ",
+  "B": "RN",
+  "p1": "p3",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "CJ + p3 -> RN",
+   "RN + p9 -> PT",
+   "CJ + p9 -> QB"
+  ],
+  "true_coords": {
+   "XQ": "111",
+   "MF": "110",
+   "PT": "000",
+   "CJ": "101",
+   "LM": "010",
+   "QB": "001",
+   "RN": "100",
+   "TZ": "011"
+  },
+  "true_potions": {
+   "p8": "axis2=1",
+   "p3": "axis2=0",
+   "p4": "axis1=1",
+   "p1": "axis0=1",
+   "p2": "axis1=0",
+   "p9": "axis0=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P07"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "MH + p7 -> QP",
+   "FX + p6 -> FX",
+   "FX + p4 -> DC",
+   "DC + p3 -> ZN",
+   "QP + p2 -> QP",
+   "ZN + p2 -> VV",
+   "FX + p3 -> FW"
+  ],
+  "query": "FW + p4 -> ?",
+  "answer": "ZN",
+  "D": "FW",
+  "A": "FX",
+  "B": "DC",
+  "p1": "p4",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "FX + p4 -> DC",
+   "DC + p3 -> ZN",
+   "FX + p3 -> FW"
+  ],
+  "true_coords": {
+   "MH": "111",
+   "DC": "000",
+   "QP": "110",
+   "FW": "011",
+   "FX": "010",
+   "VV": "101",
+   "RP": "100",
+   "ZN": "001"
+  },
+  "true_potions": {
+   "p3": "axis2=1",
+   "p6": "axis1=1",
+   "p2": "axis0=1",
+   "p5": "axis0=0",
+   "p4": "axis1=0",
+   "p7": "axis2=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P08"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "LW + p2 -> LW",
+   "MH + p7 -> MH",
+   "LW + p7 -> PV",
+   "TV + p2 -> LW",
+   "VV + p4 -> PV",
+   "PV + p6 -> LW",
+   "TV + p7 -> MH"
+  ],
+  "query": "MH + p2 -> ?",
+  "answer": "PV",
+  "D": "MH",
+  "A": "TV",
+  "B": "LW",
+  "p1": "p2",
+  "p2": "p7",
+  "note": "",
+  "premises": [
+   "TV + p2 -> LW",
+   "LW + p7 -> PV",
+   "TV + p7 -> MH"
+  ],
+  "true_coords": {
+   "SW": "111",
+   "LW": "011",
+   "PV": "010",
+   "MH": "000",
+   "JC": "100",
+   "VV": "110",
+   "NK": "101",
+   "TV": "001"
+  },
+  "true_potions": {
+   "p6": "axis2=1",
+   "p3": "axis0=1",
+   "p4": "axis0=0",
+   "p5": "axis1=0",
+   "p2": "axis1=1",
+   "p7": "axis2=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P09"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "KS + p8 -> NZ",
+   "XT + p8 -> NJ",
+   "KS + p1 -> XT"
+  ],
+  "query": "NZ + p1 -> ?",
+  "answer": "NJ",
+  "D": "NZ",
+  "A": "KS",
+  "B": "XT",
+  "p1": "p1",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "KS + p1 -> XT",
+   "XT + p8 -> NJ",
+   "KS + p8 -> NZ"
+  ],
+  "true_coords": {
+   "QJ": "111",
+   "KS": "011",
+   "KX": "101",
+   "NZ": "001",
+   "XT": "010",
+   "QM": "110",
+   "NJ": "000",
+   "SR": "100"
+  },
+  "true_potions": {
+   "p8": "axis1=0",
+   "p1": "axis2=0",
+   "p7": "axis1=1",
+   "p9": "axis2=1",
+   "p4": "axis0=1",
+   "p3": "axis0=0"
+  },
+  "solver": "S6",
+  "group": "unknown",
+  "pid": "P10"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "PV + p3 -> LK",
+   "PV + p7 -> TV",
+   "TV + p3 -> SF"
+  ],
+  "query": "LK + p7 -> ?",
+  "answer": "SF",
+  "D": "LK",
+  "A": "PV",
+  "B": "TV",
+  "p1": "p7",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "PV + p7 -> TV",
+   "TV + p3 -> SF",
+   "PV + p3 -> LK"
+  ],
+  "true_coords": {
+   "PV": "110",
+   "TV": "010",
+   "GN": "000",
+   "ZR": "101",
+   "SF": "011",
+   "FJ": "001",
+   "FW": "100",
+   "LK": "111"
+  },
+  "true_potions": {
+   "p7": "axis0=0",
+   "p3": "axis2=1",
+   "p4": "axis2=0",
+   "p2": "axis1=1",
+   "p8": "axis1=0",
+   "p9": "axis0=1"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P01"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "ZJ + p6 -> DX",
+   "RG + p2 -> RG",
+   "BB + p4 -> BB",
+   "LV + p5 -> DX",
+   "TV + p4 -> VC",
+   "VC + p6 -> BB",
+   "DF + p5 -> ZJ",
+   "LV + p7 -> DF",
+   "ZJ + p2 -> TV",
+   "TV + p2 -> TV",
+   "ZJ + p4 -> DF",
+   "VC + p4 -> VC",
+   "RG + p3 -> DX"
+  ],
+  "query": "DX + p7 -> ?",
+  "answer": "ZJ",
+  "D": "DX",
+  "A": "LV",
+  "B": "DF",
+  "p1": "p7",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "LV + p7 -> DF",
+   "DF + p5 -> ZJ",
+   "LV + p5 -> DX"
+  ],
+  "true_coords": {
+   "LV": "010",
+   "DX": "011",
+   "ZJ": "001",
+   "DF": "000",
+   "RG": "111",
+   "TV": "101",
+   "VC": "100",
+   "BB": "110"
+  },
+  "true_potions": {
+   "p3": "axis0=0",
+   "p4": "axis2=0",
+   "p7": "axis1=0",
+   "p2": "axis0=1",
+   "p5": "axis2=1",
+   "p6": "axis1=1"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P02"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "TX + p3 -> KF",
+   "HQ + p6 -> HZ",
+   "JR + p3 -> CC",
+   "CC + p6 -> JR",
+   "TX + p1 -> HZ"
+  ],
+  "query": "KF + p1 -> ?",
+  "answer": "HQ",
+  "D": "KF",
+  "A": "TX",
+  "B": "HZ",
+  "p1": "p1",
+  "p2": "p3",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "TX + p1 -> HZ",
+   "HZ + p3 -> HQ",
+   "TX + p3 -> KF"
+  ],
+  "true_coords": {
+   "HQ": "110",
+   "MT": "000",
+   "HZ": "100",
+   "XN": "010",
+   "JR": "001",
+   "CC": "011",
+   "TX": "101",
+   "KF": "111"
+  },
+  "true_potions": {
+   "p6": "axis1=0",
+   "p3": "axis1=1",
+   "p1": "axis2=0",
+   "p2": "axis0=0",
+   "p5": "axis2=1",
+   "p8": "axis0=1"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P03"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "VZ + p6 -> HR",
+   "HR + p2 -> NL",
+   "VZ + p2 -> WK"
+  ],
+  "query": "WK + p6 -> ?",
+  "answer": "NL",
+  "D": "WK",
+  "A": "VZ",
+  "B": "HR",
+  "p1": "p6",
+  "p2": "p2",
+  "note": "",
+  "premises": [
+   "VZ + p6 -> HR",
+   "HR + p2 -> NL",
+   "VZ + p2 -> WK"
+  ],
+  "true_coords": {
+   "XD": "111",
+   "MF": "110",
+   "VZ": "001",
+   "DD": "100",
+   "WK": "011",
+   "HR": "000",
+   "NL": "010",
+   "SF": "101"
+  },
+  "true_potions": {
+   "p4": "axis1=0",
+   "p5": "axis0=0",
+   "p3": "axis2=1",
+   "p6": "axis2=0",
+   "p2": "axis1=1",
+   "p9": "axis0=1"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P04"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "VJ + p4 -> VJ",
+   "JZ + p5 -> TW",
+   "CS + p5 -> LS",
+   "DW + p3 -> CS",
+   "DW + p2 -> DW",
+   "TW + p7 -> LS",
+   "CS + p8 -> JZ"
+  ],
+  "query": "LS + p8 -> ?",
+  "answer": "TW",
+  "D": "LS",
+  "A": "CS",
+  "B": "JZ",
+  "p1": "p8",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "CS + p8 -> JZ",
+   "JZ + p5 -> TW",
+   "CS + p5 -> LS"
+  ],
+  "true_coords": {
+   "CS": "011",
+   "KN": "100",
+   "LW": "110",
+   "DW": "010",
+   "VJ": "000",
+   "JZ": "001",
+   "TW": "101",
+   "LS": "111"
+  },
+  "true_potions": {
+   "p3": "axis2=1",
+   "p4": "axis0=0",
+   "p5": "axis0=1",
+   "p7": "axis1=1",
+   "p2": "axis2=0",
+   "p8": "axis1=0"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P05"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "FC + p1 -> QP",
+   "HH + p8 -> QP",
+   "LS + p1 -> DL",
+   "HH + p4 -> VR",
+   "DL + p4 -> LS"
+  ],
+  "query": "VR + p8 -> ?",
+  "answer": "FC",
+  "D": "VR",
+  "A": "HH",
+  "B": "QP",
+  "p1": "p8",
+  "p2": "p4",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "HH + p8 -> QP",
+   "QP + p4 -> FC",
+   "HH + p4 -> VR"
+  ],
+  "true_coords": {
+   "RT": "000",
+   "LS": "011",
+   "QP": "100",
+   "HH": "101",
+   "PR": "010",
+   "VR": "111",
+   "FC": "110",
+   "DL": "001"
+  },
+  "true_potions": {
+   "p8": "axis2=0",
+   "p1": "axis1=0",
+   "p2": "axis2=1",
+   "p7": "axis0=1",
+   "p5": "axis0=0",
+   "p4": "axis1=1"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P06"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "KH + p7 -> SH",
+   "SH + p6 -> ZR",
+   "KH + p6 -> JF"
+  ],
+  "query": "JF + p7 -> ?",
+  "answer": "ZR",
+  "D": "JF",
+  "A": "KH",
+  "B": "SH",
+  "p1": "p7",
+  "p2": "p6",
+  "note": "",
+  "premises": [
+   "KH + p7 -> SH",
+   "SH + p6 -> ZR",
+   "KH + p6 -> JF"
+  ],
+  "true_coords": {
+   "HF": "101",
+   "SH": "011",
+   "KH": "010",
+   "JF": "000",
+   "RC": "111",
+   "ZR": "001",
+   "GT": "110",
+   "JK": "100"
+  },
+  "true_potions": {
+   "p7": "axis2=1",
+   "p1": "axis1=1",
+   "p6": "axis1=0",
+   "p4": "axis0=1",
+   "p2": "axis0=0",
+   "p3": "axis2=0"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P07"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "CJ + p9 -> LN",
+   "VN + p6 -> LJ",
+   "FR + p7 -> FR",
+   "VN + p8 -> VN",
+   "ST + p2 -> LN",
+   "PG + p8 -> VN",
+   "PG + p6 -> FR"
+  ],
+  "query": "FR + p8 -> ?",
+  "answer": "LJ",
+  "D": "FR",
+  "A": "PG",
+  "B": "VN",
+  "p1": "p8",
+  "p2": "p6",
+  "note": "",
+  "premises": [
+   "PG + p8 -> VN",
+   "VN + p6 -> LJ",
+   "PG + p6 -> FR"
+  ],
+  "true_coords": {
+   "CJ": "010",
+   "VN": "000",
+   "PG": "001",
+   "DV": "110",
+   "LN": "011",
+   "LJ": "100",
+   "FR": "101",
+   "ST": "111"
+  },
+  "true_potions": {
+   "p2": "axis0=0",
+   "p7": "axis1=0",
+   "p3": "axis1=1",
+   "p9": "axis2=1",
+   "p6": "axis0=1",
+   "p8": "axis2=0"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P08"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "PM + p1 -> PM",
+   "SV + p9 -> SV",
+   "JK + p8 -> JK",
+   "PM + p2 -> WB",
+   "WB + p9 -> KH",
+   "WB + p8 -> JK",
+   "JK + p1 -> WB",
+   "XR + p9 -> CC",
+   "SV + p6 -> JK",
+   "CR + p2 -> KH",
+   "PM + p6 -> PM",
+   "KH + p4 -> CR",
+   "JK + p9 -> SV"
+  ],
+  "query": "SV + p1 -> ?",
+  "answer": "KH",
+  "D": "SV",
+  "A": "JK",
+  "B": "WB",
+  "p1": "p1",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "JK + p1 -> WB",
+   "WB + p9 -> KH",
+   "JK + p9 -> SV"
+  ],
+  "true_coords": {
+   "SV": "000",
+   "WB": "101",
+   "CC": "010",
+   "XR": "110",
+   "CR": "011",
+   "PM": "111",
+   "JK": "100",
+   "KH": "001"
+  },
+  "true_potions": {
+   "p8": "axis2=0",
+   "p1": "axis2=1",
+   "p2": "axis1=0",
+   "p4": "axis1=1",
+   "p6": "axis0=1",
+   "p9": "axis0=0"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P09"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "DL + p7 -> KX",
+   "DL + p4 -> HR",
+   "HR + p7 -> KQ"
+  ],
+  "query": "KX + p4 -> ?",
+  "answer": "KQ",
+  "D": "KX",
+  "A": "DL",
+  "B": "HR",
+  "p1": "p4",
+  "p2": "p7",
+  "note": "",
+  "premises": [
+   "DL + p4 -> HR",
+   "HR + p7 -> KQ",
+   "DL + p7 -> KX"
+  ],
+  "true_coords": {
+   "LL": "111",
+   "KX": "001",
+   "DL": "000",
+   "SG": "011",
+   "HR": "100",
+   "DQ": "110",
+   "LK": "010",
+   "KQ": "101"
+  },
+  "true_potions": {
+   "p6": "axis1=0",
+   "p1": "axis1=1",
+   "p9": "axis0=0",
+   "p3": "axis2=0",
+   "p4": "axis0=1",
+   "p7": "axis2=1"
+  },
+  "solver": "S7",
+  "group": "known",
+  "pid": "P10"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "LT + p3 -> BW",
+   "LT + p7 -> VP",
+   "VP + p3 -> NS"
+  ],
+  "query": "BW + p7 -> ?",
+  "answer": "NS",
+  "D": "BW",
+  "A": "LT",
+  "B": "VP",
+  "p1": "p7",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "LT + p7 -> VP",
+   "VP + p3 -> NS",
+   "LT + p3 -> BW"
+  ],
+  "true_coords": {
+   "MW": "011",
+   "QF": "001",
+   "LT": "110",
+   "NS": "000",
+   "VH": "111",
+   "WB": "101",
+   "BW": "010",
+   "VP": "100"
+  },
+  "true_potions": {
+   "p1": "axis2=0",
+   "p7": "axis1=0",
+   "p9": "axis1=1",
+   "p2": "axis0=1",
+   "p3": "axis0=0",
+   "p6": "axis2=1"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P01"
+ },
+ {
+  "cond": "shuf",
+  "facts": [
+   "HL + p8 -> HM",
+   "DZ + p8 -> DM",
+   "HL + p4 -> DZ"
+  ],
+  "query": "HM + p4 -> ?",
+  "answer": "DM",
+  "D": "HM",
+  "A": "HL",
+  "B": "DZ",
+  "p1": "p4",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "HL + p4 -> DZ",
+   "DZ + p8 -> DM",
+   "HL + p8 -> HM"
+  ],
+  "true_coords": {
+   "MV": "000",
+   "MS": "010",
+   "BJ": "011",
+   "HM": "110",
+   "MG": "001",
+   "DM": "111",
+   "DZ": "101",
+   "HL": "100"
+  },
+  "true_potions": {
+   "p4": "axis2=1",
+   "p7": "axis0=1",
+   "p5": "axis1=0",
+   "p8": "axis1=1",
+   "p1": "axis0=0",
+   "p9": "axis2=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P02"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "KF + p8 -> BD",
+   "NC + p2 -> NC",
+   "BD + p3 -> NS",
+   "RB + p9 -> BD",
+   "LX + p8 -> NS",
+   "QM + p3 -> QM",
+   "NC + p8 -> RB",
+   "RB + p3 -> QM",
+   "KF + p6 -> NC",
+   "NS + p7 -> BD",
+   "KF + p7 -> KF",
+   "NC + p6 -> NC",
+   "KF + p3 -> LX"
+  ],
+  "query": "QM + p9 -> ?",
+  "answer": "NS",
+  "D": "QM",
+  "A": "RB",
+  "B": "BD",
+  "p1": "p9",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "RB + p9 -> BD",
+   "BD + p3 -> NS",
+   "RB + p3 -> QM"
+  ],
+  "true_coords": {
+   "BD": "111",
+   "LJ": "000",
+   "NC": "010",
+   "QM": "001",
+   "RB": "011",
+   "LX": "100",
+   "NS": "101",
+   "KF": "110"
+  },
+  "true_potions": {
+   "p7": "axis1=1",
+   "p6": "axis0=0",
+   "p2": "axis2=0",
+   "p8": "axis2=1",
+   "p9": "axis0=1",
+   "p3": "axis1=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P03"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "BL + p4 -> RV",
+   "CH + p3 -> CH",
+   "DX + p8 -> TT",
+   "DX + p4 -> CH",
+   "SH + p4 -> HR",
+   "BL + p9 -> BL",
+   "DX + p5 -> SH"
+  ],
+  "query": "CH + p5 -> ?",
+  "answer": "HR",
+  "D": "CH",
+  "A": "DX",
+  "B": "SH",
+  "p1": "p5",
+  "p2": "p4",
+  "note": "",
+  "premises": [
+   "DX + p5 -> SH",
+   "SH + p4 -> HR",
+   "DX + p4 -> CH"
+  ],
+  "true_coords": {
+   "TT": "000",
+   "CH": "110",
+   "HR": "111",
+   "DX": "100",
+   "RV": "011",
+   "BL": "001",
+   "SH": "101",
+   "ZT": "010"
+  },
+  "true_potions": {
+   "p3": "axis2=0",
+   "p5": "axis2=1",
+   "p9": "axis1=0",
+   "p1": "axis0=1",
+   "p8": "axis0=0",
+   "p4": "axis1=1"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P04"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "JR + p3 -> RK",
+   "DC + p4 -> HM",
+   "HM + p5 -> DC",
+   "QT + p4 -> RK",
+   "JR + p5 -> JN"
+  ],
+  "query": "JN + p3 -> ?",
+  "answer": "QT",
+  "D": "JN",
+  "A": "JR",
+  "B": "RK",
+  "p1": "p3",
+  "p2": "p5",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "JR + p3 -> RK",
+   "RK + p5 -> QT",
+   "JR + p5 -> JN"
+  ],
+  "true_coords": {
+   "KV": "001",
+   "DC": "000",
+   "HM": "010",
+   "JN": "101",
+   "JR": "111",
+   "RK": "110",
+   "QT": "100",
+   "GN": "011"
+  },
+  "true_potions": {
+   "p3": "axis2=0",
+   "p8": "axis0=1",
+   "p7": "axis0=0",
+   "p4": "axis1=1",
+   "p6": "axis2=1",
+   "p5": "axis1=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P05"
+ },
+ {
+  "cond": "k4",
+  "facts": [
+   "CF + p7 -> CF",
+   "XN + p1 -> ZC",
+   "NP + p8 -> QG",
+   "XN + p8 -> CF",
+   "HT + p7 -> CF",
+   "ZC + p8 -> HT",
+   "HT + p8 -> HT"
+  ],
+  "query": "CF + p1 -> ?",
+  "answer": "HT",
+  "D": "CF",
+  "A": "XN",
+  "B": "ZC",
+  "p1": "p1",
+  "p2": "p8",
+  "note": "",
+  "premises": [
+   "XN + p1 -> ZC",
+   "ZC + p8 -> HT",
+   "XN + p8 -> CF"
+  ],
+  "true_coords": {
+   "NF": "111",
+   "ZC": "110",
+   "HT": "010",
+   "XN": "100",
+   "NP": "101",
+   "KZ": "011",
+   "CF": "000",
+   "QG": "001"
+  },
+  "true_potions": {
+   "p7": "axis1=0",
+   "p8": "axis0=0",
+   "p1": "axis1=1",
+   "p5": "axis2=1",
+   "p6": "axis0=1",
+   "p3": "axis2=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P06"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "GG + p6 -> RL",
+   "RL + p5 -> JM",
+   "GG + p5 -> VV"
+  ],
+  "query": "VV + p6 -> ?",
+  "answer": "JM",
+  "D": "VV",
+  "A": "GG",
+  "B": "RL",
+  "p1": "p6",
+  "p2": "p5",
+  "note": "",
+  "premises": [
+   "GG + p6 -> RL",
+   "RL + p5 -> JM",
+   "GG + p5 -> VV"
+  ],
+  "true_coords": {
+   "GG": "010",
+   "VV": "011",
+   "BV": "001",
+   "JM": "111",
+   "PD": "100",
+   "FF": "101",
+   "DK": "000",
+   "RL": "110"
+  },
+  "true_potions": {
+   "p8": "axis1=0",
+   "p5": "axis2=1",
+   "p1": "axis1=1",
+   "p6": "axis0=1",
+   "p2": "axis2=0",
+   "p7": "axis0=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P07"
+ },
+ {
+  "cond": "derive",
+  "facts": [
+   "KM + p1 -> DM",
+   "ZX + p8 -> QK",
+   "CF + p1 -> QK",
+   "ZX + p3 -> ZS",
+   "DM + p3 -> KM"
+  ],
+  "query": "ZS + p8 -> ?",
+  "answer": "CF",
+  "D": "ZS",
+  "A": "ZX",
+  "B": "QK",
+  "p1": "p8",
+  "p2": "p3",
+  "note": "Each potion has an opposite potion that undoes its move.",
+  "premises": [
+   "ZX + p8 -> QK",
+   "QK + p3 -> CF",
+   "ZX + p3 -> ZS"
+  ],
+  "true_coords": {
+   "CF": "111",
+   "QK": "101",
+   "ZS": "110",
+   "TV": "011",
+   "DM": "000",
+   "KM": "010",
+   "ZX": "100",
+   "VM": "001"
+  },
+  "true_potions": {
+   "p2": "axis2=0",
+   "p7": "axis0=1",
+   "p5": "axis0=0",
+   "p8": "axis2=1",
+   "p3": "axis1=1",
+   "p1": "axis1=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P08"
+ },
+ {
+  "cond": "min",
+  "facts": [
+   "CX + p6 -> PH",
+   "PH + p9 -> FV",
+   "CX + p9 -> TK"
+  ],
+  "query": "TK + p6 -> ?",
+  "answer": "FV",
+  "D": "TK",
+  "A": "CX",
+  "B": "PH",
+  "p1": "p6",
+  "p2": "p9",
+  "note": "",
+  "premises": [
+   "CX + p6 -> PH",
+   "PH + p9 -> FV",
+   "CX + p9 -> TK"
+  ],
+  "true_coords": {
+   "TK": "001",
+   "DW": "100",
+   "PH": "010",
+   "CX": "011",
+   "ZK": "111",
+   "SL": "110",
+   "CH": "101",
+   "FV": "000"
+  },
+  "true_potions": {
+   "p3": "axis2=1",
+   "p2": "axis1=1",
+   "p9": "axis1=0",
+   "p1": "axis0=1",
+   "p6": "axis2=0",
+   "p8": "axis0=0"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P09"
+ },
+ {
+  "cond": "k10",
+  "facts": [
+   "NV + p3 -> HH",
+   "HL + p6 -> HH",
+   "KP + p4 -> HH",
+   "KP + p8 -> CJ",
+   "NF + p6 -> CJ",
+   "NV + p1 -> WB",
+   "HH + p4 -> HH",
+   "NF + p3 -> BF",
+   "WB + p8 -> WB",
+   "CJ + p1 -> NF",
+   "CJ + p3 -> KP",
+   "CJ + p8 -> CJ",
+   "WB + p1 -> WB"
+  ],
+  "query": "KP + p1 -> ?",
+  "answer": "BF",
+  "D": "KP",
+  "A": "CJ",
+  "B": "NF",
+  "p1": "p1",
+  "p2": "p3",
+  "note": "",
+  "premises": [
+   "CJ + p1 -> NF",
+   "NF + p3 -> BF",
+   "CJ + p3 -> KP"
+  ],
+  "true_coords": {
+   "NV": "110",
+   "CJ": "010",
+   "HH": "100",
+   "NF": "011",
+   "KP": "000",
+   "BF": "001",
+   "HL": "101",
+   "WB": "111"
+  },
+  "true_potions": {
+   "p1": "axis2=1",
+   "p9": "axis0=0",
+   "p8": "axis1=1",
+   "p6": "axis2=0",
+   "p3": "axis1=0",
+   "p4": "axis0=1"
+  },
+  "solver": "S8",
+  "group": "unknown",
+  "pid": "P10"
+ }
+]

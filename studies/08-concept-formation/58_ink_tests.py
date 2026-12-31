@@ -64,7 +64,7 @@ NF = C.NF
 def load(tag, dev, snap=False):
     arm = tag.rsplit("_s", 1)[0]
     m = build_ink(arm).to(dev)
-    f = os.path.join(CACHE, tag + ("_b005000.pt" if snap else ".pt"))
+    f = os.path.join(CACHE, tag + (("_b%06d.pt" % int(os.environ.get("INK_SNAP", "5000"))) if snap else ".pt"))   # 2E: INK_SNAP=7500
     m.load_state_dict(torch.load(f, map_location=dev))
     m.eval()
     return m, ARMS[arm]
@@ -486,7 +486,7 @@ def main():
     path = os.path.join(args.out, "tests_snap.json" if args.snap else "tests.json")
     res = json.load(open(path)) if os.path.exists(path) else {}
     for tag in tags:
-        f = os.path.join(CACHE, tag + ("_b005000.pt" if args.snap else ".pt"))
+        f = os.path.join(CACHE, tag + (("_b%06d.pt" % int(os.environ.get("INK_SNAP", "5000"))) if args.snap else ".pt"))
         if not os.path.exists(f):
             print("missing", tag, flush=True)
             continue

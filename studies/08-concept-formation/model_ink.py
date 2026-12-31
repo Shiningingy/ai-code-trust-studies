@@ -37,10 +37,17 @@ import torch.nn.functional as F
 
 from model_pool import PoolRounds
 
+RULES = ["STAYS", "UNDO", "PSTAY", "SQUARE", "CNT_S", "CNT_P", "SIDE", "PAIR"]     # derive.closure's derive rules
+
 
 class InkPool(PoolRounds):
-    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, gs0=10.0, gb0=-3.0, sel="soft", **kw):
+    def __init__(self, read="sigmoid", T=10, theta0=0.9, theta1=0.2, gs0=10.0, gb0=-3.0, sel="soft", extra=(), **kw):
         super().__init__(rounds=1, **kw)
+        # round 2E (TEACHER_POOL_DESIGN.md): heads used only by the teacher's losses, never by the answer path
+        if "rule" in extra:
+            self.rule_head = nn.Linear(self.d, len(RULES))
+        if "check" in extra:
+            self.check_head = nn.Linear(self.d, 1)
         assert sel in ("soft", "hard-head", "hard-shared", "top3-head") and (sel == "soft" or read == "softmax")
         self.read_kind, self.T, self.theta0, self.theta1, self.sel = read, T, theta0, theta1, sel
         self.ablate_head = None                      # test hook: zero this head's entry read at the exam read only
@@ -57,7 +64,7 @@ class InkPool(PoolRounds):
         e = self.embed_fact(fs, fp, o_emb)
         return F.normalize(self.wk(e).view(B, Q, self.H, self.dk), dim=-1), self.wv(e).view(B, Q, self.H, self.dv)
 
-    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False, ablate=None, rotate=False):
+    def read_ink(self, M, x, Kf=None, Vf=None, bf=None, avail=None, want=False, ablate=None, rotate=False, bias=None):
         """x (B, Q, d); avail (B, g, f) bool: entries reader g may read. Returns x and, if want, the gate weights
         per hop (B, H, g, f). ablate: a head index whose entry read is zeroed at every hop (W kept; test hook).
         self.sel (softmax read only, SLICE_POOL_DESIGN.md): "soft" (2C), "hard-head" (each head one entry or null),
@@ -77,6 +84,8 @@ class InkPool(PoolRounds):
                         self.gs[None, :, None, None] * cos + self.gb[None, :, None, None]) * av
                 else:
                     lo = self.gs[None, :, None, None] * cos + torch.log(bf.clamp(min=1e-6))[:, None, None, :]
+                    if bias is not None:                                            # 2E hint (training only)
+                        lo = lo + bias[:, None]
                     lo = lo.masked_fill(~av, float("-inf"))
                     lo = torch.cat([torch.zeros_like(lo[..., :1]), lo], -1)          # index 0 = null
                     if self.sel == "soft":
@@ -114,7 +123,7 @@ class InkPool(PoolRounds):
         return torch.einsum("bqd,sd->bqs", self.out(x), self.stone.weight)
 
     def think(self, M, fs, fp, exam, shown, shown_tok, mode="ink", ink="hard", ov_tok=None, ov_round=None,
-              no_ink=False, want=False):
+              no_ink=False, want=False, teach=None, ov_beta=None):
         """M: W at the cut; fs, fp (B, Q) tokens; exam, shown (B, Q) bool (disjoint); shown_tok (B, Q) outcome token
         of shown facts. Returns dict: exam (B, Q, S) logits of the final read (valid at exam facts), step (B, Q, S)
         logits at write time (ink) or last round (pencil) (valid at scratch facts), tok (B, Q) written token
@@ -122,6 +131,16 @@ class InkPool(PoolRounds):
         B, Q = fs.shape
         S = self.stone.weight
         dev = fs.device
+        # 2E teacher: teach = {"P": (B, Q, Q) bool direct premises of each reader, "b": hint bonus (float)}; training only
+        # measure=True (63_teach_tests.py): premise shares on the probe, no hint, no loss; allowed in eval mode
+        assert teach is None or ((self.training or (teach.get("measure") and not teach.get("b")))
+                                 and not no_ink and self.read_kind == "softmax"), "teacher input at test"
+        if teach is not None:
+            P = teach["P"]
+            hint_b = float(teach.get("b", 0.0))
+            ps_step = torch.zeros(B, Q, device=dev)
+            pav_step = torch.zeros(B, Q, dtype=torch.bool, device=dev)
+            x_step = torch.zeros(B, Q, self.d, device=dev)
         q0 = self.q_mlp(torch.cat([self.stone(fs), self.potion(fp)], -1))
         scratch = ~exam & ~shown
         written = shown.clone()
@@ -137,7 +156,12 @@ class InkPool(PoolRounds):
         ctx = self._begin(B, dev, want)
         if not no_ink:
             for t in range(1, self.T + 1):
-                x, _ = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, t)
+                if teach is None:
+                    x, _ = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, t)
+                else:
+                    x, ws_t = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, t, want=True,
+                                         bias=(hint_b * P.float()) if hint_b > 0 else None)
+                    ps_t, pav_t = self._premise_share(ws_t, P, written, not_self)
                 lg = self.logits(x)
                 p = lg.softmax(-1)
                 conf = p.max(-1).values
@@ -176,6 +200,8 @@ class InkPool(PoolRounds):
                     b_new = conf
                     written = shown | scratch
                 o_emb = torch.where(commit[..., None], e_new, o_emb)
+                if ov_beta is not None:                      # test only (63 T15): freeze a fact's beta, -1 = off
+                    b_new = torch.where(ov_beta >= 0, ov_beta, b_new)
                 beta = torch.where(commit, b_new, beta)
                 tok = torch.where(commit, new_tok, tok)
                 if mode == "pencil-th":                      # wround = when it first became visible
@@ -183,26 +209,47 @@ class InkPool(PoolRounds):
                 else:
                     wround = torch.where(commit, torch.full_like(wround, t), wround)
                 step = torch.where(commit[..., None], lg, step)
+                if teach is not None:
+                    ps_step = torch.where(commit, ps_t, ps_step)
+                    pav_step = torch.where(commit, pav_t, pav_step)
+                    x_step = torch.where(commit[..., None], x, x_step)
                 top_tok = torch.where(commit[..., None], tp.indices, top_tok)
                 top_p = torch.where(commit[..., None], tp.values, top_p)
         if no_ink:
             x, ws = self.read_ink(M, q0)
-        else:
+        elif teach is None:
             x, ws = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, self.T + 1, want=want)
+        else:
+            x, ws = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, self.T + 1, want=True,
+                               bias=(hint_b * P.float()) if hint_b > 0 else None)
         out = {"exam": self.logits(x), "step": step, "tok": tok, "wround": wround, "top_tok": top_tok,
-               "top_p": top_p, "beta": beta, "weights": ws}
+               "top_p": top_p, "beta": beta, "weights": ws if (want or teach is None) else []}
+        if teach is not None:
+            ps_x, pav_x = self._premise_share(ws, P, written, not_self)
+            out.update(ps_step=ps_step, pav_step=pav_step, x_step=x_step, ps_exam=ps_x, pav_exam=pav_x, x_exam=x)
+        elif not no_ink:
+            out["x_exam"] = x
         out.update(ctx.get("out", {}))
         return out
+
+    @staticmethod
+    def _premise_share(ws, P, written, not_self):
+        """2E: read weights per hop (B, H, g, f) -> share of the entry read (null left out, mean over hops and heads,
+        renormalised over the entries) that falls on the reader's written direct premises; and whether any is written."""
+        a = torch.stack(ws, 1).mean((1, 2))                                   # (B, g, f)
+        pw = P & written[:, None, :] & not_self
+        share = (a * pw.float()).sum(-1) / a.sum(-1).clamp(min=1e-9)
+        return share, pw.any(-1)
 
     # hooks for round 2D (model_cmp.CompressPool); here exactly the 2C read over every written entry
     def _begin(self, B, dev, want):
         return {}
 
-    def _read(self, ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, tau, want=False):
+    def _read(self, ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, tau, want=False, bias=None):
         Kf, Vf = self.kv(fs, fp, o_emb)
         return self.read_ink(M, q0, Kf, Vf, beta, written[:, None, :] & not_self, want=want,
                              ablate=self.ablate_head if tau == self.T + 1 else None,
-                             rotate=self.rotate and tau == self.T + 1)
+                             rotate=self.rotate and tau == self.T + 1, bias=bias)
 
 
 ARMS = {
@@ -233,10 +280,23 @@ ARMS["hard-shared"] = dict(mode="ink", ink="hard", read="softmax", step=True, se
 ARMS["top3-head"] = dict(mode="ink", ink="hard", read="softmax", step=True, sel="top3-head")   # review must-fix 1
 
 
+# round 2E (TEACHER_POOL_DESIGN.md): softmax read, hard ink; the teacher's per-step feedback differs
+ARMS["ink-O-softmax"] = dict(mode="ink", ink="hard", read="softmax", step=False)
+ARMS["teach-RW"] = dict(mode="ink", ink="hard", read="softmax", step=False, teach="RW", extra=("check",))
+ARMS["teach-R"] = dict(mode="ink", ink="hard", read="softmax", step=True, teach="R", extra=("rule",))
+ARMS["teach-H"] = dict(mode="ink", ink="hard", read="softmax", step=True, teach="H")
+ARMS["teach-S"] = dict(ARMS["ink-S-softmax"])                          # ink-S-softmax retrained under the 2E code (review S8)
+ARMS["teach-Rc"] = dict(ARMS["teach-R"], teach="Rc")                    # control: class-matched non-premise targets (review M4)
+for _a in ("teach-RW", "teach-S", "teach-R", "teach-Rc", "teach-H", "ink-O-softmax"):   # the teacher leaves: answer losses only
+    ARMS[_a + "-left"] = dict(ARMS[_a], step=False, teach=None, left_of=_a)
+for _a in ("teach-S", "teach-R"):                                       # same continuation, teacher kept (review S5)
+    ARMS[_a + "-cont"] = dict(ARMS[_a], left_of=_a)
+
+
 def build_ink(arm):
     k = ARMS[arm]
     if "cmp" in k:
         from model_cmp import CompressPool
         return CompressPool(cmp=k["cmp"], read=k["read"], d=128, heads=4, rule="delta", hops=3)
     return InkPool(read=k["read"], gs0=k.get("gs0", 10.0), gb0=k.get("gb0", -3.0), sel=k.get("sel", "soft"),
-                   d=128, heads=4, rule="delta", hops=3)
+                   extra=k.get("extra", ()), d=128, heads=4, rule="delta", hops=3)

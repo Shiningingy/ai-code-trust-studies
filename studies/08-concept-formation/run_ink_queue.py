@@ -50,8 +50,18 @@ while jobs or running:
         d = os.path.join(HERE, "output", "stage_a", "ink", tag)
         os.makedirs(d, exist_ok=True)
         f = open(os.path.join(d, "run.log"), "w", encoding="utf-8")
-        p = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "57_ink_train.py"), "--arm", arm, "--seed", str(s),
-                              "--tag", tag, "--device", args.device, "--batches", "10000", "--snapshot-at", "5000"], stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
+        cmd = [sys.executable, "-u", os.path.join(HERE, "57_ink_train.py"), "--arm", arm, "--seed", str(s),
+               "--tag", tag, "--device", args.device, "--batches", "10000", "--snapshot-at", "5000"]
+        if arm.endswith("-left") or arm.endswith("-cont"):   # round 2E: the teacher leaves / stays (TEACHER_POOL_DESIGN.md)
+            if not done("%s_s%d" % (arm[:-5], s)):              # parent must be finished (code review 3)
+                print(time.strftime("%H:%M:%S"), "SKIP", tag, "parent not done", flush=True)
+                f.close()
+                continue
+            cmd = cmd[:-4] + ["--batches", "2500", "--snapshot-at", "", "--easy-steps", "0", "--data-seed", str(s + 100),
+                              "--init", os.path.join("E:/alchemy-s08/ink", "%s_s%d.pt" % (arm[:-5], s))]
+        elif arm.startswith("teach-") or arm == "ink-O-softmax":
+            cmd[-1] = "5000,7500"                          # 2E: a 7.5k snapshot too (review S7)
+        p = subprocess.Popen(cmd, stdout=f, stderr=subprocess.STDOUT, cwd=HERE)
         running.append((p, tag))
         print(time.strftime("%H:%M:%S"), "start", tag, "pid", p.pid, flush=True)
     time.sleep(20)

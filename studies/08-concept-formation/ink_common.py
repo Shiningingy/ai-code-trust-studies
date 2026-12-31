@@ -52,7 +52,8 @@ def row_tensors(eps, infos, rows, dev):
 
 
 @torch.no_grad()
-def run_rows(model, eps, infos, rows, dev, kind, chunk=256, ov_tok=None, ov_round=None, no_ink=False, want=False):
+def run_rows(model, eps, infos, rows, dev, kind, chunk=256, ov_tok=None, ov_round=None, no_ink=False, want=False,
+             ov_beta=None):
     """kind: dict with mode, ink. ov_tok / ov_round: numpy (len(rows), 48) or None. Returns numpy dict: exam_p
     (n, 48, S) probabilities, step_tok, tok, wround, top_tok, top_p, beta; weights (n, 48 g, 48 f) exam-read gate weight summed over hops and heads, if want."""
     model.eval()
@@ -66,6 +67,8 @@ def run_rows(model, eps, infos, rows, dev, kind, chunk=256, ov_tok=None, ov_roun
             kw["ov_tok"] = torch.from_numpy(ov_tok[a:a + chunk]).to(dev)
         if ov_round is not None:
             kw["ov_round"] = torch.from_numpy(ov_round[a:a + chunk]).to(dev)
+        if ov_beta is not None:                                              # 2E T15: frozen beta (-1 = off)
+            kw["ov_beta"] = torch.from_numpy(ov_beta[a:a + chunk]).float().to(dev)
         r = model.think(M, bt["fs"], bt["fp"], exam, shown, stok, mode=kind["mode"], ink=kind["ink"],
                         no_ink=no_ink, want=want, **kw)
         part = {"exam_p": r["exam"].float().softmax(-1), "step_tok": r["step"].argmax(-1), "tok": r["tok"],

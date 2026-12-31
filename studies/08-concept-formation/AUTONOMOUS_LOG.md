@@ -1059,7 +1059,7 @@ Correction by Claude: an injected AGENTS.md is still inside normal attention and
 
 Correction by Claude: half right. A single weighted sum does blend whole vectors (0.5 red rabbit + 0.5 blue door = half red, half blue, half rabbit, half door). But multi-head attention can already slice: each head's value projection carries only some features, so one head can read the colour from "red rabbit" and another the object from "blue door". The real gap is binding: once the two are summed, which colour belongs to which object is lost (the binding problem: Treisman's feature integration; von der Malsburg). Known alternatives to additive mixing: multiplicative role-filler binding (Smolensky's tensor products 1990; Plate's holographic reduced representations 1995), slots (Locatello et al. 2020), and LLMs' own binding IDs (Feng & Steinhardt 2023). In Alchemy the same need appears: a derived fact takes one axis from one premise and the other corner bits from another. A testable arm: each head hard-selects one entry (no mixing within a head) and reads only its own slice; the heads are combined. Check whether heads specialise to cube axes.
 
-## Entry 20, 2026-12-31 early: round 2D, compressed step blocks with a way back to the original (his go: "sure go ahead with compress first and then teacher, you can push as well")
+## Entry 20, 2026-12-30 late night: round 2D, compressed step blocks with a way back to the original (his go: "sure go ahead with compress first and then teacher, you can push as well")
 
 Design: COMPRESS_POOL_DESIGN.md draft 2. Code: model_cmp.py (CompressPool) and 59_cmp_tests.py (T9-T12). 5 arms × 3 seeds, 10k steps, every other setting = ink-S-softmax (round 2C), which serves as the full-context baseline.
 

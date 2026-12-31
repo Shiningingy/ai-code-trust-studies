@@ -181,12 +181,18 @@ def t10(model, kind, eps, infos, rows, dev, clean, rng, steps=600):
     Bk = clean["blocks"]                                         # (n, S, d)
     wr, tok = clean["wround"], clean["tok"]
     data = []                                                    # (row, step, fact, target idx in st, size)
+    n_foreign = n_all = 0                                        # written token not among the episode's 8 stones
     for j, (i, ex, sc) in enumerate(rows):
         st = eps[i]["st"]
         for s in np.unique(wr[j][wr[j] >= 1]):
             mem = np.flatnonzero(wr[j] == s)
             for f in mem:
-                data.append((j, s, f, int(np.flatnonzero(st == tok[j, f])[0]), len(mem)))
+                hit = np.flatnonzero(st == tok[j, f])
+                n_all += 1
+                if not hit.size:
+                    n_foreign += 1
+                    continue
+                data.append((j, s, f, int(hit[0]), len(mem)))
     data = np.array(data)
     ep = np.array([rows[j][0] for j in data[:, 0]])
     uniq = np.unique(ep)
@@ -206,7 +212,7 @@ def t10(model, kind, eps, infos, rows, dev, clean, rng, steps=600):
     sh_rows = perm[data[:, 0]]
     sh = torch.from_numpy(Bk[sh_rows, data[:, 1]]).to(dev).float()
     y = torch.from_numpy(data[:, 3]).to(dev)
-    out = {"n facts": int(len(data))}
+    out = {"n facts": int(len(data)), "written token not in the episode": n_foreign, "of written": n_all}
     for name, X in (("block", blk), ("shuffled floor", sh)):
         torch.manual_seed(0)
         A, P = nn.Linear(d, 64).to(dev), nn.Linear(d, 64).to(dev)

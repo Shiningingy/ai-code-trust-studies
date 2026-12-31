@@ -1058,3 +1058,86 @@ Correction by Claude: an injected AGENTS.md is still inside normal attention and
 **His idea after the 2D preview (2026-12-30 night)**, recorded by Claude from Allen's own words: what he mainly wants to explore is no mixing, though today's LLM techniques must work well after much exploration, and he has an intuition that the next generation of AI may come closer to how the biological mind works, if we find the right way to simulate it. Perhaps it should still mix, but in a different way. Example: we see a red door, and the two contributing concept cells or memories are "red rabbit" and "blue door"; we take "red" and "door" out. The current linear combination is flat: it takes a share of each whole memory instead of a reasonable slicing.
 
 Correction by Claude: half right. A single weighted sum does blend whole vectors (0.5 red rabbit + 0.5 blue door = half red, half blue, half rabbit, half door). But multi-head attention can already slice: each head's value projection carries only some features, so one head can read the colour from "red rabbit" and another the object from "blue door". The real gap is binding: once the two are summed, which colour belongs to which object is lost (the binding problem: Treisman's feature integration; von der Malsburg). Known alternatives to additive mixing: multiplicative role-filler binding (Smolensky's tensor products 1990; Plate's holographic reduced representations 1995), slots (Locatello et al. 2020), and LLMs' own binding IDs (Feng & Steinhardt 2023). In Alchemy the same need appears: a derived fact takes one axis from one premise and the other corner bits from another. A testable arm: each head hard-selects one entry (no mixing within a head) and reads only its own slice; the heads are combined. Check whether heads specialise to cube axes.
+
+## Entry 20, 2026-12-31 early: round 2D, compressed step blocks with a way back to the original (his go: "sure go ahead with compress first and then teacher, you can push as well")
+
+Design: COMPRESS_POOL_DESIGN.md draft 2. Code: model_cmp.py (CompressPool) and 59_cmp_tests.py (T9-T12). 5 arms × 3 seeds, 10k steps, every other setting = ink-S-softmax (round 2C), which serves as the full-context baseline.
+
+The machine restarted at about 18:07 on 12-30. 9 runs had finished. The 3 interrupted runs started again from scratch (mid-run checkpoints hold weights only), and 3 more had not started yet. Queue: queue2d.log. Tests: tests/tests_2d_run.log, tests_cmp_run.log.
+
+59's T10 crashed on cmp-open-mixed_s2: one written token was not among the episode's 8 stones. The fix skips such entries and counts them (1 of about 49k). The 5 remaining tags were rerun.
+
+Decision script: 61_decide_2d.py. Output: output/stage_a/ink/decide_2d.txt, tests_cmp/summary_t9_t11.txt.
+
+### Accuracy (T1, probe_norew_300, 1066 depth>=2 items per seed)
+
+| Arm | depth>=2 | depth>=3 | arm - full, depth>=2 (s0 s1 s2) |
+|---|---|---|---|
+| full (ink-S-softmax) | 0.921 | 0.879 | |
+| cmp-win | 0.759 | 0.676 | -0.162 (-0.134 -0.172 -0.180) |
+| cmp | 0.778 | 0.694 | -0.143 |
+| cmp-open | 0.794 | 0.713 | -0.127 |
+| cmp-open-mixed | 0.818 | 0.744 | -0.103 |
+| cmp-open-rule | 0.826 | 0.756 | -0.095 |
+
+- Every compressed arm is 10-16 points below full at depth>=2, and 12-20 points below at depth>=3. This holds in every seed, and the CIs exclude 0.
+- Steps between neighbouring arms at depth>=2:
+  - cmp - win: +1.9 points (all seeds +, CI includes 0).
+  - cmp-open - cmp: +1.6 points (all seeds +, CI includes 0).
+  - mixed - cmp-open: +2.4 points (all +, CI excludes 0).
+  - rule - cmp-open: +3.2 points (all +, CI excludes 0).
+- The CIs are conservative binomial normal approximations, with arms treated as independent.
+
+### Sequential test (pre-registered: T3 derive-premise margin vs full, all 3 seeds > 0 and CI excludes 0)
+
+Not shown for any arm; the direction is the opposite.
+- Free order: corrupting a derive premise changes the answer by more than its control by 0.023 in full (ratio 1.67), and by only 0.004-0.009 in the compressed arms (ratios 1.06-1.14).
+- Arm - full is negative in every seed for 4 of the 5 arms. For cmp-open-rule the CI excludes 0 on the negative side.
+- Frozen order: every margin is 0.004-0.014; no arm differs from full.
+- T4 (fixing the earliest wrong step vs a random one): +2.3 points in full, and 0 to +1.0 in the compressed arms.
+
+### Mediation (T12, big probe, about 1250 items per seed)
+
+Corrupting a step p two links before g barely moves g's answer in any arm: over p's control, between -0.002 and +0.006, and every CI includes 0. The mediated part (m free minus m frozen) is 0.003-0.006. With no total effect there is nothing to split, so T12 cannot show a chain in this model. cmp-open's mediated share is lower than full's (-0.07, CI excludes 0), on a tiny base.
+
+### Opening the original (T9) and the bracket
+
+- The model opens a block on about 99% of exam reads (95% for rule).
+- The opened block holds a direct premise less often than a size-weighted random block: cmp-open 0.23 vs 0.56; mixed 0.25 vs 0.54; rule 0.34 vs 0.54, where one seed reaches 0.71 and the other two 0.13-0.19.
+- It opens young, small blocks: mean age 1.3-1.6 steps back.
+- Bracket (depth>=2 items with a premise in a block):
+  - the model's choice, a random block, a size-weighted block and the oracle block all give the same accuracy within about 1 point (cmp-open 0.807 / 0.805 / 0.805 / 0.805);
+  - opening nothing gives 0.795.
+- So the way back is used, but which block it opens hardly matters, and it does not learn to open the block that holds the premise.
+
+### What the blocks and the rule space hold (T10, T11)
+
+- **Blocks (T10).** A step's block carries its content. A bilinear probe on held-out episodes recovers the written token of a step member whose outcome moves the stone 0.36-0.41 of the time; the shuffled-block floor is 0.02.
+- **Rule space (T11).** No cube structure in z.
+  - Potion same axis: z 0.748 = shuffled 0.748, below the majority rate 0.800.
+  - Stone Hamming distance: z 0.425 = shuffled 0.425, majority 0.429.
+  - The rule arm's +3.2 points over cmp-open therefore does not come from a cube in z. It has 26% more parameters.
+
+### Predictions
+
+1. win < cmp < cmp-open <= full: the order holds. The two steps inside the 2D arms are under 3 points, unresolved by the stated rule. cmp-open is far below full.
+2. cmp-open more sequential than full: **refuted** (it is less, by the T3 margin).
+3. The opened block holds a premise more often than nulls: **refuted** (less often than a size-weighted random block).
+4. mixed below cmp-open: **wrong direction** (+2.4 points, every seed). That is under the 3-point line, but at least the separate channel did not help.
+
+### Reading
+
+- The model's accuracy comes from a broad consensus over many entries. 2C already suggested this (entry 18: the scratch adds a broad consensus). Round 2D-s's trial confirms it: softmax heads spread over 10-35 entries.
+- Compression removes most of what that consensus reads. Going back to the original restores little, because no single block is the one that matters.
+- Compression did not make the model more sequential. Taking context away does not create step-by-step use of it. The model reads the window more broadly instead, and its premise effect shrinks.
+- His point that the original stays available was built in (force_full in the bracket: making every opened block fully readable does not help either). The limit is not access. It is that the model has no reason to follow a chain while pooling works.
+- If a sequential flavour is wanted, it must come from the training signal (a teacher with per-step reasons, round 2E) or from a task where pooling fails. It does not come from architecture limits alone.
+
+### Caveats
+
+- 10k steps; not converged.
+- cmp-open-rule has 26% more parameters.
+- force_open is applied at the exam read only.
+- Step 0 (the shown facts) holds a premise for 97% of items, so "always open step 0" is a strong baseline.
+- The T3 CI is a binomial approximation, not the bootstrap over items the design asked for (58 saves no item arrays).
+- T12 has no total effect to mediate.

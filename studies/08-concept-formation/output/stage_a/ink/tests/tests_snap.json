@@ -3845,5 +3845,2690 @@
    },
    "T8 tau": 0.660883367061615
   }
+ },
+ "cmp-win_s0": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8555766392578537,
+   "depth>=2": 0.7155991896524856,
+   "depth>=3": 0.6067834513604174,
+   "depth1": 0.927120669056153,
+   "depth2": 0.7937868237814676,
+   "depth3": 0.6084818684695759,
+   "depth4+": 0.6041666666666666,
+   "unreached": 0.4668497104739779,
+   "written acc": 0.5547662295258655,
+   "mean write round": 5.0941865662415715
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.091,
+     "right_to_wrong": 0.041666666666666664,
+     "later_changed": 0.20765719990729348
+    },
+    "target|free": {
+     "changed": 0.095,
+     "right_to_wrong": 0.045,
+     "later_changed": 0.24300868231980177
+    },
+    "control|frozen": {
+     "changed": 0.058333333333333334,
+     "right_to_wrong": 0.023666666666666666,
+     "later_changed": 0.17226565256307388
+    },
+    "control|free": {
+     "changed": 0.06533333333333333,
+     "right_to_wrong": 0.025666666666666667,
+     "later_changed": 0.2108408399489269
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.09210526315789473,
+     "right_to_wrong": 0.03588516746411483,
+     "later_changed": 0.12643706548696035
+    },
+    "target|free": {
+     "changed": 0.13636363636363635,
+     "right_to_wrong": 0.05502392344497608,
+     "later_changed": 0.18751237175924398
+    },
+    "control|frozen": {
+     "changed": 0.09688995215311005,
+     "right_to_wrong": 0.04425837320574163,
+     "later_changed": 0.12118862008748231
+    },
+    "control|free": {
+     "changed": 0.13516746411483255,
+     "right_to_wrong": 0.06220095693779904,
+     "later_changed": 0.17805943070684255
+    }
+   }
+  },
+  "T4": {
+   "n": 783,
+   "earliest|frozen": {
+    "right_after": [
+     0.18646232439335889,
+     0.210727969348659,
+     0.21711366538952745
+    ],
+    "cascade": 0.13206845238095238,
+    "n_cascade": 224
+   },
+   "earliest|free": {
+    "right_after": [
+     0.21839080459770116,
+     0.24521072796934865,
+     0.2503192848020434
+    ],
+    "cascade": 0.16629464285714285,
+    "n_cascade": 224
+   },
+   "random|frozen": {
+    "right_after": [
+     0.1826309067688378,
+     0.21966794380587484,
+     0.21966794380587484
+    ],
+    "cascade": 0.03125,
+    "n_cascade": 224
+   },
+   "random|free": {
+    "right_after": [
+     0.21966794380587484,
+     0.24521072796934865,
+     0.2515964240102171
+    ],
+    "cascade": 0.08891369047619047,
+    "n_cascade": 224
+   },
+   "last|frozen": {
+    "right_after": [
+     0.1839080459770115,
+     0.2222222222222222,
+     0.21966794380587484
+    ],
+    "cascade": 0.0,
+    "n_cascade": 224
+   },
+   "last|free": {
+    "right_after": [
+     0.20945083014048532,
+     0.24648786717752236,
+     0.24904214559386972
+    ],
+    "cascade": 0.0,
+    "n_cascade": 224
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7342110276222229,
+   "n wrong reachable (all)": 2740,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.68,
+   "T7 one flip fixes (null)": 0.715,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.17922545782047433,
+    "flip corrective (wrong step made right)": 0.2,
+    "flip wrong to another wrong": 0.1579296615792966,
+    "gap large": 0.19126819126819128,
+    "gap mid": 0.18139199423007574,
+    "gap small": 0.12901023890784982,
+    "pos early": 0.19824616348261823,
+    "pos late": 0.15260922330097088,
+    "pos middle": 0.1868421052631579,
+    "tree in": 0.17344173441734417,
+    "tree out": 0.17927425776362188
+   },
+   "T7 fixing flips: wrong->right share": 0.1596244131455399,
+   "T7 fixing flips: right->wrong share": 0.7007042253521126,
+   "T7 truth in top3 at wrong steps": 0.7237530519707011,
+   "T7 wrong steps": 2867,
+   "T7 truth in top3 at wrong reachable steps": 0.8262243285939969,
+   "T7 wrong reachable steps": 1266,
+   "T8": {
+    "earliest": {
+     "success": 0.545,
+     "mean_tries": 3.2889908256880735,
+     "conf_stop_share": 0.6025,
+     "conf_stop_right": 0.22821576763485477
+    },
+    "hesitant": {
+     "success": 0.525,
+     "mean_tries": 4.0095238095238095,
+     "conf_stop_share": 0.59,
+     "conf_stop_right": 0.1059322033898305
+    },
+    "last": {
+     "success": 0.5375,
+     "mean_tries": 4.176744186046512,
+     "conf_stop_share": 0.59,
+     "conf_stop_right": 0.11864406779661017
+    },
+    "random": {
+     "success": 0.5625,
+     "mean_tries": 3.3096296296296295,
+     "conf_stop_share": 0.6191666666666666,
+     "conf_stop_right": 0.19650067294751009
+    },
+    "null": {
+     "success": 0.5833333333333334,
+     "mean_tries": 3.5085714285714285,
+     "conf_stop_share": 0.6525,
+     "conf_stop_right": 0.18646232439335889
+    }
+   },
+   "T8 tau": 0.6113523840904236
+  }
+ },
+ "cmp_s0": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8536791060510226,
+   "depth>=2": 0.7117032881408758,
+   "depth>=3": 0.5970928065598211,
+   "depth1": 0.9262445240939865,
+   "depth2": 0.7940546331012319,
+   "depth3": 0.594960049170252,
+   "depth4+": 0.6003787878787878,
+   "unreached": 0.46526567752609255,
+   "written acc": 0.5491141479558358,
+   "mean write round": 4.455960996516188
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.07533333333333334,
+     "right_to_wrong": 0.04033333333333333,
+     "later_changed": 0.1960993282911091
+    },
+    "target|free": {
+     "changed": 0.078,
+     "right_to_wrong": 0.04133333333333333,
+     "later_changed": 0.23225613088626784
+    },
+    "control|frozen": {
+     "changed": 0.062,
+     "right_to_wrong": 0.030333333333333334,
+     "later_changed": 0.1532825114513197
+    },
+    "control|free": {
+     "changed": 0.06333333333333334,
+     "right_to_wrong": 0.030333333333333334,
+     "later_changed": 0.19020526065507395
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.09210526315789473,
+     "right_to_wrong": 0.039473684210526314,
+     "later_changed": 0.10916301629128068
+    },
+    "target|free": {
+     "changed": 0.11363636363636363,
+     "right_to_wrong": 0.04425837320574163,
+     "later_changed": 0.163345950520245
+    },
+    "control|frozen": {
+     "changed": 0.08014354066985646,
+     "right_to_wrong": 0.03349282296650718,
+     "later_changed": 0.11815939164446125
+    },
+    "control|free": {
+     "changed": 0.1076555023923445,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.17469350225468064
+    }
+   }
+  },
+  "T4": {
+   "n": 772,
+   "earliest|frozen": {
+    "right_after": [
+     0.17357512953367876,
+     0.19689119170984457,
+     0.19948186528497408
+    ],
+    "cascade": 0.13161993769470404,
+    "n_cascade": 214
+   },
+   "earliest|free": {
+    "right_after": [
+     0.20595854922279794,
+     0.22797927461139897,
+     0.22797927461139897
+    ],
+    "cascade": 0.16199376947040497,
+    "n_cascade": 214
+   },
+   "random|frozen": {
+    "right_after": [
+     0.17098445595854922,
+     0.19948186528497408,
+     0.20077720207253885
+    ],
+    "cascade": 0.0778816199376947,
+    "n_cascade": 214
+   },
+   "random|free": {
+    "right_after": [
+     0.20595854922279794,
+     0.22797927461139897,
+     0.22797927461139897
+    ],
+    "cascade": 0.08644859813084112,
+    "n_cascade": 214
+   },
+   "last|frozen": {
+    "right_after": [
+     0.17746113989637305,
+     0.19689119170984457,
+     0.20077720207253885
+    ],
+    "cascade": 0.0,
+    "n_cascade": 214
+   },
+   "last|free": {
+    "right_after": [
+     0.19818652849740934,
+     0.22279792746113988,
+     0.22797927461139897
+    ],
+    "cascade": 0.0,
+    "n_cascade": 214
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7372003793716431,
+   "n wrong reachable (all)": 2776,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.6425,
+   "T7 one flip fixes (null)": 0.635,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.1688975785832456,
+    "flip corrective (wrong step made right)": 0.17185185185185184,
+    "flip wrong to another wrong": 0.14915693904020752,
+    "gap large": 0.18451544943820225,
+    "gap mid": 0.15278900565885206,
+    "gap small": 0.1137855579868709,
+    "pos early": 0.18591549295774648,
+    "pos late": 0.1338368580060423,
+    "pos middle": 0.18050065876152832,
+    "tree in": 0.13506493506493505,
+    "tree out": 0.16885189830121994
+   },
+   "T7 fixing flips: wrong->right share": 0.14637223974763408,
+   "T7 fixing flips: right->wrong share": 0.7085173501577287,
+   "T7 truth in top3 at wrong steps": 0.7040110650069157,
+   "T7 wrong steps": 2892,
+   "T7 truth in top3 at wrong reachable steps": 0.8238805970149253,
+   "T7 wrong reachable steps": 1340,
+   "T8": {
+    "earliest": {
+     "success": 0.525,
+     "mean_tries": 3.4047619047619047,
+     "conf_stop_share": 0.6075,
+     "conf_stop_right": 0.15637860082304528
+    },
+    "hesitant": {
+     "success": 0.4775,
+     "mean_tries": 4.0785340314136125,
+     "conf_stop_share": 0.5975,
+     "conf_stop_right": 0.1297071129707113
+    },
+    "last": {
+     "success": 0.4725,
+     "mean_tries": 4.1005291005291005,
+     "conf_stop_share": 0.595,
+     "conf_stop_right": 0.12184873949579832
+    },
+    "random": {
+     "success": 0.5175,
+     "mean_tries": 3.367149758454106,
+     "conf_stop_share": 0.6125,
+     "conf_stop_right": 0.15374149659863945
+    },
+    "null": {
+     "success": 0.5091666666666667,
+     "mean_tries": 3.299509001636661,
+     "conf_stop_share": 0.6275,
+     "conf_stop_right": 0.13811420982735723
+    }
+   },
+   "T8 tau": 0.5875132083892822
+  }
+ },
+ "cmp-open_s0": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8567362428842504,
+   "depth>=2": 0.7184042387408446,
+   "depth>=3": 0.6120014908684308,
+   "depth1": 0.9274392672242134,
+   "depth2": 0.7948580610605249,
+   "depth3": 0.6220036877688998,
+   "depth4+": 0.5965909090909091,
+   "unreached": 0.4669025115722407,
+   "written acc": 0.5513933664913665,
+   "mean write round": 4.653181554496781
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.064,
+     "right_to_wrong": 0.029666666666666668,
+     "later_changed": 0.1589598491823957
+    },
+    "target|free": {
+     "changed": 0.068,
+     "right_to_wrong": 0.03333333333333333,
+     "later_changed": 0.19099152651232185
+    },
+    "control|frozen": {
+     "changed": 0.053,
+     "right_to_wrong": 0.023333333333333334,
+     "later_changed": 0.13617017151265043
+    },
+    "control|free": {
+     "changed": 0.05533333333333333,
+     "right_to_wrong": 0.024,
+     "later_changed": 0.16830182976136016
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.07177033492822966,
+     "right_to_wrong": 0.029904306220095694,
+     "later_changed": 0.11121732828662757
+    },
+    "target|free": {
+     "changed": 0.09808612440191387,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.1558000633648459
+    },
+    "control|frozen": {
+     "changed": 0.06698564593301436,
+     "right_to_wrong": 0.02751196172248804,
+     "later_changed": 0.09699930574013052
+    },
+    "control|free": {
+     "changed": 0.09210526315789473,
+     "right_to_wrong": 0.03110047846889952,
+     "later_changed": 0.14428918890826975
+    }
+   }
+  },
+  "T4": {
+   "n": 699,
+   "earliest|frozen": {
+    "right_after": [
+     0.16738197424892703,
+     0.19599427753934193,
+     0.20028612303290416
+    ],
+    "cascade": 0.11375661375661375,
+    "n_cascade": 189
+   },
+   "earliest|free": {
+    "right_after": [
+     0.18168812589413447,
+     0.21316165951359084,
+     0.22031473533619456
+    ],
+    "cascade": 0.16049382716049382,
+    "n_cascade": 189
+   },
+   "random|frozen": {
+    "right_after": [
+     0.18025751072961374,
+     0.1917024320457797,
+     0.1988555078683834
+    ],
+    "cascade": 0.06102292768959436,
+    "n_cascade": 189
+   },
+   "random|free": {
+    "right_after": [
+     0.1859799713876967,
+     0.2117310443490701,
+     0.21745350500715308
+    ],
+    "cascade": 0.09435626102292768,
+    "n_cascade": 189
+   },
+   "last|frozen": {
+    "right_after": [
+     0.18454935622317598,
+     0.19599427753934193,
+     0.1988555078683834
+    ],
+    "cascade": 0.0,
+    "n_cascade": 189
+   },
+   "last|free": {
+    "right_after": [
+     0.1917024320457797,
+     0.21316165951359084,
+     0.21602288984263232
+    ],
+    "cascade": 0.0,
+    "n_cascade": 189
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.735352635383606,
+   "n wrong reachable (all)": 2718,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.585,
+   "T7 one flip fixes (null)": 0.585,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.1487591023926289,
+    "flip corrective (wrong step made right)": 0.17674062739097168,
+    "flip wrong to another wrong": 0.1395955642530985,
+    "gap large": 0.1671538180489587,
+    "gap mid": 0.14106463878326997,
+    "gap small": 0.10921501706484642,
+    "pos early": 0.182896379525593,
+    "pos late": 0.11684782608695653,
+    "pos middle": 0.15492957746478872,
+    "tree in": 0.1349934469200524,
+    "tree out": 0.1525096525096525
+   },
+   "T7 fixing flips: wrong->right share": 0.15975103734439833,
+   "T7 fixing flips: right->wrong share": 0.6922544951590595,
+   "T7 truth in top3 at wrong steps": 0.7095070422535211,
+   "T7 wrong steps": 2840,
+   "T7 truth in top3 at wrong reachable steps": 0.8323886639676114,
+   "T7 wrong reachable steps": 1235,
+   "T8": {
+    "earliest": {
+     "success": 0.4975,
+     "mean_tries": 3.100502512562814,
+     "conf_stop_share": 0.6125,
+     "conf_stop_right": 0.16326530612244897
+    },
+    "hesitant": {
+     "success": 0.455,
+     "mean_tries": 4.571428571428571,
+     "conf_stop_share": 0.5575,
+     "conf_stop_right": 0.10762331838565023
+    },
+    "last": {
+     "success": 0.4525,
+     "mean_tries": 4.629834254143646,
+     "conf_stop_share": 0.555,
+     "conf_stop_right": 0.0945945945945946
+    },
+    "random": {
+     "success": 0.48583333333333334,
+     "mean_tries": 3.3739279588336193,
+     "conf_stop_share": 0.6016666666666667,
+     "conf_stop_right": 0.15789473684210525
+    },
+    "null": {
+     "success": 0.4658333333333333,
+     "mean_tries": 3.4186046511627906,
+     "conf_stop_share": 0.6116666666666667,
+     "conf_stop_right": 0.13760217983651227
+    }
+   },
+   "T8 tau": 0.5761550664901733
+  }
+ },
+ "cmp-open-mixed_s0": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8911553868859372,
+   "depth>=2": 0.7827645317126383,
+   "depth>=3": 0.677972418934029,
+   "depth1": 0.9465551573078455,
+   "depth2": 0.8580610605249063,
+   "depth3": 0.6853103872157345,
+   "depth4+": 0.6666666666666666,
+   "unreached": 0.4798915817449003,
+   "written acc": 0.5622061821029041,
+   "mean write round": 4.244871758295056
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.027666666666666666,
+     "right_to_wrong": 0.015333333333333332,
+     "later_changed": 0.08999216693279402
+    },
+    "target|free": {
+     "changed": 0.028333333333333332,
+     "right_to_wrong": 0.015333333333333332,
+     "later_changed": 0.10755043061477883
+    },
+    "control|frozen": {
+     "changed": 0.012666666666666666,
+     "right_to_wrong": 0.008333333333333333,
+     "later_changed": 0.07986912265502938
+    },
+    "control|free": {
+     "changed": 0.012333333333333333,
+     "right_to_wrong": 0.007666666666666666,
+     "later_changed": 0.10207310332185243
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.03827751196172249,
+     "right_to_wrong": 0.022727272727272728,
+     "later_changed": 0.0778846097839348
+    },
+    "target|free": {
+     "changed": 0.04784688995215311,
+     "right_to_wrong": 0.025119617224880382,
+     "later_changed": 0.11639005794384955
+    },
+    "control|frozen": {
+     "changed": 0.022727272727272728,
+     "right_to_wrong": 0.01674641148325359,
+     "later_changed": 0.07932635030542662
+    },
+    "control|free": {
+     "changed": 0.028708133971291867,
+     "right_to_wrong": 0.019138755980861243,
+     "later_changed": 0.10855907191503142
+    }
+   }
+  },
+  "T4": {
+   "n": 500,
+   "earliest|frozen": {
+    "right_after": [
+     0.084,
+     0.1,
+     0.104
+    ],
+    "cascade": 0.09655172413793103,
+    "n_cascade": 145
+   },
+   "earliest|free": {
+    "right_after": [
+     0.106,
+     0.12,
+     0.122
+    ],
+    "cascade": 0.13333333333333333,
+    "n_cascade": 145
+   },
+   "random|frozen": {
+    "right_after": [
+     0.084,
+     0.1,
+     0.102
+    ],
+    "cascade": 0.06206896551724138,
+    "n_cascade": 145
+   },
+   "random|free": {
+    "right_after": [
+     0.106,
+     0.124,
+     0.122
+    ],
+    "cascade": 0.05862068965517241,
+    "n_cascade": 145
+   },
+   "last|frozen": {
+    "right_after": [
+     0.08,
+     0.096,
+     0.102
+    ],
+    "cascade": 0.0,
+    "n_cascade": 145
+   },
+   "last|free": {
+    "right_after": [
+     0.094,
+     0.12,
+     0.124
+    ],
+    "cascade": 0.0,
+    "n_cascade": 145
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.749168336391449,
+   "n wrong reachable (all)": 2065,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.3725,
+   "T7 one flip fixes (null)": 0.39,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.07923186344238976,
+    "flip corrective (wrong step made right)": 0.06759735488611315,
+    "flip wrong to another wrong": 0.06210691823899371,
+    "gap large": 0.08581626319056487,
+    "gap mid": 0.06540284360189573,
+    "gap small": 0.033363390441839495,
+    "pos early": 0.09845201238390093,
+    "pos late": 0.04760479041916168,
+    "pos middle": 0.08115098609763984,
+    "tree in": 0.07579787234042554,
+    "tree out": 0.07530019077544607
+   },
+   "T7 fixing flips: wrong->right share": 0.12637362637362637,
+   "T7 fixing flips: right->wrong share": 0.7651098901098901,
+   "T7 truth in top3 at wrong steps": 0.7489555639954425,
+   "T7 wrong steps": 2633,
+   "T7 truth in top3 at wrong reachable steps": 0.8419540229885057,
+   "T7 wrong reachable steps": 1044,
+   "T8": {
+    "earliest": {
+     "success": 0.2925,
+     "mean_tries": 2.8205128205128207,
+     "conf_stop_share": 0.545,
+     "conf_stop_right": 0.05963302752293578
+    },
+    "hesitant": {
+     "success": 0.2625,
+     "mean_tries": 5.171428571428572,
+     "conf_stop_share": 0.5175,
+     "conf_stop_right": 0.01932367149758454
+    },
+    "last": {
+     "success": 0.2575,
+     "mean_tries": 5.174757281553398,
+     "conf_stop_share": 0.5225,
+     "conf_stop_right": 0.019138755980861243
+    },
+    "random": {
+     "success": 0.2925,
+     "mean_tries": 3.7435897435897436,
+     "conf_stop_share": 0.5458333333333333,
+     "conf_stop_right": 0.035114503816793895
+    },
+    "null": {
+     "success": 0.305,
+     "mean_tries": 3.7131147540983607,
+     "conf_stop_share": 0.5708333333333333,
+     "conf_stop_right": 0.043795620437956206
+    }
+   },
+   "T8 tau": 0.6211814284324646
+  }
+ },
+ "cmp-open-rule_s0": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8859898798228969,
+   "depth>=2": 0.7740377123266324,
+   "depth>=3": 0.6846813268729035,
+   "depth1": 0.9432098765432099,
+   "depth2": 0.838243170862346,
+   "depth3": 0.6988322065150584,
+   "depth4+": 0.6628787878787878,
+   "unreached": 0.4779379411091751,
+   "written acc": 0.5508671491382399,
+   "mean write round": 4.4808865811404965
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.058333333333333334,
+     "right_to_wrong": 0.029333333333333333,
+     "later_changed": 0.16014161173257555
+    },
+    "target|free": {
+     "changed": 0.058666666666666666,
+     "right_to_wrong": 0.029333333333333333,
+     "later_changed": 0.20141737463771903
+    },
+    "control|frozen": {
+     "changed": 0.03933333333333333,
+     "right_to_wrong": 0.01633333333333333,
+     "later_changed": 0.13913622655769334
+    },
+    "control|free": {
+     "changed": 0.04633333333333333,
+     "right_to_wrong": 0.02033333333333333,
+     "later_changed": 0.18185651774022144
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.0729665071770335,
+     "right_to_wrong": 0.028708133971291867,
+     "later_changed": 0.1108715409633319
+    },
+    "target|free": {
+     "changed": 0.09808612440191387,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.17486620480800094
+    },
+    "control|frozen": {
+     "changed": 0.07894736842105263,
+     "right_to_wrong": 0.041866028708133975,
+     "later_changed": 0.10509202564016512
+    },
+    "control|free": {
+     "changed": 0.11004784688995216,
+     "right_to_wrong": 0.04904306220095694,
+     "later_changed": 0.17335245579905809
+    }
+   }
+  },
+  "T4": {
+   "n": 502,
+   "earliest|frozen": {
+    "right_after": [
+     0.23904382470119523,
+     0.26294820717131473,
+     0.26693227091633465
+    ],
+    "cascade": 0.1377952755905512,
+    "n_cascade": 127
+   },
+   "earliest|free": {
+    "right_after": [
+     0.2749003984063745,
+     0.29880478087649404,
+     0.30278884462151395
+    ],
+    "cascade": 0.22309711286089237,
+    "n_cascade": 127
+   },
+   "random|frozen": {
+    "right_after": [
+     0.2350597609561753,
+     0.2589641434262948,
+     0.2649402390438247
+    ],
+    "cascade": 0.05511811023622047,
+    "n_cascade": 127
+   },
+   "random|free": {
+    "right_after": [
+     0.2749003984063745,
+     0.30278884462151395,
+     0.300796812749004
+    ],
+    "cascade": 0.10104986876640419,
+    "n_cascade": 127
+   },
+   "last|frozen": {
+    "right_after": [
+     0.24302788844621515,
+     0.26095617529880477,
+     0.2649402390438247
+    ],
+    "cascade": 0.0,
+    "n_cascade": 127
+   },
+   "last|free": {
+    "right_after": [
+     0.26294820717131473,
+     0.2948207171314741,
+     0.29880478087649404
+    ],
+    "cascade": 0.0,
+    "n_cascade": 127
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7426884770393372,
+   "n wrong reachable (all)": 2163,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.6525,
+   "T7 one flip fixes (null)": 0.68,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.17654620768461649,
+    "flip corrective (wrong step made right)": 0.2011878247958426,
+    "flip wrong to another wrong": 0.15963161933998465,
+    "gap large": 0.1991362763915547,
+    "gap mid": 0.15451014242555028,
+    "gap small": 0.10351201478743069,
+    "pos early": 0.21147286821705427,
+    "pos late": 0.13179916317991633,
+    "pos middle": 0.19220779220779222,
+    "tree in": 0.1469387755102041,
+    "tree out": 0.18023777478689995
+   },
+   "T7 fixing flips: wrong->right share": 0.15801749271137025,
+   "T7 fixing flips: right->wrong share": 0.7206997084548105,
+   "T7 truth in top3 at wrong steps": 0.7524528301886793,
+   "T7 wrong steps": 2650,
+   "T7 truth in top3 at wrong reachable steps": 0.8468468468468469,
+   "T7 wrong reachable steps": 999,
+   "T8": {
+    "earliest": {
+     "success": 0.5525,
+     "mean_tries": 2.8461538461538463,
+     "conf_stop_share": 0.7025,
+     "conf_stop_right": 0.23487544483985764
+    },
+    "hesitant": {
+     "success": 0.4875,
+     "mean_tries": 4.297435897435897,
+     "conf_stop_share": 0.64,
+     "conf_stop_right": 0.1171875
+    },
+    "last": {
+     "success": 0.485,
+     "mean_tries": 4.443298969072165,
+     "conf_stop_share": 0.645,
+     "conf_stop_right": 0.11627906976744186
+    },
+    "random": {
+     "success": 0.535,
+     "mean_tries": 3.1510903426791277,
+     "conf_stop_share": 0.68,
+     "conf_stop_right": 0.18627450980392157
+    },
+    "null": {
+     "success": 0.5625,
+     "mean_tries": 3.4251851851851853,
+     "conf_stop_share": 0.7008333333333333,
+     "conf_stop_right": 0.17360285374554102
+    }
+   },
+   "T8 tau": 0.6038426756858826
+  }
+ },
+ "cmp-win_s1": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.839605734767025,
+   "depth>=2": 0.6939379772479352,
+   "depth>=3": 0.58777487886694,
+   "depth1": 0.914058144165671,
+   "depth2": 0.7702196036422068,
+   "depth3": 0.5888137676705593,
+   "depth4+": 0.5861742424242424,
+   "unreached": 0.4642448562930109,
+   "written acc": 0.5457888346821615,
+   "mean write round": 5.49244751298901
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.07166666666666667,
+     "right_to_wrong": 0.034,
+     "later_changed": 0.19514189514189512
+    },
+    "target|free": {
+     "changed": 0.071,
+     "right_to_wrong": 0.03133333333333333,
+     "later_changed": 0.23134163504533875
+    },
+    "control|frozen": {
+     "changed": 0.059333333333333335,
+     "right_to_wrong": 0.028333333333333332,
+     "later_changed": 0.15877562840274012
+    },
+    "control|free": {
+     "changed": 0.063,
+     "right_to_wrong": 0.029666666666666668,
+     "later_changed": 0.2022270253825732
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.10406698564593302,
+     "right_to_wrong": 0.050239234449760764,
+     "later_changed": 0.12003967098660144
+    },
+    "target|free": {
+     "changed": 0.13995215311004786,
+     "right_to_wrong": 0.06698564593301436,
+     "later_changed": 0.17727780000745064
+    },
+    "control|frozen": {
+     "changed": 0.09808612440191387,
+     "right_to_wrong": 0.04066985645933014,
+     "later_changed": 0.12577179691126694
+    },
+    "control|free": {
+     "changed": 0.1303827751196172,
+     "right_to_wrong": 0.05741626794258373,
+     "later_changed": 0.1790308975960896
+    }
+   }
+  },
+  "T4": {
+   "n": 939,
+   "earliest|frozen": {
+    "right_after": [
+     0.1448349307774228,
+     0.17358892438764642,
+     0.1810436634717785
+    ],
+    "cascade": 0.14027777777777778,
+    "n_cascade": 300
+   },
+   "earliest|free": {
+    "right_after": [
+     0.16080937167199147,
+     0.1799787007454739,
+     0.1810436634717785
+    ],
+    "cascade": 0.17527777777777775,
+    "n_cascade": 300
+   },
+   "random|frozen": {
+    "right_after": [
+     0.14909478168264112,
+     0.17358892438764642,
+     0.18210862619808307
+    ],
+    "cascade": 0.054722222222222214,
+    "n_cascade": 300
+   },
+   "random|free": {
+    "right_after": [
+     0.16400425985090522,
+     0.18210862619808307,
+     0.18210862619808307
+    ],
+    "cascade": 0.0775,
+    "n_cascade": 300
+   },
+   "last|frozen": {
+    "right_after": [
+     0.14589989350372737,
+     0.1799787007454739,
+     0.17891373801916932
+    ],
+    "cascade": 0.0,
+    "n_cascade": 300
+   },
+   "last|free": {
+    "right_after": [
+     0.1554845580404686,
+     0.18210862619808307,
+     0.1799787007454739
+    ],
+    "cascade": 0.0,
+    "n_cascade": 300
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7308487892150879,
+   "n wrong reachable (all)": 3043,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.545,
+   "T7 one flip fixes (null)": 0.555,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.1306555863342567,
+    "flip corrective (wrong step made right)": 0.1572787125091441,
+    "flip wrong to another wrong": 0.11023622047244094,
+    "gap large": 0.1452627307770339,
+    "gap mid": 0.12918994413407822,
+    "gap small": 0.09286128845037725,
+    "pos early": 0.15191462649089768,
+    "pos late": 0.10518338890572901,
+    "pos middle": 0.1369185087429891,
+    "tree in": 0.11213517665130568,
+    "tree out": 0.1323181049069374
+   },
+   "T7 fixing flips: wrong->right share": 0.1725521669341894,
+   "T7 fixing flips: right->wrong share": 0.6813804173354735,
+   "T7 truth in top3 at wrong steps": 0.7027833001988072,
+   "T7 wrong steps": 3018,
+   "T7 truth in top3 at wrong reachable steps": 0.8177339901477833,
+   "T7 wrong reachable steps": 1421,
+   "T8": {
+    "earliest": {
+     "success": 0.46,
+     "mean_tries": 3.1739130434782608,
+     "conf_stop_share": 0.5275,
+     "conf_stop_right": 0.12796208530805686
+    },
+    "hesitant": {
+     "success": 0.405,
+     "mean_tries": 4.228395061728395,
+     "conf_stop_share": 0.5875,
+     "conf_stop_right": 0.10638297872340426
+    },
+    "last": {
+     "success": 0.4025,
+     "mean_tries": 4.130434782608695,
+     "conf_stop_share": 0.5975,
+     "conf_stop_right": 0.10460251046025104
+    },
+    "random": {
+     "success": 0.44583333333333336,
+     "mean_tries": 3.6317757009345795,
+     "conf_stop_share": 0.5858333333333333,
+     "conf_stop_right": 0.12944523470839261
+    },
+    "null": {
+     "success": 0.4533333333333333,
+     "mean_tries": 3.34375,
+     "conf_stop_share": 0.5791666666666667,
+     "conf_stop_right": 0.13381294964028778
+    }
+   },
+   "T8 tau": 0.5870825052261353
+  }
+ },
+ "cmp_s1": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8435589289479233,
+   "depth>=2": 0.7025089605734767,
+   "depth>=3": 0.5997018263138278,
+   "depth1": 0.9156511350059737,
+   "depth2": 0.7763792179967863,
+   "depth3": 0.6017209588199139,
+   "depth4+": 0.5965909090909091,
+   "unreached": 0.4649488709365155,
+   "written acc": 0.5509622486598892,
+   "mean write round": 4.225300276739608
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.06933333333333333,
+     "right_to_wrong": 0.028333333333333332,
+     "later_changed": 0.18363630139331072
+    },
+    "target|free": {
+     "changed": 0.072,
+     "right_to_wrong": 0.030333333333333334,
+     "later_changed": 0.2248211290267365
+    },
+    "control|frozen": {
+     "changed": 0.05366666666666667,
+     "right_to_wrong": 0.024666666666666667,
+     "later_changed": 0.1507781872971196
+    },
+    "control|free": {
+     "changed": 0.059,
+     "right_to_wrong": 0.026,
+     "later_changed": 0.19354951602572287
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.10406698564593302,
+     "right_to_wrong": 0.05263157894736842,
+     "later_changed": 0.12666211107284026
+    },
+    "target|free": {
+     "changed": 0.12799043062200957,
+     "right_to_wrong": 0.05263157894736842,
+     "later_changed": 0.18320851691874798
+    },
+    "control|frozen": {
+     "changed": 0.07775119617224881,
+     "right_to_wrong": 0.029904306220095694,
+     "later_changed": 0.11878768407105927
+    },
+    "control|free": {
+     "changed": 0.11363636363636363,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.17583848031104035
+    }
+   }
+  },
+  "T4": {
+   "n": 822,
+   "earliest|frozen": {
+    "right_after": [
+     0.1435523114355231,
+     0.170316301703163,
+     0.17761557177615572
+    ],
+    "cascade": 0.1483402489626556,
+    "n_cascade": 241
+   },
+   "earliest|free": {
+    "right_after": [
+     0.17274939172749393,
+     0.1897810218978102,
+     0.19829683698296838
+    ],
+    "cascade": 0.22406639004149378,
+    "n_cascade": 241
+   },
+   "random|frozen": {
+    "right_after": [
+     0.15450121654501217,
+     0.16666666666666666,
+     0.17761557177615572
+    ],
+    "cascade": 0.06569847856154909,
+    "n_cascade": 241
+   },
+   "random|free": {
+    "right_after": [
+     0.17396593673965938,
+     0.18856447688564476,
+     0.19829683698296838
+    ],
+    "cascade": 0.12240663900414937,
+    "n_cascade": 241
+   },
+   "last|frozen": {
+    "right_after": [
+     0.145985401459854,
+     0.170316301703163,
+     0.17883211678832117
+    ],
+    "cascade": 0.0,
+    "n_cascade": 241
+   },
+   "last|free": {
+    "right_after": [
+     0.16666666666666666,
+     0.18856447688564476,
+     0.19951338199513383
+    ],
+    "cascade": 0.0,
+    "n_cascade": 241
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.733475923538208,
+   "n wrong reachable (all)": 2968,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.5975,
+   "T7 one flip fixes (null)": 0.58,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.1503188581840267,
+    "flip corrective (wrong step made right)": 0.17746686303387335,
+    "flip wrong to another wrong": 0.13653136531365315,
+    "gap large": 0.16852737905369483,
+    "gap mid": 0.14876723777684914,
+    "gap small": 0.09517601043024772,
+    "pos early": 0.17422583672192682,
+    "pos late": 0.12209828157974073,
+    "pos middle": 0.1606675392670157,
+    "tree in": 0.10510948905109489,
+    "tree out": 0.1554305008441193
+   },
+   "T7 fixing flips: wrong->right share": 0.16586373021335168,
+   "T7 fixing flips: right->wrong share": 0.6813489332415692,
+   "T7 truth in top3 at wrong steps": 0.6853217158176944,
+   "T7 wrong steps": 2984,
+   "T7 truth in top3 at wrong reachable steps": 0.8225563909774436,
+   "T7 wrong reachable steps": 1330,
+   "T8": {
+    "earliest": {
+     "success": 0.505,
+     "mean_tries": 3.4405940594059405,
+     "conf_stop_share": 0.525,
+     "conf_stop_right": 0.14285714285714285
+    },
+    "hesitant": {
+     "success": 0.4575,
+     "mean_tries": 4.491803278688525,
+     "conf_stop_share": 0.535,
+     "conf_stop_right": 0.102803738317757
+    },
+    "last": {
+     "success": 0.4625,
+     "mean_tries": 4.572972972972973,
+     "conf_stop_share": 0.5375,
+     "conf_stop_right": 0.11162790697674418
+    },
+    "random": {
+     "success": 0.475,
+     "mean_tries": 3.3719298245614033,
+     "conf_stop_share": 0.5366666666666666,
+     "conf_stop_right": 0.14596273291925466
+    },
+    "null": {
+     "success": 0.49,
+     "mean_tries": 3.54421768707483,
+     "conf_stop_share": 0.5416666666666666,
+     "conf_stop_right": 0.12923076923076923
+    }
+   },
+   "T8 tau": 0.5970208644866943
+  }
+ },
+ "cmp-open_s1": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8533101412608054,
+   "depth>=2": 0.7074957145083373,
+   "depth>=3": 0.5952292210212449,
+   "depth1": 0.9278375149342891,
+   "depth2": 0.7881628280664167,
+   "depth3": 0.6054087277197295,
+   "depth4+": 0.5795454545454546,
+   "unreached": 0.4666385060809265,
+   "written acc": 0.5514440862362462,
+   "mean write round": 4.435711138372974
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.06133333333333333,
+     "right_to_wrong": 0.024,
+     "later_changed": 0.15517989340889848
+    },
+    "target|free": {
+     "changed": 0.06333333333333334,
+     "right_to_wrong": 0.025,
+     "later_changed": 0.1919563277530449
+    },
+    "control|frozen": {
+     "changed": 0.058,
+     "right_to_wrong": 0.028666666666666667,
+     "later_changed": 0.14186973844132178
+    },
+    "control|free": {
+     "changed": 0.060333333333333336,
+     "right_to_wrong": 0.027666666666666666,
+     "later_changed": 0.18003792652850928
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.10885167464114832,
+     "right_to_wrong": 0.045454545454545456,
+     "later_changed": 0.09035136502178422
+    },
+    "target|free": {
+     "changed": 0.11004784688995216,
+     "right_to_wrong": 0.04665071770334928,
+     "later_changed": 0.13698428273046379
+    },
+    "control|frozen": {
+     "changed": 0.10645933014354067,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.11635259649437099
+    },
+    "control|free": {
+     "changed": 0.12440191387559808,
+     "right_to_wrong": 0.04066985645933014,
+     "later_changed": 0.15778634179266315
+    }
+   }
+  },
+  "T4": {
+   "n": 807,
+   "earliest|frozen": {
+    "right_after": [
+     0.12763320941759604,
+     0.14993804213135067,
+     0.15613382899628253
+    ],
+    "cascade": 0.0900997150997151,
+    "n_cascade": 234
+   },
+   "earliest|free": {
+    "right_after": [
+     0.14622057001239158,
+     0.161090458488228,
+     0.16356877323420074
+    ],
+    "cascade": 0.12856125356125356,
+    "n_cascade": 234
+   },
+   "random|frozen": {
+    "right_after": [
+     0.12639405204460966,
+     0.15861214374225527,
+     0.15613382899628253
+    ],
+    "cascade": 0.04843304843304843,
+    "n_cascade": 234
+   },
+   "random|free": {
+    "right_after": [
+     0.13878562577447337,
+     0.15861214374225527,
+     0.16356877323420074
+    ],
+    "cascade": 0.0633903133903134,
+    "n_cascade": 234
+   },
+   "last|frozen": {
+    "right_after": [
+     0.11895910780669144,
+     0.15117719950433706,
+     0.15489467162329615
+    ],
+    "cascade": 0.0,
+    "n_cascade": 234
+   },
+   "last|free": {
+    "right_after": [
+     0.12763320941759604,
+     0.161090458488228,
+     0.1623296158612144
+    ],
+    "cascade": 0.0,
+    "n_cascade": 234
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7360652089118958,
+   "n wrong reachable (all)": 2783,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.585,
+   "T7 one flip fixes (null)": 0.59,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.14605896510228641,
+    "flip corrective (wrong step made right)": 0.16679188580015025,
+    "flip wrong to another wrong": 0.135202492211838,
+    "gap large": 0.16757443718228032,
+    "gap mid": 0.13437115936091765,
+    "gap small": 0.09724770642201835,
+    "pos early": 0.18076802997190133,
+    "pos late": 0.1043609022556391,
+    "pos middle": 0.15837696335078533,
+    "tree in": 0.12464985994397759,
+    "tree out": 0.14892897406989852
+   },
+   "T7 fixing flips: wrong->right share": 0.1574468085106383,
+   "T7 fixing flips: right->wrong share": 0.6886524822695036,
+   "T7 truth in top3 at wrong steps": 0.6883514986376021,
+   "T7 wrong steps": 2936,
+   "T7 truth in top3 at wrong reachable steps": 0.8222222222222222,
+   "T7 wrong reachable steps": 1260,
+   "T8": {
+    "earliest": {
+     "success": 0.5075,
+     "mean_tries": 3.4729064039408866,
+     "conf_stop_share": 0.525,
+     "conf_stop_right": 0.18095238095238095
+    },
+    "hesitant": {
+     "success": 0.415,
+     "mean_tries": 4.4156626506024095,
+     "conf_stop_share": 0.465,
+     "conf_stop_right": 0.07526881720430108
+    },
+    "last": {
+     "success": 0.42,
+     "mean_tries": 4.523809523809524,
+     "conf_stop_share": 0.475,
+     "conf_stop_right": 0.06842105263157895
+    },
+    "random": {
+     "success": 0.4841666666666667,
+     "mean_tries": 3.5456110154905334,
+     "conf_stop_share": 0.5008333333333334,
+     "conf_stop_right": 0.1264559068219634
+    },
+    "null": {
+     "success": 0.47,
+     "mean_tries": 3.574468085106383,
+     "conf_stop_share": 0.505,
+     "conf_stop_right": 0.12871287128712872
+    }
+   },
+   "T8 tau": 0.5938626527786255
+  }
+ },
+ "cmp-open-mixed_s1": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8651170145477546,
+   "depth>=2": 0.7280660744896369,
+   "depth>=3": 0.6202012672381663,
+   "depth1": 0.9351652727996814,
+   "depth2": 0.8055704338510981,
+   "depth3": 0.6269207129686539,
+   "depth4+": 0.6098484848484849,
+   "unreached": 0.472094619568087,
+   "written acc": 0.5531210078013308,
+   "mean write round": 4.28492450682973
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.036,
+     "right_to_wrong": 0.017,
+     "later_changed": 0.1053184435917078
+    },
+    "target|free": {
+     "changed": 0.035,
+     "right_to_wrong": 0.017,
+     "later_changed": 0.12641654731113625
+    },
+    "control|frozen": {
+     "changed": 0.025666666666666667,
+     "right_to_wrong": 0.013333333333333334,
+     "later_changed": 0.09366996323723924
+    },
+    "control|free": {
+     "changed": 0.027333333333333334,
+     "right_to_wrong": 0.012666666666666666,
+     "later_changed": 0.11750827905704762
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.039473684210526314,
+     "right_to_wrong": 0.02033492822966507,
+     "later_changed": 0.06907832580151164
+    },
+    "target|free": {
+     "changed": 0.04904306220095694,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.10408758536243169
+    },
+    "control|frozen": {
+     "changed": 0.03349282296650718,
+     "right_to_wrong": 0.01555023923444976,
+     "later_changed": 0.06565521865417447
+    },
+    "control|free": {
+     "changed": 0.04665071770334928,
+     "right_to_wrong": 0.023923444976076555,
+     "later_changed": 0.09490938023349244
+    }
+   }
+  },
+  "T4": {
+   "n": 747,
+   "earliest|frozen": {
+    "right_after": [
+     0.06693440428380187,
+     0.08433734939759036,
+     0.09103078982597054
+    ],
+    "cascade": 0.09480122324159022,
+    "n_cascade": 218
+   },
+   "earliest|free": {
+    "right_after": [
+     0.07630522088353414,
+     0.09370816599732262,
+     0.09906291834002677
+    ],
+    "cascade": 0.1150611620795107,
+    "n_cascade": 218
+   },
+   "random|frozen": {
+    "right_after": [
+     0.0642570281124498,
+     0.0856760374832664,
+     0.09103078982597054
+    ],
+    "cascade": 0.05084097859327216,
+    "n_cascade": 218
+   },
+   "random|free": {
+    "right_after": [
+     0.07362784471218206,
+     0.0963855421686747,
+     0.09906291834002677
+    ],
+    "cascade": 0.04204892966360856,
+    "n_cascade": 218
+   },
+   "last|frozen": {
+    "right_after": [
+     0.0642570281124498,
+     0.08701472556894244,
+     0.08969210174029452
+    ],
+    "cascade": 0.0,
+    "n_cascade": 218
+   },
+   "last|free": {
+    "right_after": [
+     0.07630522088353414,
+     0.0963855421686747,
+     0.09772423025435073
+    ],
+    "cascade": 0.0,
+    "n_cascade": 218
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7456265091896057,
+   "n wrong reachable (all)": 2559,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.3675,
+   "T7 one flip fixes (null)": 0.37,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.07747211895910781,
+    "flip corrective (wrong step made right)": 0.08552138034508627,
+    "flip wrong to another wrong": 0.06505700871898056,
+    "gap large": 0.08440555841482245,
+    "gap mid": 0.07537688442211055,
+    "gap small": 0.04504504504504504,
+    "pos early": 0.09107981220657277,
+    "pos late": 0.05793602896801448,
+    "pos middle": 0.08190789473684211,
+    "tree in": 0.06896551724137931,
+    "tree out": 0.07731665719158613
+   },
+   "T7 fixing flips: wrong->right share": 0.1557377049180328,
+   "T7 fixing flips: right->wrong share": 0.7117486338797814,
+   "T7 truth in top3 at wrong steps": 0.71671388101983,
+   "T7 wrong steps": 2824,
+   "T7 truth in top3 at wrong reachable steps": 0.8425998433829287,
+   "T7 wrong reachable steps": 1277,
+   "T8": {
+    "earliest": {
+     "success": 0.28,
+     "mean_tries": 3.4910714285714284,
+     "conf_stop_share": 0.435,
+     "conf_stop_right": 0.034482758620689655
+    },
+    "hesitant": {
+     "success": 0.265,
+     "mean_tries": 4.839622641509434,
+     "conf_stop_share": 0.4275,
+     "conf_stop_right": 0.017543859649122806
+    },
+    "last": {
+     "success": 0.26,
+     "mean_tries": 4.644230769230769,
+     "conf_stop_share": 0.42,
+     "conf_stop_right": 0.017857142857142856
+    },
+    "random": {
+     "success": 0.2825,
+     "mean_tries": 3.663716814159292,
+     "conf_stop_share": 0.44,
+     "conf_stop_right": 0.02462121212121212
+    },
+    "null": {
+     "success": 0.2816666666666667,
+     "mean_tries": 3.5384615384615383,
+     "conf_stop_share": 0.45666666666666667,
+     "conf_stop_right": 0.03832116788321168
+    }
+   },
+   "T8 tau": 0.6228318214416504
+  }
+ },
+ "cmp-open-rule_s1": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8604786000421674,
+   "depth>=2": 0.7316503038803179,
+   "depth>=3": 0.6250465896384644,
+   "depth1": 0.9263241736360016,
+   "depth2": 0.8082485270487413,
+   "depth3": 0.6232329440688383,
+   "depth4+": 0.6278409090909091,
+   "unreached": 0.4745762711864407,
+   "written acc": 0.5551212677400232,
+   "mean write round": 4.088547164607762
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.05633333333333333,
+     "right_to_wrong": 0.024666666666666667,
+     "later_changed": 0.13971369723454646
+    },
+    "target|free": {
+     "changed": 0.06566666666666666,
+     "right_to_wrong": 0.029,
+     "later_changed": 0.1842198018555266
+    },
+    "control|frozen": {
+     "changed": 0.044,
+     "right_to_wrong": 0.02033333333333333,
+     "later_changed": 0.12547627363868388
+    },
+    "control|free": {
+     "changed": 0.05566666666666667,
+     "right_to_wrong": 0.023333333333333334,
+     "later_changed": 0.1687478523938697
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.09808612440191387,
+     "right_to_wrong": 0.050239234449760764,
+     "later_changed": 0.10460419139155692
+    },
+    "target|free": {
+     "changed": 0.12320574162679426,
+     "right_to_wrong": 0.06578947368421052,
+     "later_changed": 0.15172680803456065
+    },
+    "control|frozen": {
+     "changed": 0.08851674641148326,
+     "right_to_wrong": 0.04665071770334928,
+     "later_changed": 0.11181538152293885
+    },
+    "control|free": {
+     "changed": 0.1076555023923445,
+     "right_to_wrong": 0.05143540669856459,
+     "later_changed": 0.1590227052522416
+    }
+   }
+  },
+  "T4": {
+   "n": 693,
+   "earliest|frozen": {
+    "right_after": [
+     0.15151515151515152,
+     0.1774891774891775,
+     0.18037518037518038
+    ],
+    "cascade": 0.12331649831649831,
+    "n_cascade": 198
+   },
+   "earliest|free": {
+    "right_after": [
+     0.18326118326118326,
+     0.20634920634920634,
+     0.20923520923520925
+    ],
+    "cascade": 0.22180134680134678,
+    "n_cascade": 198
+   },
+   "random|frozen": {
+    "right_after": [
+     0.15728715728715728,
+     0.1774891774891775,
+     0.18181818181818182
+    ],
+    "cascade": 0.07323232323232323,
+    "n_cascade": 198
+   },
+   "random|free": {
+    "right_after": [
+     0.18037518037518038,
+     0.20634920634920634,
+     0.20923520923520925
+    ],
+    "cascade": 0.10858585858585859,
+    "n_cascade": 198
+   },
+   "last|frozen": {
+    "right_after": [
+     0.15151515151515152,
+     0.1847041847041847,
+     0.18326118326118326
+    ],
+    "cascade": 0.0,
+    "n_cascade": 198
+   },
+   "last|free": {
+    "right_after": [
+     0.17316017316017315,
+     0.20202020202020202,
+     0.20923520923520925
+    ],
+    "cascade": 0.0,
+    "n_cascade": 198
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7409466505050659,
+   "n wrong reachable (all)": 2647,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.6275,
+   "T7 one flip fixes (null)": 0.625,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.16869590729059702,
+    "flip corrective (wrong step made right)": 0.18986384266263237,
+    "flip wrong to another wrong": 0.14587593728698023,
+    "gap large": 0.1904040404040404,
+    "gap mid": 0.15456570155902005,
+    "gap small": 0.0964109781843772,
+    "pos early": 0.20404984423676012,
+    "pos late": 0.12120300751879699,
+    "pos middle": 0.1813741452295669,
+    "tree in": 0.15954415954415954,
+    "tree out": 0.16880053908355794
+   },
+   "T7 fixing flips: wrong->right share": 0.15541795665634675,
+   "T7 fixing flips: right->wrong share": 0.7120743034055728,
+   "T7 truth in top3 at wrong steps": 0.6934385084259591,
+   "T7 wrong steps": 2789,
+   "T7 truth in top3 at wrong reachable steps": 0.8308080808080808,
+   "T7 wrong reachable steps": 1188,
+   "T8": {
+    "earliest": {
+     "success": 0.5325,
+     "mean_tries": 3.0093896713615025,
+     "conf_stop_share": 0.56,
+     "conf_stop_right": 0.20089285714285715
+    },
+    "hesitant": {
+     "success": 0.4875,
+     "mean_tries": 4.471794871794872,
+     "conf_stop_share": 0.485,
+     "conf_stop_right": 0.11855670103092783
+    },
+    "last": {
+     "success": 0.4875,
+     "mean_tries": 4.4974358974358974,
+     "conf_stop_share": 0.49,
+     "conf_stop_right": 0.11734693877551021
+    },
+    "random": {
+     "success": 0.5225,
+     "mean_tries": 3.33652312599681,
+     "conf_stop_share": 0.5433333333333333,
+     "conf_stop_right": 0.20398773006134968
+    },
+    "null": {
+     "success": 0.5275,
+     "mean_tries": 3.424960505529226,
+     "conf_stop_share": 0.565,
+     "conf_stop_right": 0.17846607669616518
+    }
+   },
+   "T8 tau": 0.6017076969146729
+  }
+ },
+ "cmp-win_s2": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8356525405861269,
+   "depth>=2": 0.6802244039270687,
+   "depth>=3": 0.5758479314200522,
+   "depth1": 0.9150935882118678,
+   "depth2": 0.7552222817354044,
+   "depth3": 0.5746773202212662,
+   "depth4+": 0.5776515151515151,
+   "unreached": 0.459351954520654,
+   "written acc": 0.5355592961367405,
+   "mean write round": 5.704139048180588
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.08066666666666666,
+     "right_to_wrong": 0.03166666666666667,
+     "later_changed": 0.21759637188208616
+    },
+    "target|free": {
+     "changed": 0.08866666666666667,
+     "right_to_wrong": 0.036,
+     "later_changed": 0.25363174603174604
+    },
+    "control|frozen": {
+     "changed": 0.05633333333333333,
+     "right_to_wrong": 0.02,
+     "later_changed": 0.17280729085992066
+    },
+    "control|free": {
+     "changed": 0.06266666666666666,
+     "right_to_wrong": 0.02033333333333333,
+     "later_changed": 0.21188503453874966
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.09688995215311005,
+     "right_to_wrong": 0.03708133971291866,
+     "later_changed": 0.13752188061807277
+    },
+    "target|free": {
+     "changed": 0.1375598086124402,
+     "right_to_wrong": 0.05382775119617225,
+     "later_changed": 0.19921266314955757
+    },
+    "control|frozen": {
+     "changed": 0.09210526315789473,
+     "right_to_wrong": 0.03349282296650718,
+     "later_changed": 0.12258094067004031
+    },
+    "control|free": {
+     "changed": 0.1291866028708134,
+     "right_to_wrong": 0.04665071770334928,
+     "later_changed": 0.18504624020917224
+    }
+   }
+  },
+  "T4": {
+   "n": 929,
+   "earliest|frozen": {
+    "right_after": [
+     0.15069967707212056,
+     0.17007534983853606,
+     0.17653390742734124
+    ],
+    "cascade": 0.13044871794871793,
+    "n_cascade": 260
+   },
+   "earliest|free": {
+    "right_after": [
+     0.17007534983853606,
+     0.19483315392895587,
+     0.20129171151776104
+    ],
+    "cascade": 0.18679487179487178,
+    "n_cascade": 260
+   },
+   "random|frozen": {
+    "right_after": [
+     0.155005382131324,
+     0.16469321851453175,
+     0.17545748116254037
+    ],
+    "cascade": 0.06326923076923079,
+    "n_cascade": 260
+   },
+   "random|free": {
+    "right_after": [
+     0.17330462863293863,
+     0.19483315392895587,
+     0.1991388589881593
+    ],
+    "cascade": 0.06435897435897436,
+    "n_cascade": 260
+   },
+   "last|frozen": {
+    "right_after": [
+     0.15608180839612487,
+     0.17545748116254037,
+     0.17653390742734124
+    ],
+    "cascade": 0.0,
+    "n_cascade": 260
+   },
+   "last|free": {
+    "right_after": [
+     0.17653390742734124,
+     0.20021528525296017,
+     0.20129171151776104
+    ],
+    "cascade": 0.0,
+    "n_cascade": 260
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.730704665184021,
+   "n wrong reachable (all)": 3118,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.6,
+   "T7 one flip fixes (null)": 0.5925,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.1513456304807983,
+    "flip corrective (wrong step made right)": 0.17092768444119796,
+    "flip wrong to another wrong": 0.15595162316995545,
+    "gap large": 0.16414777497900923,
+    "gap mid": 0.15896921017402946,
+    "gap small": 0.12375138734739179,
+    "pos early": 0.165625,
+    "pos late": 0.13762855414398065,
+    "pos middle": 0.1624015748031496,
+    "tree in": 0.14739884393063585,
+    "tree out": 0.15549537350485218
+   },
+   "T7 fixing flips: wrong->right share": 0.1581081081081081,
+   "T7 fixing flips: right->wrong share": 0.6763513513513514,
+   "T7 truth in top3 at wrong steps": 0.6972789115646258,
+   "T7 wrong steps": 2940,
+   "T7 truth in top3 at wrong reachable steps": 0.8194147037830122,
+   "T7 wrong reachable steps": 1401,
+   "T8": {
+    "earliest": {
+     "success": 0.4775,
+     "mean_tries": 3.4712041884816753,
+     "conf_stop_share": 0.495,
+     "conf_stop_right": 0.12121212121212122
+    },
+    "hesitant": {
+     "success": 0.48,
+     "mean_tries": 3.9583333333333335,
+     "conf_stop_share": 0.5125,
+     "conf_stop_right": 0.12682926829268293
+    },
+    "last": {
+     "success": 0.49,
+     "mean_tries": 4.010204081632653,
+     "conf_stop_share": 0.525,
+     "conf_stop_right": 0.13333333333333333
+    },
+    "random": {
+     "success": 0.5016666666666667,
+     "mean_tries": 3.53156146179402,
+     "conf_stop_share": 0.5291666666666667,
+     "conf_stop_right": 0.12598425196850394
+    },
+    "null": {
+     "success": 0.48833333333333334,
+     "mean_tries": 3.4044368600682593,
+     "conf_stop_share": 0.5375,
+     "conf_stop_right": 0.12248062015503876
+    }
+   },
+   "T8 tau": 0.5600100159645081
+  }
+ },
+ "cmp_s2": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.834651064726966,
+   "depth>=2": 0.6810035842293907,
+   "depth>=3": 0.5546030562802833,
+   "depth1": 0.9131819992035046,
+   "depth2": 0.7718264595607928,
+   "depth3": 0.5488629379225568,
+   "depth4+": 0.5634469696969697,
+   "unreached": 0.460495978316349,
+   "written acc": 0.5431387280121981,
+   "mean write round": 4.634855876674941
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.078,
+     "right_to_wrong": 0.034666666666666665,
+     "later_changed": 0.196691073184436
+    },
+    "target|free": {
+     "changed": 0.08066666666666666,
+     "right_to_wrong": 0.03766666666666667,
+     "later_changed": 0.23592411153251863
+    },
+    "control|frozen": {
+     "changed": 0.058,
+     "right_to_wrong": 0.022333333333333334,
+     "later_changed": 0.1684941865244357
+    },
+    "control|free": {
+     "changed": 0.06466666666666666,
+     "right_to_wrong": 0.026,
+     "later_changed": 0.2058816251259489
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.09928229665071771,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.13324562050447802
+    },
+    "target|free": {
+     "changed": 0.11483253588516747,
+     "right_to_wrong": 0.04425837320574163,
+     "later_changed": 0.1902870295897244
+    },
+    "control|frozen": {
+     "changed": 0.09449760765550239,
+     "right_to_wrong": 0.03708133971291866,
+     "later_changed": 0.14997060628777897
+    },
+    "control|free": {
+     "changed": 0.11961722488038277,
+     "right_to_wrong": 0.04665071770334928,
+     "later_changed": 0.20363979152464834
+    }
+   }
+  },
+  "T4": {
+   "n": 963,
+   "earliest|frozen": {
+    "right_after": [
+     0.15784008307372793,
+     0.18587746625129803,
+     0.18691588785046728
+    ],
+    "cascade": 0.10458612975391499,
+    "n_cascade": 298
+   },
+   "earliest|free": {
+    "right_after": [
+     0.18276220145379024,
+     0.19833852544132918,
+     0.20456905503634476
+    ],
+    "cascade": 0.13674496644295303,
+    "n_cascade": 298
+   },
+   "random|frozen": {
+    "right_after": [
+     0.1557632398753894,
+     0.18795430944963656,
+     0.18899273104880582
+    ],
+    "cascade": 0.06152125279642058,
+    "n_cascade": 298
+   },
+   "random|free": {
+    "right_after": [
+     0.17757009345794392,
+     0.20041536863966772,
+     0.20145379023883697
+    ],
+    "cascade": 0.06068232662192393,
+    "n_cascade": 298
+   },
+   "last|frozen": {
+    "right_after": [
+     0.15472481827622014,
+     0.1838006230529595,
+     0.19003115264797507
+    ],
+    "cascade": 0.0,
+    "n_cascade": 298
+   },
+   "last|free": {
+    "right_after": [
+     0.16822429906542055,
+     0.20145379023883697,
+     0.205607476635514
+    ],
+    "cascade": 0.0,
+    "n_cascade": 298
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7301691770553589,
+   "n wrong reachable (all)": 3137,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.58,
+   "T7 one flip fixes (null)": 0.6175,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.1456442831215971,
+    "flip corrective (wrong step made right)": 0.15538461538461537,
+    "flip wrong to another wrong": 0.13991769547325103,
+    "gap large": 0.15645742461596815,
+    "gap mid": 0.13410404624277455,
+    "gap small": 0.1318051575931232,
+    "pos early": 0.1573208722741433,
+    "pos late": 0.13025210084033614,
+    "pos middle": 0.1510908498860306,
+    "tree in": 0.14878397711015737,
+    "tree out": 0.14572582454565852
+   },
+   "T7 fixing flips: wrong->right share": 0.14397719173200285,
+   "T7 fixing flips: right->wrong share": 0.6863863150392017,
+   "T7 truth in top3 at wrong steps": 0.6821059646784405,
+   "T7 wrong steps": 3001,
+   "T7 truth in top3 at wrong reachable steps": 0.7919762258543833,
+   "T7 wrong reachable steps": 1346,
+   "T8": {
+    "earliest": {
+     "success": 0.47,
+     "mean_tries": 3.4361702127659575,
+     "conf_stop_share": 0.4625,
+     "conf_stop_right": 0.0918918918918919
+    },
+    "hesitant": {
+     "success": 0.45,
+     "mean_tries": 4.133333333333334,
+     "conf_stop_share": 0.44,
+     "conf_stop_right": 0.11363636363636363
+    },
+    "last": {
+     "success": 0.455,
+     "mean_tries": 4.258241758241758,
+     "conf_stop_share": 0.4425,
+     "conf_stop_right": 0.10734463276836158
+    },
+    "random": {
+     "success": 0.47,
+     "mean_tries": 3.5372340425531914,
+     "conf_stop_share": 0.4583333333333333,
+     "conf_stop_right": 0.10545454545454545
+    },
+    "null": {
+     "success": 0.48333333333333334,
+     "mean_tries": 3.5051724137931033,
+     "conf_stop_share": 0.49333333333333335,
+     "conf_stop_right": 0.10810810810810811
+    }
+   },
+   "T8 tau": 0.5706120133399963
+  }
+ },
+ "cmp-open_s2": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8396584440227703,
+   "depth>=2": 0.6983013869409381,
+   "depth>=3": 0.5840477077897875,
+   "depth1": 0.9119076065312625,
+   "depth2": 0.7803963577932512,
+   "depth3": 0.5937307928703135,
+   "depth4+": 0.5691287878787878,
+   "unreached": 0.46151679954943065,
+   "written acc": 0.5440738733084173,
+   "mean write round": 4.520980539467886
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.06533333333333333,
+     "right_to_wrong": 0.027333333333333334,
+     "later_changed": 0.14435130890291548
+    },
+    "target|free": {
+     "changed": 0.06533333333333333,
+     "right_to_wrong": 0.027666666666666666,
+     "later_changed": 0.17877295873227173
+    },
+    "control|frozen": {
+     "changed": 0.04533333333333334,
+     "right_to_wrong": 0.018333333333333333,
+     "later_changed": 0.13383548105474344
+    },
+    "control|free": {
+     "changed": 0.04833333333333333,
+     "right_to_wrong": 0.018666666666666668,
+     "later_changed": 0.16696778301280843
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.08732057416267942,
+     "right_to_wrong": 0.039473684210526314,
+     "later_changed": 0.09757892289372673
+    },
+    "target|free": {
+     "changed": 0.10167464114832536,
+     "right_to_wrong": 0.04665071770334928,
+     "later_changed": 0.14133704090519322
+    },
+    "control|frozen": {
+     "changed": 0.06937799043062201,
+     "right_to_wrong": 0.034688995215311005,
+     "later_changed": 0.11443619944310904
+    },
+    "control|free": {
+     "changed": 0.0861244019138756,
+     "right_to_wrong": 0.03708133971291866,
+     "later_changed": 0.15744226569743547
+    }
+   }
+  },
+  "T4": {
+   "n": 894,
+   "earliest|frozen": {
+    "right_after": [
+     0.13758389261744966,
+     0.15548098434004473,
+     0.15659955257270694
+    ],
+    "cascade": 0.12810457516339868,
+    "n_cascade": 255
+   },
+   "earliest|free": {
+    "right_after": [
+     0.14541387024608501,
+     0.15771812080536912,
+     0.1599552572706935
+    ],
+    "cascade": 0.1607843137254902,
+    "n_cascade": 255
+   },
+   "random|frozen": {
+    "right_after": [
+     0.1342281879194631,
+     0.15436241610738255,
+     0.15659955257270694
+    ],
+    "cascade": 0.05359477124183006,
+    "n_cascade": 255
+   },
+   "random|free": {
+    "right_after": [
+     0.13870246085011187,
+     0.15771812080536912,
+     0.1599552572706935
+    ],
+    "cascade": 0.08562091503267974,
+    "n_cascade": 255
+   },
+   "last|frozen": {
+    "right_after": [
+     0.1297539149888143,
+     0.15659955257270694,
+     0.15548098434004473
+    ],
+    "cascade": 0.0,
+    "n_cascade": 255
+   },
+   "last|free": {
+    "right_after": [
+     0.13982102908277405,
+     0.15771812080536912,
+     0.1599552572706935
+    ],
+    "cascade": 0.0,
+    "n_cascade": 255
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7317479252815247,
+   "n wrong reachable (all)": 3042,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.55,
+   "T7 one flip fixes (null)": 0.53,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.13096139288417866,
+    "flip corrective (wrong step made right)": 0.1447661469933185,
+    "flip wrong to another wrong": 0.12225519287833828,
+    "gap large": 0.1464968152866242,
+    "gap mid": 0.12738095238095237,
+    "gap small": 0.08631319358816276,
+    "pos early": 0.15048091839900712,
+    "pos late": 0.10603784920396515,
+    "pos middle": 0.13873581847649918,
+    "tree in": 0.11598746081504702,
+    "tree out": 0.13245916212912545
+   },
+   "T7 fixing flips: wrong->right share": 0.15402843601895735,
+   "T7 fixing flips: right->wrong share": 0.6832543443917851,
+   "T7 truth in top3 at wrong steps": 0.6655672823218998,
+   "T7 wrong steps": 3032,
+   "T7 truth in top3 at wrong reachable steps": 0.8068702290076336,
+   "T7 wrong reachable steps": 1310,
+   "T8": {
+    "earliest": {
+     "success": 0.4625,
+     "mean_tries": 3.2432432432432434,
+     "conf_stop_share": 0.47,
+     "conf_stop_right": 0.10106382978723404
+    },
+    "hesitant": {
+     "success": 0.405,
+     "mean_tries": 4.2407407407407405,
+     "conf_stop_share": 0.475,
+     "conf_stop_right": 0.08947368421052632
+    },
+    "last": {
+     "success": 0.4075,
+     "mean_tries": 4.306748466257669,
+     "conf_stop_share": 0.475,
+     "conf_stop_right": 0.08947368421052632
+    },
+    "random": {
+     "success": 0.44166666666666665,
+     "mean_tries": 3.4452830188679244,
+     "conf_stop_share": 0.4766666666666667,
+     "conf_stop_right": 0.10314685314685315
+    },
+    "null": {
+     "success": 0.4325,
+     "mean_tries": 3.4296724470134876,
+     "conf_stop_share": 0.49833333333333335,
+     "conf_stop_right": 0.10535117056856187
+    }
+   },
+   "T8 tau": 0.5746010541915894
+  }
+ },
+ "cmp-open-mixed_s2": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8633248998524141,
+   "depth>=2": 0.7246376811594203,
+   "depth>=3": 0.6052925829295565,
+   "depth1": 0.9342094782954998,
+   "depth2": 0.810391001606856,
+   "depth3": 0.6029502151198525,
+   "depth4+": 0.6089015151515151,
+   "unreached": 0.46943696428885723,
+   "written acc": 0.5496942550378972,
+   "mean write round": 4.314497288078641
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.041666666666666664,
+     "right_to_wrong": 0.023,
+     "later_changed": 0.10199927181616428
+    },
+    "target|free": {
+     "changed": 0.04533333333333334,
+     "right_to_wrong": 0.024,
+     "later_changed": 0.12493456180327385
+    },
+    "control|frozen": {
+     "changed": 0.018666666666666668,
+     "right_to_wrong": 0.009,
+     "later_changed": 0.08706764338884698
+    },
+    "control|free": {
+     "changed": 0.022333333333333334,
+     "right_to_wrong": 0.010333333333333333,
+     "later_changed": 0.10769173293261568
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.050239234449760764,
+     "right_to_wrong": 0.02751196172248804,
+     "later_changed": 0.07170614408463102
+    },
+    "target|free": {
+     "changed": 0.06339712918660287,
+     "right_to_wrong": 0.03349282296650718,
+     "later_changed": 0.10726002644506338
+    },
+    "control|frozen": {
+     "changed": 0.03110047846889952,
+     "right_to_wrong": 0.011961722488038277,
+     "later_changed": 0.07746359681103861
+    },
+    "control|free": {
+     "changed": 0.04066985645933014,
+     "right_to_wrong": 0.017942583732057416,
+     "later_changed": 0.1098265111549634
+    }
+   }
+  },
+  "T4": {
+   "n": 756,
+   "earliest|frozen": {
+    "right_after": [
+     0.08068783068783068,
+     0.09788359788359788,
+     0.0992063492063492
+    ],
+    "cascade": 0.0960388639760837,
+    "n_cascade": 223
+   },
+   "earliest|free": {
+    "right_after": [
+     0.08862433862433862,
+     0.10449735449735449,
+     0.10317460317460317
+    ],
+    "cascade": 0.12032884902840059,
+    "n_cascade": 223
+   },
+   "random|frozen": {
+    "right_after": [
+     0.08068783068783068,
+     0.09523809523809523,
+     0.10052910052910052
+    ],
+    "cascade": 0.030269058295964126,
+    "n_cascade": 223
+   },
+   "random|free": {
+    "right_after": [
+     0.08862433862433862,
+     0.10317460317460317,
+     0.10317460317460317
+    ],
+    "cascade": 0.05418535127055306,
+    "n_cascade": 223
+   },
+   "last|frozen": {
+    "right_after": [
+     0.07936507936507936,
+     0.09523809523809523,
+     0.09788359788359788
+    ],
+    "cascade": 0.0,
+    "n_cascade": 223
+   },
+   "last|free": {
+    "right_after": [
+     0.0873015873015873,
+     0.10185185185185185,
+     0.10185185185185185
+    ],
+    "cascade": 0.0,
+    "n_cascade": 223
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7427507638931274,
+   "n wrong reachable (all)": 2593,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.3625,
+   "T7 one flip fixes (null)": 0.3575,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.07280545670225386,
+    "flip corrective (wrong step made right)": 0.07255048616305161,
+    "flip wrong to another wrong": 0.05955678670360111,
+    "gap large": 0.08176324209029506,
+    "gap mid": 0.06599832915622389,
+    "gap small": 0.037209302325581395,
+    "pos early": 0.09008160703075957,
+    "pos late": 0.04646219252960826,
+    "pos middle": 0.07682206172028891,
+    "tree in": 0.048223350253807105,
+    "tree out": 0.07279386517111136
+   },
+   "T7 fixing flips: wrong->right share": 0.14391691394658754,
+   "T7 fixing flips: right->wrong share": 0.728486646884273,
+   "T7 truth in top3 at wrong steps": 0.7069399496583962,
+   "T7 wrong steps": 2781,
+   "T7 truth in top3 at wrong reachable steps": 0.8467677573822825,
+   "T7 wrong reachable steps": 1253,
+   "T8": {
+    "earliest": {
+     "success": 0.285,
+     "mean_tries": 3.06140350877193,
+     "conf_stop_share": 0.4225,
+     "conf_stop_right": 0.08284023668639054
+    },
+    "hesitant": {
+     "success": 0.2575,
+     "mean_tries": 4.951456310679611,
+     "conf_stop_share": 0.3675,
+     "conf_stop_right": 0.07482993197278912
+    },
+    "last": {
+     "success": 0.26,
+     "mean_tries": 5.086538461538462,
+     "conf_stop_share": 0.3725,
+     "conf_stop_right": 0.06711409395973154
+    },
+    "random": {
+     "success": 0.28833333333333333,
+     "mean_tries": 3.838150289017341,
+     "conf_stop_share": 0.4116666666666667,
+     "conf_stop_right": 0.08502024291497975
+    },
+    "null": {
+     "success": 0.28583333333333333,
+     "mean_tries": 3.5918367346938775,
+     "conf_stop_share": 0.4166666666666667,
+     "conf_stop_right": 0.082
+    }
+   },
+   "T8 tau": 0.6080860495567322
+  }
+ },
+ "cmp-open-rule_s2": {
+  "big exam": {
+   "n": 75789,
+   "inferred(derive)": 0.8570524984187223,
+   "depth>=2": 0.7207417796478105,
+   "depth>=3": 0.6056653000372717,
+   "depth1": 0.9267224213460773,
+   "depth2": 0.8034279592929834,
+   "depth3": 0.6256914566687154,
+   "depth4+": 0.5748106060606061,
+   "unreached": 0.4672897196261682,
+   "written acc": 0.545877594235701,
+   "mean write round": 4.410262506379593
+  },
+  "T3": {
+   "A most-gated": {
+    "n": 3000,
+    "target|frozen": {
+     "changed": 0.065,
+     "right_to_wrong": 0.02666666666666667,
+     "later_changed": 0.15245362211689445
+    },
+    "target|free": {
+     "changed": 0.06833333333333333,
+     "right_to_wrong": 0.028666666666666667,
+     "later_changed": 0.2000391497706692
+    },
+    "control|frozen": {
+     "changed": 0.047,
+     "right_to_wrong": 0.018666666666666668,
+     "later_changed": 0.13995529416250702
+    },
+    "control|free": {
+     "changed": 0.05333333333333334,
+     "right_to_wrong": 0.022,
+     "later_changed": 0.1845390129618204
+    }
+   },
+   "B derive premise": {
+    "n": 836,
+    "target|frozen": {
+     "changed": 0.09449760765550239,
+     "right_to_wrong": 0.0430622009569378,
+     "later_changed": 0.11915664331127944
+    },
+    "target|free": {
+     "changed": 0.11124401913875598,
+     "right_to_wrong": 0.050239234449760764,
+     "later_changed": 0.1767426817738735
+    },
+    "control|frozen": {
+     "changed": 0.07057416267942583,
+     "right_to_wrong": 0.03229665071770335,
+     "later_changed": 0.10848233410467926
+    },
+    "control|free": {
+     "changed": 0.08971291866028708,
+     "right_to_wrong": 0.03827751196172249,
+     "later_changed": 0.16822412149669672
+    }
+   }
+  },
+  "T4": {
+   "n": 818,
+   "earliest|frozen": {
+    "right_after": [
+     0.17359413202933985,
+     0.19559902200489,
+     0.1980440097799511
+    ],
+    "cascade": 0.1394422310756972,
+    "n_cascade": 251
+   },
+   "earliest|free": {
+    "right_after": [
+     0.18948655256723718,
+     0.21026894865525672,
+     0.2139364303178484
+    ],
+    "cascade": 0.19322709163346613,
+    "n_cascade": 251
+   },
+   "random|frozen": {
+    "right_after": [
+     0.17114914425427874,
+     0.19315403422982885,
+     0.1980440097799511
+    ],
+    "cascade": 0.07602921646746348,
+    "n_cascade": 251
+   },
+   "random|free": {
+    "right_after": [
+     0.18581907090464547,
+     0.21271393643031786,
+     0.21515892420537897
+    ],
+    "cascade": 0.09794156706507304,
+    "n_cascade": 251
+   },
+   "last|frozen": {
+    "right_after": [
+     0.1625916870415648,
+     0.19315403422982885,
+     0.19437652811735942
+    ],
+    "cascade": 0.0,
+    "n_cascade": 251
+   },
+   "last|free": {
+    "right_after": [
+     0.17481662591687042,
+     0.2078239608801956,
+     0.2114914425427873
+    ],
+    "cascade": 0.0,
+    "n_cascade": 251
+   }
+  },
+  "T7/T8": {
+   "AUROC exam confidence (right vs wrong)": 0.7379233837127686,
+   "n wrong reachable (all)": 2712,
+   "n": 400,
+   "T7 one flip fixes (2nd choice)": 0.5475,
+   "T7 one flip fixes (null)": 0.5725,
+   "T7 fix rate per flip": {
+    "flip breaking (right step made wrong)": 0.13088301210219633,
+    "flip corrective (wrong step made right)": 0.15259048970901348,
+    "flip wrong to another wrong": 0.1117056856187291,
+    "gap large": 0.14340344168260039,
+    "gap mid": 0.12468193384223919,
+    "gap small": 0.09353970390309556,
+    "pos early": 0.14894278606965175,
+    "pos late": 0.10162846803377563,
+    "pos middle": 0.14420880913539968,
+    "tree in": 0.10825439783491204,
+    "tree out": 0.13298713027771505
+   },
+   "T7 fixing flips: wrong->right share": 0.17090620031796502,
+   "T7 fixing flips: right->wrong share": 0.6963434022257552,
+   "T7 truth in top3 at wrong steps": 0.7103994490358126,
+   "T7 wrong steps": 2904,
+   "T7 truth in top3 at wrong reachable steps": 0.8199841395717684,
+   "T7 wrong reachable steps": 1261,
+   "T8": {
+    "earliest": {
+     "success": 0.4425,
+     "mean_tries": 3.1920903954802258,
+     "conf_stop_share": 0.5,
+     "conf_stop_right": 0.1
+    },
+    "hesitant": {
+     "success": 0.4125,
+     "mean_tries": 4.157575757575757,
+     "conf_stop_share": 0.45,
+     "conf_stop_right": 0.05555555555555555
+    },
+    "last": {
+     "success": 0.405,
+     "mean_tries": 4.111111111111111,
+     "conf_stop_share": 0.455,
+     "conf_stop_right": 0.06593406593406594
+    },
+    "random": {
+     "success": 0.46416666666666667,
+     "mean_tries": 3.416517055655296,
+     "conf_stop_share": 0.4775,
+     "conf_stop_right": 0.07853403141361257
+    },
+    "null": {
+     "success": 0.46166666666666667,
+     "mean_tries": 3.6137184115523464,
+     "conf_stop_share": 0.49333333333333335,
+     "conf_stop_right": 0.08108108108108109
+    }
+   },
+   "T8 tau": 0.6032841205596924
+  }
  }
 }

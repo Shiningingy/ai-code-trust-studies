@@ -1,0 +1,876 @@
+{
+ "cmp-win_s0": {
+  "T10": null,
+  "T9": null,
+  "T11": null,
+  "T12": {
+   "n": 1311,
+   "answer changed": {
+    "m": 0.10373760488176964,
+    "m ctrl": 0.07464114832535886,
+    "p free": 0.04576659038901602,
+    "p ctrl": 0.04241435562805873,
+    "p frozen": 0.04042715484363082
+   },
+   "mediated share": 0.1166666666666666,
+   "later writes changed: descendants of p": 0.05942125027612105,
+   "later writes changed: non-descendants": 0.0524859242294112,
+   "n descendants / non": [
+    4527,
+    10479
+   ]
+  }
+ },
+ "cmp_s0": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8288816058992217,
+    "outcome moves the stone": 0.41455819384974696,
+    "share moving": 0.2104875051208521,
+    "size 1": 0.8826328310864393,
+    "size 2-3": 0.7254660930137267,
+    "size 4+": 0.8528027151302825
+   },
+   "shuffled floor": {
+    "all": 0.7026628430970914,
+    "outcome moves the stone": 0.024717789022966136,
+    "share moving": 0.2104875051208521,
+    "size 1": 0.44964314036478986,
+    "size 2-3": 0.5121901249743905,
+    "size 4+": 0.7710203634771184
+   }
+  },
+  "T9": null,
+  "T11": null,
+  "T12": {
+   "n": 1270,
+   "answer changed": {
+    "m": 0.08818897637795275,
+    "m ctrl": 0.09331919406150584,
+    "p free": 0.05669291338582677,
+    "p ctrl": 0.060759493670886074,
+    "p frozen": 0.05275590551181102
+   },
+   "mediated share": 0.06944444444444445,
+   "later writes changed: descendants of p": 0.0727580372250423,
+   "later writes changed: non-descendants": 0.060647988008762824,
+   "n descendants / non": [
+    4137,
+    8673
+   ]
+  }
+ },
+ "cmp-open_s0": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.840393281442032,
+    "outcome moves the stone": 0.4083023543990087,
+    "share moving": 0.19836132732486686,
+    "size 1": 0.8823529411764706,
+    "size 2-3": 0.7451485148514851,
+    "size 4+": 0.8639791504935123
+   },
+   "shuffled floor": {
+    "all": 0.7156083572306432,
+    "outcome moves the stone": 0.019413465510119784,
+    "share moving": 0.19836132732486686,
+    "size 1": 0.49095022624434387,
+    "size 2-3": 0.5386138613861386,
+    "size 4+": 0.7816901408450704
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 0.9996837444655281,
+   "distinct steps over hops": 1.5012654223347042,
+   "opened age mean": 1.5890540968048086,
+   "window size": 11.891541609822646,
+   "premise hit: opened": 0.31983549509648845,
+   "premise hit: size-weighted random": 0.5721117555049295,
+   "premise hit: always step 0": 0.971580723399768,
+   "premise hit: largest block": 0.762416956659285,
+   "per-entry premise rate: opened": 0.04134106011001206,
+   "per-entry premise rate: all blocks": 0.07470895152503701,
+   "null weight (exam read, mean)": 0.19864004850387573,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6105,
+    "model": 0.8217854217854218,
+    "none": 0.80999180999181,
+    "random": 0.8183456183456184,
+    "random (fully readable)": 0.8162162162162162,
+    "size-weighted": 0.8226044226044226,
+    "size-weighted (fully readable)": 0.8139230139230139,
+    "oracle": 0.8266994266994268,
+    "oracle (fully readable)": 0.8147420147420148
+   }
+  },
+  "T11": null,
+  "T12": {
+   "n": 1256,
+   "answer changed": {
+    "m": 0.10111464968152867,
+    "m ctrl": 0.08757637474541752,
+    "p free": 0.07484076433121019,
+    "p ctrl": 0.06582278481012659,
+    "p frozen": 0.07165605095541401
+   },
+   "mediated share": 0.042553191489361694,
+   "later writes changed: descendants of p": 0.06839506172839506,
+   "later writes changed: non-descendants": 0.06818702727481091,
+   "n descendants / non": [
+    4050,
+    8726
+   ],
+   "opened block at g changed (p free)": 0.18949044585987262
+  }
+ },
+ "cmp-open-mixed_s0": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8229004506349856,
+    "outcome moves the stone": 0.32979328655414375,
+    "share moving": 0.21601802539942647,
+    "size 1": 0.8408510638297872,
+    "size 2-3": 0.7352555701179554,
+    "size 4+": 0.8432759822050705
+   },
+   "shuffled floor": {
+    "all": 0.7299057763211798,
+    "outcome moves the stone": 0.017257728048549213,
+    "share moving": 0.21601802539942647,
+    "size 1": 0.5080851063829788,
+    "size 2-3": 0.5701179554390564,
+    "size 4+": 0.7830840971217238
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 1.0,
+   "distinct steps over hops": 1.9814990512333965,
+   "opened age mean": 1.506166982922201,
+   "window size": 11.061683882284155,
+   "premise hit: opened": 0.27598566308243727,
+   "premise hit: size-weighted random": 0.5439592594938901,
+   "premise hit: always step 0": 0.9715897111532785,
+   "premise hit: largest block": 0.8063989036474805,
+   "per-entry premise rate: opened": 0.0362586742833782,
+   "per-entry premise rate: all blocks": 0.07200491505258293,
+   "null weight (exam read, mean)": 0.024150213226675987,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6089,
+    "model": 0.8661520775168337,
+    "none": 0.8610609295450813,
+    "random": 0.8699293808507144,
+    "random (fully readable)": 0.8673016915749713,
+    "size-weighted": 0.8674659221547052,
+    "size-weighted (fully readable)": 0.8615536212842831,
+    "oracle": 0.8687797667925767,
+    "oracle (fully readable)": 0.8605682378058794
+   }
+  },
+  "T11": null,
+  "T12": {
+   "n": 1258,
+   "answer changed": {
+    "m": 0.07154213036565978,
+    "m ctrl": 0.05717054263565891,
+    "p free": 0.05325914149443561,
+    "p ctrl": 0.046875,
+    "p frozen": 0.0492845786963434
+   },
+   "mediated share": 0.07462686567164181,
+   "later writes changed: descendants of p": 0.05587529976019184,
+   "later writes changed: non-descendants": 0.05988209742475954,
+   "n descendants / non": [
+    4170,
+    9669
+   ],
+   "opened block at g changed (p free)": 0.18998410174880764
+  }
+ },
+ "cmp-open-rule_s0": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.7983203605079885,
+    "outcome moves the stone": 0.3891026627674311,
+    "share moving": 0.2661614092585006,
+    "size 1": 0.8538587848932676,
+    "size 2-3": 0.7492945517690471,
+    "size 4+": 0.806833467850417
+   },
+   "shuffled floor": {
+    "all": 0.6497746825071692,
+    "outcome moves the stone": 0.035093119901493,
+    "share moving": 0.2661614092585006,
+    "size 1": 0.44417077175697867,
+    "size 2-3": 0.4925113957021923,
+    "size 4+": 0.7022329835889158
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 0.9994201981868016,
+   "distinct steps over hops": 1.651917092980328,
+   "opened age mean": 2.2490902378566533,
+   "window size": 11.197817189631651,
+   "premise hit: opened": 0.7069247402563156,
+   "premise hit: size-weighted random": 0.5646223170803045,
+   "premise hit: always step 0": 0.9715732292600602,
+   "premise hit: largest block": 0.7847159959917726,
+   "per-entry premise rate: opened": 0.09969358468509527,
+   "per-entry premise rate: all blocks": 0.07402971757222347,
+   "null weight (exam read, mean)": 0.2015734165906906,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6097,
+    "model": 0.8477939970477284,
+    "none": 0.8320485484664589,
+    "random": 0.8430375594554699,
+    "random (fully readable)": 0.8389371822207643,
+    "size-weighted": 0.8502542233885517,
+    "size-weighted (fully readable)": 0.8440216499917993,
+    "oracle": 0.8492701328522224,
+    "oracle (fully readable)": 0.8374610464162703
+   }
+  },
+  "T11": {
+   "n episodes": 2000,
+   "potion same axis": {
+    "base rate (majority)": 0.8,
+    "z": 0.7585999965667725,
+    "shuffled floor": 0.755133330821991,
+    "random-init floor": 0.7977333664894104
+   },
+   "stone hamming": {
+    "base rate (majority)": 0.42857142857142855,
+    "z": 0.4231785535812378,
+    "shuffled floor": 0.4261428415775299,
+    "random-init floor": 0.42828571796417236
+   }
+  },
+  "T12": {
+   "n": 1317,
+   "answer changed": {
+    "m": 0.09946848899012908,
+    "m ctrl": 0.07764265668849392,
+    "p free": 0.07517084282460136,
+    "p ctrl": 0.0625,
+    "p frozen": 0.07137433561123765
+   },
+   "mediated share": 0.05050505050505052,
+   "later writes changed: descendants of p": 0.0662677304964539,
+   "later writes changed: non-descendants": 0.0704873457435683,
+   "n descendants / non": [
+    4512,
+    9562
+   ],
+   "opened block at g changed (p free)": 0.1921032649962035
+  }
+ },
+ "cmp-win_s1": {
+  "T10": null,
+  "T9": null,
+  "T11": null,
+  "T12": {
+   "n": 1334,
+   "answer changed": {
+    "m": 0.0727136431784108,
+    "m ctrl": 0.07735849056603773,
+    "p free": 0.03298350824587706,
+    "p ctrl": 0.029623698959167333,
+    "p frozen": 0.02848575712143928
+   },
+   "mediated share": 0.13636363636363644,
+   "later writes changed: descendants of p": 0.04789029535864979,
+   "later writes changed: non-descendants": 0.036730284479654304,
+   "n descendants / non": [
+    4740,
+    11108
+   ]
+  }
+ },
+ "cmp_s1": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8418680868496518,
+    "outcome moves the stone": 0.43509127789046653,
+    "share moving": 0.20196640721015977,
+    "size 1": 0.8950995405819295,
+    "size 2-3": 0.75,
+    "size 4+": 0.8647953477969135
+   },
+   "shuffled floor": {
+    "all": 0.7244162228594838,
+    "outcome moves the stone": 0.01947261663286004,
+    "share moving": 0.20196640721015977,
+    "size 1": 0.48085758039816234,
+    "size 2-3": 0.5551724137931034,
+    "size 4+": 0.7916014314471036
+   }
+  },
+  "T9": null,
+  "T11": null,
+  "T12": {
+   "n": 1277,
+   "answer changed": {
+    "m": 0.0947533281127643,
+    "m ctrl": 0.09253417455310199,
+    "p free": 0.06421299921691465,
+    "p ctrl": 0.06802721088435375,
+    "p frozen": 0.05951448707909162
+   },
+   "mediated share": 0.07317073170731712,
+   "later writes changed: descendants of p": 0.06384998813197247,
+   "later writes changed: non-descendants": 0.052523641335308194,
+   "n descendants / non": [
+    4213,
+    8777
+   ]
+  }
+ },
+ "cmp-open_s1": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8346169602621877,
+    "outcome moves the stone": 0.408442088091354,
+    "share moving": 0.20090126997132324,
+    "size 1": 0.8923076923076924,
+    "size 2-3": 0.7445283018867924,
+    "size 4+": 0.8573426573426574
+   },
+   "shuffled floor": {
+    "all": 0.7231052847193773,
+    "outcome moves the stone": 0.01468189233278956,
+    "share moving": 0.20090126997132324,
+    "size 1": 0.4834008097165992,
+    "size 2-3": 0.5586792452830188,
+    "size 4+": 0.7884195804195804
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 0.9790744254691124,
+   "distinct steps over hops": 1.8186810228802153,
+   "opened age mean": 1.5327052489905788,
+   "window size": 11.823133892028844,
+   "premise hit: opened": 0.2141049798115747,
+   "premise hit: size-weighted random": 0.5507185117516427,
+   "premise hit: always step 0": 0.9715208613728129,
+   "premise hit: largest block": 0.7860565275908479,
+   "per-entry premise rate: opened": 0.029450571003365084,
+   "per-entry premise rate: all blocks": 0.07286698357996595,
+   "null weight (exam read, mean)": 0.14821693301200867,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6076,
+    "model": 0.8074391046741277,
+    "none": 0.7969058591178407,
+    "random": 0.8062870309414089,
+    "random (fully readable)": 0.7969058591178407,
+    "size-weighted": 0.8029953917050692,
+    "size-weighted (fully readable)": 0.7899934167215273,
+    "oracle": 0.8015141540487163,
+    "oracle (fully readable)": 0.7839038841342989
+   }
+  },
+  "T11": null,
+  "T12": {
+   "n": 1322,
+   "answer changed": {
+    "m": 0.09001512859304085,
+    "m ctrl": 0.08081791626095423,
+    "p free": 0.06959152798789713,
+    "p ctrl": 0.0888529886914378,
+    "p frozen": 0.06580937972768533
+   },
+   "mediated share": 0.05434782608695646,
+   "later writes changed: descendants of p": 0.07774494203228006,
+   "later writes changed: non-descendants": 0.06176626123744051,
+   "n descendants / non": [
+    4399,
+    9455
+   ],
+   "opened block at g changed (p free)": 0.22239031770045387
+  }
+ },
+ "cmp-open-mixed_s1": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8308070462925031,
+    "outcome moves the stone": 0.34232954545454547,
+    "share moving": 0.2018844735764031,
+    "size 1": 0.8300751879699249,
+    "size 2-3": 0.7270133859995611,
+    "size 4+": 0.8563947524699023
+   },
+   "shuffled floor": {
+    "all": 0.7265464973371569,
+    "outcome moves the stone": 0.02130681818181818,
+    "share moving": 0.2018844735764031,
+    "size 1": 0.46541353383458645,
+    "size 2-3": 0.54312047399605,
+    "size 4+": 0.7904227177023161
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 1.0,
+   "distinct steps over hops": 1.7331857474172465,
+   "opened age mean": 1.5129137676576008,
+   "window size": 11.24371467550185,
+   "premise hit: opened": 0.22496310352097829,
+   "premise hit: size-weighted random": 0.5537799760693487,
+   "premise hit: always step 0": 0.9715897111532785,
+   "premise hit: largest block": 0.7703457727176892,
+   "per-entry premise rate: opened": 0.02654199465026762,
+   "per-entry premise rate: all blocks": 0.07276247813891812,
+   "null weight (exam read, mean)": 0.053651709109544754,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6062,
+    "model": 0.8036951501154734,
+    "none": 0.800890795117123,
+    "random": 0.8027053777631145,
+    "random (fully readable)": 0.802870339821841,
+    "size-weighted": 0.8005608709996701,
+    "size-weighted (fully readable)": 0.7984163642362256,
+    "oracle": 0.8002309468822171,
+    "oracle (fully readable)": 0.7959419333553283
+   }
+  },
+  "T11": null,
+  "T12": {
+   "n": 1283,
+   "answer changed": {
+    "m": 0.06313328137178488,
+    "m ctrl": 0.0513347022587269,
+    "p free": 0.05455962587685113,
+    "p ctrl": 0.05081967213114754,
+    "p frozen": 0.05378020265003897
+   },
+   "mediated share": 0.01428571428571419,
+   "later writes changed: descendants of p": 0.0673828125,
+   "later writes changed: non-descendants": 0.059900166389351084,
+   "n descendants / non": [
+    4096,
+    9015
+   ],
+   "opened block at g changed (p free)": 0.1293842556508184
+  }
+ },
+ "cmp-open-rule_s1": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8288406390823433,
+    "outcome moves the stone": 0.39495949594959495,
+    "share moving": 0.2275706677591151,
+    "size 1": 0.8602150537634409,
+    "size 2-3": 0.7521120956109623,
+    "size 4+": 0.847000821692687
+   },
+   "shuffled floor": {
+    "all": 0.6932814420319541,
+    "outcome moves the stone": 0.025562556255625563,
+    "share moving": 0.2275706677591151,
+    "size 1": 0.43548387096774194,
+    "size 2-3": 0.519678549350917,
+    "size 4+": 0.7578197754039989
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 0.9256799493991145,
+   "distinct steps over hops": 1.7527616444596288,
+   "opened age mean": 0.846657556087006,
+   "window size": 11.191385694796336,
+   "premise hit: opened": 0.18830429336066506,
+   "premise hit: size-weighted random": 0.5383126127209852,
+   "premise hit: always step 0": 0.9726682610181073,
+   "premise hit: largest block": 0.7341988384010932,
+   "per-entry premise rate: opened": 0.029106830584148626,
+   "per-entry premise rate: all blocks": 0.07097430097117763,
+   "null weight (exam read, mean)": 0.1802603155374527,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6087,
+    "model": 0.8362083127977658,
+    "none": 0.8311154920321998,
+    "random": 0.8355511746344669,
+    "random (fully readable)": 0.8353868900936422,
+    "size-weighted": 0.8344011828486939,
+    "size-weighted (fully readable)": 0.8311154920321998,
+    "oracle": 0.8353868900936422,
+    "oracle (fully readable)": 0.8260226712666338
+   }
+  },
+  "T11": {
+   "n episodes": 2000,
+   "potion same axis": {
+    "base rate (majority)": 0.8,
+    "z": 0.7509333491325378,
+    "shuffled floor": 0.7354666590690613,
+    "random-init floor": 0.7963333129882812
+   },
+   "stone hamming": {
+    "base rate (majority)": 0.42857142857142855,
+    "z": 0.4241071343421936,
+    "shuffled floor": 0.42342856526374817,
+    "random-init floor": 0.42964285612106323
+   }
+  },
+  "T12": {
+   "n": 1244,
+   "answer changed": {
+    "m": 0.09887459807073955,
+    "m ctrl": 0.0744138634046891,
+    "p free": 0.06752411575562701,
+    "p ctrl": 0.06432748538011696,
+    "p frozen": 0.06109324758842444
+   },
+   "mediated share": 0.0952380952380953,
+   "later writes changed: descendants of p": 0.07086223984142716,
+   "later writes changed: non-descendants": 0.05852744937375629,
+   "n descendants / non": [
+    4036,
+    8543
+   ],
+   "opened block at g changed (p free)": 0.1197749196141479
+  }
+ },
+ "cmp-win_s2": {
+  "T10": null,
+  "T9": null,
+  "T11": null,
+  "T12": {
+   "n": 1338,
+   "answer changed": {
+    "m": 0.07548579970104634,
+    "m ctrl": 0.07344632768361582,
+    "p free": 0.04035874439461883,
+    "p ctrl": 0.04038772213247173,
+    "p frozen": 0.03662182361733931
+   },
+   "mediated share": 0.09259259259259263,
+   "later writes changed: descendants of p": 0.060411311053984576,
+   "later writes changed: non-descendants": 0.03538109487766238,
+   "n descendants / non": [
+    4668,
+    11362
+   ]
+  }
+ },
+ "cmp_s2": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8449405981155265,
+    "outcome moves the stone": 0.37983118613949357,
+    "share moving": 0.18443260958623514,
+    "size 1": 0.8586601307189542,
+    "size 2-3": 0.730029732408325,
+    "size 4+": 0.8759715561435423
+   },
+   "shuffled floor": {
+    "all": 0.7400655469070053,
+    "outcome moves the stone": 0.01799200355397601,
+    "share moving": 0.18443260958623514,
+    "size 1": 0.4877450980392157,
+    "size 2-3": 0.5605550049554013,
+    "size 4+": 0.8070117413593517
+   }
+  },
+  "T9": null,
+  "T11": null,
+  "T12": {
+   "n": 1315,
+   "answer changed": {
+    "m": 0.08745247148288973,
+    "m ctrl": 0.0918580375782881,
+    "p free": 0.05779467680608365,
+    "p ctrl": 0.048535564853556486,
+    "p frozen": 0.05095057034220532
+   },
+   "mediated share": 0.11842105263157895,
+   "later writes changed: descendants of p": 0.06224946946474888,
+   "later writes changed: non-descendants": 0.054313099041533544,
+   "n descendants / non": [
+    4241,
+    9077
+   ]
+  }
+ },
+ "cmp-open_s2": {
+  "T10": {
+   "n facts": 48900,
+   "block": {
+    "all": 0.8498566161409259,
+    "outcome moves the stone": 0.41955555555555557,
+    "share moving": 0.1843506759524785,
+    "size 1": 0.8579545454545454,
+    "size 2-3": 0.758031720211468,
+    "size 4+": 0.8740416210295728
+   },
+   "shuffled floor": {
+    "all": 0.7476034412126178,
+    "outcome moves the stone": 0.017333333333333333,
+    "share moving": 0.1843506759524785,
+    "size 1": 0.49837662337662336,
+    "size 2-3": 0.5685237901586011,
+    "size 4+": 0.8126506024096386
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 0.9888256377819945,
+   "distinct steps over hops": 1.8339019189765458,
+   "opened age mean": 0.8763326226012793,
+   "window size": 11.383843305398559,
+   "premise hit: opened": 0.15628997867803837,
+   "premise hit: size-weighted random": 0.5453350052006516,
+   "premise hit: always step 0": 0.9717484008528785,
+   "premise hit: largest block": 0.7797974413646055,
+   "per-entry premise rate: opened": 0.0260499085192025,
+   "per-entry premise rate: all blocks": 0.07221445497530532,
+   "null weight (exam read, mean)": 0.13431894779205322,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6044,
+    "model": 0.7903706154864328,
+    "none": 0.7789543348775645,
+    "random": 0.7892124420913302,
+    "random (fully readable)": 0.7829252150893448,
+    "size-weighted": 0.7885506287227002,
+    "size-weighted (fully readable)": 0.7792852415618795,
+    "oracle": 0.7880542686962276,
+    "oracle (fully readable)": 0.7782925215089345
+   }
+  },
+  "T11": null,
+  "T12": {
+   "n": 1298,
+   "answer changed": {
+    "m": 0.10477657935285054,
+    "m ctrl": 0.0955223880597015,
+    "p free": 0.08320493066255778,
+    "p ctrl": 0.07795473595976529,
+    "p frozen": 0.08243451463790447
+   },
+   "mediated share": 0.00925925925925931,
+   "later writes changed: descendants of p": 0.0767391824049725,
+   "later writes changed: non-descendants": 0.06301859048419284,
+   "n descendants / non": [
+    4183,
+    9521
+   ],
+   "opened block at g changed (p free)": 0.23651771956856701
+  }
+ },
+ "cmp-open-mixed_s2": {
+  "T10": {
+   "n facts": 48899,
+   "written token not in the episode": 1,
+   "of written": 48900,
+   "block": {
+    "all": 0.8388365424006554,
+    "outcome moves the stone": 0.3915924622074964,
+    "share moving": 0.19782875870544858,
+    "size 1": 0.8789601949634444,
+    "size 2-3": 0.7372643401524268,
+    "size 4+": 0.8639586654207663
+   },
+   "shuffled floor": {
+    "all": 0.7235968865219172,
+    "outcome moves the stone": 0.018844481259059846,
+    "share moving": 0.19782875870544858,
+    "size 1": 0.5109666937449229,
+    "size 2-3": 0.5469314079422383,
+    "size 4+": 0.7864013631616555
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 1.0,
+   "distinct steps over hops": 2.0207674467636516,
+   "opened age mean": 1.6907020872865275,
+   "window size": 10.311732605729878,
+   "premise hit: opened": 0.24436010963525195,
+   "premise hit: size-weighted random": 0.5209501087732693,
+   "premise hit: always step 0": 0.9715897111532785,
+   "premise hit: largest block": 0.7916930212945393,
+   "per-entry premise rate: opened": 0.03785930281032604,
+   "per-entry premise rate: all blocks": 0.07003445173870403,
+   "null weight (exam read, mean)": 0.026583513244986534,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6040,
+    "model": 0.8041390728476822,
+    "none": 0.7983443708609271,
+    "random": 0.8018211920529801,
+    "random (fully readable)": 0.7951986754966888,
+    "size-weighted": 0.8,
+    "size-weighted (fully readable)": 0.7912251655629139,
+    "oracle": 0.7991721854304635,
+    "oracle (fully readable)": 0.7831125827814569
+   }
+  },
+  "T11": null,
+  "T12": {
+   "n": 1327,
+   "answer changed": {
+    "m": 0.07535795026375283,
+    "m ctrl": 0.05498602050326188,
+    "p free": 0.03617181612660136,
+    "p ctrl": 0.0515713134568896,
+    "p frozen": 0.02562170308967596
+   },
+   "mediated share": 0.2916666666666667,
+   "later writes changed: descendants of p": 0.07827291618563842,
+   "later writes changed: non-descendants": 0.05101641907740422,
+   "n descendants / non": [
+    4331,
+    10232
+   ],
+   "opened block at g changed (p free)": 0.20195930670685758
+  }
+ },
+ "cmp-open-rule_s2": {
+  "T10": {
+   "n facts": 48900,
+   "written token not in the episode": 0,
+   "of written": 48900,
+   "block": {
+    "all": 0.8507169192953707,
+    "outcome moves the stone": 0.3987050960735171,
+    "share moving": 0.1961491192134371,
+    "size 1": 0.8528505392912172,
+    "size 2-3": 0.7533475645255191,
+    "size 4+": 0.8785010301241717
+   },
+   "shuffled floor": {
+    "all": 0.7383859074149939,
+    "outcome moves the stone": 0.021303258145363407,
+    "share moving": 0.1961491192134371,
+    "size 1": 0.48228043143297383,
+    "size 2-3": 0.5528818164176208,
+    "size 4+": 0.8101230580767304
+   }
+  },
+  "T9": {
+   "n": 18972,
+   "opened share": 0.9371705671515919,
+   "distinct steps over hops": 1.6281214848143981,
+   "opened age mean": 1.2949381327334084,
+   "window size": 11.537906840771779,
+   "premise hit: opened": 0.12604049493813274,
+   "premise hit: size-weighted random": 0.5261567912276073,
+   "premise hit: always step 0": 0.972103487064117,
+   "premise hit: largest block": 0.7271653543307086,
+   "per-entry premise rate: opened": 0.018874285074262788,
+   "per-entry premise rate: all blocks": 0.0702876825540822,
+   "null weight (exam read, mean)": 0.13506223261356354,
+   "bracket exam acc": {
+    "n eligible (depth>=2, premise in a block)": 6042,
+    "model": 0.7989076464746773,
+    "none": 0.7907977490897053,
+    "random": 0.7982456140350878,
+    "random (fully readable)": 0.7967560410460113,
+    "size-weighted": 0.7994041708043694,
+    "size-weighted (fully readable)": 0.7931148626282688,
+    "oracle": 0.8012247600132406,
+    "oracle (fully readable)": 0.7888116517709368
+   }
+  },
+  "T11": {
+   "n episodes": 2000,
+   "potion same axis": {
+    "base rate (majority)": 0.8,
+    "z": 0.7359333634376526,
+    "shuffled floor": 0.7520666718482971,
+    "random-init floor": 0.7978000044822693
+   },
+   "stone hamming": {
+    "base rate (majority)": 0.42857142857142855,
+    "z": 0.4286428391933441,
+    "shuffled floor": 0.42478570342063904,
+    "random-init floor": 0.4263928532600403
+   }
+  },
+  "T12": {
+   "n": 1318,
+   "answer changed": {
+    "m": 0.11608497723823975,
+    "m ctrl": 0.11688311688311688,
+    "p free": 0.06904400606980274,
+    "p ctrl": 0.08094435075885328,
+    "p frozen": 0.06752655538694992
+   },
+   "mediated share": 0.021978021978022153,
+   "later writes changed: descendants of p": 0.0712622263623661,
+   "later writes changed: non-descendants": 0.07176724137931034,
+   "n descendants / non": [
+    4294,
+    9280
+   ],
+   "opened block at g changed (p free)": 0.23520485584218512
+  }
+ },
+ "ink-S-softmax_s0": {
+  "T12": {
+   "n": 1073,
+   "answer changed": {
+    "m": 0.05871388630009319,
+    "m ctrl": 0.05387205387205387,
+    "p free": 0.05871388630009319,
+    "p ctrl": 0.058039961941008564,
+    "p frozen": 0.0521901211556384
+   },
+   "mediated share": 0.11111111111111106,
+   "later writes changed: descendants of p": 0.08984973934375959,
+   "later writes changed: non-descendants": 0.08500712712193857,
+   "n descendants / non": [
+    3261,
+    7717
+   ]
+  }
+ },
+ "ink-S-softmax_s1": {
+  "T12": {
+   "n": 1102,
+   "answer changed": {
+    "m": 0.05807622504537205,
+    "m ctrl": 0.06067172264355363,
+    "p free": 0.05989110707803993,
+    "p ctrl": 0.05335786568537258,
+    "p frozen": 0.0544464609800363
+   },
+   "mediated share": 0.09090909090909093,
+   "later writes changed: descendants of p": 0.08183118741058655,
+   "later writes changed: non-descendants": 0.07507548723579467,
+   "n descendants / non": [
+    3495,
+    7286
+   ]
+  }
+ },
+ "ink-S-softmax_s2": {
+  "T12": {
+   "n": 1106,
+   "answer changed": {
+    "m": 0.06238698010849909,
+    "m ctrl": 0.06,
+    "p free": 0.06148282097649186,
+    "p ctrl": 0.05144995322731525,
+    "p frozen": 0.054249547920433995
+   },
+   "mediated share": 0.1176470588235294,
+   "later writes changed: descendants of p": 0.09523809523809523,
+   "later writes changed: non-descendants": 0.0848981750859561,
+   "n descendants / non": [
+    3465,
+    7562
+   ]
+  }
+ }
+}

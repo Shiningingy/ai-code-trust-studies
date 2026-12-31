@@ -1,0 +1,94 @@
+items per seed: {'depth>=2': 1066, 'depth>=3': 484}
+1. Accuracy, probe_norew_300 (seed mean; per-seed differences s0 s1 s2; CI conservative, '*' = excludes 0)
+  depth>=2
+    ink-S-softmax   0.921  (0.930 0.915 0.918)
+    cmp-win         0.759  (0.795 0.743 0.738)
+    cmp             0.778  (0.816 0.772 0.747)
+    cmp-open        0.794  (0.832 0.795 0.754)
+    cmp-open-mixed  0.818  (0.849 0.804 0.801)
+    cmp-open-rule   0.826  (0.856 0.833 0.789)
+  depth>=3
+    ink-S-softmax   0.879  (0.905 0.864 0.870)
+    cmp-win         0.676  (0.744 0.638 0.647)
+    cmp             0.694  (0.738 0.692 0.653)
+    cmp-open        0.713  (0.760 0.715 0.665)
+    cmp-open-mixed  0.744  (0.785 0.736 0.713)
+    cmp-open-rule   0.756  (0.816 0.769 0.684)
+  paired, depth>=2
+    cmp-win         - ink-S-softmax   -0.162 [-0.179, -0.144] *   seeds -0.134 -0.172 -0.180  all -
+    cmp             - ink-S-softmax   -0.143 [-0.160, -0.125] *   seeds -0.114 -0.143 -0.172  all -
+    cmp-open        - ink-S-softmax   -0.127 [-0.144, -0.110] *   seeds -0.098 -0.119 -0.164  all -
+    cmp-open-mixed  - ink-S-softmax   -0.103 [-0.119, -0.087] *   seeds -0.081 -0.111 -0.117  all -
+    cmp-open-rule   - ink-S-softmax   -0.095 [-0.111, -0.079] *   seeds -0.073 -0.082 -0.129  all -
+    cmp             - cmp-win         +0.019 [-0.001, +0.040]   seeds +0.021 +0.029 +0.008  all +
+    cmp-open        - cmp             +0.016 [-0.004, +0.036]   seeds +0.016 +0.023 +0.008  all +
+    cmp-open-mixed  - cmp-open        +0.024 [+0.005, +0.043] *   seeds +0.017 +0.008 +0.047  all +
+    cmp-open-rule   - cmp-open        +0.032 [+0.013, +0.051] *   seeds +0.024 +0.038 +0.035  all +
+  paired, depth>=3
+    cmp-win         - ink-S-softmax   -0.203 [-0.232, -0.174] *   seeds -0.161 -0.225 -0.223  all -
+    cmp             - ink-S-softmax   -0.185 [-0.214, -0.156] *   seeds -0.167 -0.171 -0.217  all -
+    cmp-open        - ink-S-softmax   -0.166 [-0.195, -0.137] *   seeds -0.145 -0.149 -0.205  all -
+    cmp-open-mixed  - ink-S-softmax   -0.135 [-0.163, -0.107] *   seeds -0.120 -0.128 -0.157  all -
+    cmp-open-rule   - ink-S-softmax   -0.123 [-0.151, -0.096] *   seeds -0.089 -0.095 -0.186  all -
+    cmp             - cmp-win         +0.018 [-0.016, +0.052]   seeds -0.006 +0.054 +0.006  mixed
+    cmp-open        - cmp             +0.019 [-0.014, +0.052]   seeds +0.023 +0.023 +0.012  all +
+    cmp-open-mixed  - cmp-open        +0.031 [-0.001, +0.063]   seeds +0.025 +0.021 +0.048  all +
+    cmp-open-rule   - cmp-open        +0.043 [+0.011, +0.075] *   seeds +0.056 +0.054 +0.019  all +
+
+2. Sequential test. T3 'B derive premise': answer changed, target - control (margin); arm - full per seed
+  order frozen
+    ink-S-softmax   margin 0.012 (+0.005 +0.014 +0.017)  ratio 1.33  n [836, 836, 836]
+    cmp-win         margin 0.014 (+0.032 +0.006 +0.002)  ratio 1.39  n [836, 836, 836]
+    cmp             margin 0.010 (+0.014 +0.016 -0.001)  ratio 1.24  n [836, 836, 836]
+    cmp-open        margin 0.010 (+0.013 +0.011 +0.006)  ratio 1.19  n [836, 836, 836]
+    cmp-open-mixed  margin 0.004 (-0.006 +0.007 +0.012)  ratio 1.10  n [836, 836, 836]
+    cmp-open-rule   margin 0.008 (+0.005 +0.006 +0.013)  ratio 1.16  n [836, 836, 836]
+    cmp-win         - full: +0.002 [-0.015, +0.018]  seeds +0.028 -0.008 -0.014  -> not shown
+    cmp             - full: -0.002 [-0.019, +0.014]  seeds +0.010 +0.001 -0.018  -> not shown
+    cmp-open        - full: -0.002 [-0.019, +0.015]  seeds +0.008 -0.004 -0.011  -> not shown
+    cmp-open-mixed  - full: -0.008 [-0.024, +0.009]  seeds -0.011 -0.007 -0.005  -> not shown
+    cmp-open-rule   - full: -0.004 [-0.021, +0.013]  seeds +0.000 -0.008 -0.004  -> not shown
+  order free
+    ink-S-softmax   margin 0.023 (+0.022 +0.024 +0.024)  ratio 1.67  n [836, 836, 836]
+    cmp-win         margin 0.008 (+0.019 +0.000 +0.006)  ratio 1.13  n [836, 836, 836]
+    cmp             margin 0.009 (+0.011 +0.012 +0.005)  ratio 1.14  n [836, 836, 836]
+    cmp-open        margin 0.008 (+0.005 +0.008 +0.012)  ratio 1.12  n [836, 836, 836]
+    cmp-open-mixed  margin 0.006 (-0.008 +0.006 +0.022)  ratio 1.12  n [836, 836, 836]
+    cmp-open-rule   margin 0.004 (+0.012 -0.010 +0.008)  ratio 1.06  n [836, 836, 836]
+    cmp-win         - full: -0.015 [-0.033, +0.004]  seeds -0.002 -0.024 -0.018  -> not shown
+    cmp             - full: -0.014 [-0.032, +0.004]  seeds -0.011 -0.012 -0.019  -> not shown
+    cmp-open        - full: -0.015 [-0.034, +0.004]  seeds -0.017 -0.016 -0.012  -> not shown
+    cmp-open-mixed  - full: -0.017 [-0.034, +0.001]  seeds -0.030 -0.018 -0.002  -> not shown
+    cmp-open-rule   - full: -0.020 [-0.038, -0.001] *  seeds -0.010 -0.033 -0.016  -> not shown
+  T4: right after one fix, earliest - random (frozen / free)
+    ink-S-softmax   frozen +0.023 (+0.017 +0.025 +0.026)  free +0.014 (+0.009 +0.008 +0.026)  n [117, 121, 153]
+    cmp-win         frozen +0.001 (+0.000 +0.000 +0.002)  free -0.001 (-0.003 -0.002 +0.002)  n [371, 511, 529]
+    cmp             frozen +0.010 (+0.013 +0.024 -0.007)  free +0.007 (+0.000 +0.017 +0.004)  n [310, 418, 449]
+    cmp-open        frozen +0.004 (+0.000 +0.009 +0.005)  free +0.006 (+0.013 +0.009 -0.005)  n [308, 350, 417]
+    cmp-open-mixed  frozen -0.002 (-0.009 -0.005 +0.008)  free -0.005 (-0.027 +0.000 +0.013)  n [219, 381, 377]
+    cmp-open-rule   frozen +0.005 (+0.003 +0.011 +0.000)  free -0.006 (+0.003 -0.015 -0.005)  n [289, 265, 385]
+
+3. Mediation T12 (big probe): answer changed; mediated = p free - p frozen; share = mediated / p free;
+   over ctrl = p free - p ctrl. Bootstrap over items within seed (2000), seed mean, 95% CI.
+    ink-S-softmax   mediated +0.006 [+0.003, +0.010]  share 0.11 [0.06, 0.16]  over ctrl +0.006 [-0.004, +0.015]  n [1073, 1102, 1106]
+    cmp-win         mediated +0.005 [+0.002, +0.007]  share 0.12 [0.06, 0.17]  over ctrl +0.002 [-0.005, +0.010]  n [1311, 1334, 1338]
+    cmp             mediated +0.005 [+0.003, +0.008]  share 0.09 [0.05, 0.13]  over ctrl +0.000 [-0.009, +0.009]  n [1270, 1277, 1315]
+    cmp-open        mediated +0.003 [-0.000, +0.005]  share 0.04 [-0.00, 0.07]  over ctrl -0.002 [-0.012, +0.009]  n [1256, 1322, 1298]
+    cmp-open-mixed  mediated +0.005 [+0.003, +0.008]  share 0.13 [0.07, 0.19]  over ctrl -0.002 [-0.011, +0.007]  n [1258, 1283, 1327]
+    cmp-open-rule   mediated +0.004 [+0.001, +0.007]  share 0.06 [0.02, 0.09]  over ctrl +0.001 [-0.008, +0.011]  n [1317, 1244, 1318]
+  arm - full (seed-mean difference, bootstrap 95% CI; per-seed point differences)
+    cmp-win         mediated  -0.002 [-0.006, +0.002]  seeds -0.001 -0.001 -0.003
+    cmp-win         share     +0.009 [-0.071, +0.084]  seeds +0.006 +0.045 -0.025
+    cmp-win         over ctrl -0.004 [-0.016, +0.009]  seeds +0.003 -0.003 -0.010
+    cmp             mediated  -0.001 [-0.005, +0.003]  seeds -0.003 -0.001 -0.000
+    cmp             share     -0.020 [-0.085, +0.048]  seeds -0.042 -0.018 +0.001
+    cmp             over ctrl -0.005 [-0.018, +0.008]  seeds -0.005 -0.010 -0.001
+    cmp-open        mediated  -0.004 [-0.008, +0.000]  seeds -0.003 -0.002 -0.006
+    cmp-open        share     -0.071 [-0.135, -0.009]  seeds -0.069 -0.037 -0.108
+    cmp-open        over ctrl -0.007 [-0.021, +0.007]  seeds +0.008 -0.026 -0.005
+    cmp-open-mixed  mediated  -0.001 [-0.005, +0.003]  seeds -0.003 -0.005 +0.003
+    cmp-open-mixed  share     +0.020 [-0.057, +0.099]  seeds -0.036 -0.077 +0.174
+    cmp-open-mixed  over ctrl -0.008 [-0.021, +0.006]  seeds +0.006 -0.003 -0.025
+    cmp-open-rule   mediated  -0.002 [-0.007, +0.002]  seeds -0.003 +0.001 -0.006
+    cmp-open-rule   share     -0.051 [-0.115, +0.011]  seeds -0.061 +0.004 -0.096
+    cmp-open-rule   over ctrl -0.004 [-0.018, +0.010]  seeds +0.012 -0.003 -0.022

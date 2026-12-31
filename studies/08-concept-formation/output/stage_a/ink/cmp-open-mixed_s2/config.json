@@ -1,0 +1,32 @@
+{
+ "arm": "cmp-open-mixed",
+ "step_w": 0.5,
+ "repeat_frac": 0.5,
+ "easy_steps": 500,
+ "bs": 128,
+ "lr": 0.001,
+ "seed": 2,
+ "data_seed": null,
+ "batches": 10000,
+ "eval_every": 1000,
+ "snapshot_at": "5000",
+ "device": "cuda:1",
+ "threads": 2,
+ "tag": "cmp-open-mixed_s2",
+ "cache_dir": "E:/alchemy-s08/ink",
+ "probe_dir": "E:/alchemy-s08/transfer",
+ "kind": {
+  "mode": "ink",
+  "ink": "hard",
+  "read": "softmax",
+  "step": true,
+  "cmp": {
+   "window": "recent",
+   "blocks": "mixed",
+   "open": true,
+   "rule": false
+  }
+ },
+ "n_params": 618904,
+ "torch": "2.15.0+rocm10.2.0"
+}

@@ -1747,3 +1747,12 @@ same as used. An LLM cannot read raw activation vectors meaningfully by itself; 
 of tool outputs, LLM auto-interpretation of features (Bills et al. 2023, from memory), or a trained adapter that maps
 the network's states into an LLM's input space, trained on (state, oracle description) pairs, with a faithfulness test:
 the translation must predict the network's own answers, including its mistakes, not the truth.
+
+## Entry 22f (2026-12-31 night): DeepSeek-R1-Distill-Qwen-1.5B on square puzzles (exploratory, his idea)
+
+Details in research/F_qwen_square.md. 10/120 right with a loop-stop + 4096-token budget-forcing harness; it finishes
+its thinking on only 4/120 (3 right); forced answers mostly name the query stone D (60/120), the same "stays"
+fallback as the network. Solved traces assign coordinates (the drawing); "parallel" never appears; 95/120 recast
+"set a bit" as XOR/toggle; 93/120 worry that one potion appears in two facts, i.e. the parallel-edge idea that makes a
+square is missing. 2-letter stone codes were split into letters (symbol binding not free at 1.5B). First harness run
+crashed (out of memory in the batched forced answer); fixed by forcing one row at a time.

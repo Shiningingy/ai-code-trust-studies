@@ -1936,3 +1936,10 @@ per stone symbol. The eight stone positions are not a cube: affine R2 of stone p
 0.49 / 0.40 / 0.40 (canvas-exam / canvas / scrambled-exam s0) against 0.43 for shuffled corners, and the offsets of
 a potion's moves are no more alike than shuffled (0.83-0.88 vs 0.87-0.89). Plots: output/stage_a/ink/3a_<tag>/canvas_dump.png.
 This explains why the scrambled arm keeps most of the gain: a slot-per-stone code needs identity, not neighbourhood.
+Blind review of 70_decide_3a.py (~08:05): item alignment, loading (arm config, fixed eval drawing order, the
+scrambled permutation restored, exam hiding reached) and the bootstrap are correct. Applied: primary 3 is now a
+non-inferiority reading on "inferred" items (depth >= 1, 2888 items, as the design says) instead of a two-sided rule
+on depth >= 2 (must-fix); primaries 1-2 pass only in the positive direction; full alignment assert with 65's rows;
+a stale per-item cache is dropped when the checkpoint is newer and a log mismatch now stops the script; the checkpoint
+folder is fixed to the training default. Primaries 1-2 unchanged. Primary 3 now: canvas - c-base +0.001
+[-0.007, +0.009], seed 0 only, no cost detected (no margin was pre-registered).

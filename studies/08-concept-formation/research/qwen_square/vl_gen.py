@@ -16,7 +16,7 @@ IMAGE_PAD, VSTART, VEND = "<|image_pad|>", "<|vision_start|>", "<|vision_end|>"
 
 
 class VLGen:
-    def __init__(self, model, tok, dev, chunk=1024, mem_fraction=0.85):
+    def __init__(self, model, tok, dev, chunk=256, mem_fraction=0.85):   # 256: 1024 ran out of memory at ~10k tokens
         self.m, self.tok, self.dev, self.chunk = model, tok, dev, chunk
         self.pad = tok.convert_tokens_to_ids(IMAGE_PAD)
         self.vs, self.ve = tok.convert_tokens_to_ids(VSTART), tok.convert_tokens_to_ids(VEND)
@@ -43,7 +43,7 @@ class VLGen:
         return cuts
 
     @torch.no_grad()
-    def run(self, ids, pix=None, grids=None, max_new=1000, sample=None, seed_gen=None, on_token=None):
+    def run(self, ids, pix=None, grids=None, max_new=1000, sample=None, seed_gen=None, on_token=None, stop_ids=()):
         """ids: (1, L) long on CPU with image pads already expanded; pix: list of per-image pixel_values; grids: list of
         per-image (3,) grid_thw. Returns (new token ids list, finished_by_eos)."""
         m, dev = self.m, self.dev
@@ -96,7 +96,7 @@ class VLGen:
             new.append(nxt)
             if on_token:
                 on_token(nxt)
-            if nxt in self.eos:
+            if nxt in self.eos or nxt in stop_ids:
                 fin = True
                 break
             if dev.type == "cuda" and t % 256 == 255:

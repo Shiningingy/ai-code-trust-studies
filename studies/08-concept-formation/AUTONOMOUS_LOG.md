@@ -2042,3 +2042,26 @@ exact (including calls inside thinking); fixed: parse only after the last <tool_
 call would have broken parsing), test switch only on "1". Notes for the analysis: the draw tool's description
 (coordinates, arrows) is part of the treatment; both arms now have a system block, so compare arms with each other,
 not with the earlier run_one runs.
+
+## Entry 29 (2027-01-01 ~17:50): Sonnet 5.6 with the canvas through the API (no harness)
+Why the API: a trimmed `claude -p` (system prompt replaced, --tools "", strict MCP config, CLAUDE_CODE_DISABLE_CLAUDE_MDS,
+CLAUDE_CODE_DISABLE_ATTACHMENTS, autoMemoryEnabled false, permission mode manual) still injected, by the model's own
+listing: the account e-mail reminder, environment details (cwd with the user name), identity lines, model name, date,
+effort; --bare / CLAUDE_CODE_SIMPLE removes them but accepts only an API key (not the subscription login). So his
+isolation requirement ("the agent can only see the question and canvas") needed the Messages API. He logged in with
+`ant auth login` (his Console org; API credit included with his subscription).
+research/sonnet_canvas/run_sonnet.py: request = the Qwen prompt (byte-identical, exported) + one tool with the Qwen
+run_tool texts; no system prompt; claude-sonnet-5-6, adaptive thinking (always on), effort medium explicit, thinking
+text not requested; canvas_render.py pixel-identical to the Qwen canvas (check_canvas_same.py). Blind review: 2
+must-fix (answer a cut-off tool_use before nudging; hard caps) and 3 should-fix (error record, one total budget, empty
+thinking blocks may be hidden progress notes) applied; offline simulator (sim_offline_test.py) passes 4 scenarios.
+count_tokens: draw 639 / note 552 input tokens (includes the API's own short tool-use preamble).
+Results, 3 samples per arm: 6/6 forest, 0 tool calls in all 6; thinking tokens 0,0,0 (draw) and 0,97,102 (note);
+about 225-277 output tokens. Every answer states that the facts do not fix the result, takes commutation as an
+explicit assumption (pebble + p6 + p4 = pebble + p4 + p6 = forest) and calls the result a plausible inference, not a
+proof; draw s0 names it a "commutative square". Reading: the canvas is not used because the item needs almost no
+thought at medium effort; a draft can only matter on items that do not fit in one step. Cost under $0.05.
+Qwen3-VL native-tool run (draw s0, in progress at 17:42): ~9k tokens of thinking concluding "garden", then its first
+call AFTER the thinking: a vertical chain on the left edge with "pebble + p4 -> garden" and "pebble + p6 -> marble"
+drawn on the SAME arrow (0,0)->(0,1), i.e. garden and marble at one place, the picture of its wrong reasoning, plus
+the text "Answer: garden". The rendered canvas went back to it; its next segment is running.

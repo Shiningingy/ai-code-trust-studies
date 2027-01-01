@@ -1,157 +1,168 @@
-# Round 3A: a draft canvas (draft 2 = draft 1 + blind review, not built)
+# Round 3A: a draft canvas (draft 4 = draft 3 + blind review; not built)
 
-Written by Claude 2026-12-31 night, for Allen to decide on. Nothing here is run. The blind review's CPU checks are in
-`research/canvas_lincheck/` (lincheck.py, prem.py; random episodes with 1-20 shown facts, derive.closure).
+Written by Claude 2026-12-31 night, for Allen to decide on. Nothing here is run.
 
 ## Where it comes from
 
-His idea, recorded by Claude from Allen's own words (2026-12-31 night): can the definition of a square augment the
-model? Give the model a tool, a visible space it can draw on and read back, so it can answer from its "thinking trace
-on the draft". The LLM work (entries 22f, 22g) is only for comparison and for seeing visible reasoning; the small
-model stays the focus.
+His idea, recorded by Claude from Allen's own words (2026-12-31 night): give the model a tool, a visible space it can
+draw on and read back, so it can answer from its "thinking trace on the draft". The LLM work (entries 22f, 22g) is
+only for comparison and for seeing visible reasoning; the small model stays the focus.
 
-What the evidence says so far:
-- The move-answer rules (UNDO, SQUARE, PAIR) are where every pool arm loses. Errors fall back to "stays" (22b).
-- With exactly the three premises and the right values, softmax SQUARE is 0.73 and hard-head 0.88, but extra true
-  facts pull it down, and the model's own unsupported writes swamp the read (22c, 22d). Hop 1 reads around D, not
-  along a stone-keyed chain (22e).
-- The solvers that do solve it either follow stone identity (Claude agents) or assign coordinates (DeepSeek R1 1.5B's
-  correct traces, and Allen's own drawing).
-- Since the study moved from attributes to symbols, the "digit machine" route (D - small + large) is gone. The stones
-  have no attributes. A canvas lets the model make its own: a position per stone, a displacement per potion.
+His correction to drafts 1-2, recorded by Claude from Allen's own words (~22:40): no limitations on the canvas; it is
+just something to draw a draft on. The purpose is to expose the model to a geometric representation. What to draw,
+where, and how to read it is the model's task to figure out, including the meaning of the final shape and how to
+interpret it.
 
-## The idea in one paragraph
+So drafts 1-2 are dropped. They built the answer mechanism in: each stone a point, each potion an arrow, a given
+solve or a loss that made the arrows add up. What is kept from them, as things to *measure* rather than impose: in
+this world every move of a potion is the same displacement, so a drawing where arrows add up would answer SQUARE and
+UNDO from their premises (100% of items), but not PAIR (0 of 440); the checks are in `research/canvas_lincheck/`.
 
-Draw each stone as a point and each potion as an arrow. A shown move X + p -> Y says "Y's point = X's point + p's
-arrow". In this world that is exact: every move of a potion is the same displacement (+-e_a), opposite potions have
-opposite arrows, and the true cube satisfies every shown move (checked). If the drawing is consistent, the square
-closes by itself: A + p1 + p2 and A + p2 + p1 land on the same point, because vector addition commutes. SQUARE
-becomes "the stone at D's point + p1's arrow"; UNDO becomes "q's arrow = minus p's arrow". Both follow from their own
-premises' moves in 100% of items (SQUARE 1896, UNDO 2072). **PAIR does not (0 of 440):** its premises are 4 stays
-and 3 moves, stays give no equation, so the fourth stone's point is free (draft 1 claimed PAIR; that was wrong). From
-all shown moves of an episode, the linear constraints fix the answer for SQUARE 0.81, UNDO 0.81, PAIR 0.12 of items.
+Why a canvas at all: the move-answer rules (UNDO, SQUARE, PAIR) are where every pool arm loses and errors fall back to
+"stays" (22b); the solvers that succeed follow stone identity (Claude agents) or assign coordinates (DeepSeek R1
+1.5B's correct traces, Allen's own drawing); and since the study moved from attributes to symbols, the stones have no
+attributes to compute with. A canvas offers the model a place to give them some.
 
-The canvas also carries some "whether" evidence: in a consistent drawing a stays target never lands on a stone (0 of
-1023 in the ideal drawing), so "the target sits on a stone" is sound evidence of a move. "Whether" otherwise stays
-with the network (STAYS, PSTAY, SIDE, CNT_S, CNT_P).
+## What the canvas is
 
-This is different from v1.0 (entry 14). There, the 8 corners and 6 moves were given and a hand-written belief
-propagation did the binding. Here the network is trained end to end, as in rounds 2A-2E. What is given is only the
-kind of space: points and arrows that add.
+A blank grid per episode, H x W = 32 x 32 cells, C = 16 ink channels. Nothing on it means anything until the model
+draws.
 
-## Two versions (the given one first, as a check)
+**Drawing.** A mark has a position (x, y) in [0, 1]^2, an ink vector (C channels), a size (starts at about 2 cells,
+floor 1, cap 6, so a blot cannot cover the canvas and turn it into a bag) and a strength in [0, 1], so the model can
+choose not to draw. It is added as a Gaussian blot, like layers of pencil. What a mark stands for (a stone, the fact,
+an arrow's end, nothing) is the model's choice.
 
-Same pattern as V1_TEM_DESIGN.md, where his decision was to run the given version first as a check, not as the claim.
+A mark is computed from [the entry's token embedding ; the entry's read result], so an entry can place its mark
+relative to marks already on the canvas. Order (review must-fix 1):
+- **Shown facts** draw one at a time in event order. Each first reads (W and the canvas as it stands), then draws.
+  About 20 small steps per episode. In the current model shown facts have no read, so without this their marks would
+  be a hash of random token ids and could not express any relation.
+- **Inked scratch facts**: several commit in the same round (about 6-10 in ink-S-softmax). They draw one at a time
+  in order of confidence, each re-reading the canvas first. If that is too slow (measured on the first 200 steps),
+  they draw together and the design states the limit.
+- **Test hooks**: ov_tok / ov_beta change the token part of the mark's input but not the read part; a new hook
+  ov_mark replaces or erases a given entry's mark.
 
-**C-given (the drawing is done by a fixed step).** A fixed random sketch z0 per episode (no learned drawing
-parameters), projected exactly onto the drawings that satisfy the move constraints: z = argmin ||z - z0||^2 subject
-to P[o_f] - P[s_f] - V[p_f] = 0 for the move entries used (o_f != s_f). This is the limit of a large penalty mu; the
-review found a finite mu puts the target between stones (SQUARE nearest-stone hit 0.22 at mu = 1, 0.71 at 10, 0.84
-at 100, against a ceiling of about 0.81), and a learned mu could switch the canvas off. Solved in float64,
-batched and differentiable. The constraints are homogeneous, so a projection always exists; the ||z - z0|| term
-removes the global freedom, and a generic z0 never forces two stones onto one point unless the true cube would too.
-Only the gate and the blend are learned.
+**Reading.** Three generic operations, all learned (the third added after Allen asked whether a look can return
+everything on the canvas, or whether the model decides where to look):
+- **glance** (the whole picture, coarse): a small convolutional network turns the whole canvas into a coarse map
+  (8 x 8), computed once per canvas state and shared by all readers; the reader takes what it needs from it with its
+  own query. This is the only operation that sees the shape as a whole, which the model needs if it is to read "the
+  meaning of the final shape". Like peripheral vision: the gist of everything at once, no detail.
+- **look at** (where -> what): the reader names a position and gets the ink there (bilinear sample of a small
+  convolutional feature map, no BatchNorm, so it sees the local pattern, not one pixel).
+- **find** (what -> where): the reader names a pattern; soft attention over the cells returns where it is (the
+  attention-weighted coordinates) and what it found there.
+So the model decides where to look ("look at"), can search everything for a pattern ("find"), and can see the
+whole picture coarsely ("glance"). One canvas read per read, after the pool's hops (not per hop: the review estimated 6-13 GB of attention maps per hop
+at batch 128), with K = 2 steps, each free to use the result of the one before (for example: find X, then look
+somewhere relative to where X is). The result is added to the reader's state through an output projection
+initialised at zero, so the canvas starts silent and must earn its weight; its norm is logged against the pool
+read's.
 
-Which entries enter the solve (review must-fix 3, from 22d's finding that the model's own unsupported writes swamp the
-read): **C-given uses shown facts only.** **C-given-ink** also uses the inked scratch entries (their token after any
-ov_tok override, never the true outcome), which is the literal "thinking trace on the draft". One wrong inked move is
-an inconsistent constraint and pulls every connected stone; the solve's residual measures this and is logged.
-
-**C-learned (the network draws).** No solve. Positions and arrows come from the network's own states: P[s] = Wp
-times the mean state of the facts whose stone is s (each stone has 6 of the 48 query facts, so it is always
-defined); V[p] = Wv times the mean state of the facts with potion p. Two extra losses:
-- **Consistency, the definition of a square as a loss:** sum_f ||P[o_f] - P[s_f] - V[p_f]||^2 over the shown move
-  facts ("draw so that the arrows add up"). It never gives the true positions.
-- **Spread:** a hinge that keeps distinct stones at least a margin apart, which rules out the empty drawing and sets
-  the scale.
-The consistency weight and the margin are chosen on dev episodes before the probe. Their gradients flow into the pool
-states; primary test 2 checks that this costs nothing elsewhere.
-
-## How the canvas enters the answer
-
-For a question (s, p), at every read (scratch rounds and the exam):
-- target t = P[s] + V[p]
-- canvas vote q(y) = softmax over the episode's stone tokens y != s of -||P[y] - t||^2 / tau (tau learned)
-- canvas features c = (distance from t to the nearest stone, gap between the two nearest, the solve's residual or
-  the consistency residual at s) (review: the pool state alone cannot tell whether P[s] is pinned)
-- move gate m = sigmoid(w_m . [x, c] + b_m); blend a = sigmoid(w_a . [x, c] + b_a)
-- answer = (1 - a) * pool + a * [(1 - m) * "stays" + m * q]; trained on the NLL of this mixture, and its log is what
-  run_rows and the ink commit receive (both apply a softmax to "exam" / "step")
-- initial values b_a = -2 (a about 0.12: the pool leads, the canvas still gets gradient) and b_m = 0. a and m are
-  tracked during training: a -> 1 with m -> 0 is the collapse to "always stays" (about 0.55) and must be visible.
-
-Every question records a, m, q, c and the pool answer, so each error can be traced to "trusted the pool", "wrong
-whether" or "wrong where". At the end of an episode the canvas is a set of points that can be plotted. That gives
-the "make it draw" and "speak" ideas a direct object: a translator reads the canvas.
+**The one built-in choice.** Positions are values the model can get back ("find" returns coordinates) and use
+("look at" takes them). That is what makes it a space rather than one more memory; nothing says what the coordinates
+mean. Everything else is left to the model and trained only by the answer loss, as in rounds 2A-2E. No consistency
+loss, no given solve, no position supervision.
 
 ## Arms (3 seeds each, 10k steps, softmax read, hard ink; everything else = ink-S-softmax)
 
-| arm | canvas |
+| arm | what it has |
 |---|---|
-| base | none: ink-S-softmax retrained under this code (the paired baseline) |
-| C-given | fixed random sketch, exact projection on shown moves, k = 3 |
-| C-given-ink | as C-given, plus the inked scratch entries |
-| C-learned | network draws, consistency + spread losses, k = 3 |
-| C-noadd | as C-learned, but the target is MLP(P[s], V[p]) instead of P[s] + V[p], with the consistency loss in its own form ||P[o] - MLP(P[s], V[p])||^2 plus spread (control for the addition prior; review should-fix 1) |
-| C-learned-2d | as C-learned with k = 2: a drawing on paper (a cube's 8 corners stay distinct in 2D for generic arrows) |
+| base | ink-S-softmax retrained under this code (the paired baseline) |
+| canvas | base + the canvas |
+| W-exam | base, but the pool entries are hidden at the exam read (W only), trained that way |
+| canvas-exam | canvas, with the pool entries hidden at the exam read (W and the canvas) |
+| scrambled-exam | canvas-exam with a fixed random permutation of the 1024 cells between drawing and reading |
 
-18 runs. By entry 15's timing (4 runs sharing the card), about 8-9 h overnight. The card is busy until the Qwen run
-ends. Each arm also needs a 58 T1 run and an entry in the arm lists of 65 and 66.
+The scrambled canvas is the geometry control (review must-fix 2, replacing draft 3's bag). It keeps everything a
+canvas gives that is not geometry: the same grid, parameters and steps, marks that sum at one spot (a location as a
+per-stone slot), and find-then-look (a read keyed on what the previous step found, the piece entry 22e found
+missing). Only "near" and relative offsets lose their meaning. "Look where X is" still works; "look just right of X"
+does not.
+
+W-exam is needed because W alone already answers a lot (0.76 at depth >= 2 untrained, not comparable), and because
+with the pool present the canvas may simply be redundant. The pool-hidden exam is where a canvas effect is most
+likely to show.
+
+15 runs. By round 2C's timing (46 min per base run, serially), about 11-12 h before the canvas overhead; the overhead
+is measured on the first 200 steps before queueing. The card is busy until the Qwen run ends.
 
 ## Tests
 
-Primary (pre-registered; a result counts only if all 3 seeds show the same sign, as in round 2D, because seed-level
-gaps vary widely: -18, -4 and -8 in 22b):
-1. SQUARE and UNDO accuracy on the n_der = 1 items (65_rule_alts.py), C-learned minus base, with the episode
-   bootstrap.
-2. Inferred accuracy overall, C-learned minus base: the canvas must not cost the other rules.
-3. C-learned minus C-noadd on SQUARE and UNDO: is it the addition that helps, or only the extra capacity?
+Primary (pre-registered; a result counts only if all 3 seeds show the same sign, as in round 2D):
+1. SQUARE and UNDO accuracy on the n_der = 1 items (65_rule_alts.py), canvas-exam minus W-exam, episode bootstrap.
+2. The same, canvas-exam minus scrambled-exam: does the geometry matter, beyond slots and keyed reads?
+3. Inferred accuracy overall, canvas minus base: with the pool present, the canvas must not cost the other rules.
+Primary 1 is also reported for canvas minus base, as a secondary.
 
-Pre-registered negative control: PAIR gets no gain from the canvas (its answer does not follow linearly).
+Does the model use the canvas (secondary):
+- Exam accuracy per rule with the canvas read switched off (out of distribution), and with another episode's canvas
+  swapped in.
+- Causal edits with ov_mark, as in 22c: erase the marks of a SQUARE item's three premises against three matched other
+  marks; move one mark and see whether the answer follows it.
+- Whole-canvas translation by a few cells: a reader that uses positions relative to each other should be unchanged,
+  an absolute code breaks.
+- Clutter: each mark's strength against whether its write was correct (22d: the model's own unsupported writes
+  swamped the read).
 
-Secondary:
-- The same three comparisons for C-given and C-given-ink (the check), and C-given-ink minus C-given: does drawing the
-  model's own steps help or hurt?
-- Per-rule accuracy for all arms, and error types (66_error_type.py).
-- 22c/22d re-run (67, 68): premises only, premises + k extra facts, natural pool. The canvas must use the token after
-  the ov_tok / ov_beta overrides. Does the drop with extra facts go away?
-- Canvas use: the share of questions where the final answer equals the canvas answer, a and m by rule, m against the
-  oracle's "moves / stays", and the solve residual against accuracy.
-- Drawing quality: after the episode, does the canvas place the stones as a cube? (Fit the 8 points to a
-  parallelepiped, residual against a shuffled control.) Plots for a few episodes.
+What did it draw (secondary; measured, never trained for). Marks belong to facts, and a fact has two stones (s and
+o, the same when nothing happens), so the measures are defined at the fact level:
+- Per episode, regress mark position on [corner(s), corner(o)] with an affine map, and compare R^2 with a
+  shuffled-corner null. Affine fits are invariant to the cube's 48 symmetries, which is why the fit is per episode:
+  the oracle's corner labels are arbitrary, and a probe across episodes would fail a perfect drawing. A 2D affine
+  image of a cube keeps parallelograms.
+- pos(stone) defined from the marks of facts where the stone is the outcome (alternatives reported beside it).
+  Then: arrows (is the offset pos(Y) - pos(X) the same for every move of a potion in the episode?) and square
+  closure (|pos(C) - pos(D) - (pos(B) - pos(A))| against shuffled quadruples).
+- Mark sizes and strengths: distributions, by arm.
+- Plots of final canvases for a sample of episodes (ink projected to colour), each mark labelled with its fact.
 - The DeepSeek / Qwen traces on the same puzzles as a side-by-side reference.
 
 ## Risks
 
-- **C-given is close to a built-in solver for UNDO and SQUARE.** A gain there shows the network can use a drawing,
-  not that it learned to draw. That is why it is the check and C-learned is the claim.
-- **C-learned may not learn to draw.** The per-token mean of states may not carry a consistent position. The drawing
-  may collapse despite the spread loss. Or the blend may learn a = 0 and ignore the canvas. Each failure shows in the
-  canvas records.
-- **Few facts, free points.** v1.0 found that with little evidence many worlds fit (entry 14). A linear drawing fixes
-  only what the move entries imply. Where the facts leave a stone's point free, the target still lands somewhere, so
-  q can be confidently wrong rather than spread out. The canvas features c are there so the gates can learn to
-  distrust it.
-- **The canvas's constraints are linear.** It knows nothing of "each corner holds one stone" or "an axis has two
-  sides", and has no commitment step, both of which were essential in entry 14. ELIM, PAIR and the counting rules get
-  no help.
-- q chooses among the episode's 8 stones, the base among all 24 tokens. Minor, and shared with C-noadd.
+- **The model may ignore the canvas.** The pool already answers most questions, and gradient takes the easy path.
+  The zero-initialised output may stay near zero. The pool-hidden arms force the issue; the off-switch, swap and
+  edits measure it.
+- **It may draw, but not geometry.** Positions as slot codes, not a layout. The scrambled control and the
+  translation, arrow and closure measures tell this apart from a drawing where place carries structure. Either answer
+  is a finding.
+- **Optimisation.** Gradients through Gaussian blots vanish when marks are tiny or far apart (hence the size floor).
+- **Few facts.** With little evidence many worlds fit (entry 14); a drawing cannot fix what the facts leave open.
+- **Serial drawing is slow.** About 20 shown + about 45 scratch draws per episode, each with a read. Timing decides
+  whether scratch facts draw serially.
+
+## Implementation notes
+
+- The "W only" evaluation (no_ink) switches the canvas off too.
+- Three seeds with a same-sign rule is weak, but matches the study's history.
+- Each arm needs a 58 T1 run and an entry in the arm lists of 65 and 66.
+
+## Related work (from memory, to check before writing it up)
+
+DRAW (Gregor et al. 2015) writes to a canvas with Gaussian attention; Neural Map (Parisotto and Salakhutdinov 2017)
+gives agents a 2D memory; the brain's "where" and "what" pathways (dorsal and ventral) are the same split as "find"
+and "look at"; TEM (Whittington et al. 2020) separates a structure code from content.
 
 ## Questions for Allen
 
-- Is C-given acceptable as the check, as the given cube was for v1.0?
-- Is the consistency loss acceptable? It teaches "arrows add up" but never gives the right positions. The stronger
-  alternative, supervising positions with the true corners, would be teaching the answer.
-- k = 3 as the main canvas and k = 2 as the "paper" arm, or the other way round?
+- The one built-in choice: "find" returns coordinates and "look at" takes them. Is that acceptable as the minimum that
+  makes it a space? (Without it, the positions could only be used through ink, and the canvas would be one more
+  memory.)
+- The arms: five, with the pool-hidden pair (W-exam vs canvas-exam) as the main test. Keep all five, or drop the
+  plain canvas arm to save about 2.5 h?
+- Size: 32 x 32 with 16 ink channels, or smaller / larger?
+- glance at 8 x 8: coarse enough to be cheap, fine enough to show a cube's outline?
 
-## Blind review of draft 1 (2026-12-31 night) and what changed
+## Blind review of draft 3 (2026-12-31 night) and what changed
 
-Applied: PAIR is not linear, so it becomes a negative control and the claim is dropped (must-fix 1). Exact projection
-in float64 instead of a penalty mu (must-fix 2). Shown facts only in C-given, with the inked version as its own arm and
-the residual logged (must-fix 3). C-noadd gets its own consistency loss (should-fix 1). Canvas features into the gates
-and the "whether" wording corrected (should-fix 2). Mixture NLL, log-mixture to run_rows and the ink commit, initial
-gate biases, a and m tracked (should-fix 3). All seeds same sign and UNDO in the primaries (should-fix 4). Consistency
-weight and margin chosen on dev (should-fix 5). Notes applied: overrides respected; fixed random sketch for C-given;
-58 T1 runs and the 65/66 arm lists. Not changed: the 8-vs-24 candidate set (minor, shared with the control).
+Applied: shown facts read then draw in event order, scratch facts serially by confidence if affordable (must-fix 1);
+scrambled canvas replaces the bag as the geometry control (must-fix 2); the cube measure is a per-episode affine fit
+against a shuffled null (must-fix 3); fact-level measures and a stated pos(stone) (should-fix 4); W-exam arm and
+canvas-exam minus W-exam as primary 1 (should-fix 5); mark input = [token ; read], ov_mark hook (should-fix 6);
+strength vs correctness logged (should-fix 7); canvas swap and translation tests (should-fix 8); one canvas read per
+read, time measured first, 2C timing for the estimate (should-fix 9); zero-initialised output, norm logged, size cap
+(should-fix 10); notes on BatchNorm and the W-only evaluation.
 
 Before code: this draft goes to Allen. Before the numbers count: a blind review of the code.

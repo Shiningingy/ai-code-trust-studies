@@ -1794,3 +1794,16 @@ Side run started the same night: Qwen3-4B-Thinking-2507 on the first 10 puzzles 
 16k thinking budget, batch 2 (run_qwen.py now takes the model from LLM_MODEL; forced answers read the context in
 1024-token chunks, identical to generate on 6 smoke contexts, check_force.py; blind code review: nothing serious,
 notes on parsing to handle in the analysis).
+
+His correction to CANVAS_DRAFT_DESIGN.md draft 2, recorded by Claude from Allen's own words (2026-12-31 ~22:40): no
+limitations on the canvas; it is just something to draw a draft on. The design purpose is to expose the model to a
+geometric representation. What to draw, where, and how to read it is the model's task to figure out, including the
+meaning of the final shape and how to interpret it. (So: no built-in vector addition, no consistency loss, no given
+solve. Draft 3 follows.)
+
+CANVAS_DRAFT_DESIGN.md draft 4 (draft 3 + blind review: shown facts read then draw in event order; a scrambled canvas
+replaces the bag as the geometry control; per-episode affine fit for "is it a cube"; W-exam vs canvas-exam as the main
+pair). His question, recorded by Claude from Allen's own words: can a look return everything on the canvas, or does
+the model decide where to look? Answer: "look at" is where the model chooses; "find" scans everything but returns only
+the best match. Added a third read, "glance": a coarse whole-canvas map shared by all readers, the only view of the
+shape as a whole (peripheral vision vs fixation).

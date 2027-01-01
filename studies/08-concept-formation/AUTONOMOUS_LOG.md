@@ -1819,7 +1819,7 @@ His decisions on CANVAS_DRAFT_DESIGN.md draft 4, recorded by Claude from Allen's
    potions = 16 facts) would mean changing the fixed 48 facts in pool_common, ink_common, model_pool and tests 65-69,
    so it is not for tonight; it stays an option if the cube drawings are hard to read.
 
-## Entry 23 (2026-12-31 ~23:40): round 3A built and queued (CANVAS_DRAFT_DESIGN.md draft 4, his decisions ~22:50)
+## Entry 23 (2026-12-31 ~23:00): round 3A built and queued (CANVAS_DRAFT_DESIGN.md draft 4, his decisions ~22:50)
 
 Code: model_canvas.py (CanvasPool: draw / glance / find / look at), two no-op hooks in model_ink.think (_after_shown,
 _after_commit) and the five arms (c-base, canvas, W-exam, canvas-exam, scrambled-exam); 57_ink_train.py gains full
@@ -1835,3 +1835,17 @@ Stated limit: scratch entries committed in the same round draw together (no seri
 The Qwen3-4B run was stopped at 22:52 to free the card (2 rows written, both natural finishes and right; the second
 batch had run 28 min at 16k context); to be resumed another time.
 Blind code review runs in parallel with the queue; if it finds a must-fix, the affected runs are redone.
+
+His decision, recorded by Claude from Allen's own words (2026-12-31 ~23:05): the 3D cube world is good, no need to
+change it; square problems can be solved in the cube world as well. His question: how is the canvas made accessible
+to the model, and does training include how to use it? Claude's answer: not a tool call; it is part of the forward
+pass (every written fact draws one mark, every read glances and does find/look twice, the output starts at zero),
+and using it is learned only through the answer loss, with gradients flowing back through the reads into where and
+what was drawn. Limits named for a later round: one mark per written fact, no lines, no erasing, no drawing steps of
+its own.
+
+Qwen3-4B-Thinking-2507, the 2 rows written before the stop (both "min", both natural finishes at 6.1-7.0k tokens, both
+right): long rule-reading first (55 and 41 "Wait"), correctly reads "set", not toggle (DeepSeek read XOR in 95/120);
+then an algebraic drawing (pebble = (x0, x1, x2), garden = (1, x1, x2), marble = (x0, 0, x2), forest = (1, 0, x2),
+checked with concrete values); then commutation as the check ("since p4 and p6 affect different bits, the order of
+application doesn't matter"). "parallel" and "square" never appear. Two easy items only; not a result.

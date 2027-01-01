@@ -1980,3 +1980,21 @@ What the partial trace shows:
 - "square", "parallel", "cube", "coordinate", "draw" all 0; "graph" 2.
 Reading: the reference did not mislead it about the worlds; it was used late and as evidence for one property
 (commutation), found supportive, and still not trusted to transfer. One item, one sample, cut before the end.
+
+## Entry 26 (2027-01-01 ~12:55): a drawing canvas for the VL model, with a notepad control (his go, ~13:30 his time)
+His question after entry 25: "does the model still try to draw something? and should we give it our canvas?" Answer
+given: in the VL traces the "drawing" is only an edge list (stones as nodes, potions as edges), and the text model did
+the same in the no-algebra run, so it is not VL-specific; no trace ever places stones at positions. He agreed to build
+a canvas loop while he rests (2-3 h), torchvision allowed if needed (not needed: image input goes through the PIL
+image processor, pads expanded by hand as the processor does).
+research/qwen_square/run_draw.py: same puzzle and rules-unknown prompt as run_one `unknown`; arm `draw` may end a reply
+with <draw> dot/arrow/text/clear commands on a 0-10 canvas, rendered to a 512 px PNG and shown back as an image; arm
+`note` may end a reply with <note> lines, shown back as text. Identical budgets (16000 total, 8000 per turn, 6 turns),
+nudge text and seeds; earlier thinking is kept in the context for both arms (the chat template would drop it).
+Blind review (no must-fix; multi-turn format matches the chat template apart from the kept thinking; pad counts and
+pixel order verified). Applied: "a square with coordinates" -> "a canvas with coordinates" (the word square appeared
+in the draw arm only); the forced final answer now keeps the images (greedy generate for both arms, instead of the
+text-only force); no interior grid (a grid invites corner placements); NaN/inf and off-canvas commands are rejected
+and reported back; labels kept inside the image; reversed arrows offset so opposite potions do not overprint; tolerant
+command parsing (list markers, commas, parentheses, case); a prose quote of the tags is not taken as a block; forced
+reply capped by the budget and counted; a reply with both a block and an answer is recorded as such.

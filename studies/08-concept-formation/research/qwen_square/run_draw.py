@@ -30,6 +30,8 @@ import time
 import torch
 from PIL import Image, ImageDraw, ImageFont
 
+from vl_gen import VLGen
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("rq", os.path.join(HERE, "run_qwen.py"))
 R = importlib.util.module_from_spec(spec)
@@ -183,40 +185,60 @@ def main():
     ip = AutoImageProcessor.from_pretrained(R.MODEL, backend="pil")
     model = AutoModelForImageTextToText.from_pretrained(R.MODEL, dtype=torch.bfloat16).to(DEV).eval()
     pad_id = tok.convert_tokens_to_ids("<|image_pad|>")
+    VG = VLGen(model, tok, torch.device(DEV))                    # own loop: chunked context read, memory cap (vl_gen.py)
+    sgen = torch.Generator(device=torch.device(DEV)).manual_seed(seed)
+    smp = dict(temperature=R.SAMPLE["temperature"], top_k=R.SAMPLE.get("top_k"), top_p=R.SAMPLE["top_p"])
     text = "<|im_start|>user\n" + prompt + "<|im_end|>\n<|im_start|>assistant\n<think>\n"
     images, pix, grids = [], [], []
     canvas, notepad = Canvas(), []
     turns, used, answer, t0 = [], 0, None, time.time()
-    torch.manual_seed(seed)
 
-    def gen(txt, n, greedy=False):
+    def gen(txt, n, greedy=False, stream=None):
         parts = txt.split(IMG)
         assert len(parts) == len(images) + 1
         full = parts[0]
         for k, g in enumerate(grids):                                       # expand pads as the processor does
             full += "<|vision_start|>" + "<|image_pad|>" * int(g.prod() // ip.merge_size ** 2) + "<|vision_end|>" + parts[k + 1]
-        enc = tok([full], return_tensors="pt").to(DEV)
-        kw = {}
-        if images:
-            kw = dict(pixel_values=torch.cat(pix).to(DEV, torch.bfloat16), image_grid_thw=torch.stack(grids).to(DEV))
-            assert int((enc["input_ids"] == pad_id).sum()) == sum(int(g.prod() // ip.merge_size ** 2) for g in grids)
-        with torch.no_grad():
-            smp = dict(do_sample=False) if greedy else R.SAMPLE
-            g = model.generate(**enc, **kw, max_new_tokens=n, pad_token_id=tok.pad_token_id, **smp)
-        new = g[0][enc["input_ids"].shape[1]:]
+        ids = tok([full], return_tensors="pt")["input_ids"]
+        assert int((ids == pad_id).sum()) == sum(int(g.prod() // ip.merge_size ** 2) for g in grids)
+        fh = open(stream, "a", encoding="utf-8") if stream else None
+        buf = []
+
+        def on_tok(t):
+            if fh:
+                buf.append(t)
+                if len(buf) >= 16:
+                    fh.write(tok.decode(buf, skip_special_tokens=True))
+                    fh.flush()
+                    buf.clear()
+        new, _ = VG.run(ids, pix, grids, max_new=n, sample=None if greedy else smp, seed_gen=sgen, on_token=on_tok)
+        if fh:
+            fh.write(tok.decode(buf, skip_special_tokens=True))
+            fh.close()
         return tok.decode(new, skip_special_tokens=True), len(new)
+
+    def save(final=False, **extra):
+        rs = dict(arm=arm, seed=seed, prompt=prompt, answer_true=p["answer"], D=p["D"], n_tokens=used,
+                  n_turns=len(turns), minutes=round((time.time() - t0) / 60, 1), device=DEV, finished=final,
+                  turns=turns, transcript=text, **extra)
+        json.dump(rs, open(os.path.join(outdir, "result.json"), "w", encoding="utf-8"), indent=1)
+        return rs
 
     for turn in range(max_turns):
         n = min(per_turn, total - used)
         if n <= 200:
             break
-        out, k = gen(text, n)
+        live = os.path.join(outdir, "turn%d.txt" % turn)
+        open(live, "w", encoding="utf-8").close()
+        out, k = gen(text, n, stream=live)
         used += k
         think_forced = "</think>" not in out
         k2 = 0
         if think_forced and total - used > 50:                             # let it still write a reply (and a drawing)
             out += "\n</think>\n\n"
-            more, k2 = gen(text + out, min(1200, total - used))
+            with open(live, "a", encoding="utf-8") as fh:
+                fh.write("\n</think>\n\n")
+            more, k2 = gen(text + out, min(1200, total - used), stream=live)
             out += more
             used += k2
         text += out
@@ -240,6 +262,7 @@ def main():
                         notepad.append(ln)
                 rec.update(notepad=list(notepad))
         turns.append(rec)
+        save()
         print("turn", turn, "tokens", k + k2, "think_forced", think_forced, "commands", None if cmds is None else len(cmds),
               "answer", ans, flush=True)
         if ans:
@@ -261,10 +284,7 @@ def main():
         closing = "" if text.rstrip().endswith("</think>") else "\n</think>\n\n"          # text-only)
         forced, _ = gen(text + closing + "Answer:", 12, greedy=True)
         answer = R.parse("</think>Answer:" + forced)
-    res = dict(arm=arm, seed=seed, prompt=prompt, answer_true=p["answer"], D=p["D"], parsed=answer, forced_tail=forced,
-               correct=(answer or "").lower() == p["answer"].lower(), n_tokens=used, n_turns=len(turns),
-               minutes=round((time.time() - t0) / 60, 1), device=DEV, turns=turns, transcript=text)
-    json.dump(res, open(os.path.join(outdir, "result.json"), "w", encoding="utf-8"), indent=1)
+    res = save(final=True, parsed=answer, forced_tail=forced, correct=(answer or "").lower() == p["answer"].lower())
     print(name, "answer", answer, "correct", res["correct"], "turns", len(turns), "tokens", used, "minutes",
           res["minutes"], flush=True)
 

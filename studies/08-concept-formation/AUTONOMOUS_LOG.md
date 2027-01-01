@@ -1998,3 +1998,19 @@ text-only force); no interior grid (a grid invites corner placements); NaN/inf a
 and reported back; labels kept inside the image; reversed arrows offset so opposite potions do not overprint; tolerant
 command parsing (list markers, commas, parentheses, case); a prose quote of the tags is not taken as a block; forced
 reply capped by the budget and counted; a reply with both a block and an answer is recorded as such.
+
+## Entry 27 (2027-01-01 ~13:55): the reference-world run, complete
+Rerun on the GPU after his PC restart (runs/q3vl4_one_ref_h12000.json; the crashed trace kept as *_crashed.txt). Same
+seed on the same GPU: the crashed trace is an exact prefix of the new one (36608 characters identical), so the rerun
+simply continued it. Result: no natural finish (12000 tokens, 67.6 min); forced answer forest (right), so again not a
+finished argument.
+After the point where the first run died, it went back to the reference world as a test bed and found BOTH kinds of
+case: candle with qa/qe commutes (both orders -> anchor), and then a counterexample, anchor with qb/qe: qb then qe ->
+candle -> anchor, qe then qb -> anchor -> candle, "so order matters". Both checks are correct: in this world qb and qe
+act on the same axis with opposite values, and such a pair does not commute; potions on different axes do. So the
+reference gave it true, mixed evidence, and it drew the true local conclusion. What it never found is the condition
+that separates the two cases (which pairs commute), which is exactly the structure the puzzle needs: p4 and p6 are on
+different axes, as the new stone forest (neither garden nor marble) shows. It ended leaning to forest by "both paths
+should give forest" and by a surface analogy ("marble is like garden"), and was still undecided at the budget.
+Counts: "example" 91, "commut" 6, "order matters" 6, "inverse" 8; "square", "parallel", "cube", "coordinate", "draw"
+0; "graph" 2. One item, one sample.

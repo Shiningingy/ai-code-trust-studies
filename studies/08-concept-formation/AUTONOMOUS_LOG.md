@@ -2065,3 +2065,23 @@ Qwen3-VL native-tool run (draw s0, in progress at 17:42): ~9k tokens of thinking
 call AFTER the thinking: a vertical chain on the left edge with "pebble + p4 -> garden" and "pebble + p6 -> marble"
 drawn on the SAME arrow (0,0)->(0,1), i.e. garden and marble at one place, the picture of its wrong reasoning, plus
 the text "Answer: garden". The rendered canvas went back to it; its next segment is running.
+
+## Entry 30 (2027-01-01 ~18:15): his reading of the day, and Claude takes the exam
+His words, recorded by Claude from Allen's own words: "I think we now do have something clear, like something we keep
+going around, there is a center and that's what I'm interested at." (after the discussion of why language models
+prefer algebra, VLMs as a one-way image->text link, ViTs, and diffusion models as the generative/imagery direction; the
+day's runs: the small model's canvas used as memory but not as geometry, LLMs solving the square only through
+commutation, tools used only after the thinking, and Sonnet not using a draft at all on an easy item).
+Correction recorded (Claude, ~17:58): Claude first said commutation "does not always hold, so the models were lucky";
+an exhaustive check over the cube shows every non-degenerate square (4 distinct stones) commutes (48/48); completing a
+square goes wrong only in degenerate shapes (a potion that leaves a stone unchanged: 24; a step undone: 24). So the
+models' commutation is valid on this item; none stated the reason (4 distinct stones -> different axes).
+Claude takes the small model's exam (research/sonnet_exam/; his go: "go play with sonnet", API credit): the exact 58/70
+items with per-episode word names; blind review: ground truth and alignment recomputed independently (0 mismatches),
+no leak; must-fix applied (answer lines must be whole "Q<n>: <stone>" lines, else equation lines like "Q1: x + p4 -> y"
+score the question's own stone, which is the right answer for every STAYS/PSTAY/SIDE/CNT_S item); cut-off/refused rows
+excluded; atomic writes; config checked on resume; the export's cube check now requires each (axis, value) used once.
+Pilot, Sonnet 5.6, effort medium, told the cube rules (RULES), 50 rows with a depth>=2 item: 118/118 depth>=2 items
+right (small model on the same items: c-base 0.886, W-exam 0.758, canvas-exam 0.814; PAIR 11/11 vs 0.545); ~1400
+output tokens per row, $0.77. Told the rules, the exam is a logic puzzle; the fair contrast is without the rules.
+Running: all 422 rows with a depth>=2 item, rules and norules (run_one's UNKNOWN paragraph).

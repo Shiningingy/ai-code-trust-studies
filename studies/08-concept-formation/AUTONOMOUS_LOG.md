@@ -1890,3 +1890,27 @@ His ideas after the three Qwen runs, recorded by Claude from Allen's own words (
    as the knowledge base, with a reasoning core implanted into it. Related to his earlier idea: if our model needs a
    basic level of intelligence, why not connect it to an LLM to accelerate that.
 His choice (~00:25): run only the rules-unknown prompt on Qwen3-VL-4B-Thinking (queued after the download, CPU).
+Qwen3-VL-4B-Thinking, rules-unknown variant (runs/q3vl4_one_unknown_h12000.json/.txt; finished 2027-01-01 02:41):
+no natural finish; it used the whole 12000-token budget (128.5 min on CPU); the forced answer is forest (right), so
+the "right" comes from the forced tail, not from a finished argument. Route: treats potions as stone-dependent
+functions; at about 0.2 of the trace it draws the facts as a directed graph in text ("stones as nodes and potions as
+edges": pebble -> garden (p4), pebble -> marble (p6), garden -> forest (p6)) but never closes the missing edge into a
+square ("square" 0, "parallel" 0, "draw" 0, "diagram" 0, "coordinat" 0, "cube" 0); it tests candidates by
+elimination (garden is ruled out because pebble + p4 = marble + p4 would force pebble = marble, a correct but unstated
+assumption that potions are one-to-one); at about 0.38 it reaches the commutation route (marble + p4 = pebble + p6 +
+p4 = pebble + p4 + p6 = forest, "if the operations are commutative"), then keeps rejecting and returning to it
+("commut" 9, "order" 34, "assume" 19), once with the false claim "according to the facts, it does matter". Compared
+with Qwen3-4B-Thinking-2507 on the same prompt (commutation as a stated assumption, natural finish in 5585 tokens):
+same idea, reached later and never committed to; the graph picture appears but does not lead to the geometric
+reading. Against his hypothesis 1: through the text channel, joint image training did not bring a visual/geometric
+solution here. One item, one sample, temperature 1.0 (the VL model's shipped setting) against 0.6 for the text model,
+so the longer wandering may partly be sampling.
+
+Round 3A, seed-0 and partial seed-1 numbers as of 02:40 (final exam line, batch 10000; per-rule analysis still to run):
+  c-base s0 inferred 0.959 d>=2 0.917 | s1 0.955 / 0.907   (pool entries visible at the exam, not a memory test)
+  W-exam s0 0.891 / 0.780 | s1 0.891 / 0.770                (pool hidden at exam, no canvas)
+  canvas-exam s0 0.920 / 0.847                               (pool hidden, canvas readable)
+  scrambled-exam s0 0.905 / 0.820                            (pool hidden, canvas cells permuted before reading)
+Seed 0 only: canvas-exam beats W-exam (+0.029 / +0.067) and beats scrambled-exam (+0.015 / +0.027), so the canvas
+carries exam information and some of it depends on the cell layout; the scrambled arm keeps most of the gain, so much
+of it is not geometric. Seed 1 and the per-rule SQUARE/UNDO split decide the primaries; canvas s0 is training now.

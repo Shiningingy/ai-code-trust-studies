@@ -1953,3 +1953,30 @@ one or two dense green clusters plus the canvas corners, with stronger marks (0.
 0.433. With the pool present the canvas is not needed (primary 3 is flat), so what it draws there is free to differ
 between seeds. Across all six canvas models the cube fit sits 0.04-0.06 above its shuffled null, small and in
 16 episodes each; no model draws a cube.
+
+## Entry 25 (2027-01-01 ~12:45): VL model with a complete reference world (his idea; run cut by a GPU fault)
+His request (~10:45): the same square question on Qwen3-VL-4B-Thinking, but with a full episode as reference:
+"<full episode>, given <three facts>, what is the answer to <question>". Built as run_one.py variant `ref`:
+rules-unknown paragraph, then "Here is a complete example from another puzzle world of the same kind, with different
+stones and potions. It lists every stone with every potion:" + all 48 facts of a fresh world (8 stone words disjoint
+from the puzzle's world; potions named qa..qf so no digit is shared with p4/p6; shuffled), then "Now a new world with
+its own stones and potions. Given these facts: ..." and the usual question. Same sampling (temperature 1.0, seed 0),
+budget 12000, run on the GPU (cuda:1; new DEVICE env). Not blind-reviewed (a prompt variant, one trace; asserts check
+the disjoint words).
+The run died at 12:27 after about 36.6k characters (roughly 10k tokens) with "hipModuleUnload failed: unspecified
+launch failure", a GPU driver fault; his computer lagged badly during the run and the Claude session restarted. So
+there is no final answer; runs/q3vl4_one_ref_h12000.txt holds the partial trace (no .json).
+What the partial trace shows:
+- It knew the two worlds are separate: it calls the reference "the example" and the puzzle "the new world" and never
+  maps a reference stone or potion onto a puzzle one ("correspond" 1, "map" 12, mostly about potions as maps).
+- It copied out all 48 reference facts early (about 0.05-0.09 of the trace), then reasoned almost only about the three
+  puzzle facts for most of the trace, with the same loop as the rules-unknown run: order matters? "p4 then p6 gives
+  F; p6 then p4 unknown"; "the transformations are not commutative" (stated at about 0.53, not derived).
+- At about 0.90 it finally used the reference as a test bed: "In the example, is there a case where commutativity
+  holds?" It checked apple with qa/qb (both orders -> pillow) and anchor with qb/qd (both orders -> rocket, correct),
+  then a same-potion case. Two correct confirmations; it did not go on to ask whether commutation always holds there,
+  and did not carry it over ("it's not necessarily true"), then drifted to garden by a surface analogy ("marble is
+  like the output of p6 on pebble, so p4 turns it to what p4 turns pebble to") when the fault hit.
+- "square", "parallel", "cube", "coordinate", "draw" all 0; "graph" 2.
+Reading: the reference did not mislead it about the worlds; it was used late and as evidence for one property
+(commutation), found supportive, and still not trusted to transfer. One item, one sample, cut before the end.

@@ -1,7 +1,7 @@
 3a_c-base_s0           depth>=2 0.9174 (training log 0.917)
 3a_c-base_s1           depth>=2 0.9071 (training log 0.907)
 3a_canvas_s0           depth>=2 0.9221 (training log 0.922)
-not finished (left out): 3a_canvas_s1
+3a_canvas_s1           depth>=2 0.9062 (training log 0.906)
 3a_W-exam_s0           depth>=2 0.7795 (training log 0.780)
 3a_W-exam_s1           depth>=2 0.7702 (training log 0.770)
 3a_canvas-exam_s0      depth>=2 0.8471 (training log 0.847)
@@ -14,11 +14,11 @@ Items: scored exam facts, depth >= 2: 1066; SQUARE+UNDO with n_der = 1: 298; oth
 PRIMARIES (gap = first - second; episode bootstrap of the seed mean, 2000 draws)
   1. SQ+UNDO n_der=1: canvas-exam - W-exam       +0.124 [+0.083, +0.166]  seeds s0 +0.161 s1 +0.087  n 298 (85 ep)  PASSES (weak: 2 seeds)
   2. SQ+UNDO n_der=1: canvas-exam - scrambled    +0.039 [-0.003, +0.078]  seeds s0 +0.064 s1 +0.013  n 298 (85 ep)  unresolved (CI includes 0)
-  3. inferred (depth>=1): canvas - c-base        +0.001 [-0.007, +0.009]  seeds s0 +0.001  n 2888 (271 ep)  no cost detected (CI lower bound -0.007; no margin pre-registered)  [seed 1 missing]
+  3. inferred (depth>=1): canvas - c-base        -0.000 [-0.006, +0.006]  seeds s0 +0.001 s1 -0.002  n 2888 (271 ep)  no cost detected (CI lower bound -0.006; no margin pre-registered)
 
 Secondary / checks
-  SQ+UNDO n_der=1: canvas - c-base               +0.007 [-0.031, +0.045]  seeds s0 +0.007  n 298 (85 ep)  
-  all depth>=2: canvas - c-base                  +0.005 [-0.015, +0.025]  seeds s0 +0.005  n 1066 (137 ep)  
+  SQ+UNDO n_der=1: canvas - c-base               +0.002 [-0.029, +0.031]  seeds s0 +0.007 s1 -0.003  n 298 (85 ep)  
+  all depth>=2: canvas - c-base                  +0.002 [-0.013, +0.015]  seeds s0 +0.005 s1 -0.001  n 1066 (137 ep)  
   other rules n_der=1: canvas-exam - W-exam      +0.011 [-0.010, +0.030]  seeds s0 +0.016 s1 +0.005  n 376 (117 ep)  
   other rules n_der=1: canvas-exam - scrambled   -0.004 [-0.022, +0.015]  seeds s0 +0.003 s1 -0.011  n 376 (117 ep)  
   SQ+UNDO n_der=1: scrambled - W-exam            +0.086 [+0.045, +0.126]  seeds s0 +0.097 s1 +0.074  n 298 (85 ep)  
@@ -27,11 +27,11 @@ Secondary / checks
   all depth>=2: scrambled - W-exam               +0.036 [+0.019, +0.053]  seeds s0 +0.040 s1 +0.032  n 1066 (137 ep)  
 
 Accuracy per rule, depth >= 2 (seed mean; per seed in brackets)
-  STAYS   n   58 | c-base 1.000 (1.000 1.000)  canvas 1.000 (1.000)  W-exam 0.966 (0.983 0.948)  canvas-exam 1.000 (1.000 1.000)  scrambled-exam 0.974 (1.000 0.948)
-  PSTAY   n   95 | c-base 0.932 (0.937 0.926)  canvas 0.926 (0.926)  W-exam 0.884 (0.895 0.874)  canvas-exam 0.895 (0.926 0.863)  scrambled-exam 0.905 (0.916 0.895)
-  SIDE    n  333 | c-base 0.938 (0.946 0.931)  canvas 0.949 (0.949)  W-exam 0.866 (0.889 0.844)  canvas-exam 0.883 (0.889 0.877)  scrambled-exam 0.878 (0.892 0.865)
-  CNT_S   n   57 | c-base 0.965 (0.947 0.982)  canvas 0.982 (0.982)  W-exam 0.930 (0.965 0.895)  canvas-exam 0.886 (0.877 0.895)  scrambled-exam 0.965 (0.965 0.965)
-  UNDO    n  181 | c-base 0.898 (0.912 0.884)  canvas 0.917 (0.917)  W-exam 0.663 (0.641 0.685)  canvas-exam 0.785 (0.812 0.757)  scrambled-exam 0.749 (0.746 0.751)
-  SQUARE  n  246 | c-base 0.874 (0.874 0.874)  canvas 0.874 (0.874)  W-exam 0.691 (0.683 0.699)  canvas-exam 0.758 (0.772 0.744)  scrambled-exam 0.722 (0.724 0.720)
-  PAIR    n   96 | c-base 0.844 (0.854 0.833)  canvas 0.875 (0.875)  W-exam 0.568 (0.562 0.573)  canvas-exam 0.677 (0.771 0.583)  scrambled-exam 0.641 (0.667 0.615)
-  SQ+UNDO n_der=1 n  298 | c-base 0.867 (0.872 0.862)  canvas 0.879 (0.879)  W-exam 0.644 (0.631 0.658)  canvas-exam 0.768 (0.792 0.745)  scrambled-exam 0.730 (0.728 0.732)
+  STAYS   n   58 | c-base 1.000 (1.000 1.000)  canvas 1.000 (1.000 1.000)  W-exam 0.966 (0.983 0.948)  canvas-exam 1.000 (1.000 1.000)  scrambled-exam 0.974 (1.000 0.948)
+  PSTAY   n   95 | c-base 0.932 (0.937 0.926)  canvas 0.932 (0.926 0.937)  W-exam 0.884 (0.895 0.874)  canvas-exam 0.895 (0.926 0.863)  scrambled-exam 0.905 (0.916 0.895)
+  SIDE    n  333 | c-base 0.938 (0.946 0.931)  canvas 0.946 (0.949 0.943)  W-exam 0.866 (0.889 0.844)  canvas-exam 0.883 (0.889 0.877)  scrambled-exam 0.878 (0.892 0.865)
+  CNT_S   n   57 | c-base 0.965 (0.947 0.982)  canvas 0.965 (0.982 0.947)  W-exam 0.930 (0.965 0.895)  canvas-exam 0.886 (0.877 0.895)  scrambled-exam 0.965 (0.965 0.965)
+  UNDO    n  181 | c-base 0.898 (0.912 0.884)  canvas 0.901 (0.917 0.884)  W-exam 0.663 (0.641 0.685)  canvas-exam 0.785 (0.812 0.757)  scrambled-exam 0.749 (0.746 0.751)
+  SQUARE  n  246 | c-base 0.874 (0.874 0.874)  canvas 0.868 (0.874 0.862)  W-exam 0.691 (0.683 0.699)  canvas-exam 0.758 (0.772 0.744)  scrambled-exam 0.722 (0.724 0.720)
+  PAIR    n   96 | c-base 0.844 (0.854 0.833)  canvas 0.849 (0.875 0.823)  W-exam 0.568 (0.562 0.573)  canvas-exam 0.677 (0.771 0.583)  scrambled-exam 0.641 (0.667 0.615)
+  SQ+UNDO n_der=1 n  298 | c-base 0.867 (0.872 0.862)  canvas 0.869 (0.879 0.859)  W-exam 0.644 (0.631 0.658)  canvas-exam 0.768 (0.792 0.745)  scrambled-exam 0.730 (0.728 0.732)

@@ -1943,3 +1943,13 @@ on depth >= 2 (must-fix); primaries 1-2 pass only in the positive direction; ful
 a stale per-item cache is dropped when the checkpoint is newer and a log mismatch now stops the script; the checkpoint
 folder is fixed to the training default. Primaries 1-2 unchanged. Primary 3 now: canvas - c-base +0.001
 [-0.007, +0.009], seed 0 only, no cost detected (no margin was pre-registered).
+3a_canvas_s1 finished at 10:24 (resumed at batch 2947; 69 min). Round 3A is complete (10/10). Final primaries
+(decide_3a.txt): 1 passes (+0.124 [+0.083, +0.166], s0 +0.161 s1 +0.087); 2 unresolved (+0.039 [-0.003, +0.078]);
+3 no cost detected: canvas - c-base on inferred items -0.000 [-0.006, +0.006], s0 +0.001 s1 -0.002.
+Seed-1 layouts (research/canvas_layout/): canvas-exam s1 and scrambled-exam s1 repeat the start-stone slots
+(same-stone distance 0.064 / 0.086 of all; shuffled 1.00) and no cube (affine R2 0.485 / 0.468 vs 0.43 shuffled).
+canvas s1 (pool visible at the exam) is the exception: start-stone clustering only 0.60; it piles most marks into
+one or two dense green clusters plus the canvas corners, with stronger marks (0.24 vs 0.10 in s0); affine R2 0.487 vs
+0.433. With the pool present the canvas is not needed (primary 3 is flat), so what it draws there is free to differ
+between seeds. Across all six canvas models the cube fit sits 0.04-0.06 above its shuffled null, small and in
+16 episodes each; no model draws a cube.

@@ -1914,3 +1914,25 @@ Round 3A, seed-0 and partial seed-1 numbers as of 02:40 (final exam line, batch 
 Seed 0 only: canvas-exam beats W-exam (+0.029 / +0.067) and beats scrambled-exam (+0.015 / +0.027), so the canvas
 carries exam information and some of it depends on the cell layout; the scrambled arm keeps most of the gain, so much
 of it is not geometric. Seed 1 and the per-rule SQUARE/UNDO split decide the primaries; canvas s0 is training now.
+
+## Entry 24 (2027-01-01 ~07:50): round 3A results (9 of 10 runs; review of the decision script pending)
+The queue stopped itself at 07:15 as planned. Finished: all arms for seed 0, and c-base, W-exam, canvas-exam,
+scrambled-exam for seed 1. 3a_canvas_s1 stopped at batch 2000 with a full checkpoint; rerun run_canvas_queue.py to
+resume it. 70_decide_3a.py (new; CPU; per-item arrays in output/stage_a/ink/tests_canvas/, text in decide_3a.txt):
+per-item depth>=2 accuracy reproduces every training log's final value.
+Primaries (SQUARE + UNDO with n_der = 1, 298 items, 85 episodes; episode bootstrap of the seed mean):
+  1. canvas-exam - W-exam        +0.124 [+0.083, +0.166]  s0 +0.161 s1 +0.087  -> passes (weak: 2 seeds)
+  2. canvas-exam - scrambled     +0.039 [-0.003, +0.078]  s0 +0.064 s1 +0.013  -> unresolved (CI includes 0)
+  3. canvas - c-base (all d>=2)  +0.005 [-0.015, +0.025]  s0 only             -> unresolved, seed 1 missing; no cost seen
+Checks: on the other rules (n_der = 1) canvas-exam - W-exam is +0.011 [-0.010, +0.030], so the memory gain sits in
+SQUARE/UNDO (and PAIR: 0.568 -> 0.677); scrambled - W-exam on SQUARE+UNDO is +0.086 [+0.045, +0.126], so most of the
+gain survives scrambling the cells. Reading (as the review of the build warned): the canvas works as a memory the
+exam can use when the pool is hidden, and the relational rules gain most from it; whether its geometry matters is not
+shown (primary 2 leans positive in both seeds but its CI touches 0).
+What it drew (research/canvas_layout/, 16 probe episodes each, exploratory): the marks cluster by START stone. The
+mean distance between marks of the same start stone is 0.06-0.10 of the mean distance between all marks (shuffled
+labels 1.00); by outcome stone 0.88-0.90, by potion 1.11. So each blob is one stone, holding its six facts: a slot
+per stone symbol. The eight stone positions are not a cube: affine R2 of stone position on its cube corner is
+0.49 / 0.40 / 0.40 (canvas-exam / canvas / scrambled-exam s0) against 0.43 for shuffled corners, and the offsets of
+a potion's moves are no more alike than shuffled (0.83-0.88 vs 0.87-0.89). Plots: output/stage_a/ink/3a_<tag>/canvas_dump.png.
+This explains why the scrambled arm keeps most of the gain: a slot-per-stone code needs identity, not neighbourhood.

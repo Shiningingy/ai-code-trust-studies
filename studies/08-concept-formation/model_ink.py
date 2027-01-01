@@ -165,6 +165,7 @@ class InkPool(PoolRounds):
         has_ov = ov_tok is not None
         ctx = self._begin(B, dev, want)
         if not no_ink:
+            self._after_shown(ctx, M, q0, fs, fp, o_emb, shown)       # round 3A hook (canvas); no-op here
             for t in range(1, self.T + 1):
                 if teach is None:
                     x, _ = self._read(ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, t)
@@ -210,6 +211,7 @@ class InkPool(PoolRounds):
                     b_new = conf
                     written = shown | scratch
                 o_emb = torch.where(commit[..., None], e_new, o_emb)
+                self._after_commit(ctx, commit, x, fs, fp, o_emb, t)   # round 3A hook (canvas); no-op here
                 if ov_beta is not None:                      # test only (63 T15): freeze a fact's beta, -1 = off
                     b_new = torch.where(ov_beta >= 0, ov_beta, b_new)
                 beta = torch.where(commit, b_new, beta)
@@ -254,6 +256,12 @@ class InkPool(PoolRounds):
     # hooks for round 2D (model_cmp.CompressPool); here exactly the 2C read over every written entry
     def _begin(self, B, dev, want):
         return {}
+
+    def _after_shown(self, ctx, M, q0, fs, fp, o_emb, shown):     # round 3A (model_canvas.CanvasPool)
+        pass
+
+    def _after_commit(self, ctx, commit, x, fs, fp, o_emb, t):    # round 3A (model_canvas.CanvasPool)
+        pass
 
     def _read(self, ctx, M, q0, fs, fp, o_emb, beta, written, wround, not_self, tau, want=False, bias=None):
         Kf, Vf = self.kv(fs, fp, o_emb)
@@ -305,8 +313,21 @@ for _a in ("teach-S", "teach-R"):                                       # same c
     ARMS[_a + "-cont"] = dict(ARMS[_a], left_of=_a)
 
 
+# round 3A (CANVAS_DRAFT_DESIGN.md draft 4): ink-S-softmax + a free draft canvas; built by model_canvas.CanvasPool
+for _name, _c in {"c-base": dict(on=False, exam_hide=False, scramble=False),
+                  "canvas": dict(on=True, exam_hide=False, scramble=False),
+                  "W-exam": dict(on=False, exam_hide=True, scramble=False),
+                  "canvas-exam": dict(on=True, exam_hide=True, scramble=False),
+                  "scrambled-exam": dict(on=True, exam_hide=True, scramble=True)}.items():
+    ARMS[_name] = dict(ARMS["ink-S-softmax"], canvas=_c)
+
+
 def build_ink(arm):
     k = ARMS[arm]
+    if "canvas" in k:
+        from model_canvas import CanvasPool
+        return CanvasPool(canvas=k["canvas"], read=k["read"], gs0=k.get("gs0", 10.0), gb0=k.get("gb0", -3.0),
+                          sel=k.get("sel", "soft"), extra=k.get("extra", ()), d=128, heads=4, rule="delta", hops=3)
     if "cmp" in k:
         from model_cmp import CompressPool
         return CompressPool(cmp=k["cmp"], read=k["read"], d=128, heads=4, rule="delta", hops=3)

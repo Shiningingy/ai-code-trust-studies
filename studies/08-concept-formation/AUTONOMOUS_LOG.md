@@ -1807,3 +1807,31 @@ pair). His question, recorded by Claude from Allen's own words: can a look retur
 the model decide where to look? Answer: "look at" is where the model chooses; "find" scans everything but returns only
 the best match. Added a third read, "glance": a coarse whole-canvas map shared by all readers, the only view of the
 shape as a whole (peripheral vision vs fixation).
+
+His decisions on CANVAS_DRAFT_DESIGN.md draft 4, recorded by Claude from Allen's own words (2026-12-31 ~22:50):
+1. "find" returning coordinates and "look at" taking them: good.
+2. Keep all five arms, but the runs must end around 07:30 on 2027-01-01 (he needs the GPU then for a while); set
+   reasonable checkpoints.
+3. Sizes fine, as long as what is drawn can be seen.
+4. Two seeds instead of three.
+5. Square problems first is a reasonable choice. Claude's note: the training episodes are full cube episodes (all
+   question types) and the evaluation leads with SQUARE (and UNDO) items. A square world (2-cube, 4 stones x 4
+   potions = 16 facts) would mean changing the fixed 48 facts in pool_common, ink_common, model_pool and tests 65-69,
+   so it is not for tonight; it stays an option if the cube drawings are hard to read.
+
+## Entry 23 (2026-12-31 ~23:40): round 3A built and queued (CANVAS_DRAFT_DESIGN.md draft 4, his decisions ~22:50)
+
+Code: model_canvas.py (CanvasPool: draw / glance / find / look at), two no-op hooks in model_ink.think (_after_shown,
+_after_commit) and the five arms (c-base, canvas, W-exam, canvas-exam, scrambled-exam); 57_ink_train.py gains full
+checkpoints every 500 batches and --resume; ink_common passes canvas records through; run_canvas_queue.py (two
+slots: one canvas arm at a time, about 8 GB, beside one small arm; seed 0 of every arm first; stops its own jobs at
+07:15 on 2027-01-01, his deadline 07:30; run again to continue). Plots: research/canvas_dump.py (CPU) and
+research/canvas_plot.py (system Python, which has matplotlib).
+Checks (research/canvas_smoke.py, CPU): c-base identical to ink-S-softmax with the same weights (max diff 0); every arm
+runs forward and backward; exam facts never draw; every shown fact draws at round 0; W-exam's exam read equals the
+W-only read; eval deterministic. Resume tested (20 + 10 batches). Timing (research/canvas_timing.py, bs 128):
+c-base 0.14 s/batch (about 24 min per 10k), canvas arms 0.47-0.49 s/batch (about 80 min), peak 8.0 GB.
+Stated limit: scratch entries committed in the same round draw together (no serial drawing within a round).
+The Qwen3-4B run was stopped at 22:52 to free the card (2 rows written, both natural finishes and right; the second
+batch had run 28 min at 16k context); to be resumed another time.
+Blind code review runs in parallel with the queue; if it finds a must-fix, the affected runs are redone.

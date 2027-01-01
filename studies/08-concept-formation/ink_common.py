@@ -75,6 +75,12 @@ def run_rows(model, eps, infos, rows, dev, kind, chunk=256, ov_tok=None, ov_roun
                 "wround": r["wround"], "top_tok": r["top_tok"], "top_p": r["top_p"], "beta": r["beta"]}
         if want:
             part["weights"] = torch.stack(r["weights"], 1).sum((1, 2))         # (B, g, f) summed over hops, heads
+        for k in ("mark_pos", "mark_ink", "mark_size", "mark_str", "mark_round", "canvas"):   # round 3A canvas
+            if k in r:
+                part[k] = r[k]
+        for k in ("canvas_norm", "pool_norm"):
+            if isinstance(r.get(k), float):
+                part[k] = torch.tensor([r[k]] * len(ch))
         for k, v in part.items():
             out.setdefault(k, []).append(v.cpu().numpy())
     return {k: np.concatenate(v) for k, v in out.items()}
@@ -102,6 +108,14 @@ def eval_exam(model, eps, infos, rows, dev, kind, rows_group=None, no_ink=False)
     res = run_rows(model, eps, infos, rows, dev, kind, no_ink=no_ink)
     right, sc, cr, fidx = exam_correct(res, infos, rows)
     out = {"n": int(sc.sum())}
+    for k in ("canvas_norm", "pool_norm"):                                   # round 3A canvas
+        if k in res:
+            out[k] = float(res[k].mean())
+    if "mark_round" in res:
+        mk = res["mark_round"] >= 0
+        out["marks per episode"] = float(mk.sum(1).mean())
+        out["mark strength"] = float(res["mark_str"][..., 0][mk].mean()) if mk.any() else None
+        out["mark size"] = float(res["mark_size"][..., 0][mk].mean()) if mk.any() else None
     m = sc & (cr >= 1)
     out["inferred(derive)"] = float(right[m].mean())
     for name, sel in (("depth>=2", cr >= 2), ("depth>=3", cr >= 3), ("depth1", cr == 1), ("depth2", cr == 2),

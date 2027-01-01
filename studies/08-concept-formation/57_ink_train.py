@@ -137,6 +137,8 @@ def main():
     pa.add_argument("--check-w", type=float, default=0.1)
     pa.add_argument("--hint-b", type=float, default=3.0)
     pa.add_argument("--hint-end", type=int, default=7500)
+    pa.add_argument("--ckpt-every", type=int, default=500, help="3A: full checkpoint (model, optimiser, rng) every N batches")
+    pa.add_argument("--resume", action="store_true", help="3A: continue from the tag's full checkpoint if it exists")
     args = pa.parse_args()
     kind = ARMS[args.arm]
     assert ("left_of" in kind) == bool(args.init), "a -left arm needs --init, and only a -left arm takes it"
@@ -156,8 +158,10 @@ def main():
     opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     cfg = dict(vars(args), kind=kind, n_params=sum(p.numel() for p in model.parameters()), torch=torch.__version__)
     json.dump(cfg, open(os.path.join(run_dir, "config.json"), "w"), indent=1)
-    log = open(os.path.join(run_dir, "metrics.jsonl"), "w")
     rng = np.random.default_rng(args.seed if args.data_seed is None else args.data_seed)
+    ckpt_path = os.path.join(args.cache_dir, args.tag + "_ckpt.pt")
+    resumed = args.resume and os.path.exists(ckpt_path)
+    log = open(os.path.join(run_dir, "metrics.jsonl"), "a" if resumed else "w")
     snap_at = {int(x) for x in args.snapshot_at.split(",") if x.strip()}
     t0, it = time.time(), 0
     hist = {k: [] for k in ("loss", "ev", "exam", "step", "gnorm", "wround", "steps_n", "read", "rule", "check",
@@ -166,6 +170,23 @@ def main():
     rng_c = np.random.default_rng(10_000 + args.seed)          # teach-Rc targets only (the data rng is untouched)
     gnorms = []
     wpr = []                                     # writes per round 0..T per sample (training batches)
+    if resumed:                                  # 3A: exact continuation (same data stream and optimiser state)
+        ck = torch.load(ckpt_path, map_location=dev, weights_only=False)
+        model.load_state_dict(ck["model"])
+        opt.load_state_dict(ck["opt"])
+        it = ck["it"]
+        rng.bit_generator.state = ck["rng"]
+        rng_c.bit_generator.state = ck["rng_c"]
+        torch.set_rng_state(ck["torch_cpu"].cpu())
+        torch.cuda.set_rng_state(ck["torch_cuda"].cpu(), dev)
+        gnorms = ck["gnorms"]
+        print("resumed %s at batch %d" % (args.tag, it), flush=True)
+
+    def save_ckpt():
+        torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "it": it, "rng": rng.bit_generator.state,
+                    "rng_c": rng_c.bit_generator.state, "torch_cpu": torch.get_rng_state(),
+                    "torch_cuda": torch.cuda.get_rng_state(dev), "gnorms": gnorms}, ckpt_path + ".tmp")
+        os.replace(ckpt_path + ".tmp", ckpt_path)
 
     def evaluate():
         row = {"batch": it, "minutes": round((time.time() - t0) / 60, 2)}
@@ -188,9 +209,14 @@ def main():
                                            "%.3f" % pr.get("T51 inf: ELIM", float("nan")),
                                            "%.3f" % pr.get("T51 open", float("nan")), pr["written acc"],
                                            pr["mean write round"], row["probe_w"]["depth>=2"]), flush=True)
+        if "canvas_norm" in pr:
+            print("          canvas read norm %.3f (pool %.3f)  marks/ep %.1f  strength %.3f  size %.2f" % (
+                pr["canvas_norm"], pr["pool_norm"], pr["marks per episode"], pr["mark strength"] or 0,
+                pr["mark size"] or 0), flush=True)
         model.train()
 
-    evaluate()
+    if not resumed:
+        evaluate()
     while it < args.batches:
         rf = args.repeat_frac if it < args.easy_steps else 0.0
         nb = make_batch(rng, args.bs, rf)
@@ -275,6 +301,8 @@ def main():
         if it % args.eval_every == 0:
             evaluate()
             torch.save(model.state_dict(), os.path.join(args.cache_dir, args.tag + ".pt"))
+        if it % args.ckpt_every == 0:
+            save_ckpt()
     if it % args.eval_every != 0:
         evaluate()
     torch.save(model.state_dict(), os.path.join(args.cache_dir, args.tag + ".pt"))

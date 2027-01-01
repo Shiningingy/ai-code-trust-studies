@@ -62,11 +62,12 @@ def user_prompt():
 
 def parse_call(seg):
     """The last <tool_call> JSON in a segment: (name, argument text) or (None, error)."""
-    m = re.findall(r"<tool_call>(.*?)</tool_call>", seg, re.S)
-    if not m:
+    i = seg.rfind("<tool_call>")                    # only the LAST opening tag (review: prose mentions before it)
+    j = seg.find("</tool_call>", i + 1) if i >= 0 else -1
+    if i < 0 or j < 0:
         return None, "no call"
     try:
-        c = json.loads(m[-1].strip())
+        c = json.loads(seg[i + len("<tool_call>"):j].strip())
         a = c.get("arguments", {})
         if isinstance(a, str):
             a = json.loads(a)
@@ -82,14 +83,14 @@ def main():
     total = int(sys.argv[3]) if len(sys.argv) > 3 else 16000
     max_calls = int(sys.argv[4]) if len(sys.argv) > 4 else 8
     p, prompt = user_prompt()
-    if os.environ.get("TEST_FORCE_TOOL"):              # smoke tests only: exercise the tool path (never in real runs)
+    if os.environ.get("TEST_FORCE_TOOL") == "1":              # smoke tests only: exercise the tool path (never in real runs)
         prompt += " Before answering, use the tool once."
     from transformers import AutoImageProcessor, AutoModelForImageTextToText, AutoTokenizer
     tok = AutoTokenizer.from_pretrained(R.MODEL)
     text = tok.apply_chat_template([{"role": "user", "content": [{"type": "text", "text": prompt}]}], tools=[TOOLS[arm]],
                                    tokenize=False, add_generation_prompt=True)
     assert text.endswith("<|im_start|>assistant\n<think>\n") and prompt in text
-    name = "%s_tool_%s_s%d" % (R.TAG, arm, seed) + ("_TEST" if os.environ.get("TEST_FORCE_TOOL") else "")
+    name = "%s_tool_%s_s%d" % (R.TAG, arm, seed) + ("_TEST" if os.environ.get("TEST_FORCE_TOOL") == "1" else "")
     outdir = os.path.join(HERE, "runs", name)
     os.makedirs(outdir, exist_ok=True)
     if os.environ.get("DRY"):
@@ -147,7 +148,7 @@ def main():
             break
         live = os.path.join(outdir, "seg%d.txt" % len(segs))
         open(live, "w", encoding="utf-8").close()
-        if os.environ.get("TEST_FORCE_TOOL") and not segs:   # smoke test only: a scripted first call
+        if os.environ.get("TEST_FORCE_TOOL") == "1" and not segs:   # smoke test only: a scripted first call
             arg = {"draw": {"commands": "dot 2 2 pebble\ndot 6 2 garden\narrow 2 2 6 2 p4"},
                    "note": {"lines": "pebble + p4 -> garden"}}[arm]
             out = "Let me use the tool.\n</think>\n\n<tool_call>\n" + json.dumps({"name": arm, "arguments": arg}) + "\n</tool_call>"

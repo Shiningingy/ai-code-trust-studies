@@ -2014,3 +2014,31 @@ different axes, as the new stone forest (neither garden nor marble) shows. It en
 should give forest" and by a surface analogy ("marble is like garden"), and was still undecided at the budget.
 Counts: "example" 91, "commut" 6, "order matters" 6, "inverse" 8; "square", "parallel", "cube", "coordinate", "draw"
 0; "graph" 2. One item, one sample.
+
+## Entry 28 (2027-01-01 ~17:45): memory crashes found and fixed; the canvas as a native tool
+His PC crashed twice during VL runs (12:27 with a game running; ~15:50 during run_draw). Cause found: transformers'
+generate() re-reading a long context in one pass (run_draw's forced reply at ~8300 tokens needed >16 GB) and, over
+long runs, allocator growth, with Windows letting PyTorch spill past the card's 16 GB into system memory (25.7 GB
+"allocated" in the OOM message) instead of failing. Speed check (short context 41 tok/s; GEMV ~970 GB/s; so the card
+is fine): tokens/s fall with context (38 -> 24 over 3000 tokens) in both generate() and our own loop, so the per-token
+growth is in the model's forward; only generate()'s reserved memory grew fast (10.5 GB at 3000 tokens vs 9.98).
+Static cache needs torch.compile/triton (not on Windows ROCm). Fix: vl_gen.py, our own loop (rope positions once,
+context read in 256-token chunks with image spans kept whole, explicit decode positions, memory cap 85% of the card so
+an overflow is an error, not a spill, empty_cache every 256 tokens). check_vl_gen.py: token-for-token equal to
+generate() greedily, text and two images, any chunk size; sampling reproducible. Also found: this transformers
+(5.27.1) needs mm_token_type_ids with images, which run_draw lacked (its first image turn would have failed).
+run_draw with the own loop (seed 0 draw, 7.9 min): 8000 tokens of thinking with no tool use, then, after the forced
+close, one drawing (all four stones and both potions as dots on one diagonal line, arrows along it) and the answer in
+the same reply, so the picture was never seen. note s0 and draw s1: thinking cut at 8000, long replies, no call; note
+s0 then hit the 85% cap at ~10k tokens (chunk 1024), an error, no crash. Thinking text: "canvas", "draw", "notepad",
+"tool" 0 times in all three; only the text edge list ("model it as a graph").
+His reading (~17:05): thinking until it stops is intended; why it draws at the end is interesting; tool use may be the
+harness's job. So: run_tool.py, the tool declared in the model's own function-calling format (system "# Tools" block
+from the chat template), the user prompt byte-identical to run_one `unknown`, generation stopped at </tool_call>
+wherever it appears, no per-turn cap (16000 total), chunk 256. Smoke tests: even with "Before answering, use the tool
+once." added (test only), 2500 tokens of thinking never mention the tool; with a scripted first call, the response path
+works and the model restarted its reasoning without mentioning the canvas. Blind review: no must-fix; template match
+exact (including calls inside thinking); fixed: parse only after the last <tool_call> (a prose mention before a real
+call would have broken parsing), test switch only on "1". Notes for the analysis: the draw tool's description
+(coordinates, arrows) is part of the treatment; both arms now have a system block, so compare arms with each other,
+not with the earlier run_one runs.

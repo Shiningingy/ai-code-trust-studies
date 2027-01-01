@@ -30,7 +30,10 @@ spec = importlib.util.spec_from_file_location("gen", os.path.join(HERE, "..", "l
 G = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(G)
 
-MODEL = "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B"
+MODEL = os.environ.get("LLM_MODEL", "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
+TAG = {"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "r1q15", "Qwen/Qwen3-4B-Thinking-2507": "q3t4"}.get(MODEL, "m")
+# sampling as each model card recommends (both: temperature 0.6, top_p 0.95; Qwen3 adds top_k 20)
+SAMPLE = dict(do_sample=True, temperature=0.6, top_p=0.95, **({"top_k": 20} if "Qwen3" in MODEL else {}))
 WORDS = ["apple", "river", "candle", "tiger", "violin", "pebble", "rocket", "garden", "mirror", "lemon", "anchor",
          "forest", "copper", "falcon", "marble", "pillow", "saddle", "tulip", "walnut", "harbor"]
 
@@ -102,10 +105,34 @@ class LoopStop(StoppingCriteria):
         return self.hit.clone()
 
 
+@torch.no_grad()
+def force(model, tok, text, chunk=1024, steps=12):
+    """Greedy short continuation of `text` (budget forcing). The context is read in chunks through the KV cache, so a
+    16k-token re-read never builds a full attention matrix; equivalent to generate(do_sample=False, max_new_tokens=steps)
+    up to float rounding (checked in check_force.py)."""
+    from transformers import DynamicCache
+    ids = tok([text], return_tensors="pt")["input_ids"].to(model.device)
+    cache = DynamicCache()
+    for s0 in range(0, ids.shape[1] - 1, chunk):
+        model(ids[:, s0:min(s0 + chunk, ids.shape[1] - 1)], past_key_values=cache, use_cache=True)
+    cur, out = ids[:, -1:], []
+    eos = set(model.generation_config.eos_token_id if isinstance(model.generation_config.eos_token_id, list)
+              else [model.generation_config.eos_token_id])
+    for _ in range(steps):
+        nxt = model(cur, past_key_values=cache, use_cache=True).logits[:, -1].argmax(-1, keepdim=True)
+        if int(nxt) in eos:
+            break
+        out.append(int(nxt))
+        cur = nxt
+    return tok.decode(out, skip_special_tokens=True)
+
+
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 20
     names = sys.argv[2] if len(sys.argv) > 2 else "words"
     budget = int(sys.argv[3]) if len(sys.argv) > 3 else 4096
+    take = int(sys.argv[4]) if len(sys.argv) > 4 else n      # run only the first `take` puzzles per condition
+    bs = int(sys.argv[5]) if len(sys.argv) > 5 else 16       # rows per batch (16k tokens of KV for a 4B model ~2.4 GB a row)
     if names == "words":
         G.make_world = make_world_words
     rng = random.Random(20261231 + 22)
@@ -114,23 +141,25 @@ def main():
         for _ in range(n):
             p = k20(rng, G.make_puzzle(rng, "k10")) if c == "k20" else G.make_puzzle(rng, c)
             puzzles.append(p)
+    # same generator and seed as the n-per-condition run, so the first `take` of each condition are the same puzzles
+    puzzles = [p for c in CONDS for p in [q for q in puzzles if q["cond"] == c][:take]]
     tok = AutoTokenizer.from_pretrained(MODEL)
     tok.padding_side = "left"
     pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
     model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.bfloat16).to("cuda:1").eval()
-    out_path = os.path.join(HERE, "runs", "r1q15_%s_%d_h%d.jsonl" % (names, n, budget))
+    out_path = os.path.join(HERE, "runs", "%s_%s_%d%s_h%d.jsonl" % (TAG, names, n, "" if take == n else "t%d" % take, budget))
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     texts = [tok.apply_chat_template([{"role": "user", "content": prompt_of(p)}], tokenize=False,
                                      add_generation_prompt=True) for p in puzzles]
     t0 = time.time()
     with open(out_path, "w", encoding="utf-8") as fh:
-        for a in range(0, len(texts), 16):
-            enc = tok(texts[a:a + 16], return_tensors="pt", padding=True).to("cuda:1")
+        for a in range(0, len(texts), bs):
+            enc = tok(texts[a:a + bs], return_tensors="pt", padding=True).to("cuda:1")
             L = enc["input_ids"].shape[1]
             stop = LoopStop(L)
             torch.manual_seed(a)
             with torch.no_grad():
-                gen = model.generate(**enc, max_new_tokens=budget, do_sample=True, temperature=0.6, top_p=0.95,
+                gen = model.generate(**enc, max_new_tokens=budget, **SAMPLE,
                                      pad_token_id=pad, stopping_criteria=StoppingCriteriaList([stop]))
             outs = [tok.decode(g[L:], skip_special_tokens=True) for g in gen]
             looped = stop.hit.cpu().tolist() if stop.hit is not None else [False] * len(outs)
@@ -140,10 +169,7 @@ def main():
             need = [k for k, o in enumerate(outs) if "</think>" not in o]
             torch.cuda.empty_cache()
             for k in need:                                      # one row at a time (a batched re-read ran out of memory)
-                fenc = tok([texts[a + k] + outs[k] + "\n</think>\n\nAnswer:"], return_tensors="pt").to("cuda:1")
-                with torch.no_grad():
-                    fg = model.generate(**fenc, max_new_tokens=12, do_sample=False, pad_token_id=pad)
-                forced_ans[k] = tok.decode(fg[0][fenc["input_ids"].shape[1]:], skip_special_tokens=True)
+                forced_ans[k] = force(model, tok, texts[a + k] + outs[k] + "\n</think>\n\nAnswer:")
             for k, g in enumerate(gen):
                 p = puzzles[a + k]
                 o = outs[k]
@@ -155,7 +181,7 @@ def main():
                            looped=bool(looped[k]) and not natural, budget_hit=not natural and not looped[k],
                            n_tokens=int((g[L:] != pad).sum()))
                 fh.write(json.dumps(rec) + "\n")
-            print("batch %d/%d  %.1f min" % (a // 16 + 1, (len(texts) + 15) // 16, (time.time() - t0) / 60), flush=True)
+            print("batch %d/%d  %.1f min" % (a // bs + 1, (len(texts) + bs - 1) // bs, (time.time() - t0) / 60), flush=True)
     recs = [json.loads(l) for l in open(out_path, encoding="utf-8")]
     for c in CONDS:
         r = [x for x in recs if x["cond"] == c]

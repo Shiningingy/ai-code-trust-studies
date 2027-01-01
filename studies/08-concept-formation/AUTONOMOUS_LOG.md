@@ -1769,3 +1769,28 @@ text version. Reading: no instance leakage; a concept-level prior that the words
 could explain why E's rules-unknown group never abstained; square completion itself is recognised without the cue.
 Self-report is weak evidence; the tests that would measure an effect on accuracy (neutral-wording rerun,
 counterfactual non-closing world) are not run.
+
+His view on MoE, recorded by Claude from Allen's own words (2026-12-31 night): probably not for this project. Despite
+the name, experts are not each responsible for dedicated knowledge; they still combine heavily and likely duplicate.
+(Claude agreed: routing in small MoEs tends to follow token form and syntax more than concepts.)
+
+His next idea, recorded by Claude from Allen's own words: can we use the definition of a square to augment the model?
+What if we give the model a tool, a visible space it can draw on and read back, so it can answer from its "thinking
+trace on the draft"? Claude's framing: if potions are drawn as displacement vectors, a square closes for free
+(vector addition commutes), which brings back the "digit machine" route (D - small + large) that was lost when the
+study moved from attributes to symbols: the model builds its own attributes (coordinates) on the draft. The hard part
+left to learning is the drawing itself: placing stones consistently from a few facts, and knowing when a potion
+leaves a stone where it is (the wall). Options proposed: (1) a draft tool for the 4B LLM (write coordinates, read the
+table back), no training; (2) a "draft canvas" for the network: each stone gets a low-dimensional position written
+from shown facts, each potion a learned displacement, answer = stone nearest pos(D) + v(p1), with a learned
+"does it move" gate; the canvas can be plotted per episode. Not built; awaiting his choice.
+
+Design written for his draft idea (his reply: B, the small model stays the focus; the LLMs are for comparison and
+visible reasoning): CANVAS_DRAFT_DESIGN.md draft 2 (draft 1 + blind review; review checks in research/canvas_lincheck/).
+Correction found by the review: PAIR does not follow from the linear move constraints (0 of 440 items; UNDO and
+SQUARE 100%), so PAIR is a negative control, not a claim. Not built; three questions wait for him.
+
+Side run started the same night: Qwen3-4B-Thinking-2507 on the first 10 puzzles per condition of the 22f set (60),
+16k thinking budget, batch 2 (run_qwen.py now takes the model from LLM_MODEL; forced answers read the context in
+1024-token chunks, identical to generate on 6 smoke contexts, check_force.py; blind code review: nothing serious,
+notes on parsing to handle in the analysis).

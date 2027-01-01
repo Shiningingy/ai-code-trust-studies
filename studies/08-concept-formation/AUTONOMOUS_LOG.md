@@ -1870,3 +1870,10 @@ bits they affect, it's hard"), even doubted commutation ("commute in some way, b
 values (p6 sets X to 1, p4 sets Y to 1, pebble (0,0) ... forest (1,1)); then claimed "this reasoning doesn't use
 coordinates or algebra". So coordinates are its only working method here, the parallel-edge idea never appears
 ("parallel" 0, "square" 0), and its own account of its method is not faithful. One item, one sample.
+Qwen, rules-unknown variant (runs/q3t4_one_unknown_h12000.json/.txt; 2027-01-01 00:13): right (forest), natural
+finish, 5585 tokens, 31 min on CPU. No coordinates at all ("coordinate" 0, "cube" 0, "vector" 0, "variable" 0); it
+treats potions as functions and chooses commutation as an assumption (f4(f6(pebble)) = f6(f4(pebble)); "commut" 19,
+"assume" 9), wonders whether that is intended ("let's look for similar puzzles online, but I can't"), then overclaims
+it as "the only consistent interpretation" (the facts do not fix the answer without it). Same route as the Claude
+rules-unknown solvers (entry E). Reading, for his question: Qwen does not restore the hidden coordinates by itself;
+the coordinates in the rules-known runs came from the frame our prompt gives. One item, one sample.

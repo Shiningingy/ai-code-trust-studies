@@ -8,7 +8,10 @@ Request = only: the user prompt (byte-identical to the Qwen runs: prompt_unknown
 Thinking is always on for Claude Sonnet 5.6 (adaptive); effort is set explicitly. Thinking text is not requested
 (display left at its default, omitted): we record only that thinking happened, its position among the blocks, and
 token counts. Tool results: draw -> the canvas PNG (canvas_render.py, pixel-identical to the Qwen canvas) as an image
-block; note -> the notepad text. Manual loop, at most 8 tool calls. No server-side model fallback: a refusal is
+block; note -> the notepad text. Manual loop, at most 8 tool calls (later calls get an error result and a nudge), at most 14 requests, one
+total output budget of 16000 tokens per run (as the Qwen runs), one nudge for an answer when cut off or out of room.
+Note (review): with the default display, longer text between tool calls also comes back as an empty thinking block,
+so an empty thinking block is not necessarily reasoning. No server-side model fallback: a refusal is
 recorded as such (a fallback would silently switch models).
 
 usage: E:/claude-api/.venv/Scripts/python.exe run_sonnet.py <draw|note> [sample=0] [effort=medium] [model=claude-sonnet-5-6]
@@ -70,6 +73,7 @@ def main():
     client = anthropic.Anthropic()
     canvas, notepad = Canvas(), []
     steps, calls, t0, answer, end, nudged = [], 0, time.time(), None, None, False
+    os.makedirs(outdir, exist_ok=True)
 
     def save(final=False, **extra):
         json.dump(dict(model=model, arm=arm, effort=effort, sample=sample, prompt=PROMPT, tools=tools,
@@ -77,69 +81,102 @@ def main():
                        minutes=round((time.time() - t0) / 60, 2), **extra),
                   open(os.path.join(outdir, "result.json"), "w", encoding="utf-8"), indent=1)
 
-    while True:
-        r = client.messages.create(messages=messages, **req)
-        rec = dict(step=len(steps), stop_reason=r.stop_reason, usage=r.usage.model_dump(),
-                   blocks=[block_record(b) for b in r.content])
-        if getattr(r, "stop_details", None):
-            rec["stop_details"] = r.stop_details.model_dump()
-        steps.append(rec)
-        print("step", rec["step"], r.stop_reason, "blocks", [b["type"] for b in rec["blocks"]],
-              "out", r.usage.output_tokens, flush=True)
-        text = "".join(b.text for b in r.content if b.type == "text")
-        if r.stop_reason == "tool_use":
-            messages.append({"role": "assistant", "content": r.content})   # thinking blocks passed back unchanged
-            results = []
-            for b in r.content:
-                if b.type != "tool_use":
-                    continue
-                calls += 1
-                arg = b.input.get(ARG[arm]) if isinstance(b.input, dict) else None
-                if calls > max_calls:
-                    results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
-                                    "content": "Tool limit reached."})
-                elif b.name != arm or not isinstance(arg, str):
-                    results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
-                                    "content": "Error: could not use this call (unknown function or arguments)."})
-                elif arm == "draw":
-                    bad = canvas.apply([ln.strip() for ln in arg.splitlines()])
-                    im = canvas.render()
-                    path = os.path.join(outdir, "call%d.png" % calls)
-                    im.save(path)
-                    buf = io.BytesIO()
-                    im.save(buf, format="PNG")
-                    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
-                                                            "data": base64.standard_b64encode(buf.getvalue()).decode()}}]
-                    if bad:
-                        content.append({"type": "text", "text": "Ignored lines: " + "; ".join(bad)})
-                    results.append({"type": "tool_result", "tool_use_id": b.id, "content": content})
-                    rec.setdefault("calls", []).append(dict(n=calls, image=path, ignored=bad,
-                                                            items=[list(i) for i in canvas.items]))
-                else:
-                    for ln in [x.strip() for x in arg.splitlines()]:
-                        if ln == "clear":
-                            notepad = []
-                        elif ln:
-                            notepad.append(ln)
-                    results.append({"type": "tool_result", "tool_use_id": b.id,
-                                    "content": "\n".join(notepad) if notepad else "(empty)"})
-                    rec.setdefault("calls", []).append(dict(n=calls, notepad=list(notepad)))
-            messages.append({"role": "user", "content": results})
-            save()
-            continue
-        if r.stop_reason == "max_tokens" and not nudged:   # one nudge, as the Qwen runs' forced answer
-            messages.append({"role": "assistant", "content": r.content})
-            messages.append({"role": "user", "content": "Please give your final answer as a line of the form 'Answer: <stone>'."})
-            nudged = True
-            save()
-            continue
-        answer = parse_answer(text)
-        rec["text"] = text
-        end = r.stop_reason
-        break
+    budget, used_out, max_requests = 16000, 0, 14           # one total output budget per run, as the Qwen runs
+    pending = None                                            # extra user text for the next turn (nudge)
+
+    def answer_calls(content_blocks, rec, allow):
+        """A tool_result for every tool_use of a turn (the API requires all to be answered)."""
+        nonlocal calls, notepad
+        results = []
+        for b in content_blocks:
+            if b.type != "tool_use":
+                continue
+            calls += 1
+            arg = b.input.get(ARG[arm]) if isinstance(b.input, dict) else None
+            if not allow or calls > max_calls:
+                results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                                "content": "Tool limit reached." if allow else "Not executed: the turn was cut off."})
+            elif b.name != arm or not isinstance(arg, str):
+                results.append({"type": "tool_result", "tool_use_id": b.id, "is_error": True,
+                                "content": "Error: could not use this call (unknown function or arguments)."})
+            elif arm == "draw":
+                bad = canvas.apply([ln.strip() for ln in arg.splitlines()])
+                im = canvas.render()
+                path = os.path.join(outdir, "call%d.png" % calls)
+                im.save(path)
+                buf = io.BytesIO()
+                im.save(buf, format="PNG")
+                content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                                        "data": base64.standard_b64encode(buf.getvalue()).decode()}}]
+                if bad:
+                    content.append({"type": "text", "text": "Ignored lines: " + "; ".join(bad)})
+                results.append({"type": "tool_result", "tool_use_id": b.id, "content": content})
+                rec.setdefault("calls", []).append(dict(n=calls, image=path, ignored=bad,
+                                                        items=[list(i) for i in canvas.items]))
+            else:
+                for ln in [x.strip() for x in arg.splitlines()]:
+                    if ln == "clear":
+                        notepad = []
+                    elif ln:
+                        notepad.append(ln)
+                results.append({"type": "tool_result", "tool_use_id": b.id,
+                                "content": "\n".join(notepad) if notepad else "(empty)"})
+                rec.setdefault("calls", []).append(dict(n=calls, notepad=list(notepad)))
+        return results
+
+    NUDGE = "Please give your final answer as a line of the form 'Answer: <stone>'."
+    error = None
+    try:
+        while True:
+            if len(steps) >= max_requests:
+                end = "request_cap"
+                break
+            remaining = budget - used_out
+            if remaining <= 0:
+                if nudged:
+                    end = "budget"
+                    break
+                remaining = 512                                   # room for the answer after the nudge
+            r = client.messages.create(messages=messages, **dict(req, max_tokens=min(16000, remaining)))
+            used_out += r.usage.output_tokens
+            rec = dict(step=len(steps), stop_reason=r.stop_reason, usage=r.usage.model_dump(),
+                       blocks=[block_record(b) for b in r.content])
+            if getattr(r, "stop_details", None):
+                rec["stop_details"] = r.stop_details.model_dump()
+            steps.append(rec)
+            print("step", rec["step"], r.stop_reason, "blocks", [b["type"] for b in rec["blocks"]],
+                  "out", r.usage.output_tokens, "used", used_out, flush=True)
+            text = "".join(b.text for b in r.content if b.type == "text")
+            has_calls = any(b.type == "tool_use" for b in r.content)
+            out_of_room = used_out >= budget
+            if r.stop_reason == "tool_use" or (r.stop_reason == "max_tokens" and has_calls):
+                messages.append({"role": "assistant", "content": r.content})   # thinking blocks passed back unchanged
+                results = answer_calls(r.content, rec, allow=(r.stop_reason == "tool_use"))
+                if (r.stop_reason == "max_tokens" or calls > max_calls or out_of_room) and not nudged:
+                    results.append({"type": "text", "text": NUDGE})
+                    nudged = True
+                    rec["nudged_here"] = True
+                messages.append({"role": "user", "content": results})
+                save()
+                continue
+            if r.stop_reason == "max_tokens" and not nudged:   # cut off with no call: one nudge, as Qwen's forced answer
+                messages.append({"role": "assistant", "content": r.content})
+                messages.append({"role": "user", "content": NUDGE})
+                nudged = True
+                rec["nudged_here"] = True
+                save()
+                continue
+            answer = parse_answer(text)
+            rec["text"] = text
+            end = r.stop_reason
+            break
+    except Exception as e:                                        # noqa: BLE001 (record any failure, then re-raise)
+        error = "%s: %s" % (type(e).__name__, str(e)[:500])
+        save(final=False, error=error)
+        raise
     save(final=True, end=end, parsed=answer, nudged=nudged, correct=(answer or "").lower() == META["answer"],
          total_input=sum(s["usage"]["input_tokens"] for s in steps),
-         total_output=sum(s["usage"]["output_tokens"] for s in steps))
+         total_output=sum(s["usage"]["output_tokens"] for s in steps), budget=budget)
     print(name, "answer", answer, "correct", (answer or "").lower() == META["answer"], "calls", calls, "end", end, flush=True)
 
 

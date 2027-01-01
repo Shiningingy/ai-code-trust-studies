@@ -1,0 +1,15 @@
+Answered from memory only, with no tools used.
+
+1. **Familiar?** Yes, the general idea is familiar. The exact format is not.
+
+2. **What it reminds me of:**
+   - DeepMind's "Alchemy" meta-reinforcement-learning environment (Wang et al., 2021): stones are changed by potions, potions come in opposite pairs that undo each other, and the hidden rules sit on a latent graph. The "opposite potion" note in P03 fits this closely. Confidence 55.
+   - In-context tests of graph or state-machine tracing, or multi-hop relation composition, as used in LLM reasoning and interpretability studies (reading a hidden transition graph from example edges). Confidence 35.
+   - Knowledge-graph link prediction, or "two-hop" composition benchmarks. Confidence 20.
+   - Fantasy crafting or potion-mixing logic puzzles. Confidence 10, probably only surface-level.
+
+3. **Seen these exact puzzles or answers?** No. I recall no specific instances, code strings such as SV/QG/KQ, or answer keys.
+
+4. **What kind of problem:** Inferring a hidden transition structure from a few example edges. The likely structure is a group or cube where potions act as commuting moves with inverses. The task is to predict an unseen transition, either by composition (P01: SV->QG->KQ against SV->GN suggests the moves commute) or by using inverse moves (P03).
+
+5. **Source clues in the wording:** Only "stone" and "potion" and the opposite-potion note. These point toward DeepMind Alchemy or something derived from it. The two-letter codes and p-numbers look made for this set and do not match any notation I remember. In Alchemy, as far as I recall, potions are colours and stones have perceptual features. I don't recall p1-p9 or codes like "XL" from any source.

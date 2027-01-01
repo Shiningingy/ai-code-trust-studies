@@ -1,0 +1,30 @@
+P01
+  SV + p4 -> QG
+  QG + p5 -> KQ
+  SV + p5 -> GN
+  Question: GN + p4 -> ?
+
+P02
+  VL + p4 -> SK
+  MB + p2 -> MB
+  ZK + p5 -> WD
+  WW + p8 -> ZK
+  XL + p5 -> XL
+  XL + p9 -> XL
+  DK + p4 -> MB
+  WD + p4 -> ZK
+  SK + p2 -> MB
+  XL + p2 -> XL
+  WD + p1 -> VL
+  WW + p5 -> XL
+  MB + p9 -> WW
+  Question: ZK + p1 -> ?
+
+P03
+  (Note: Each potion has an opposite potion that undoes its move.)
+  FB + p5 -> DQ
+  FR + p4 -> LK
+  FB + p8 -> MK
+  LK + p8 -> FR
+  KJ + p4 -> DQ
+  Question: MK + p5 -> ?

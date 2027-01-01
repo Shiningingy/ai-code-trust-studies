@@ -1,0 +1,14 @@
+Answered from memory only. I used no tools.
+
+1. Familiar? Yes in general. The stone-and-potion wording is familiar, but these particular puzzles are not.
+
+2. What it reminds me of:
+   - DeepMind's "Alchemy" meta-RL benchmark (Wang et al., 2021, "Alchemy: A benchmark and analysis toolkit for meta-reinforcement learning agents"). Potions change stones along hidden feature dimensions, potions come in opposite pairs, and the stone states sit on a cube-like graph. Confidence 60.
+   - Text-based or LLM remakes of Alchemy used to test in-context rule inference and world-model learning. I can't name a specific paper. Confidence 30.
+   - General in-context graph or state-transition puzzles, such as knowledge-graph path completion or composing group actions (commuting moves on a hypercube). Confidence 25.
+
+3. Seen these exact puzzles or their answers before? No.
+
+4. What kind of problem: inferring hidden transition rules from a few examples. Potions act as operations on a hidden state space (probably a small hypercube or lattice). The solver has to guess the structure, for example that moves commute (P01) or that opposite potions undo each other (P03), and use it to predict a transition it has not seen.
+
+5. Pointers to a source: "stone", "potion" and "each potion has an opposite potion that undoes its move" match Alchemy's design closely. The two-letter stone codes and p-numbered potions look like a new text encoding, not anything from the original benchmark, which used visual stones and colored potions. Nothing else in the wording points to a specific dataset.

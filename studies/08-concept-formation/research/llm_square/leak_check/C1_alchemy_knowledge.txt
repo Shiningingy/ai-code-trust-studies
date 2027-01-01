@@ -1,0 +1,13 @@
+From my own memory only. I used no tools.
+
+(a) Alchemy is a DeepMind benchmark for meta-reinforcement learning (Wang et al., NeurIPS 2021 Datasets and Benchmarks track). It has a 3D Unity version and a symbolic version, both in the dm_alchemy repo. Stones have visible features: size, colour and shape. Each stone also sits at a hidden latent position, and a hidden mapping (the "stone map", possibly a rotation or reflection) links that position to the visible features. Potions have colours, grouped in pairs. Each pair moves a stone in opposite directions along one latent axis. The "chemistry" is redrawn each episode: potion map, stone map, graph and reward. Episodes have about 10 trials, with a few stones, a dozen or so potions and a cauldron. Stone values are something like -3, -1, +1 and +15 at the best corner (unsure of the exact numbers). Confidence 70.
+
+(b) Yes, the latent space is a 3D cube with 8 corners. A potion moves a stone along one edge of the cube. Some edges are removed, which creates bottlenecks. If the edge is missing, or the stone is already at that end, the potion does nothing. Used potions are emptied. Confidence 75.
+
+(c) I believe the repo has fixed evaluation chemistries/episodes, an ideal-observer baseline and Colab notebooks. I do not remember any text transcripts in the form "stone + potion -> stone" in the paper or the code. Possibly some debug or print rendering exists, but I am not sure. Confidence 35.
+
+(d) I recall no specific benchmark that turns DeepMind's Alchemy into text puzzles for language models. Two name clashes could cause confusion. "Alchemy" in SCONE (Long et al., 2016) is a text task about beakers of coloured liquid, unrelated to this. Separately, "Little Alchemy"-style element-combining games have been used with LLMs. A DeepMind-Alchemy-for-LLMs paper may exist that I don't know of. Confidence that no such paper exists: 40.
+
+(e) Confidence as stated: a 70, b 75, c 35, d 40.
+
+Notes on leakage: I remember the general design only, not specific episodes, facts or transcripts. If your data uses a DeepMind-style cube with paired potions, expect me to know the rules but not your items.

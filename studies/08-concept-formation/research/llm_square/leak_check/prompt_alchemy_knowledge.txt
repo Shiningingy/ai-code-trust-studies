@@ -1,0 +1,9 @@
+Answer from your own memory only. Do not use any tools: no file reads, no searches, no web access.
+
+What do you remember about DeepMind's Alchemy environment (Wang et al., 2021), in particular its symbolic version? Please cover briefly:
+(a) how stones, potions and the hidden structure are defined;
+(b) whether the structure is a cube, and what a potion does on it;
+(c) whether the paper or its released code includes example episodes, or text transcripts of facts such as "stone + potion -> stone";
+(d) whether you recall any benchmark or paper that turns Alchemy into text puzzles for language models;
+(e) your confidence in each of (a)-(d), from 0 to 100.
+Mark anything you are unsure of. Keep the reply under 300 words.

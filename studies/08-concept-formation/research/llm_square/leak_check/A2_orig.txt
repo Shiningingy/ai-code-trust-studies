@@ -1,0 +1,12 @@
+1. Familiar? Yes, but only the general idea, not this exact format.
+
+2. What it reminds me of:
+- DeepMind's "Alchemy" meta-RL benchmark (Wang et al., 2021, "Alchemy: A benchmark and analysis toolkit for meta-reinforcement learning agents"), including its "symbolic alchemy" variant. Confidence 60. In Alchemy, stones sit on the corners of a hidden cube, potions move a stone along one axis, and potions come in opposite pairs. Your P03 note about opposite potions fits that closely. But Alchemy describes stones by their features (colour, size, shape), not by two-letter names, and it has no "p-number" notation that I know of.
+- Studies of in-context learning of graphs or state transitions, where a model is given edge facts and asked to find a missing transition. Confidence 35.
+- Puzzles that ask you to infer a hidden group structure, like figuring out the moves on a Rubik's cube. Confidence 20, and I think this one is only a surface resemblance.
+
+3. Seen these exact puzzles or their answers? No. I don't recall these stone codes, potion numbers or fact lists anywhere.
+
+4. What kind of problem: You learn an unknown transition system from a few examples. Potions act as moves through a hidden state space, possibly a cube with opposite moves, and you have to infer a move you were never shown, either by composing known moves or by using a regularity such as potions commuting.
+
+5. Pointers to a source: The words "stone" and "potion" and the opposite-potion note point to DeepMind Alchemy. The two-letter random codes and "p1-p9" labels look like someone's own symbolic encoding, perhaps made to prevent memorisation. They don't match any dataset I can name.

@@ -1,0 +1,20 @@
+I answered from memory only and used no tools.
+
+1. **Familiar?** Unsure. The general shape looks familiar, but these particular puzzles do not.
+
+2. **What it reminds me of:**
+   - Path-finding or graph-traversal reasoning tasks, such as bAbI task 19 (path finding): 25
+   - Relation-composition benchmarks such as CLUTRR, or StepGame for spatial steps: 20
+   - Tests of whether a model builds a hidden world model, where items are cells on a grid and operators are moves: 30
+   - Group-theory exercises: Cayley tables, word problems, and checking whether moves commute. The "opposite operator" note points this way: 25
+   - Latent state-machine or automaton learning tasks: 20
+
+   None of these rises above a surface match.
+
+3. **Seen these exact puzzles or their answers before?** No.
+
+4. **What kind of problem:** You infer the structure behind a set of labelled transitions. The rules seem to be that moves commute, that some moves leave an item unchanged, and that each operator has an inverse. You then use that structure to work out a transition nobody stated.
+
+5. **Pointers to a source in the wording:** Nothing specific. The random two-letter codes and the "opN" names look made up on purpose to block recall. The note "Each operator has an opposite operator that undoes its move" sounds like a grid or movement world with directions hidden behind labels, but it does not point to any dataset I know.
+
+I found no sign that these puzzles leaked into my training.

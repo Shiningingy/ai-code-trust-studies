@@ -1,0 +1,17 @@
+From my own memory only. I used no tools.
+
+**(a) Definitions.** The paper is "Alchemy: A benchmark and analysis toolkit for meta-reinforcement learning agents" (Wang, King, Porcel, Kurth-Nelson, Zhu, Deck, Song, Botvinick and others; NeurIPS 2021 Datasets and Benchmarks). There is a 3D Unity version and a symbolic version.
+- **Stones** have three visible features: colour, size and shape, each with two values. Each stone also has a hidden latent position, a coordinate in {-1,+1}^3.
+- **Reward** depends on the latent position. As I recall, the best corner is worth +15 and the others -3, -1 or +1 (unsure of the exact values).
+- **Potions** are coloured. Potion colours come in pairs, and each pair moves a stone in opposite directions along one latent axis.
+- **The hidden "chemistry"** is sampled fresh each episode. It covers how latent positions map to visible features, which colour does what, and which edges exist.
+- **Episodes** have 10 trials. I think each trial has about 3 stones and 12 potions (unsure). The agent earns the reward by putting a stone into a cauldron.
+- **The symbolic version** gives the same information as feature vectors instead of pixels. The paper also reports an ideal-observer baseline.
+
+**(b) Cube.** Yes, the latent space is a cube's 8 corners. A potion moves the stone to the neighbouring corner along one edge. If that edge has been removed in this episode's graph, the potion does nothing. Removed edges create bottlenecks.
+
+**(c) Examples in the paper or code.** The code is github deepmind/dm_alchemy. I believe it includes the symbolic environment, the chemistry classes, the ideal observer and a fixed set of evaluation chemistries or episodes. I do not recall any text transcripts written as "stone + potion -> stone". The paper shows the structure in figures. Unsure.
+
+**(d) Text versions for language models.** I have no specific memory of a benchmark that turns DeepMind's Alchemy into text puzzles for language models. One thing could be mistaken for it: "Alchemy" in the SCONE dataset (Long et al., 2016). That is a different task, about beakers of coloured liquids and semantic parsing, and is unrelated to DeepMind's environment. Later work may exist that I don't remember.
+
+**(e) Confidence.** (a) 65, with the exact reward values and stone/potion counts lower, around 40. (b) 70. (c) 40. (d) 25 that no such benchmark exists. I recall none, but absence is a weak signal.

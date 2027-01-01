@@ -1,0 +1,14 @@
+Answer from your own memory only. Do not use any tools: no file reads, no searches, no web access. This is a short survey about whether a puzzle format is familiar to you.
+
+Below are three puzzles. Each line is a fact of the form "{FORM}"; the two-letter codes name {THING}s, and the {PREFIX}-numbers name {OP}s.
+
+{PUZZLES}
+
+Please answer briefly. You do not need to solve the puzzles or explain how you would solve them.
+1. Does this puzzle format look familiar to you? (yes / no / unsure)
+2. If it reminds you of anything specific (a benchmark, dataset, research environment, paper, game, puzzle book, or course exercise), name each one, with a confidence from 0 to 100 that the resemblance is real and not just on the surface.
+3. Do you recall having seen these exact puzzles, or their answers, before? (yes / no / unsure)
+4. In one or two sentences: what kind of problem do you take this to be?
+5. Does anything in the wording (names, format, notation) point you to a source? If so, what?
+
+Keep the reply under 250 words.

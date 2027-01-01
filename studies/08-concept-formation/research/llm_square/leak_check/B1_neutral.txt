@@ -1,0 +1,16 @@
+Answered from memory only; I used no tools.
+
+1. Familiar? Yes, as a general type. I do not recognise this particular format.
+
+2. What it resembles, with confidence that the likeness is more than surface-level:
+- Tolman-Eichenbaum Machine style structural-inference tasks (Whittington et al.), where you walk an abstract graph or grid with actions and infer unseen transitions such as closing a loop: 45
+- "Cognitive map" tests for LLMs (CogEval, Momennejad et al. 2023) and in-context graph-navigation studies (for example Park et al. 2024, in-context learning of representations): 35
+- bAbI task 19 (path finding): 20
+- State-tracking and permutation-group word problems (S5 composition; Merrill et al., "Illusion of State"): 20
+- Rubik's-cube or group move puzzles, where moves have inverses: 15
+
+3. Seen these exact puzzles or their answers before? No.
+
+4. What kind of problem: inferring transitions in a hidden graph or group-like structure from a few observed edges. You use assumptions such as actions commuting (P01 is a square you close) and opposite actions undoing each other (P03) to predict an edge you have not seen.
+
+5. Does the wording point to a source? Not to any specific one. The random two-letter node names, numbered "opN" operators and the "opposite operator" note look like a procedurally generated synthetic benchmark. The inverse-action note suggests grid-world actions (N/S/E/W) that have been hidden behind numbers. I cannot name a dataset that uses this exact notation.

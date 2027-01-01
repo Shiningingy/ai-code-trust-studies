@@ -1756,3 +1756,16 @@ fallback as the network. Solved traces assign coordinates (the drawing); "parall
 "set a bit" as XOR/toggle; 93/120 worry that one potion appears in two facts, i.e. the parallel-edge idea that makes a
 square is missing. 2-letter stone codes were split into letters (symbol binding not free at 1.5B). First harness run
 crashed (out of memory in the batched forced answer); fixed by forcing one row at a time.
+
+## Entry 22g (2026-12-31 night): leak check on the Claude solver agents (his idea)
+
+His concern, recorded by Claude from Allen's own words: there might be a leaking problem with Claude; present our data
+and ask agents whether they recall anything similar. Details in research/G_leak_check.md. Eight fresh agents, no
+tools (0 tool calls each), recognition questions only. With the E wording ("stone + potion", opposite potions) 3/3
+named DeepMind Alchemy (confidence 55-60); with neutral wording ("item + operator") 0/3 did, naming TEM, bAbI 19,
+in-context graph and automata work instead. 6/6 recall neither the puzzles nor their answers (expected: fresh random
+codes). Two agents asked about Alchemy directly recall its cube design in detail but no text transcripts and no LLM
+text version. Reading: no instance leakage; a concept-level prior that the words "stone"/"potion" switch on, which
+could explain why E's rules-unknown group never abstained; square completion itself is recognised without the cue.
+Self-report is weak evidence; the tests that would measure an effect on accuracy (neutral-wording rerun,
+counterfactual non-closing world) are not run.

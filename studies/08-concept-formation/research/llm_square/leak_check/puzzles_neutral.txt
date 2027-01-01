@@ -1,0 +1,30 @@
+P01
+  SV + op4 -> QG
+  QG + op5 -> KQ
+  SV + op5 -> GN
+  Question: GN + op4 -> ?
+
+P02
+  VL + op4 -> SK
+  MB + op2 -> MB
+  ZK + op5 -> WD
+  WW + op8 -> ZK
+  XL + op5 -> XL
+  XL + op9 -> XL
+  DK + op4 -> MB
+  WD + op4 -> ZK
+  SK + op2 -> MB
+  XL + op2 -> XL
+  WD + op1 -> VL
+  WW + op5 -> XL
+  MB + op9 -> WW
+  Question: ZK + op1 -> ?
+
+P03
+  (Note: Each operator has an opposite operator that undoes its move.)
+  FB + op5 -> DQ
+  FR + op4 -> LK
+  FB + op8 -> MK
+  LK + op8 -> FR
+  KJ + op4 -> DQ
+  Question: MK + op5 -> ?

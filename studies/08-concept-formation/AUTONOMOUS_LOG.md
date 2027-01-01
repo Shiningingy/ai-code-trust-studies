@@ -1877,3 +1877,16 @@ treats potions as functions and chooses commutation as an assumption (f4(f6(pebb
 it as "the only consistent interpretation" (the facts do not fix the answer without it). Same route as the Claude
 rules-unknown solvers (entry E). Reading, for his question: Qwen does not restore the hidden coordinates by itself;
 the coordinates in the rules-known runs came from the frame our prompt gives. One item, one sample.
+
+His ideas after the three Qwen runs, recorded by Claude from Allen's own words (2027-01-01 ~00:20):
+1. At a higher level we know the geometric solution, but the model still tries algebra. Maybe language models have
+   good exposure to text but not to graphs/diagrams. What about a VLM: test it through the text channel and see
+   whether it drops algebra and uses its vision knowledge. (Claude: same family and size exists,
+   Qwen/Qwen3-VL-4B-Thinking; same puzzle, same three prompts; text only, so the vision encoder is not used, only a
+   language model that was trained jointly with images. Expectation stated before the run: probably little change,
+   since its language part starts from the text model.)
+2. On small models with large intelligence: retrieval is unreliable today because the model and the knowledge base
+   are isolated; the model has no familiarity with the external store. The reasoning core can be small: a frozen LLM
+   as the knowledge base, with a reasoning core implanted into it. Related to his earlier idea: if our model needs a
+   basic level of intelligence, why not connect it to an LLM to accelerate that.
+His choice (~00:25): run only the rules-unknown prompt on Qwen3-VL-4B-Thinking (queued after the download, CPU).

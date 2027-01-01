@@ -64,11 +64,19 @@ def main():
         prompt = prompt.replace(R.RULES, UNKNOWN)
     if EXTRA[variant]:
         prompt = prompt.replace("Give the resulting stone.", EXTRA[variant] + "\nGive the resulting stone.")
-    tok = AutoTokenizer.from_pretrained(R.MODEL)
-    model = AutoModelForCausalLM.from_pretrained(R.MODEL, dtype=torch.bfloat16).eval()
-    text = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
+    if "VL" in R.MODEL:                  # his idea (01-01): a VLM through the text channel only (no image given)
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+        proc = AutoProcessor.from_pretrained(R.MODEL)
+        tok = proc.tokenizer
+        model = AutoModelForImageTextToText.from_pretrained(R.MODEL, dtype=torch.bfloat16).eval()
+        text = proc.apply_chat_template([{"role": "user", "content": [{"type": "text", "text": prompt}]}],
+                                        tokenize=False, add_generation_prompt=True)
+    else:
+        tok = AutoTokenizer.from_pretrained(R.MODEL)
+        model = AutoModelForCausalLM.from_pretrained(R.MODEL, dtype=torch.bfloat16).eval()
+        text = tok.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False, add_generation_prompt=True)
     enc = tok([text], return_tensors="pt")
-    name = "q3t4_one_%s_h%d" % (variant, budget)
+    name = "%s_one_%s_h%d" % (R.TAG, variant, budget)
     streamer = FileStreamer(tok, os.path.join(HERE, "runs", name + ".txt"))
     torch.manual_seed(0)
     t0 = time.time()

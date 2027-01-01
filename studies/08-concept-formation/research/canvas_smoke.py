@@ -93,3 +93,12 @@ print("5 perm is a permutation:", bool((m2.perm.sort().values == torch.arange(10
 with torch.no_grad():
     e1, e2 = run(m1, ARMS["canvas-exam"]), run(m1, ARMS["canvas-exam"])
 print("6 eval deterministic: max diff %.2e" % (e1["exam"] - e2["exam"]).abs().max())
+
+# 7. (code review) the eval drawing order depends on the episode, not on the row's position in the chunk
+with torch.no_grad():
+    perm_rows = torch.tensor([3, 0, 5, 1, 4, 2], device=dev)
+    bt2 = {k: (v[perm_rows.cpu().numpy()] if isinstance(v, np.ndarray) else v) for k, v in nb.items()}
+    bt2 = {k: torch.from_numpy(v).to(dev) for k, v in bt2.items()}
+    _, M2 = m1.write_events(bt2, cut=bt2["cut"], per_event=True)
+    e3 = m1.think(M2, bt2["fs"], bt2["fp"], bt2["exam"], bt2["shown"], bt2["stok"], mode="ink", ink="hard")
+print("7 same episode, other row position: max diff %.2e" % (e3["exam"] - e1["exam"][perm_rows]).abs().max())

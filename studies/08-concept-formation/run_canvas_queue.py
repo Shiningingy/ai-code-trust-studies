@@ -38,14 +38,14 @@ def done(tag):
         return any(line.startswith("done %s " % tag) for line in fh)
 
 
-def start(arm, seed):
+def start(arm, seed, deadline):
     tag = tag_of(arm, seed)
     os.makedirs(os.path.dirname(log_of(tag)), exist_ok=True)
     fh = open(log_of(tag), "a", encoding="utf-8")
     fh.write("\n=== queue start %s ===\n" % dt.datetime.now().isoformat(timespec="seconds"))
     fh.flush()
     cmd = [PY, os.path.join(HERE, "57_ink_train.py"), "--arm", arm, "--seed", str(seed), "--tag", tag,
-           "--batches", "10000", "--resume", "--ckpt-every", "500"]
+           "--batches", "10000", "--resume", "--ckpt-every", "500", "--stop-at", deadline.isoformat()]
     return subprocess.Popen(cmd, cwd=HERE, stdout=fh, stderr=subprocess.STDOUT), fh, tag
 
 
@@ -60,16 +60,37 @@ def main():
     if args.dry:
         return
     running = {}
+    try:
+        loop(queues, running, deadline)
+    finally:                                  # code review: never leave a training job running past the deadline
+        for slot, (p, fh, tag) in running.items():
+            if p.poll() is None:
+                p.terminate()
+                try:
+                    p.wait(timeout=60)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                print("queue exit: stopped", tag, flush=True)
+
+
+def loop(queues, running, deadline):
     while True:
         now = dt.datetime.now()
         if now >= deadline:
-            for slot, (p, fh, tag) in running.items():
+            for slot, (p, fh, tag) in list(running.items()):
                 if p.poll() is None:
-                    p.terminate()
-                    p.wait(timeout=60)
+                    try:                      # the job saves and exits by itself at --stop-at; this is the fallback
+                        p.wait(timeout=120)
+                    except subprocess.TimeoutExpired:
+                        p.terminate()
+                        try:
+                            p.wait(timeout=60)
+                        except subprocess.TimeoutExpired:
+                            p.kill()
                     fh.write("\n=== stopped at deadline %s ===\n" % now.isoformat(timespec="seconds"))
                     print(now.strftime("%H:%M"), "stopped", tag, "(resumes from its last checkpoint)", flush=True)
                 fh.close()
+                del running[slot]
             print("deadline reached; not started:", {k: [tag_of(*j) for j in v] for k, v in queues.items()}, flush=True)
             return
         for slot in ("big", "small"):
@@ -83,7 +104,7 @@ def main():
                 del running[slot]
             if queues[slot]:
                 arm, seed = queues[slot].pop(0)
-                running[slot] = start(arm, seed)
+                running[slot] = start(arm, seed, deadline)
                 print(now.strftime("%H:%M"), "started", running[slot][2], flush=True)
         if not running:
             print(now.strftime("%H:%M"), "all jobs finished", flush=True)

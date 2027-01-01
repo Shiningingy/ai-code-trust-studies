@@ -139,6 +139,7 @@ def main():
     pa.add_argument("--hint-end", type=int, default=7500)
     pa.add_argument("--ckpt-every", type=int, default=500, help="3A: full checkpoint (model, optimiser, rng) every N batches")
     pa.add_argument("--resume", action="store_true", help="3A: continue from the tag's full checkpoint if it exists")
+    pa.add_argument("--stop-at", default="", help="3A: ISO time; save a full checkpoint and exit (not done) at this time")
     args = pa.parse_args()
     kind = ARMS[args.arm]
     assert ("left_of" in kind) == bool(args.init), "a -left arm needs --init, and only a -left arm takes it"
@@ -217,7 +218,13 @@ def main():
 
     if not resumed:
         evaluate()
+    import datetime as _dt
+    stop_at = _dt.datetime.fromisoformat(args.stop_at) if args.stop_at else None
     while it < args.batches:
+        if stop_at is not None and _dt.datetime.now() >= stop_at:
+            save_ckpt()
+            print("stopped at %s, batch %d (resume with --resume)" % (args.stop_at, it), flush=True)
+            return
         rf = args.repeat_frac if it < args.easy_steps else 0.0
         nb = make_batch(rng, args.bs, rf)
         bt = {k: torch.from_numpy(v).to(dev) for k, v in nb.items()}

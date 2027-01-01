@@ -166,3 +166,24 @@ read, time measured first, 2C timing for the estimate (should-fix 9); zero-initi
 (should-fix 10); notes on BatchNorm and the W-only evaluation.
 
 Before code: this draft goes to Allen. Before the numbers count: a blind review of the code.
+
+## As built (2026-12-31 ~23:00) and the blind code review
+
+Deviations from draft 4, decided on the measured timing (canvas arms 0.47-0.49 s/batch, 8 GB):
+- Shown facts draw one at a time in a random order per episode (training: random; evaluation: a fixed order computed
+  from the episode's own tokens, so every test script draws the same canvas for the same episode), not event order.
+  The data generator shuffles events anyway.
+- Scratch entries committed in the same round draw together, from that round's read state; they do not see each
+  other's marks.
+
+Code review (no must-fix; no leak; resume exact). Applied before the queue was restarted (the first start ran about
+5 minutes): the evaluation drawing order per episode instead of per row position; "look at" pads with the border value
+instead of zero; every job stops itself at --stop-at and the queue terminates its children in a finally block.
+Reading of the results, from the review:
+- Primary 1 (canvas-exam minus W-exam) is not a test of the canvas as such: W-exam gives the exam read no channel to
+  the scratch work or the shown entries, and canvas-exam restores one. A gain may mean any memory helps. Primary 2
+  (minus scrambled-exam) is the canvas test.
+- The scrambled control scrambles before the 3x3 convolution, so "look at" also loses local-pattern features, not only
+  relative position. Probably minor (the convolution can use the centre cell), but a limit of the control.
+- Ink is unbounded; the size cap of 6 cells (Gaussian spread) still lets one blot cover about half the canvas; the
+  logged "pool_norm" is x - q0, which includes the W read and feed-forward layers, not the pool read alone.

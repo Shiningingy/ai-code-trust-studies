@@ -10,8 +10,9 @@ Canvas: per episode a blank grid (B, C=16, 32, 32). Nothing on it means anything
 Drawing. A mark = position (x, y) in [0,1]^2, ink (C), size (1..6 cells, starts near 2), strength in [0,1], added as a
 Gaussian blot. Its input is [embed_fact(stone, potion, outcome) ; the entry's read state], so a mark can be placed
 relative to marks already there.
-  - shown facts: one at a time, in a random order per episode (fixed generator in eval; the fact index is not used as
-    the order, since it could carry structure), each first reading W and the canvas as it stands;
+  - shown facts: one at a time, in a random order per episode (in eval a fixed order computed from the episode's own
+    tokens; the design said event order, but events are shuffled by the generator anyway), each first reading W and
+    the canvas as it stands;
   - inked scratch facts: after each round's commit, all entries committed in that round draw together, from that
     round's read state (which already includes this round's canvas read). Entries committed in the same round do not
     see each other's marks (a stated limit, draft 4 "Drawing").
@@ -101,7 +102,8 @@ class CanvasPool(InkPool):
             xy = a @ self.gxy.expand(B, -1, -1)                                    # (B, Q, 2)
             what = a @ cells                                                       # (B, Q, DC)
             pos = torch.sigmoid(self.look[k](torch.cat([s, xy, what], -1)))        # (B, Q, 2) in [0, 1]
-            seen = F.grid_sample(f, (pos * 2 - 1)[:, :, None, :], align_corners=False)[..., 0].transpose(1, 2)
+            seen = F.grid_sample(f, (pos * 2 - 1)[:, :, None, :], align_corners=False,
+                                 padding_mode="border")[..., 0].transpose(1, 2)        # code review: no zero fade at edges
             r = torch.cat([xy, what, seen], -1)                                    # (B, Q, 2 + 2 DC)
             outs.append(r)
             s = s + self.step_in[k](r)
@@ -167,8 +169,10 @@ class CanvasPool(InkPool):
         x_w, _ = self.read_ink(M, q0)                                              # W-only read, all entries
         if self.training:
             keys = torch.rand(B, Q, device=dev)
-        else:
-            keys = torch.rand(B, Q, generator=torch.Generator().manual_seed(0)).to(dev)
+        else:                                    # code review: a fixed order per EPISODE (from its own tokens), not per
+            # row position in a chunk, so any test script draws the same canvas for the same episode
+            f = torch.arange(Q, device=dev, dtype=torch.float64)[None]
+            keys = torch.frac(torch.sin(fs.double() * 12.9898 + fp.double() * 78.233 + f * 0.37719) * 43758.5453).float()
         order = torch.argsort(torch.where(shown, keys, keys + 2.0), 1)             # shown facts first, random order
         n_sh = shown.sum(1)
         for k in range(int(n_sh.max().item()) if B else 0):

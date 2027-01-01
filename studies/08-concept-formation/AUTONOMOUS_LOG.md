@@ -1849,3 +1849,8 @@ right): long rule-reading first (55 and 41 "Wait"), correctly reads "set", not t
 then an algebraic drawing (pebble = (x0, x1, x2), garden = (1, x1, x2), marble = (x0, 0, x2), forest = (1, 0, x2),
 checked with concrete values); then commutation as the check ("since p4 and p6 affect different bits, the order of
 application doesn't matter"). "parallel" and "square" never appear. Two easy items only; not a result.
+Blind code review of round 3A: no must-fix, no leak, resume exact. Fixes applied and the queue restarted at ~23:05 (the
+first start had run about 5 minutes; W-exam s0 resumed from batch 1000, canvas-exam s0 restarted): evaluation drawing
+order per episode, border padding for "look at", self-stopping jobs (--stop-at) and a finally block in the queue.
+Reading notes from the review added to CANVAS_DRAFT_DESIGN.md ("As built"): primary 2 is the canvas test; primary 1
+may only show that any memory helps.

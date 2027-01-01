@@ -1863,3 +1863,10 @@ test of restoration is the rules-unknown prompt. His reply: sure. Both run on th
 after the other, same puzzle (min, pebble/garden/forest/marble): research/qwen_square/run_one.py noalg, then unknown
 (about 3.5 tokens/s, so 30-60 min each). His question on cost: yes, inference alone is this slow on a CPU; each token
 reads all 8 GB of weights (memory bandwidth bound), and a reasoning model writes thousands of tokens per question.
+Qwen, no-algebra variant (research/qwen_square/runs/q3t4_one_noalg_h12000.json/.txt): right (forest), natural finish,
+5432 tokens, 39 min on CPU. Route: solved it with coordinates first; then recalled the instruction ("I can't do the
+coordinate model"); tried paths and a graph view (stones as nodes, potions as edges), got stuck ("without knowing which
+bits they affect, it's hard"), even doubted commutation ("commute in some way, but probably not"); went back to bit
+values (p6 sets X to 1, p4 sets Y to 1, pebble (0,0) ... forest (1,1)); then claimed "this reasoning doesn't use
+coordinates or algebra". So coordinates are its only working method here, the parallel-edge idea never appears
+("parallel" 0, "square" 0), and its own account of its method is not faithful. One item, one sample.

@@ -65,12 +65,13 @@ def main():
     if EXTRA[variant]:
         prompt = prompt.replace("Give the resulting stone.", EXTRA[variant] + "\nGive the resulting stone.")
     if "VL" in R.MODEL:                  # his idea (01-01): a VLM through the text channel only (no image given)
-        from transformers import AutoModelForImageTextToText, AutoProcessor
-        proc = AutoProcessor.from_pretrained(R.MODEL)
-        tok = proc.tokenizer
+        # text only: the tokenizer's own chat template (the image/video processor needs torchvision, which is not
+        # installed in this ROCm venv and is not needed without images)
+        from transformers import AutoModelForImageTextToText
+        tok = AutoTokenizer.from_pretrained(R.MODEL)
         model = AutoModelForImageTextToText.from_pretrained(R.MODEL, dtype=torch.bfloat16).eval()
-        text = proc.apply_chat_template([{"role": "user", "content": [{"type": "text", "text": prompt}]}],
-                                        tokenize=False, add_generation_prompt=True)
+        text = tok.apply_chat_template([{"role": "user", "content": [{"type": "text", "text": prompt}]}],
+                                       tokenize=False, add_generation_prompt=True)
     else:
         tok = AutoTokenizer.from_pretrained(R.MODEL)
         model = AutoModelForCausalLM.from_pretrained(R.MODEL, dtype=torch.bfloat16).eval()

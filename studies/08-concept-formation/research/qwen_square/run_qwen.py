@@ -34,7 +34,7 @@ MODEL = os.environ.get("LLM_MODEL", "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B")
 TAG = {"deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "r1q15", "Qwen/Qwen3-4B-Thinking-2507": "q3t4",
        "Qwen/Qwen3-VL-4B-Thinking": "q3vl4"}.get(MODEL, "m")
 # sampling as each model card recommends (both: temperature 0.6, top_p 0.95; Qwen3 adds top_k 20; Qwen3-VL Thinking:
-# temperature 1.0, top_p 0.95, top_k 20, per its card as quoted in search results, 2027-01-01)
+# temperature 1.0, top_p 0.95, top_k 20, as in its shipped generation_config.json, checked 2027-01-01)
 SAMPLE = dict(do_sample=True, temperature=1.0 if "VL" in MODEL else 0.6, top_p=0.95,
               **({"top_k": 20} if "Qwen3" in MODEL else {}))
 WORDS = ["apple", "river", "candle", "tiger", "violin", "pebble", "rocket", "garden", "mirror", "lemon", "anchor",

@@ -1,0 +1,7 @@
+Puzzle world: there are stones and potions, written as symbols. A fact 'X + p -> Y' means potion p turns stone X into stone Y. You are not told anything else about how potions work.
+Facts:
+  pebble + p4 -> garden
+  garden + p6 -> forest
+  pebble + p6 -> marble
+Question: marble + p4 -> ?
+Give the resulting stone. End with a line of the form 'Answer: <stone>'.

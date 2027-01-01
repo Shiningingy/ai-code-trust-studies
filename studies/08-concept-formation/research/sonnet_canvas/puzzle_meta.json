@@ -1,0 +1,39 @@
+{
+ "answer": "forest",
+ "D": "marble",
+ "source": "run_one.py unknown (condition min, first puzzle)",
+ "tools": {
+  "draw": {
+   "name": "draw",
+   "description": "Draw on a canvas with coordinates from 0 to 10 on each axis (x to the right, y upward). You are then shown the whole canvas as an image.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "commands": {
+      "type": "string",
+      "description": "One command per line: 'dot X Y LABEL' (a labelled dot), 'arrow X1 Y1 X2 Y2 LABEL' (a labelled arrow), 'text X Y WORDS', or 'clear' (erase everything)."
+     }
+    },
+    "required": [
+     "commands"
+    ]
+   }
+  },
+  "note": {
+   "name": "note",
+   "description": "Write on a notepad. You are then shown the whole notepad.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "lines": {
+      "type": "string",
+      "description": "One or more lines to add to the notepad; the line 'clear' erases everything."
+     }
+    },
+    "required": [
+     "lines"
+    ]
+   }
+  }
+ }
+}

@@ -1854,3 +1854,12 @@ first start had run about 5 minutes; W-exam s0 resumed from batch 1000, canvas-e
 order per episode, border padding for "look at", self-stopping jobs (--stop-at) and a finally block in the queue.
 Reading notes from the review added to CANVAS_DRAFT_DESIGN.md ("As built"): primary 2 is the canvas test; primary 1
 may only show that any memory helps.
+
+His idea, recorded by Claude from Allen's own words (2026-12-31 ~23:15): Qwen seems to restore the information we hid
+when converting the original Alchemy to symbols (it writes stones as bit vectors, i.e. the hidden coordinates); run
+one question and ask it not to use an algebraic solution. Claude's qualification: the rules-known prompt hands Qwen the
+frame (cube, 3-bit coordinates, set-bit potions), so it fills in variables rather than restoring from nothing; the
+test of restoration is the rules-unknown prompt. His reply: sure. Both run on the CPU (the GPU is training), one
+after the other, same puzzle (min, pebble/garden/forest/marble): research/qwen_square/run_one.py noalg, then unknown
+(about 3.5 tokens/s, so 30-60 min each). His question on cost: yes, inference alone is this slow on a CPU; each token
+reads all 8 GB of weights (memory bandwidth bound), and a reasoning model writes thousands of tokens per question.

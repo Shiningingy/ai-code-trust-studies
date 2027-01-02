@@ -3,7 +3,9 @@
 Replays a run's active rules on the test sets with the closure recording premises, rebuilds the proof tree of every
 answer, and compares it with derive.py's proof of the same fact on the same facts:
   depth  = longest chain from shown facts to the answer (shown fact = 0), for both provers;
-  size   = number of rule applications in the tree;
+  size   = number of rule applications in the tree (tree size: a shared sub-proof counts once per use; it also depends
+           on which premises each prover recorded first, and derive.py's PAIR / CNT rules carry many premises, so size
+           is weaker evidence than depth);
   reach  = answered by the learner only / by derive.py only / by both.
 Rules do not change; only the record of how an answer was reached.
 Usage: python 76_process_audit.py <run folder under output/> [seeds, e.g. 0,1,2]

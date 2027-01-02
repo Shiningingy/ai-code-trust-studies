@@ -2525,3 +2525,18 @@ follows the teacher and does not gate its rule; recall contradictions are seen a
 tested with the (teacher, "candidate", disagree) propensity. NO_STOP on. Smoke test (levels 1-5) ran; full runs,
 seeds 0-2, started. decisions.jsonl records every decision with the true type and whether teacher / learner were right
 (for analysis only).
+Review of the process audit (blind subagent; audit_check.py, sound_check.py in the session scratchpad): the code is
+sound and every number in the output reproduces (premises: 0 bad steps, 0 cycles, every leaf shown, all four rule
+sets on all 2,000 test entries; 0 wrong derived facts in either prover; no round cap favouring the learner; parsed
+rules equal the "on" lines; recount of L8-L10 matches; derive.py's premise-list depth equals its round number).
+Corrections to Entry 45:
+- must-fix, ranges: over L8-L10 the learner's proof has the same depth in 64.6-91.8%, is shallower in 2.6-32.0% and
+  deeper in 3.3-5.6% (Entry 45 said 64-86%, 3-28%, 2-5%); restricted to L8-L9: same 64.6-73.5%, shallower 23.0-32.0%;
+- the "15-20x" ratio holds pooled over L8-L10 (16.4 / 16.4 / 17.0 per seed); per level 13.7 (L9) to 26.2 (L10);
+- size is tree size (shared sub-proofs counted per use; distinct-application counts barely differ: s0 L8 smaller 257
+  vs 258); size depends on premise recording and derive's PAIR / CNT premise counts, so weaker evidence than depth
+  (docstring updated);
+- the level-10 example: depth 3, 4 rule applications: backward SQUARE twice over a SQUARE, with the PAIR-shaped r29
+  feeding the top step (not "through a PAIR step");
+- every learner-only answer is an elim question, every derive-only one a derived question; at L10, r11 ranks above
+  UNDO in rule use.

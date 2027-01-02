@@ -2342,3 +2342,16 @@ impasses after the stop were never tried; fresh variables range over symbols in 
 His words, recorded by Claude from Allen's own words: "from my knowledge if we need to go this way, we might stay with
 biology simulation? At least we need some fundamental in biology. And for the inner NN, maybe use spike NN but with
 some modification to fit our theory? Or you have any other suggestions here?"
+Claude's answer (summary): start v1 at the algorithmic level (rate neurons; fast Hebbian binding as the tag; Hebbian
+with competition; inhibitory gating; three-factor rule with eligibility traces whose third factor is a solved impasse
+or a passed regression; an attractor that settles as the self-correcting forward pass; symbol and role pathways apart
+as in ESBN), and go to spikes (STDP, which is order-sensitive like the directed facts X + p -> Y) only when a question
+needs timing; or a hybrid that replaces only v0's two handed-over parts (symbol binding, rule matching). Claude also
+said, from memory, that spiking networks "have kept doing poorly on reasoning tasks".
+His reply, recorded by Claude from Allen's own words: "I think we need to investigate the term of 'spiking networks
+have kept doing poorly on reasoning tasks' since reasoning sounds like its advantage. And I think our advantage or my
+mindset is we are looking into the process instead of result only." He also passed on three suggestions from another
+reader (pasted; adopted at his request): compute the ceiling of step b's rule language (is L10 0.60 the top or an
+early stop? seed 1 learned longest, new rules up to entry 1,112, L10 highest 0.65); let the teacher give wrong
+answers now and then (no rule has ever been gated off for a wrong answer, so gate correction is untested); a blind
+review of step b (already running). The reader also noted step b as a small start of the model representing itself.

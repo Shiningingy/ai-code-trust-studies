@@ -2600,3 +2600,27 @@ corrections:
 Reading for him: trust "about what" needs a representation of the "what" that reaches beyond its own competence;
 questions it cannot prove all fall into one "none" bucket, so it cannot tell whose weak topic they are.
 Rerunning 77 with the fix (seeds 0-2).
+
+## Entry 49 (2027-01-02 ~07:30): spiking exploration S1, S1b, S2 (provisional until review)
+S1 (80_snn_binding.py): LIF core (600 E / 150 I), Poisson token inputs, a per-episode fast STDP tag on E->E, a slow
+local readout to one output neuron per stone token; FIXED (one world) vs FRESH (new world and tokens per episode).
+Getting a working readout took four tries, each logged in the docstring: teacher current + STDP (weights flattened),
+covariance rule (untaught outputs won), ReSuMe-like (desired - actual) x pre trace (Ponulak 2005) (outputs now pick
+episode tokens). Result: FIXED recall 0.50, inferred 0.00; FRESH near 0. An offline linear probe on core spike counts
+(analysis only) gave the same ceiling: FIXED recall 0.49 / inferred 0.00; FRESH 0.05 / 0.06. So the limit is the
+representation, not the readout rule: the query (A + q) drives roughly the sum of A's and q's patterns, with no
+conjunctive (mixed-selectivity) code, and the per-episode STDP tag did not bring the answer back. Also found and fixed
+a bug of Claude's: FIXED training alternated two levels, i.e. two different worlds.
+S1b (81_snn_conj.py): tests that cause. A fixed conjunction layer (each neuron needs one stone token AND one potion
+token; every pair covered ~3 times), an answer layer with a fixed sparse code per stone token driven only in the
+outcome phase of a fact (a phase gate), a one-shot local tag conj -> answer, a ReSuMe-like readout. First settings:
+answer layer hardly fired (F max 0.03); stronger drive: recall decoded from the answer layer 0.44 (chance 0.125);
+trace 10 ms, tag rate 0.8, 30 ms gap between facts: recall 0.80 decoded, 0.74 by the learned readout (640 episodes);
+inferred questions: the answer layer is silent 100% of the time (the hidden move was never written; nothing in the
+network derives it). Final two-seed runs (3,200 episodes) running.
+S2 (82_snn_hybrid.py): the script learner as reasoning core on the spiking memory (his idea): facts written into the
+S1b tag, all 48 pairs asked, recalled facts fed to the no-stop step-b s0 rules. Smoke test (8 entries per level):
+memory recalls shown facts right 0.763, wrong 0.000, missed 0.237; pairs never shown stay silent 1.000 (no false
+memories). With rules: L1-L7 0.94-1.00 on recalled facts (vs 1.00 on true facts: the rules re-derive forgotten facts),
+L8 0.53 vs 0.94, L9 0.64 vs 0.88, L10 0.43 vs 0.65; wrong answers 0 (memory errors are omissions only, rules are
+sound); unknowns kept 1.00. Full run (64 entries per level) running.

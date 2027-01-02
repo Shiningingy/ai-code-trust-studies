@@ -2650,3 +2650,18 @@ covers 10. Caveat (important): the two qualifiers were identified by Study 06 af
 hindsight: it shows that knowing which readings are unsettled pinpoints the errors, not that the library can find
 those readings itself. A fair version would list, from the four training documents alone, the qualifiers never seen
 contrasted (present in one reading and absent in the other within the labelled data).
+Study 06 step 6b (unsettled.py): the fair flag. From the four training documents alone, each of the six qualifier
+requirements in v5's condition code is tested by the people who meet every query condition only when that qualifier
+is dropped: `this-year` (volunteering) confirmed (0 in / 3 not in the answer), `as the teacher` confirmed (0 / 2),
+`during the evening` confirmed (0 / 1); `this year` (taught), `currently` (evening course), `genuinely` untested (no
+such person in any training document). The untested set contains both qualifiers Study 06 named after seeing its
+errors, plus one. Fair flag Q' (near-miss people passing when only the untested qualifiers are dropped): wrong
+instances flagged 7 / 12, right 0 / 34, missed people covered 8 / 14, 0.17 people sent per instance (8 in all);
+instances whose misses are all covered: 6 -> upper bound 40 / 46.
+Step 6c (cascade.py): the 8 flagged people, each with the clauses behind the failing condition and the condition
+sentence, sent to claude-sonnet-5-6 over the Messages API (clean context, effort low, one-word answer): all 8 "yes";
+cascade 40 / 46 (code alone 34 / 46; step 5's best arm with a model in every session 36 / 46); 839 input / 158 output
+tokens, ~$0.003. Caveat: all 8 flagged people are in the gold answer, so "always yes" would score the same: this
+measures the flag (no false alarms), not the model's judgement. Remaining errors: the 6 instances step 5 listed
+(00005, 00006, 00011 partly, 00013, 00022, 00023 pattern) need other kinds of flags (unparsed clauses, not readings).
+Commits in G:/PhD-Prototype-s06f, branch study-06-followup: 0364681 and the next; not pushed (his call).

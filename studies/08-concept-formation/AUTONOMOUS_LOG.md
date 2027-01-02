@@ -2411,3 +2411,11 @@ evidence), his words, recorded by Claude from Allen's own words: "I don't think 
 we can make it speak of if the teacher is wrong and if the question is wrong. Like finding errors is an ability as
 well. This is a level of self confidence, but we need to find a way to make this correct. Like it's also another kind
 of loop beyond just answering: challenge -> correct -> enhance; challenge -> wrong -> weaken."
+Built 75_taggate_challenge.py (74's learner + challenges; provisional, not yet reviewed). Three challenge sites:
+facts (teacher's answer to a recall question differs from the shown fact: always challenged); answering (the
+learner's derived answer differs and the deriving rule's strength >= theta); learning (a candidate rule breaks at most
+3 stored teacher answers, nothing else, and newly answers >= theta x conflicts stored answers right). A challenged
+teacher looks again and gives the true answer (assumption). Won: the stored answer is corrected, the rule is
+strengthened or the candidate accepted, theta -> max(1, theta - 1). Lost: the rule gated off or the candidate
+rejected, theta -> 2 theta. theta0 = 5. Challenging the question itself (the fixed/unknown signal) not yet built.
+Running: NOISE 0.05 seeds 0-2 (TAG _noise05) and a clean control seed 0 (TAG _clean).

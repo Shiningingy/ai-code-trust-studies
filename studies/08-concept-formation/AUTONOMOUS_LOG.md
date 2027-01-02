@@ -2305,3 +2305,18 @@ study 08"), answering Study 06's open direction (widen, then choose by workload)
 In Study 06's frame an LLM may be the proposer (the question there is a harness for LLMs); three proposers can then be
 compared: random, LLM, and one that learns to propose from its own record. Study 08 keeps to the no-backprop ones.
 A search agent was sent to check whether an open-source harness already does this (results below when in).
+Search result (agent, primary sources; licences partly unverified): no open-source harness does all seven parts.
+Closest single system: RuleChef (github.com/KRLabsOrg/rulechef, Apache-2.0; arXiv 2607.01293): runnable rules (regex,
+Python, spaCy) with no LLM at inference; LLM patch rules from failure signatures, in batches; a patch kept only if
+held-out F1 does not drop (aggregate, not zero per-example regressions); optional LLM fallback when no rule fires;
+coverage statistics; auditor merges/prunes rules. Strongest gate: GRASP (github.com/jomoll/GRASP, MIT; arXiv
+2605.29668): a skill admitted only under a hard regression budget on a held-out probe, the gate giving most of the
+gain; but skills are text, the model is called every time. Cascade of learned templates: LILAC (log parsing, arXiv
+2310.01796): template cache with slots, LLM only for unmatched lines, learning on a miss; no gate, no self-record.
+Others partial: Evaporate (LLM-written extraction functions, weak supervision, no stored labelled suite), Soar
+(impasse -> chunking, no LLM), ripple-down rules (exceptions checked on cornerstone cases; no maintained LLM version
+found), Voyager / ASI / SkillWeaver (code skills, self-verification), DreamCoder / LILO / Stitch (wake-sleep library
+compression), Popper (failures become constraints), Snorkel-style labelling functions (abstain ~ unknown), DSPy,
+FrugalGPT, ExpeL, AWM, AlphaCodium. Reading: the parts exist; new is the combination and the exact forms of four
+parts: a clause ledger tracking input coverage; a gate the learner cannot edit with zero per-example regressions;
+learning triggered per query only by an unparsed query-relevant clause; a failure record that decides escalation.

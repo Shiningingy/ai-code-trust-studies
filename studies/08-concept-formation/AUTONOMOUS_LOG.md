@@ -2669,3 +2669,33 @@ S1b final runs (3,200 episodes, seeds 0 / 1, readout rate 0.1): recall decoded f
 through; the learned readout peaked at 0.75 (640 episodes) and drifted down to 0.05 / 0.08; inferred silent 100%.
 Readout rate 0.01 (seed 5): slower, then stable: 0.36 at 1,280, 0.80 at 1,920, 0.78-0.79 to 3,200 episodes, equal to
 the answer-layer decoding, i.e. the memory's own ceiling. The drift was a too-high rate, not a flaw of the rule.
+Review of S1 / S1b / S2 and Study 06 step 6 (blind subagent; rv_*.py in the session scratchpad). Corrections:
+- Must-fix, S1's cause was wrong. With the tag off (ETA_F 0) the FIXED probe scores recall 1.00 and inferred 1.00;
+  with the tag on the core runs away (E cells 318 Hz near the 333 Hz refractory ceiling, 95.5% active, mean F 0.46 of
+  0.6). The FIXED world has 8 questions and 3 of the 6 shown answers are one token; the probe predicted that token 504
+  of 512 times, so 0.50 was "always the most common answer", not a ceiling. The runaway recurrent tag erased the
+  input; it was not shown to be a missing conjunctive code. Claude's follow-up (snn_probe_eta.py, scratchpad): FRESH
+  with a weak, non-runaway tag (ETA_F 0, 0.002, 0.01) still scores recall 0.06-0.09, inferred 0.04-0.06: in S1's
+  recurrent architecture the one-shot tag gives no retrievable memory even without runaway, while S1b's gives 0.78.
+  S1b changed three things at once (conjunction layer, phase gate, separate answer layer), so which one is needed is
+  not isolated.
+- S1b's learned readout collapse (0.75 -> 0.05 / 0.08) was at ETA_W 0.1, not stated in Entry 49; the rate-0.01 rerun
+  (logged above) is stable at 0.78-0.79.
+- "Inferred: answer layer silent 100%" follows from the construction (the hidden pair is never presented; conj cells
+  with one token fired 0 of 29,184 cell-windows; both tokens 100%): a sanity check, not a finding. Only crosstalk could
+  answer, seen as 12 false recalls in 18,138 unshown pairs in S2.
+- S2 recalls with the fixed token codes as a clean-up decoder (not the learned readout); stated in its docstring, now
+  here too. S2 reproduced exactly; all 7 wrong answers lie in 3 entries with false recalls (0 with true recalls only).
+- Traceability: S1 FRESH "near 0" has no saved output; the probes live in the session scratchpad; S1b JSONs do not
+  record T_G / TAU_PRE (30 / 10 ms, set by environment). Each pair is covered exactly 3 times.
+- Study 06 flag U matched surnames only, and every person shares a surname with ~7 others. Full-name matching: U fires
+  on 25 / 46 (wrong 7 / 12, right 18 / 34), ~1.2 people per instance; U or Q still covers the same 10 missed people.
+  Q' verdicts recomputed independently (`genuinely`, `currently` untested); Q' flags the same 8 people as the
+  hindsight Q; prompts carry only name, condition and clauses; 34 -> 40 verified (00011 still misses P-149).
+Trust reruns with the 75 fixes (blame only changed answers, cooldown, conflict bound scaled by support; TAG _fix2):
+L8 / L9 / L10 = 0.88 / 0.84 / 0.65 (s0), 0.87 / 0.84 / 0.66 (s1), 0.87 / 0.84 / 0.65 (s2): back to the clean no-stop
+level; wrong 0; teacher errors left stored 311 / 299 / 316 (was 604 / 483 / 567); followed-wrong 343 / 364 / 381; the
+experiment-rate pattern is unchanged (disagree ~0.90-0.92, agree ~0.09-0.10; A-other 0.33-0.34 vs error 0.31). So the
+earlier collapse came mostly from the blame bug, the permanent ban and the fixed cap, not from probability matching:
+with support-scaled acceptance, sound rules get in despite ~300 stored teacher errors. (Seed 1 of the intermediate
+_fix run, blame fix only: L8-L10 0.57 / 0.58 / 0.52.)

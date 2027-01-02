@@ -1,0 +1,87 @@
+seed 1 K 300 levels 1-10 W 100 NO_STOP True; teachers REL_HI 0.98 REL_LO 0.70 seed 11; wrong answers {('A', 'closure'): 21, ('B', 'closure'): 434, ('A', 'other'): 1201, ('B', 'other'): 67}
+after L1 (0 s): language 0; active rules 0; decisions {}; teacher errors still stored 0; wrong on test 0; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+    + rule 0 (entry 10, L2, language 0, challenged 0): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
+after L2 (1 s): language 0; active rules 1; decisions {'followed_right': 10, 'experiments': 10}; teacher errors still stored 0; wrong on test 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+after L3 (1 s): language 0; active rules 1; decisions {'followed_right': 73, 'experiments': 26, 'followed_wrong': 1}; teacher errors still stored 1; wrong on test 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+after L4 (2 s): language 0; active rules 1; decisions {'followed_right': 310, 'experiments': 78, 'followed_wrong': 2}; teacher errors still stored 2; wrong on test 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+    + rule 1 (entry 132, L5, language 0, challenged 0): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
+after L5 (3 s): language 0; active rules 2; decisions {'followed_right': 880, 'experiments': 204, 'followed_wrong': 7}; teacher errors still stored 7; wrong on test 0; stats {'impasses': 3, 'proposals': 813, 'rejected_current': 3, 'accepted': 2, 'impasses_solved': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05
+    + rule 2 (entry 230, L6, language 0, challenged 0): A+p1->A, B+p1->A, C+p1->D  =>  D+p1->D
+    + rule 3 (entry 230, L6, language 0, challenged 0): A+p1->B, C+p2->B  =>  B+p1->B
+    sleep L6: + rule 4 generalised from 2: A+p1->B, C+p1->D  =>  B+p1->B
+    sleep L6: + rule 5 generalised from 2: A+p1->A, B+p1->C  =>  C+p1->C
+    sleep L6: + rule 6 generalised from 3: A+p1->B  =>  B+p1->B
+    sleep L6: gate off rule 4 (redundant): A+p1->B, C+p1->D  =>  B+p1->B
+    sleep L6: gate off rule 5 (redundant): A+p1->A, B+p1->C  =>  C+p1->C
+    sleep L6: gate off rule 6 (redundant): A+p1->B  =>  B+p1->B
+after L6 (12 s): language 0; active rules 4; decisions {'followed_right': 1820, 'experiments': 448, 'followed_wrong': 23}; teacher errors still stored 23; wrong on test 0; stats {'impasses': 5, 'proposals': 821, 'rejected_current': 3, 'accepted': 4, 'impasses_solved': 4}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.96 L8 0.36 L9 0.35 L10 0.20
+    + rule 7 (entry 380, L7, language 0, challenged 0): A+p1->B, C+p2->B  =>  A+p2->A
+    + rule 8 (entry 384, L7, language 0, challenged 0): A+p1->A, B+p2->A, C+p2->D  =>  B+p1->B
+    + rule 9 (entry 427, L7, language 0, challenged 0): A+p1->A, A+p2->B  =>  B+p2->B
+    + rule 10 (entry 538, L7, language 0, challenged 0): A+p1->B, B+p2->C  =>  C+p1->C
+    sleep L7: + rule 11 generalised from 8: A+p1->A, B+p2->A  =>  B+p1->B
+    sleep L7: gate off rule 11 (redundant): A+p1->A, B+p2->A  =>  B+p1->B
+after L7 (28 s): language 0; active rules 8; decisions {'followed_right': 3082, 'experiments': 760, 'followed_wrong': 49}; teacher errors still stored 49; wrong on test 0; stats {'impasses': 47, 'proposals': 12386, 'rejected_current': 34, 'accepted': 8, 'impasses_solved': 8}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.49 L9 0.50 L10 0.41
+    + rule 12 (entry 586, L8, language 0, challenged 0): A+p1->A, B+p1->C, C+p2->C  =>  B+p2->B
+  SELF: language 0 spent (100 impasses failed in a row) at entry 611, L8 -> language 1
+    + rule 13 (entry 612, L8, language 1, challenged 0): A+p1->A, B+p1->A, C+p1->D, D+p2->C  =>  A+p2->B
+  SELF: last language judged spent at entry 635, L8 (NO_STOP: drawing goes on)
+    + rule 14 (entry 638, L8, language 1, challenged 0): A+p1->A, A+p2->B, C+p1->C, C+p3->B  =>  B+p1->B
+    + rule 15 (entry 639, L8, language 1, challenged 1): A+p1->B, A+p2->C, B+p3->D, E+p4->A  =>  F+p2->F
+  SELF: last language judged spent at entry 671, L8 (NO_STOP: drawing goes on)
+    + rule 16 (entry 674, L8, language 1, challenged 1): A+p1->A, B+p2->A, B+p3->C, C+p4->D  =>  B+p5->B
+    + rule 17 (entry 688, L8, language 1, challenged 1): A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  C+p3->C
+    + rule 18 (entry 710, L8, language 1, challenged 0): A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C
+    + rule 19 (entry 715, L8, language 1, challenged 2): A+p1->B, A+p2->C, D+p3->A, E+p4->B  =>  C+p4->A
+    + rule 20 (entry 717, L8, language 1, challenged 8): A+p1->A, B+p1->C, C+p2->D, E+p3->C  =>  E+p2->A
+    + rule 21 (entry 761, L8, language 1, challenged 13): A+p1->A, A+p2->B, C+p3->A, D+p4->A  =>  B+p1->A
+    + rule 22 (entry 764, L8, language 1, challenged 0): A+p1->B, A+p2->C, D+p1->E, D+p3->C  =>  B+p3->B
+    + rule 23 (entry 799, L8, language 1, challenged 0): A+p1->B, A+p2->C, B+p3->D, E+p3->F  =>  G+p3->G
+    + rule 24 (entry 805, L8, language 1, challenged 9): A+p1->A, A+p2->A, B+p3->A, B+p4->B  =>  A+p4->B
+    + rule 25 (entry 808, L8, language 1, challenged 0): A+p1->A, B+p1->B, C+p2->A  =>  C+p1->C
+    + rule 26 (entry 823, L8, language 1, challenged 0): A+p1->B, A+p2->C, D+p1->E, D+p2->F  =>  G+p1->G
+    sleep L8: + rule 27 generalised from 13: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C
+    sleep L8: gate off rule 27 (redundant): A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C
+after L8 (322 s): language 1; active rules 23; decisions {'followed_right': 4846, 'experiments': 1327, 'followed_wrong': 169, 'learn_conflicts': 58, 'learn_tested_won': 51}; teacher errors still stored 118; wrong on test 0; stats {'impasses': 807, 'proposals': 237455, 'rejected_current': 11053, 'accepted': 23, 'impasses_solved': 23, 'rejected_suite': 296, 'rejected_after_challenge': 7}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.84 L9 0.79 L10 0.58
+  SELF: last language judged spent at entry 895, L9 (NO_STOP: drawing goes on)
+    + rule 28 (entry 934, L9, language 1, challenged 0): A+p1->A, A+p2->B, C+p1->D  =>  D+p1->D
+    + rule 29 (entry 948, L9, language 1, challenged 2): A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D
+  SELF: last language judged spent at entry 1000, L9 (NO_STOP: drawing goes on)
+    + rule 30 (entry 1053, L9, language 1, challenged 0): A+p1->A, B+p1->C, D+p2->C, E+p3->D  =>  A+p2->A
+    + rule 31 (entry 1053, L9, language 1, challenged 5): A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D
+    + rule 32 (entry 1067, L9, language 1, challenged 1): A+p1->B, A+p2->C, B+p3->D, D+p4->B  =>  A+p5->A
+    + rule 33 (entry 1083, L9, language 1, challenged 2): A+p1->B, B+p2->C, D+p1->E, F+p1->G  =>  A+p2->H
+  SELF: last language judged spent at entry 1138, L9 (NO_STOP: drawing goes on)
+  SELF: last language judged spent at entry 1202, L9 (NO_STOP: drawing goes on)
+    + rule 34 (entry 1224, L9, language 1, challenged 0): A+p1->A, B+p1->C, B+p2->D  =>  D+p2->D
+    + rule 35 (entry 1224, L9, language 1, challenged 0): A+p1->A, A+p2->A, B+p1->A, B+p3->B  =>  B+p2->B
+    sleep L9: + rule 36 generalised from 35: A+p1->A, A+p2->B, B+p3->B  =>  A+p3->A
+    sleep L9: + rule 37 generalised from 35: A+p1->A, A+p2->A, B+p1->A  =>  B+p2->B
+    sleep L9: + rule 38 generalised from 28: A+p1->B, C+p2->D  =>  B+p1->B
+    sleep L9: + rule 39 generalised from 34: A+p1->B, A+p2->C  =>  B+p1->B
+    sleep L9: + rule 40 generalised from 34: A+p1->A, B+p2->C  =>  C+p2->C
+    sleep L9: gate off rule 35 (redundant): A+p1->A, A+p2->A, B+p1->A, B+p3->B  =>  B+p2->B
+    sleep L9: gate off rule 36 (redundant): A+p1->A, A+p2->B, B+p3->B  =>  A+p3->A
+    sleep L9: gate off rule 38 (redundant): A+p1->B, C+p2->D  =>  B+p1->B
+    sleep L9: gate off rule 39 (redundant): A+p1->B, A+p2->C  =>  B+p1->B
+after L9 (790 s): language 1; active rules 32; decisions {'followed_right': 7242, 'experiments': 2032, 'followed_wrong': 278, 'learn_conflicts': 68, 'learn_tested_won': 61}; teacher errors still stored 217; wrong on test 0; stats {'impasses': 1478, 'proposals': 434021, 'rejected_current': 13812, 'accepted': 31, 'impasses_solved': 31, 'rejected_suite': 371, 'rejected_after_challenge': 7}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.87 L9 0.84 L10 0.65
+  SELF: last language judged spent at entry 1284, L10 (NO_STOP: drawing goes on)
+  SELF: last language judged spent at entry 1367, L10 (NO_STOP: drawing goes on)
+    + rule 41 (entry 1433, L10, language 1, challenged 0): A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  B+p2->B
+  SELF: last language judged spent at entry 1515, L10 (NO_STOP: drawing goes on)
+    + rule 42 (entry 1538, L10, language 1, challenged 1): A+p1->A, A+p2->B, C+p1->D, E+p3->A  =>  C+p2->C
+    + rule 43 (entry 1597, L10, language 1, challenged 2): A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B
+  SELF: last language judged spent at entry 1664, L10 (NO_STOP: drawing goes on)
+  SELF: last language judged spent at entry 1752, L10 (NO_STOP: drawing goes on)
+    + rule 44 (entry 1770, L10, language 1, challenged 0): A+p1->A, B+p1->C, C+p2->D, C+p3->E  =>  A+p2->A
+after L10 (1269 s): language 1; active rules 36; decisions {'followed_right': 8591, 'experiments': 2378, 'followed_wrong': 364, 'learn_conflicts': 73, 'learn_tested_won': 65}; teacher errors still stored 299; wrong on test 0; stats {'impasses': 2127, 'proposals': 623836, 'rejected_current': 14949, 'accepted': 35, 'impasses_solved': 35, 'rejected_suite': 451, 'rejected_after_challenge': 8}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.87 L9 0.84 L10 0.66

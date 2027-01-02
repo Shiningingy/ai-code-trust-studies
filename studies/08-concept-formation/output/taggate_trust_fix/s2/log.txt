@@ -1,0 +1,14 @@
+seed 2 K 300 levels 1-10 W 100 NO_STOP True; teachers REL_HI 0.98 REL_LO 0.70 seed 11; wrong answers {('A', 'closure'): 21, ('B', 'closure'): 434, ('A', 'other'): 1201, ('B', 'other'): 67}
+after L1 (0 s): language 0; active rules 0; decisions {}; teacher errors still stored 0; wrong on test 0; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+    + rule 0 (entry 10, L2, language 0, challenged 0): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
+after L2 (1 s): language 0; active rules 1; decisions {'experiments': 8, 'followed_right': 12}; teacher errors still stored 0; wrong on test 0; stats {'impasses': 1, 'proposals': 133, 'rejected_current': 1, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+after L3 (1 s): language 0; active rules 1; decisions {'experiments': 23, 'followed_right': 74, 'followed_wrong': 3}; teacher errors still stored 3; wrong on test 0; stats {'impasses': 1, 'proposals': 133, 'rejected_current': 1, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+after L4 (2 s): language 0; active rules 1; decisions {'experiments': 71, 'followed_right': 311, 'followed_wrong': 8}; teacher errors still stored 8; wrong on test 0; stats {'impasses': 1, 'proposals': 133, 'rejected_current': 1, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+    + rule 1 (entry 132, L5, language 0, challenged 0): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
+after L5 (3 s): language 0; active rules 2; decisions {'experiments': 212, 'followed_right': 867, 'followed_wrong': 12}; teacher errors still stored 12; wrong on test 0; stats {'impasses': 3, 'proposals': 446, 'rejected_current': 2, 'accepted': 2, 'impasses_solved': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05
+    + rule 2 (entry 231, L6, language 0, challenged 0): A+p1->A, A+p2->A, B+p3->A  =>  B+p1->B

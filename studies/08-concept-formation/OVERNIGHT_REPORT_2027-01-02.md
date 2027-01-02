@@ -32,7 +32,9 @@ propensity per (teacher, own category, agree / disagree / no own answer).
   for 25 entries instead of being banned.
 - The fixed 3-conflict cap was replaced by a bound that scales with support.
 
-Reruns with the fixes: **[result pending at writing; see the end of this file]**.
+Reruns with the fixes: back to the clean-teacher level. L8 / L9 / L10 0.87-0.88 / 0.84 / 0.65-0.66, 0 wrong. About
+300 teacher errors are still stored, yet sound rules with enough support get in. So the earlier collapse was mostly my
+bug, not probability matching. The experiment-rate pattern did not change.
 
 **Possible cause, in your terms.** Trust "about what" needs a representation of the "what" that reaches beyond the
 learner's own competence. Questions it cannot prove all fall into one bucket, so it cannot tell whose weak topic they
@@ -56,11 +58,13 @@ are.
 - An offline linear probe on the core's spike counts found the same ceiling (recall 0.49 / inferred 0.00, and
   0.05 / 0.06 in fresh worlds).
 
-**Cause.** The representation, not the readout rule.
-- The question "stone A + potion q" drives roughly the sum of A's pattern and q's pattern. There is no conjunctive
-  (mixed-selectivity) code for the pair.
-- The STDP tag did not bring the answer back.
-- This is the binding problem your "hidden task" names.
+**Cause (corrected by the review).**
+- My first diagnosis was "no conjunctive code". That was wrong.
+- With the tag switched off, the fixed world is learned perfectly (probe 1.00 / 1.00). With it on, the recurrent
+  network runs away: E cells fire at 318 Hz, near the refractory ceiling, and 95% of cells are active. The input is
+  washed out.
+- The 0.50 meant "always give the most common answer".
+- In fresh worlds, a weak tag that does not run away still gives no retrievable memory (0.06-0.09).
 
 ### S1b: test that cause (`81_snn_conj.py`)
 
@@ -71,10 +75,12 @@ are.
 - A one-shot local tag from the conjunction layer to the answer layer.
 
 **What happened.**
+- S1b changed three things at once: the conjunction layer, the phase gate and a separate answer layer. So which of
+  them is needed is not isolated.
 - Memory works: recall decoded from the answer layer is 0.78-0.80 across 3,200 episodes and two seeds.
 - Inferred questions: the answer layer is silent 100% of the time.
-  - By construction the hidden move is never presented, so nothing can be recalled. The point is that nothing in a
-    tag-only network derives it.
+  - This is a sanity check, not a finding. The hidden move is never presented, and the conjunction cells never
+    fire on one token alone (0 of 29,184 windows). The real point is that nothing in a tag-only network derives it.
 - The learned readout reached 0.75 after 640 episodes, then fell to 0.05-0.08: a local supervised rule with no
   homeostasis drifts.
   - A lower-rate rerun settled it: at rate 0.01 (instead of 0.1) the readout learned more slowly and then held
@@ -112,7 +118,9 @@ rules only.
 **Question.** Does the learned parsing library know when it does not know (Study 08's "unknown" routing)?
 
 **Step 6: which flags point at its errors.**
-- Flag U (unparsed clauses about near-miss people) fires on every instance, so it carries no information.
+- Flag U (unparsed clauses about near-miss people) carries little information.
+  - With surname matching it fired on all 46 instances.
+  - With full names (the review's rerun) it fires on 25 of 46: 7 of 12 wrong, 18 of 34 right.
 - Flag Q (a near-miss person passes when a qualifier the training never settled is dropped) fires on 7 of 12 wrong
   instances and 0 of 34 right ones.
 
@@ -153,4 +161,7 @@ concrete, practical form.
 4. The conversation rule about answering in Mandarin was kept only in the summary and slipped several times. Put it
    in a project CLAUDE.md if you want it to hold.
 
-## Pending at writing (filled in below when done)
+## Review status
+- Blind-reviewed: the trust runs (corrections applied, reruns done), the spiking runs and Study 06 step 6
+  (corrections above).
+- Not yet reviewed: the _fix2 trust reruns themselves; they use the reviewed 77 with the reviewed-then-fixed 75.

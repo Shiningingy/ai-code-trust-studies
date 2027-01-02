@@ -1,0 +1,14 @@
+seed 0 K 300 levels 1-10 W 100 NO_STOP True; teachers REL_HI 0.98 REL_LO 0.70 seed 11; wrong answers {('A', 'closure'): 21, ('B', 'closure'): 434, ('A', 'other'): 1201, ('B', 'other'): 67}
+after L1 (0 s): language 0; active rules 0; decisions {}; teacher errors still stored 0; wrong on test 0; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+    + rule 0 (entry 10, L2, language 0, challenged 0): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
+after L2 (1 s): language 0; active rules 1; decisions {'followed_right': 14, 'experiments': 5, 'followed_wrong': 1}; teacher errors still stored 1; wrong on test 0; stats {'impasses': 1, 'proposals': 82, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.85 L6 0.61 L7 0.31 L8 0.05 L9 0.04 L10 0.02
+after L3 (1 s): language 0; active rules 1; decisions {'followed_right': 76, 'experiments': 19, 'followed_wrong': 5}; teacher errors still stored 5; wrong on test 0; stats {'impasses': 1, 'proposals': 82, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.85 L6 0.61 L7 0.31 L8 0.05 L9 0.04 L10 0.02
+after L4 (2 s): language 0; active rules 1; decisions {'followed_right': 310, 'experiments': 75, 'followed_wrong': 5}; teacher errors still stored 5; wrong on test 0; stats {'impasses': 1, 'proposals': 82, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.85 L6 0.61 L7 0.31 L8 0.05 L9 0.04 L10 0.02
+    + rule 1 (entry 132, L5, language 0, challenged 0): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
+after L5 (3 s): language 0; active rules 2; decisions {'followed_right': 878, 'experiments': 203, 'followed_wrong': 10}; teacher errors still stored 10; wrong on test 0; stats {'impasses': 2, 'proposals': 108, 'accepted': 2, 'impasses_solved': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05
+    + rule 2 (entry 230, L6, language 0, challenged 0): A+p1->A, B+p1->A, C+p2->A  =>  A+p2->A

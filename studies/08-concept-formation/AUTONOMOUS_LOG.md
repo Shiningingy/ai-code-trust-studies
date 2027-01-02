@@ -2276,3 +2276,19 @@ L.tried. Rerun: seeds 1-2 identical; seed 0 took a different path (a banned gene
 ends with 6 active rules, 15 premises: five of the six shared with seeds 1-2, the sixth A+p1->A, A+p2->B, C+p1->A =>
 B+p1->B in place of A+p1->B, B+p2->C => C+p1->C; same test numbers. So the convergence claim narrows to: 5 of 6 final
 rules shared across all seeds and code versions; the sixth depends on the path, with the same closure.
+
+## Entry 40 (2027-01-02 ~00:30): v0 and the Study 06 follow-up; his idea to go back
+Asked what v0 is ("so it's more like code as AI? ... heuristic learning?"), Claude: symbolic machine learning,
+closest name inductive logic programming (rules with variables learned from examples), searched by random
+generate-and-test; nearest system Popper (learning from failures; from memory, not checked). He then noted the
+likeness to the Study 06 follow-up (learned grammar library: parsing code learned from 4 labelled documents answered
+34/46 new instances with no model; a stop hook checking coverage; a reconcile of 3 learners). Likeness: knowledge
+learned as runnable rules that transfer; a gate; a merge step. Difference: in Study 06 the proposer is an LLM writing
+free Python (backprop inside the proposer; errors were judgments of meaning; a self-written check was passed by
+relabelling); in v0 the proposer is blind random over a tiny logic language, the check is fixed code plus teacher
+answers, no backprop anywhere, and the learner says "unknown" instead of guessing.
+His words, recorded by Claude from Allen's own words: "then seems if this works well, we can then go back to study 06
+follow up again and test this idea there?" Data still on E: (E:/lhb-final, E:/lhb-full). Open points: the teacher
+signal there is coarser (the qualifying set per document, not per clause), the hypothesis space (text templates) is
+larger, and Study 06 found the training documents could not tell some readings apart, so the test is whether the
+learner flags those clauses as unknown rather than whether it resolves them.

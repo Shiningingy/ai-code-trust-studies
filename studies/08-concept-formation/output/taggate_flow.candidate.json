@@ -1,0 +1,453 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Tag-and-gate learner v0 + sleep (Study 08)",
+  "quality_profile": "showcase",
+  "output": "output/taggate_flow.html",
+  "repository": {
+   "url": "https://github.com/Shiningingy/ai-code-trust-studies.git",
+   "provider": "github",
+   "link_mode": "web",
+   "revision": "60794d51f720b1ebb37f5ad9de1362ae0a010bc7"
+  }
+ },
+ "lanes": [
+  {
+   "id": "sleep",
+   "label": "Curriculum; sleep after each level"
+  },
+  {
+   "id": "memory",
+   "label": "Memory"
+  },
+  {
+   "id": "forward",
+   "label": "Forward pass and teacher"
+  },
+  {
+   "id": "learn",
+   "label": "Learning at an impasse",
+   "variant": "exception"
+  }
+ ],
+ "groups": [
+  {
+   "id": "search",
+   "label": "Random search, regression gate",
+   "lane": "learn",
+   "fromCol": 3,
+   "toCol": 5,
+   "variant": "dashed"
+  },
+  {
+   "id": "consolidate",
+   "label": "Consolidation of the rule set",
+   "lane": "sleep",
+   "fromCol": 1,
+   "toCol": 2,
+   "variant": "emphasis"
+  }
+ ],
+ "mainPath": [
+  "entry",
+  "tag",
+  "closure",
+  "selfcheck",
+  "teacher",
+  "impasse",
+  "draw",
+  "accept"
+ ],
+ "nodes": [
+  {
+   "id": "entry",
+   "lane": "sleep",
+   "col": 0,
+   "type": "external",
+   "label": "Curriculum entry",
+   "sublabel": "facts + 8 questions",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/taggate.py",
+     "line": 143,
+     "end_line": 151,
+     "label": "Entry"
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "lane": "sleep",
+   "col": 4,
+   "type": "external",
+   "label": "Test sets",
+   "sublabel": "200 per level, new worlds",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 163,
+     "end_line": 178,
+     "label": "evaluate"
+    }
+   ]
+  },
+  {
+   "id": "generalise",
+   "lane": "sleep",
+   "col": 1,
+   "type": "backend",
+   "label": "Generalise",
+   "sublabel": "rule set: drop one premise",
+   "width": 150,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/73_taggate_consolidate.py",
+     "line": 47,
+     "end_line": 72,
+     "label": "generalise"
+    }
+   ]
+  },
+  {
+   "id": "prune",
+   "lane": "sleep",
+   "col": 2,
+   "type": "security",
+   "label": "Prune",
+   "sublabel": "gate off redundant rules",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/73_taggate_consolidate.py",
+     "line": 74,
+     "end_line": 91,
+     "label": "prune"
+    }
+   ]
+  },
+  {
+   "id": "evaluate",
+   "lane": "sleep",
+   "col": 5,
+   "type": "backend",
+   "label": "Evaluate",
+   "sublabel": "all 10 levels, rules frozen",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 163,
+     "end_line": 178,
+     "label": "evaluate"
+    }
+   ]
+  },
+  {
+   "id": "tag",
+   "lane": "forward",
+   "col": 0,
+   "type": "database",
+   "label": "Tag store",
+   "sublabel": "facts as given",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/taggate.py",
+     "line": 90,
+     "end_line": 96,
+     "label": "closure start"
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "lane": "memory",
+   "col": 1,
+   "type": "database",
+   "label": "Rule set",
+   "sublabel": "strength + gate on/off",
+   "tag": "variables only",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/taggate.py",
+     "line": 13,
+     "end_line": 21,
+     "label": "Rule"
+    }
+   ]
+  },
+  {
+   "id": "suite",
+   "lane": "memory",
+   "col": 4,
+   "type": "database",
+   "label": "Regression suite",
+   "sublabel": "every earlier entry",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 157,
+     "end_line": 159,
+     "label": "suite.append"
+    }
+   ]
+  },
+  {
+   "id": "closure",
+   "lane": "forward",
+   "col": 1,
+   "type": "backend",
+   "label": "Forward chaining",
+   "sublabel": "to a fixed point",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/taggate.py",
+     "line": 90,
+     "end_line": 121,
+     "label": "closure"
+    }
+   ]
+  },
+  {
+   "id": "selfcheck",
+   "lane": "forward",
+   "col": 2,
+   "type": "security",
+   "label": "Self-check, answer",
+   "sublabel": "conflict: gate off; else answer",
+   "width": 160,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 132,
+     "end_line": 137,
+     "label": "self-check"
+    },
+    {
+     "path": "studies/08-concept-formation/taggate.py",
+     "line": 134,
+     "end_line": 140,
+     "label": "answers / right"
+    }
+   ]
+  },
+  {
+   "id": "teacher",
+   "lane": "forward",
+   "col": 3,
+   "type": "external",
+   "label": "Teacher",
+   "sublabel": "strengthen right, gate off wrong",
+   "width": 160,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 140,
+     "end_line": 149,
+     "label": "teacher"
+    }
+   ]
+  },
+  {
+   "id": "impasse",
+   "lane": "learn",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Impasse",
+   "sublabel": "fixed but unanswered",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 151,
+     "end_line": 156,
+     "label": "impasses"
+    }
+   ]
+  },
+  {
+   "id": "draw",
+   "lane": "learn",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Random hypothesis",
+   "sublabel": "1-3 facts near the question",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 81,
+     "end_line": 101,
+     "label": "propose: draw"
+    },
+    {
+     "path": "studies/08-concept-formation/taggate.py",
+     "line": 24,
+     "end_line": 38,
+     "label": "variabilise"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "lane": "learn",
+   "col": 5,
+   "type": "security",
+   "label": "Regression gate",
+   "sublabel": "0 broken to keep",
+   "width": 140,
+   "sources": [
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 65,
+     "end_line": 79,
+     "label": "accept_test"
+    },
+    {
+     "path": "studies/08-concept-formation/72_taggate_v0.py",
+     "line": 102,
+     "end_line": 123,
+     "label": "propose: accept"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e-entry-tag",
+   "from": "entry",
+   "to": "tag",
+   "label": "facts, tagged",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-tag-closure",
+   "from": "tag",
+   "to": "closure",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-rules-closure",
+   "from": "rules",
+   "to": "closure",
+   "label": "active rules",
+   "variant": "default"
+  },
+  {
+   "id": "e-closure-self",
+   "from": "closure",
+   "to": "selfcheck",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-teacher-suite",
+   "from": "teacher",
+   "to": "suite",
+   "label": "entry joins",
+   "variant": "dashed",
+   "role": "branch"
+  },
+  {
+   "id": "e-teacher-impasse",
+   "from": "teacher",
+   "to": "impasse",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-self-teacher",
+   "from": "selfcheck",
+   "to": "teacher",
+   "label": "8 answers",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-impasse-draw",
+   "from": "impasse",
+   "to": "draw",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-draw-accept",
+   "from": "draw",
+   "to": "accept",
+   "label": "candidate",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e-suite-accept",
+   "from": "suite",
+   "to": "accept",
+   "label": "re-run all",
+   "variant": "default"
+  },
+  {
+   "id": "e-accept-rules",
+   "from": "accept",
+   "to": "rules",
+   "label": "keep",
+   "variant": "emphasis",
+   "role": "return"
+  },
+  {
+   "id": "e-accept-draw",
+   "from": "accept",
+   "to": "draw",
+   "label": "reject, K<=300",
+   "variant": "dashed",
+   "role": "return"
+  },
+  {
+   "id": "e-gen-prune",
+   "from": "generalise",
+   "to": "prune",
+   "variant": "default"
+  },
+  {
+   "id": "e-prune-eval",
+   "from": "prune",
+   "to": "evaluate",
+   "variant": "default"
+  },
+  {
+   "id": "e-test-eval",
+   "from": "test",
+   "to": "evaluate",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Given vs learned",
+   "items": [
+    "Given: tag store, rule language (1-3 premises over variables), forward chaining",
+    "Learned: which rules exist, their strength, gate on/off",
+    "No backprop anywhere"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Results (3 seeds, 1,780 entries)",
+   "items": [
+    "9-13 impasses taught; 0 wrong answers on test",
+    "Test L1-L7 0.99-1.00, L8-L10 0.50-0.54 (the language's ceiling)",
+    "After sleep: 6 rules; 5 of 6 the same in every seed"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Not yet tested",
+   "items": [
+    "Gate off on a wrong answer or contradiction never fired",
+    "Symbols are handed over as variables (his hidden task needs v1)",
+    "The learner cannot tell an impasse is beyond its language"
+   ]
+  }
+ ]
+}

@@ -2438,3 +2438,27 @@ disagreement was a teacher error. The gate fired once for a wrong answer (s0 rul
 until they have a record. s1's lower score: more uncorrected errors (144) and more candidates rejected (293 in the
 suite step; learning challenges 0). Clean control (seed 0): 0 challenges, theta stays 5, results equal to step b's
 seed 0, so the challenge machinery is inert when the teacher is right.
+Review of the challenge runs (blind subagent; rev75.py in the session scratchpad): every number reproduced (589
+errors = 35 shown, 360 derived, 194 elim; challenge counts; corrected / left; test matrices; all rules sound; clean
+control equal to step b s0; rule 13 sound and gated off on a corrupted answer at entry 632). Must-fix: judge()
+hard-failed any candidate on an entry with an unanswered unknown question, so no rule could be learned from or across
+L10 entries (harmless in these runs only because drawing had stopped by L8; fatal for NO_STOP); the "answer lost"
+check was dead code (the closure only grows). Fixed. Should-fix applied: fact challenges no longer move theta (theta
+had reached 1 from four fact challenges at entries 0-3, before any rule existed); fact check uses the learner's own
+"(s, p) in shown" instead of kind; learn records name the suite entry holding the question; rules.txt keeps origin;
+rejections by the absolute conflict cap are counted. Corrections to the "Challenge runs" paragraph:
+- s1's lower score: cause and effect reversed. s1 judged its last language spent at entry 700 (step b's s1 went on to
+  1175 with 11 more rules); fewer rules -> more errors left, not the reverse. Likely reason: the impasse target is the
+  noisy teacher answer, never challenged, so impasses on corrupted questions cannot be solved and push the
+  failed-in-a-row count to W.
+- MAX_CONFLICTS = 3 is absolute: a broad sound rule answering ~80 suite questions meets ~4 leftover corrupted answers
+  at 5% and is rejected whatever its support; the cap should scale with support (now counted, not yet changed).
+- "Left = could not answer" holds for 79 of 80 in s0. Sleep (73) does not challenge; it judges against uncorrected
+  errors.
+- Recovery is flattered by the design: a challenge is a free call to an always-right oracle, no cost or limit; at
+  theta 1 any rule right once can ask. "All won" is guaranteed (a challenge is lost only through an unsound rule, and
+  the strict gate let none in), so the "weaken" half is untestable in this setup: it needs an unsound rule, a fallible
+  second look, or a looser gate.
+- The three seeds share one noise draw (NOISE_SEED 7, 589 errors); only the learner's randomness varies.
+Rerunning with the fixes: NOISE 0.05 with stop (TAG _noise05, overwriting), with NO_STOP (TAG _noise05_nostop), and
+the clean control.

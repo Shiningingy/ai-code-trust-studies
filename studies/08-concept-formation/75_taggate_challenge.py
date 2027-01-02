@@ -10,7 +10,7 @@ and one new ability: when its own evidence disagrees with the teacher, the learn
              answers right, is challenged on those answers.
 On a challenge the teacher looks again and gives the true answer (assumption: a careful second look is right).
   won  (learner right): the stored answer is corrected, the rule is strengthened (or the candidate accepted), and
-       confidence grows: theta -> max(1, theta - 1);
+       confidence grows: theta -> max(1, theta - 1) (fact challenges cannot be lost and leave theta alone);
   lost (teacher right): the rule is gated off (or the candidate rejected), and confidence falls: theta -> 2 theta.
 Not yet: challenging the question itself (the fixed/unknown signal is kept right).
 Usage: python 75_taggate_challenge.py [seed] [K] [levels] [W]; env NOISE, NOISE_SEED, TAG, NO_STOP, THETA0 (default 5).
@@ -43,18 +43,17 @@ class Learner(X.Learner):
         self.chlog = chlog
         self.ch = collections.Counter()
 
-    def _challenge(self, kind, e, j, mine, rid, n_entry):
+    def _challenge(self, kind, e, j, mine, rid, n_entry, where=None):
         """Ask the teacher to look again at question j of entry e. Returns True if the learner was right."""
         true = getattr(e, "truth_clean", e.truth)[j]
         won = mine == true
         self.ch[kind + ("_won" if won else "_lost")] += 1
-        rec = dict(entry=n_entry, level=e.level, kind=kind, question=list(e.questions[j]), teacher=e.truth[j],
+        rec = dict(entry=n_entry, question_entry=where if where is not None else n_entry, level=e.level, kind=kind, question=list(e.questions[j]), teacher=e.truth[j],
                    learner=mine, true=true, won=won, rule=rid, theta_before=self.theta)
         if won:
             e.truth[j] = true
-            self.theta = max(1.0, self.theta - 1)
-        else:
-            self.theta = self.theta * 2
+        if kind != "fact":                                     # review fix: facts cannot be lost; theta is for rules
+            self.theta = max(1.0, self.theta - 1) if won else self.theta * 2
         rec["theta_after"] = self.theta
         self.chlog.write(json.dumps(rec) + "\n")
         self.chlog.flush()
@@ -77,7 +76,7 @@ class Learner(X.Learner):
         for j, (s, p) in enumerate(e.questions):
             src = e.known[(s, p)][1] if (s, p) in e.known else None
             if src is None:
-                if e.kind[j] == "shown" and ans[j] != e.truth[j]:   # the fact itself is the evidence: always say so
+                if (s, p) in shown_keys and ans[j] != e.truth[j]:   # the fact itself is the evidence: always say so
                     self._challenge("fact", e, j, ans[j], None, n_entry)
                 continue
             r = self.by_id(src)
@@ -113,9 +112,7 @@ class Learner(X.Learner):
         old = TG.answers(known_before, e.questions)
         conflicts, support = [], 0
         for j, (a, t, k) in enumerate(zip(ans, e.truth, e.kind)):
-            if a is None:
-                if TG.right(old[j], t, k):
-                    return True, [], 0, None                   # an answer lost: not a teacher question
+            if a is None:                                      # review fix: the closure only grows, nothing is lost
                 continue
             if k == "unknown":
                 return True, [], 0, None
@@ -163,6 +160,7 @@ class Learner(X.Learner):
                 allc += [(x, j, a) for j, a in cx]
                 support += sx
                 if len(allc) > MAX_CONFLICTS:
+                    self.stats["rejected_conflict_cap"] += 1
                     ok = False
                     break
                 if kx is not x.known:
@@ -176,7 +174,8 @@ class Learner(X.Learner):
                     continue
                 won = True
                 for x, j, a in allc:
-                    if not self._challenge("learn", x, j, a, None, n_entry):
+                    if not self._challenge("learn", x, j, a, None, n_entry, where=self.suite.index(x)
+                                           if x in self.suite else n_entry):
                         won = False
                         break
                 if not won:
@@ -230,8 +229,9 @@ def main():
     with open(os.path.join(OUT, "rules.txt"), "w", encoding="utf-8") as f:
         for r in L.rules:
             why = "" if r.on else getattr(r, "off_reason", "gated off (wrong answer / contradiction)")
-            f.write("%3d %s lang %d good %4d bad %d born %4d  %-66s %s\n" % (
-                r.id, "on " if r.on else "OFF", getattr(r, "language", 0), r.good, r.bad, r.born, r.text(), why))
+            f.write("%3d %s lang %d good %4d bad %d born %4d  %-66s %s %s\n" % (
+                r.id, "on " if r.on else "OFF", getattr(r, "language", 0), r.good, r.bad, r.born, r.text(),
+                getattr(r, "origin", ""), why))
     json.dump(dict(L.self_report(), challenges=dict(L.ch), theta_final=L.theta),
               open(os.path.join(OUT, "self_report.json"), "w", encoding="utf-8"), indent=1)
     json.dump(dict(seed=M.SEED, noise=X.NOISE, noisy_answers=n_noisy, theta0=THETA0, matrix=matrix,

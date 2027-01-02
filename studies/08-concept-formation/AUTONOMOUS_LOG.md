@@ -2362,3 +2362,21 @@ Started (background): the same step b with the stop disabled (W = 1e9, TAG _nost
 0.05: 5% of determined training answers replaced by a random other stone; fixed/unknown signal and test sets clean;
 TAG _noise05), seeds 0-2 each. 74_taggate_expand.py gained the NOISE / NOISE_SEED / TAG options (default off) while
 its blind review was running; the reviewed default behaviour is unchanged.
+Review of step b (blind subagent; r74_sound.py, r74_equiv.py, r74_rerun.py in the session scratchpad): no must-fix;
+numbers trusted. Fresh-variable semantics correct (0 mismatches on 5 edge cases and 3,000 random rules); rules
+without fresh variables unchanged (72 / 73 reruns byte-identical); all 76 rules of the three seeds (active and off,
+fresh ones included) sound on the full cube (all bindings, all 8 stones / 6 potions), so none can answer wrongly on any
+entry; its own forward chaining reproduces every test number. Corrections to entry 41:
+- language-1 rules active per seed: 8 / 16 / 7 (drawn 10 / 23 / 7), not "8-17";
+- L7 is 0.999, not 1.00;
+- the gate checks only the entry's questions and shown facts; a fresh rule adds many derived facts that are neither,
+  and these are not checked when it is accepted. The soundness of the accepted rules was shown only afterwards, by
+  the review. The learner cannot check those facts itself (the teacher answers only questions), so a future unsound
+  rule could slip through; the noisy-teacher run is where this may show;
+- rules made in sleep carry no language label and print "lang 0" even when the parent was language 1 (s0 r22-23,
+  s1 r27): read "lang 0" there as "expressible without fresh variables" (to fix);
+- W counts impasses, which are correlated within an entry: language 0 was judged spent after only 33 / 19 / 21 L8
+  entries; after the stop no L9 / L10 impasse got a draw; rejected generalisations are retried at every sleep (time
+  only); 74 does not record the one-shot curve.
+The PAIR example (s2 r16) is sound; it fires only when all 8 stones appear in the known facts (H is then the one
+remaining stone); strictly STAYS plus PAIR.

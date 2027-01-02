@@ -2501,3 +2501,17 @@ No-stop step b (seeds 0 / 1 / 2), L8-L10 determined non-recall questions:
 - Most used rules at L8-L10: STAYS, SQUARE, A+p1->A, B+p2->A => B+p1->B, UNDO, backward SQUARE; the PAIR-shaped fresh
   rule (r29 in s0) appears inside level-10 proofs (example in the report: a three-step proof chaining backward SQUARE
   twice through a PAIR step).
+
+## Entry 46 (2027-01-02 ~04:40): trust read out from how often it experiments
+Design of step 2 agreed ("sounds good, you can move this way"): two teachers with opposite strengths, one teacher per
+entry (the learner knows which), experiments as the only ground truth. His questions: does the model know which
+teacher is which, and will it derive who is reliable on what? Claude: it knows who speaks, not who is reliable; "what"
+should be the learner's own categories (the rule it would prove the question with, or "none"), not topic labels given
+to it; evidence is thin, so which questions it tests matters; teacher reliability is updated only by experiments.
+His words, recorded by Claude from Allen's own words: "I think we don't need to make the model choose to do the
+experiment? Like we can somehow see if the model tends to always do an experiment, or blindly follow if the teacher is
+somehow reliable. Like how often the model chooses to do the experiment reflects the level of trust to teachers?"
+Adopted: no budget and no rule for when to experiment; a learned propensity per (teacher, own category, agree /
+disagree / no own answer), raised when an experiment reveals a teacher error and lowered when it confirms the teacher,
+starting at 0.5; the experiment rate is the read-out of trust. The free "second look" of step 75 is removed: only
+experiments reveal the truth; without one the learner follows the teacher.

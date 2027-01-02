@@ -2630,3 +2630,23 @@ no longer banned, and was drawn and fully re-checked at every impasse without ev
 processes). Seed 1 left to finish as a reference. 75 changed again: the conflict bound scales with support (accept
 only if support >= theta x conflicts; hard stop at MAX_CONFLICTS 50, was a fixed 3) and a rejected candidate cools
 down for 25 entries instead of a permanent ban or none. Rerunning all three seeds (TAG _fix2).
+S2 full run (64 entries per level, rules of no-stop step b s0): memory recalls shown facts right 0.782, wrong 0.001,
+missed 0.218; pairs never shown silent 0.999, false 0.001. Rules on recalled facts vs true facts: L1-L3 0.99-1.00,
+L4 0.957, L5 0.932, L6 0.982, L7 0.957 (true 0.998-1.000); L8 0.648 vs 0.910, L9 0.619 vs 0.836, L10 0.414 vs 0.710;
+wrong answers 1 (L5), 3 (L6), 3 (L9) from the rare false memories (the "never wrong" property holds only with a
+memory that makes no false recalls); unknowns kept 1.00. Dense levels: the rules rebuild most forgotten facts.
+
+## Entry 50 (2027-01-02 ~08:30): Study 06 follow-up, step 6 (exploratory, in the s06f worktree, committed locally)
+His overnight request included going back to Study 06 "with those kinds of ideas". Measured, at $0 and with no model:
+does the v5 library's code know when it does not know (Study 08's "unknown" routing / self-record)? Script
+studies/06-harness-coverage/followup/step6/self_record.py (branch study-06-followup, commit local, not pushed).
+On the 46 test instances (code alone 34 right, 12 wrong): near-miss people = meet all but one condition under the
+library's reading. Flag U (an unparsed clause mentions a near-miss or answer person) fires on all 46 instances
+(right and wrong alike; ~10 people per instance): no information on its own. Flag Q (a near-miss person passes when a
+qualifier requirement the training documents could not settle is relaxed: `genuinely`, `currently` on the evening
+course) fires on 0 of 34 right instances and 7 of 12 wrong ones; it covers 8 of the 14 missed people; a cascade on Q
+would send 0.67 people per wrong instance and none on right ones. Missed people 14 (12 of them near-miss); U or Q
+covers 10. Caveat (important): the two qualifiers were identified by Study 06 after seeing its step-5 errors, so Q is
+hindsight: it shows that knowing which readings are unsettled pinpoints the errors, not that the library can find
+those readings itself. A fair version would list, from the four training documents alone, the qualifiers never seen
+contrasted (present in one reading and absent in the other within the labelled data).

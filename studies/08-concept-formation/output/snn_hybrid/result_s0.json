@@ -1,0 +1,160 @@
+{
+ "per_level": 64,
+ "rules": "taggate_expand_nostop/s0",
+ "seed": 0,
+ "memory": {
+  "shown_right": 9835,
+  "unshown_silent": 18126,
+  "shown_missed": 2740,
+  "unshown_false": 12,
+  "shown_wrong": 7
+ },
+ "levels": {
+  "1": {
+   "true": {
+    "det": 1.0,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.992,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "2": {
+   "true": {
+    "det": 1.0,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.992,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "3": {
+   "true": {
+    "det": 1.0,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.998,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "4": {
+   "true": {
+    "det": 1.0,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.957,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "5": {
+   "true": {
+    "det": 1.0,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.932,
+    "wrong": 1,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "6": {
+   "true": {
+    "det": 1.0,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.982,
+    "wrong": 3,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "7": {
+   "true": {
+    "det": 0.998,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.957,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "8": {
+   "true": {
+    "det": 0.91,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.648,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "9": {
+   "true": {
+    "det": 0.836,
+    "wrong": 0,
+    "unk": null,
+    "n": 512
+   },
+   "spiking": {
+    "det": 0.619,
+    "wrong": 3,
+    "unk": null,
+    "n": 512
+   }
+  },
+  "10": {
+   "true": {
+    "det": 0.71,
+    "wrong": 0,
+    "unk": 1.0,
+    "n": 210
+   },
+   "spiking": {
+    "det": 0.414,
+    "wrong": 0,
+    "unk": 1.0,
+    "n": 210
+   }
+  }
+ },
+ "settings": {
+  "T_G": 30,
+  "TAU_PRE": 10.0,
+  "ETA_F": 0.8,
+  "MIN_SPIKES": 3
+ }
+}

@@ -13,6 +13,8 @@ On a challenge the teacher looks again and gives the true answer (assumption: a 
        confidence grows: theta -> max(1, theta - 1) (fact challenges cannot be lost and leave theta alone);
   lost (teacher right): the rule is gated off (or the candidate rejected), and confidence falls: theta -> 2 theta.
 Not yet: challenging the question itself (the fixed/unknown signal is kept right).
+Review fixes (after the 77 review): a conflict counts only where the candidate changes the answer (an old disagreement
+of the current rules is not blamed on it); a candidate rejected for conflicts or support is not banned for good.
 Usage: python 75_taggate_challenge.py [seed] [K] [levels] [W]; env NOISE, NOISE_SEED, TAG, NO_STOP, THETA0 (default 5).
 Writes output/taggate_challenge<TAG>/s<seed>/: log.txt, rules.txt, result.json, self_report.json, challenges.jsonl.
 """
@@ -116,7 +118,7 @@ class Learner(X.Learner):
                 continue
             if k == "unknown":
                 return True, [], 0, None
-            if a != t:
+            if a != t and a != old[j]:                          # review fix (77): blame only answers the rule changes
                 conflicts.append((j, a))
             elif old[j] is None:
                 support += 1
@@ -167,10 +169,13 @@ class Learner(X.Learner):
                     updates.append((x, kx))
             if not ok:
                 self.stats["rejected_suite"] += 1
+                if len(allc) > MAX_CONFLICTS:
+                    self.tried.discard(v)                      # review fix (77): a conflict rejection is not a ban
                 continue
             if allc:
                 if support < self.theta * len(allc):
                     self.stats["rejected_suite"] += 1
+                    self.tried.discard(v)
                     continue
                 won = True
                 for x, j, a in allc:
@@ -180,6 +185,7 @@ class Learner(X.Learner):
                         break
                 if not won:
                     self.stats["rejected_after_challenge"] += 1
+                    self.tried.discard(v)
                     continue
             self.next_id += 1
             cand.language = self.lang

@@ -17,6 +17,8 @@ His design: "how often the model chooses to do the experiment reflects the level
   learning: a candidate rule's conflicts with stored answers are experimented on with the propensity of cell
             (teacher of that entry, "candidate", disagree); if every conflict is tested and shown to be a teacher
             error, the candidate is accepted.
+Inherited from 75: a candidate with stored-answer conflicts also needs support >= theta x conflicts, and theta stays at
+THETA0 = 5 here (77 does not move it). Unfixed questions are skipped in the teacher step.
 Usage: python 77_taggate_trust.py [seed] [K] [levels] [W]; env REL_HI (0.98), REL_LO (0.70), TEACH_SEED (11), TAG.
 Writes output/taggate_trust<TAG>/s<seed>/: log.txt, rules.txt, result.json, decisions.jsonl.
 """

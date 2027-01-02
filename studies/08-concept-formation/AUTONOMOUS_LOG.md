@@ -2575,3 +2575,28 @@ allows; (4) a report, plus a reading order for the reading list. Stop near 85% o
 Reading: his read-out works (the experiment rate is a faithful map of trust by teacher and type, and of the value of
 disagreement), but calibrated trust is not the same as enough checking: matching the error rate leaves the errors it
 does not test in memory, and the strict regression gate then blocks sound rules.
+Review of the trust runs (blind subagent; trust_check.py, dec_check.py, cap_probe*.py in the session scratchpad):
+every Entry 48 number reproduces; all rules sound; no leak; probability matching confirmed (sum of 1 - p over
+teacher-wrong decisions predicts 622 / 487 / 593 untested errors vs 613 / 486 / 584 observed). Must-fix and
+corrections:
+- Bug (75's judge, exposed in 77): a candidate rule was blamed for every answered question differing from the stored
+  answer, including disagreements the current rules already had; in 77 untested disagreements persist, so every broad
+  rule picked them up; one rejection then banned the rule for good (tried). s0, L1-L8: 1,964 of 1,965 cap rejections
+  were sound rules, 4,414 of their 7,856 conflicts old disagreements; the general STAYS rule was rejected at entry 231
+  and banned (s0's L6 stays 0.83); s2's UNDO rejected at entry 132 with one old conflict (L5 0.92). So "the strict gate
+  blocks sound rules" holds, but the cause is largely this blame plus the ban, not only under-checking. Fixed in 75:
+  a conflict counts only where the candidate changes the answer; conflict / support rejections no longer ban.
+- "It learned who is reliable on what" overstated it. Within a state the experiment rate ignores the teacher (agree
+  ~0.1, disagree ~0.9 for both teachers and both types). The per-type pattern comes from (a) disagreement, which means
+  the teacher is wrong whichever teacher it is (its rules are sound), and (b) the "no own answer" cell, keyed by
+  teacher only and ~99% other-type questions at L8-L10; on closure questions it cannot answer it tests the wrong
+  teacher more (A 0.33 / 0.34 / 0.23 vs A's error 0.00-0.02; B 0.05 / 0.09 / 0.17 vs B's error 0.23-0.25). The
+  analyst's grouping matches the learner's categories by construction (closure questions are those its early SQUARE /
+  UNDO rules answer). The agree / disagree split was given in the cell key; only its value was learned.
+- theta stays at THETA0 = 5 in 77 (support >= 5 per conflict still applies; this blocked s2's L5 rule); unfixed
+  questions are skipped in 77's teacher step; ~500 agree-tests per seed found nothing; keying cells by rule id
+  splits the evidence (new rules start at 0.5); experiments counter includes learning tests (decisions.jsonl: 2,203 /
+  2,305 / 2,351).
+Reading for him: trust "about what" needs a representation of the "what" that reaches beyond its own competence;
+questions it cannot prove all fall into one "none" bucket, so it cannot tell whose weak topic they are.
+Rerunning 77 with the fix (seeds 0-2).

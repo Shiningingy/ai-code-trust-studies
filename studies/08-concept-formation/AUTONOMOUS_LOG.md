@@ -2210,3 +2210,23 @@ gates/tags/three-factor rules, no-backprop attempts with their outcomes), all 22
 His words, recorded by Claude from Allen's own words: "I'm thinking of regression test, and that might be something
 similar to consolidation? Like if we transfer a hard memory to weight/gate control, we should break least existing
 known solution. Of course in SDE, the broken test should be zero, but we can do that here and target zero broken."
+
+## Entry 38 (2027-01-01 ~22:45): tag-and-gate learner v0 (provisional until the blind review)
+His go: "so possible to proceed now? ... if we can make it work with 1-2k training data, this may make up the time cost
+on the regression test ... the test itself somehow can be evolving ... and the gate control might be something step
+out of randomness." Built TAGGATE_DESIGN.md, taggate.py, 72_taggate_v0.py: facts tagged as given; knowledge = rules
+the learner finds (variabilised snapshots of 1-3 connected known facts, distinct variables = distinct symbols); at an
+impasse up to K=300 random hypotheses drawn around the question; kept only if the current entry and the whole suite of
+earlier entries break nothing; strength = right/wrong uses; gate off on a wrong answer or a contradiction of a shown
+fact. One pass over the 1,780-entry curriculum, seeds 0-2, ~30-40 s each.
+Results (identical test numbers across seeds): 9 / 13 / 13 rules; broken 0; gate-offs 0; wrong answers on test 0 at
+every level; unfixed questions answered "unknown" 100%. Test accuracy on determined questions after all levels:
+L1-L6 1.00, L7 0.99, L8 0.52, L9 0.54, L10 0.50; split L8-L10: derived 0.86-0.94, elim 0.15-0.27. Learning happened at
+only 9-13 impasses; the first (level 2, entry 10) found derive.py's SQUARE rule after 82 draws (seed 0) and took test
+levels 2-4 to 1.00 at once. Rules found include SQUARE, its backward form (A+p1->B, B+p2->C, D+p1->C => A+p2->D: the
+shape of the exam item he solved), STAYS, UNDO (late, level 8: SQUARE already covered level 2), and SIDE/PSTAY-like
+rules. Reading: the data efficiency comes mostly from the prior given to v0 (rules over variables, so symbol binding is
+handed over, and a small hypothesis space); the plateau on elim items is its expressive limit (3 premises, no counting:
+CNT_S / PAIR / global answers cannot be written). The gate was never exercised: the regression check rejected the
+unsound candidates (6-10 per seed) before they could answer wrongly. Small model (backprop, 1.28M episodes) for
+contrast on the exam items: c-base d>=2 0.912, ELIM 0.716.

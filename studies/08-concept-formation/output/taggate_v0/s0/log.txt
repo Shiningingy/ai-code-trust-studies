@@ -1,0 +1,30 @@
+seed 0 K 300 levels 1-10; train 1780 entries
+after L1 (0 s): rules on 0 / made 0; broken 0; one-shot shown 80/80; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+    + rule 0 (entry 10, L2): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
+after L2 (0 s): rules on 1 / made 1; broken 0; one-shot derived 19/20 shown 140/140; stats {'impasses': 1, 'proposals': 82, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.85 L6 0.61 L7 0.31 L8 0.05 L9 0.04 L10 0.02
+after L3 (1 s): rules on 1 / made 1; broken 0; one-shot derived 80/80 shown 240/240; stats {'impasses': 1, 'proposals': 82, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.85 L6 0.61 L7 0.31 L8 0.05 L9 0.04 L10 0.02
+after L4 (1 s): rules on 1 / made 1; broken 0; one-shot derived 290/290 shown 190/190; stats {'impasses': 1, 'proposals': 82, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.85 L6 0.61 L7 0.31 L8 0.05 L9 0.04 L10 0.02
+    + rule 1 (entry 132, L5): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
+after L5 (2 s): rules on 2 / made 2; broken 0; one-shot derived 697/701 shown 99/99; stats {'impasses': 2, 'proposals': 108, 'accepted': 2, 'impasses_solved': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05
+    + rule 2 (entry 230, L6): A+p1->A, B+p1->C, C+p2->D  =>  D+p1->D
+    + rule 3 (entry 230, L6): A+p1->B  =>  B+p1->B
+after L6 (5 s): rules on 4 / made 4; broken 0; one-shot derived 1197/1200; stats {'impasses': 4, 'proposals': 117, 'accepted': 4, 'impasses_solved': 4}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.97 L8 0.41 L9 0.42 L10 0.31
+    + rule 4 (entry 384, L7): A+p1->A, B+p2->A, B+p3->C  =>  B+p1->B
+    + rule 5 (entry 385, L7): A+p1->A, B+p1->B, C+p2->A  =>  C+p1->C
+after L7 (10 s): rules on 6 / made 6; broken 0; one-shot derived 1560/1600; stats {'impasses': 44, 'proposals': 11542, 'accepted': 6, 'impasses_solved': 6, 'rejected_current': 13}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.49 L9 0.50 L10 0.41
+    + rule 6 (entry 603, L8): A+p1->B, B+p2->C  =>  C+p1->C
+    + rule 7 (entry 607, L8): A+p1->A, A+p2->A, B+p1->A  =>  B+p2->B
+    + rule 8 (entry 714, L8): A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C
+after L8 (17 s): rules on 9 / made 9; broken 0; one-shot derived 1104/1284 elim 172/1116; stats {'impasses': 1168, 'proposals': 347317, 'accepted': 9, 'impasses_solved': 9, 'rejected_current': 73, 'rejected_suite': 7}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50
+after L9 (25 s): rules on 9 / made 9; broken 0; one-shot derived 1441/1593 elim 266/1607; stats {'impasses': 2661, 'proposals': 792217, 'accepted': 9, 'impasses_solved': 9, 'rejected_current': 73, 'rejected_suite': 7}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50
+after L10 (30 s): rules on 9 / made 9; broken 0; one-shot derived 586/624 elim 311/1153 unknown 2223/2223; stats {'impasses': 3541, 'proposals': 1051717, 'accepted': 9, 'impasses_solved': 9, 'rejected_current': 73, 'rejected_suite': 7}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50

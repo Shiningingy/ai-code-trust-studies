@@ -9,7 +9,10 @@ The learner counts impasses it failed in a row in its current language. After W 
 the language is spent and moves to the next; when the last language is spent it stops drawing (impasses are still
 counted). The self-record (what it knows, what failed, when it moved) goes to self_report.json.
 Usage: python 74_taggate_expand.py [seed] [K] [levels] [W]
-Writes output/taggate_expand/s<seed>/: log.txt, rules.txt, result.json, self_report.json.
+Env: NOISE=<rate> makes the teacher wrong on that share of determined training questions (a random other stone,
+fixed per question, drawn with NOISE_SEED, default 7; the fixed/unknown signal stays right; test sets stay clean);
+TAG=<suffix> writes to output/taggate_expand<suffix>/.
+Writes output/taggate_expand<TAG>/s<seed>/: log.txt, rules.txt, result.json, self_report.json.
 """
 import collections
 import importlib.util
@@ -35,7 +38,22 @@ def _load(name, file):
 M = _load("tg72", "72_taggate_v0.py")
 C = _load("tg73", "73_taggate_consolidate.py")
 W = int(sys.argv[4]) if len(sys.argv) > 4 else 100
-OUT = os.path.join(HERE, "output", "taggate_expand", "s%d" % M.SEED)
+NOISE = float(os.environ.get("NOISE", "0"))
+NOISE_SEED = int(os.environ.get("NOISE_SEED", "7"))
+OUT = os.path.join(HERE, "output", "taggate_expand" + os.environ.get("TAG", ""), "s%d" % M.SEED)
+
+
+def add_noise(train):
+    """The teacher's answer becomes a random other stone on a NOISE share of determined questions."""
+    g = np.random.default_rng(NOISE_SEED)
+    n = 0
+    for e in train:
+        e.truth_clean = list(e.truth)
+        for j, k in enumerate(e.kind):
+            if k != "unknown" and g.random() < NOISE:
+                e.truth[j] = int(g.choice([x for x in range(8) if x != e.truth[j]]))
+                n += 1
+    return n
 LANGS = ({"max_prem": 3, "fresh": False}, {"max_prem": 4, "fresh": True})
 
 
@@ -144,10 +162,12 @@ def main():
 
     t0 = time.time()
     train = [e for e in M.load("train.jsonl") if M.LO <= e.level <= M.HI]
+    n_noisy = add_noise(train) if NOISE > 0 else 0
     test = M.load("test.jsonl")
     L = Learner(np.random.default_rng(M.SEED), log)
     matrix, sleeps = {}, {}
-    log("seed %d K %d levels %s W %d; train %d entries; languages %s" % (M.SEED, M.K, M.LV, W, len(train), LANGS))
+    log("seed %d K %d levels %s W %d; train %d entries; languages %s; teacher noise %.3f (%d answers wrong)" % (
+        M.SEED, M.K, M.LV, W, len(train), LANGS, NOISE, n_noisy))
     for n, e in enumerate(train):
         L.train_entry(e, n)
         if n + 1 == len(train) or train[n + 1].level != e.level:
@@ -169,7 +189,7 @@ def main():
                 r.id, "on " if r.on else "OFF", getattr(r, "language", 0), r.good, r.bad, r.born, r.text(),
                 getattr(r, "origin", ""), why))
     json.dump(L.self_report(), open(os.path.join(OUT, "self_report.json"), "w", encoding="utf-8"), indent=1)
-    json.dump(dict(seed=M.SEED, K=M.K, W=W, levels=M.LV, minutes=round((time.time() - t0) / 60, 1),
+    json.dump(dict(seed=M.SEED, K=M.K, W=W, levels=M.LV, noise=NOISE, noisy_answers=n_noisy, minutes=round((time.time() - t0) / 60, 1),
                    stats=dict(L.stats), broken=L.broken(), matrix=matrix, sleeps=sleeps),
               open(os.path.join(OUT, "result.json"), "w", encoding="utf-8"), indent=1)
 

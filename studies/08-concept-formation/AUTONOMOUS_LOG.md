@@ -2355,3 +2355,10 @@ reader (pasted; adopted at his request): compute the ceiling of step b's rule la
 early stop? seed 1 learned longest, new rules up to entry 1,112, L10 highest 0.65); let the teacher give wrong
 answers now and then (no rule has ever been gated off for a wrong answer, so gate correction is untested); a blind
 review of step b (already running). The reader also noted step b as a small start of the model representing itself.
+Ceiling, first estimate: the union of the three seeds' active step-b rules (35 distinct) applied to the test sets
+gives L8 0.881, L9 0.851, L10 0.678, wrong 0, L10 unknowns 1.00: above every single seed (best 0.87 / 0.84 / 0.65),
+so the seeds stopped below their language's ceiling (a lower bound on it; the exact ceiling is not computed).
+Started (background): the same step b with the stop disabled (W = 1e9, TAG _nostop) and with a noisy teacher (NOISE
+0.05: 5% of determined training answers replaced by a random other stone; fixed/unknown signal and test sets clean;
+TAG _noise05), seeds 0-2 each. 74_taggate_expand.py gained the NOISE / NOISE_SEED / TAG options (default off) while
+its blind review was running; the reviewed default behaviour is unchanged.

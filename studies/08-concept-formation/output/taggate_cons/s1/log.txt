@@ -2,14 +2,14 @@ seed 1 K 300 levels 1-10; train 1780 entries; consolidation after each level
 after L1 (0 s): active rules 0 -> 0, premises 0 -> 0; sleep {}; broken 0; stats {}
    test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00  (wrong answers 0)
     + rule 0 (entry 10, L2): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
-after L2 (1 s): active rules 1 -> 1, premises 3 -> 3; sleep {}; broken 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+after L2 (0 s): active rules 1 -> 1, premises 3 -> 3; sleep {}; broken 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02  (wrong answers 0)
 after L3 (1 s): active rules 1 -> 1, premises 3 -> 3; sleep {}; broken 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02  (wrong answers 0)
 after L4 (1 s): active rules 1 -> 1, premises 3 -> 3; sleep {}; broken 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02  (wrong answers 0)
     + rule 1 (entry 132, L5): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
-after L5 (2 s): active rules 2 -> 2, premises 6 -> 6; sleep {}; broken 0; stats {'impasses': 3, 'proposals': 813, 'rejected_current': 3, 'accepted': 2, 'impasses_solved': 2}
+after L5 (3 s): active rules 2 -> 2, premises 6 -> 6; sleep {}; broken 0; stats {'impasses': 3, 'proposals': 813, 'rejected_current': 3, 'accepted': 2, 'impasses_solved': 2}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05  (wrong answers 0)
     + rule 2 (entry 230, L6): A+p1->A, B+p1->A, C+p1->D  =>  D+p1->D
     + rule 3 (entry 230, L6): A+p1->B, C+p2->B  =>  B+p1->B
@@ -26,12 +26,12 @@ after L6 (7 s): active rules 4 -> 3, premises 11 -> 7; sleep {'gen_tried': 3, 'g
     + rule 8 (entry 384, L7): A+p1->A, B+p2->A  =>  B+p1->B
     sleep L7: + rule 9 generalised from 7: A+p1->B, B+p2->C  =>  C+p1->C
     sleep L7: gate off rule 7 (redundant): A+p1->A, A+p2->B, C+p1->A  =>  B+p1->B
-after L7 (11 s): active rules 5 -> 5, premises 12 -> 11; sleep {'gen_tried': 2, 'gen_kept': 1, 'pruned': 1}; broken 0; stats {'impasses': 45, 'proposals': 12234, 'rejected_current': 13, 'accepted': 6, 'impasses_solved': 6}
+after L7 (12 s): active rules 5 -> 5, premises 12 -> 11; sleep {'gen_tried': 2, 'gen_kept': 1, 'pruned': 1}; broken 0; stats {'impasses': 45, 'proposals': 12234, 'rejected_current': 13, 'accepted': 6, 'impasses_solved': 6}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.49 L9 0.52 L10 0.48  (wrong answers 0)
     + rule 10 (entry 612, L8): A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C
-after L8 (19 s): active rules 6 -> 6, premises 14 -> 14; sleep {'gen_tried': 1}; broken 0; stats {'impasses': 1152, 'proposals': 343548, 'rejected_current': 75, 'accepted': 7, 'impasses_solved': 7, 'rejected_suite': 5}
+after L8 (19 s): active rules 6 -> 6, premises 14 -> 14; sleep {'gen_tried': 1}; broken 0; stats {'impasses': 1152, 'proposals': 343548, 'rejected_current': 74, 'accepted': 7, 'impasses_solved': 7, 'rejected_suite': 5}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50  (wrong answers 0)
-after L9 (28 s): active rules 6 -> 6, premises 14 -> 14; sleep {'gen_tried': 1}; broken 0; stats {'impasses': 2645, 'proposals': 788448, 'rejected_current': 75, 'accepted': 7, 'impasses_solved': 7, 'rejected_suite': 5}
+after L9 (29 s): active rules 6 -> 6, premises 14 -> 14; sleep {'gen_tried': 1}; broken 0; stats {'impasses': 2645, 'proposals': 788448, 'rejected_current': 74, 'accepted': 7, 'impasses_solved': 7, 'rejected_suite': 5}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50  (wrong answers 0)
-after L10 (36 s): active rules 6 -> 6, premises 14 -> 14; sleep {'gen_tried': 1}; broken 0; stats {'impasses': 3525, 'proposals': 1047948, 'rejected_current': 75, 'accepted': 7, 'impasses_solved': 7, 'rejected_suite': 5}
+after L10 (37 s): active rules 6 -> 6, premises 14 -> 14; sleep {'gen_tried': 1}; broken 0; stats {'impasses': 3525, 'proposals': 1047948, 'rejected_current': 74, 'accepted': 7, 'impasses_solved': 7, 'rejected_suite': 5}
    test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50  (wrong answers 0)

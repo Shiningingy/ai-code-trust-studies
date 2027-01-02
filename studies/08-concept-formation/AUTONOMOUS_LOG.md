@@ -2262,3 +2262,17 @@ C+p1->D => D+p2->C). Test numbers after L10 unchanged from v0 (the language's ce
 now used (pruning). Cost seen: after the level-6 sleep, test accuracy on L7-L10 dipped slightly below v0 at the same
 point (seed 0: L8 0.38 vs 0.41, L10 0.29 vs 0.31): rules redundant on the suite were not redundant on the test, i.e.
 pruning against a suite with thin coverage; recovered by level 7-8.
+Review of step a (blind subagent; chk73.py, sound73.py in the session scratchpad): no must-fix; reruns identical;
+0 stale closures; the 6 final rules of each seed are the same set up to renaming, all sound, joint closure = the
+reported test numbers. Corrections:
+- The level-6 dip happened in seed 0 only (the sleep gated off rule 2 and then its own generalisation; keeping the
+  generalisation would have beaten v0: L8/L9/L10 0.416/0.426/0.336 vs 0.410/0.416/0.309). In seeds 1 and 2
+  consolidation raised test accuracy after L6 (s2 L10 0.18 vs v0 0.09). Better wording: pruning a rule unused on a
+  thin suite cost test accuracy in 1 of 3 seeds; generalisation gained more in the other 2. All seeds were at or
+  above v0 from L7 (seed 2 at the ceiling at L7, v0 only at L9).
+- "The gate is now used" holds only for suppressing redundant rules; the wrong-answer and self-check gates never fired.
+Fixes applied after the review: docstring (pruning reference is taken after step 1); generalised rules now join
+L.tried. Rerun: seeds 1-2 identical; seed 0 took a different path (a banned generalised key changed later draws) and
+ends with 6 active rules, 15 premises: five of the six shared with seeds 1-2, the sixth A+p1->A, A+p2->B, C+p1->A =>
+B+p1->B in place of A+p1->B, B+p2->C => C+p1->C; same test numbers. So the convergence claim narrows to: 5 of 6 final
+rules shared across all seeds and code versions; the sixth depends on the path, with the same closure.

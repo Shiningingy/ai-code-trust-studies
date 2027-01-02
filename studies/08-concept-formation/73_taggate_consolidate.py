@@ -6,7 +6,8 @@ Same learner and one pass as 72_taggate_v0.py. After the last entry of each leve
     an unfixed question, no contradiction of a shown fact);
   2 prune (the gate as suppression of the redundant): try gating off each rule, most premises and least used first;
     it stays off if no suite question goes from right to not right.
-Reference for both steps: the suite's answers just before the sleep. Gated-off rules stay in the list (reason kept).
+Reference for pruning: the suite's answers after step 1 (step 1 cannot lose answers). Gated-off rules stay in the list
+(reason kept); generalised rules join L.tried, so a pruned rule is not proposed again.
 Usage: python 73_taggate_consolidate.py [seed] [K] [levels]
 Writes output/taggate_cons/s<seed>/: log.txt, rules.txt, result.json.
 """
@@ -52,6 +53,7 @@ def sleep(L, level):
             if v is None or v in keys:
                 continue
             keys.add(v)
+            L.tried.add(v)
             st["gen_tried"] += 1
             cand = TG.Rule(L.next_id, v[0], v[1], -level)
             updates = []

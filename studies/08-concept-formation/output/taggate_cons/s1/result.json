@@ -6,7 +6,7 @@
  "stats": {
   "impasses": 3525,
   "proposals": 1047948,
-  "rejected_current": 75,
+  "rejected_current": 74,
   "accepted": 7,
   "impasses_solved": 7,
   "rejected_suite": 5

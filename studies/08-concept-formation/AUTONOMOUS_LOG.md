@@ -2540,3 +2540,16 @@ Corrections to Entry 45:
   feeding the top step (not "through a PAIR step");
 - every learner-only answer is an elim question, every derive-only one a derived question; at L10, r11 ranks above
   UNDO in rule use.
+
+## Entry 47 (2027-01-02 ~05:00): overnight plan (he is away 8-10 h)
+His words, recorded by Claude from Allen's own words: "I'm going to sleep, should be somewhere around 8-10 hrs before
+I get back, you can use the GPU freely. After those tests you can explore the SpikeNN way, leave me a report of what
+happened and what's the possible cause? I think I need to read at least some of the reading list tomorrow to have a
+better understanding of what we are doing and what's the direction. Actually this script-based experiment can also
+serve as the reasoning core to the Spike NN? At least as a reference. If the time is enough, you can also proceed back
+to study 06 follow up with those kind of idea and see if we can make the results better."
+Plan: (1) finish the two-teacher trust runs (analysis, review, log); (2) spiking exploration with the script learner
+as reference: a spiking tag store (one-shot local plasticity, per-episode sparse symbol codes), learned rules run as
+spike-coincidence circuits on it (answers compared with the script learner; first-spike latency vs proof depth), the
+impasse / regression / gate protocol with a three-factor rule gating rule modules; (3) Study 06 follow-up if time
+allows; (4) a report, plus a reading order for the reading list. Stop near 85% of subscription usage.

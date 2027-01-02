@@ -2163,8 +2163,9 @@ to discussing this, I want you to generate a new training data for me. It's like
 make it level 1-10. In level 1, the facts is the effective potions + stones, given the model full episode with no
 noise, this part can be small. Level 2 is episode minus one effective edge and ask for that missing edge etc. until
 the final level is like the example question: no given closing, noise, multiple questions with some unknowns."
-Later: "in the first few levels we only have a small amount of entries, like level 1 -> 10, level 2 -> 20, and we shall
-use one-shot training ... 2k~5k entries in total is more than enough? even 1k might be enough :)"
+Later: "in the first few level, we only have a small amount of entries, like level 0->10, level 1->20, and we shall use
+one-shot training. i hope we do have a small set instead of large one. like 2k~5k entries in total, is more then
+enough? even 1k might be enough :)" (his levels 0, 1 read as levels 1, 2; quote corrected after review)
 Built (CURRICULUM.md, curriculum.py, 71_make_curriculum.py): train 1,780 entries (10, 20, 40, 60, 100, 150, 200, 300,
 400, 500 for levels 1-10), test 200 per level on worlds not in train; data on E:/alchemy-s08/curriculum/. Labels per
 question: shown / derived (derive.py rule, depth, premises) / elim / unknown (exact oracle). Level 2 answers are all
@@ -2181,3 +2182,9 @@ representation the model is given. And the training is somehow different, we som
 optimizing the weights, we make the model learn how to use the gate to change its cells' connections, while we do
 still use a rule to strengthen/weaken links between its cells, but we have the gate to disable that connection no
 matter how strong that connection is; if that's irrelevant, we suppress it."
+Curriculum review (blind subagent, all 3,780 entries recomputed independently): 0 errors in facts, truths, labels;
+must-fix: question order leaked answers (level 6: Q1-Q4 never "stays", Q7-Q8 always); fixed by shuffling, plus an
+input/meta split (only `input` goes to a model), overlap check on outcome tables, his size quote restored in
+CURRICULUM.md and entry 34. Regenerated (same seeds): "stays" share now flat across question positions. New open
+choices in CURRICULUM.md: level 2 vs his "minus one effective edge"; levels 1-3 each one problem up to renaming;
+level 10 allows 3 of a face's 4 edges.

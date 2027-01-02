@@ -5,8 +5,9 @@ is somehow a beauty of force. But reasoning is from point to line to plane to sp
 teaching: level 1-10. In level 1, the facts is the effective potions + stones, given the model full episode with no
 noise, this part can be small. Level 2 is episode minus one effective edge and ask for that missing edge etc. until
 the final level is like the example question: no given closing, noise, multiple questions with some unknowns."
-Later: "in the first few levels we only have a small amount of entries, like level 1 -> 10, level 2 -> 20, and we
-shall use one-shot training ... 2k~5k entries in total is more than enough? even 1k might be enough."
+Later: "in the first few level, we only have a small amount of entries, like level 0->10, level 1->20, and we shall
+use one-shot training. i hope we do have a small set instead of large one. like 2k~5k entries in total, is more then
+enough? even 1k might be enough :)" (his levels 0, 1 are read here as levels 1, 2: his own design starts at level 1)
 
 His endpoints (levels 1, 2, 10) and the small size are his; levels 3-9 are Claude's fill-in, open to change.
 
@@ -15,6 +16,11 @@ His endpoints (levels 1, 2, 10) and the small size are his; levels 3-9 are Claud
 - Data on E: `E:/alchemy-s08/curriculum/train.jsonl` (1,780 entries, level order, shuffled within a level; each entry
   meant to be seen once), `test.jsonl` (200 per level, worlds not in train), `samples.txt`, `stats.txt`.
 - Copies in the repo: `output/curriculum_stats.txt`, `output/curriculum_samples.txt`.
+
+## Entry layout
+`{level, input: {facts [[s, p, o], ...], questions [[s, p] x 8]}, meta: {sigma, pmap, answers [per question: truth,
+kind, rule, depth, prem]}}`. Only `input` may be shown to a model; `meta` holds targets and labels (kind and prem tell
+how a question can be answered). Questions are in random order (review fix: they used to list hidden moves first).
 
 ## Terms
 - move: an experiment whose outcome is another stone (24 per world, 2 per cube edge); stay: the stone is unchanged
@@ -49,3 +55,13 @@ Point, line, plane: level 2 is answered along one edge (a move and its undo), le
 4. Dimension as a scale (cube1 line -> cube2 square -> cube3 cube, worlds.py already makes set-bit cubes of any size)
    is not used; levels are all in the 3-cube.
 5. Level 1 asks only recall; it could also ask the stays, which all follow from the whole structure.
+6. Level 2 hides one directed move; his "minus one effective edge" may mean level 3's version (both directions).
+7. Levels 1-3 are each a single problem up to renaming: the cube's symmetry maps any directed edge onto any other, so
+   their test sets only measure that the model maps this entry's symbols (review note).
+8. "No given closing" at level 10 forbids a closed face but allows 3 of a face's 4 edges (223 of 500 train entries).
+
+## Review (2027-01-01)
+Blind reviewer recomputed all 3,780 entries from the worlds with its own world enumeration: 0 errors in facts, truths
+and labels; every unknown has 2-8 possible outcomes. Fixed: question order (level 6 leaked the answer by position:
+Q7-Q8 always "stays"), input/meta split, train/test overlap checked on outcome tables, his size quote restored.
+

@@ -1,288 +1,305 @@
 Level 1 (whole structure). Facts:
-  gem + p2 -> harp
+  fern + p5 -> egg
+  ash + p4 -> harp
+  harp + p5 -> gem
+  fern + p3 -> drum
   gem + p6 -> egg
+  harp + p3 -> ash
+  drum + p5 -> bell
   fern + p1 -> harp
   bell + p4 -> egg
-  drum + p5 -> bell
-  harp + p6 -> fern
-  bell + p1 -> cup
-  fern + p3 -> drum
-  cup + p2 -> ash
-  harp + p3 -> ash
-  gem + p3 -> cup
+  cup + p4 -> gem
   egg + p1 -> gem
+  bell + p1 -> cup
+  drum + p4 -> fern
+  cup + p2 -> ash
+  gem + p2 -> harp
+  egg + p2 -> fern
+  bell + p2 -> drum
   cup + p6 -> bell
   ash + p5 -> cup
   egg + p3 -> bell
-  fern + p5 -> egg
+  harp + p6 -> fern
   ash + p6 -> drum
+  gem + p3 -> cup
   drum + p1 -> ash
-  drum + p4 -> fern
-  bell + p2 -> drum
-  ash + p4 -> harp
-  egg + p2 -> fern
-  cup + p4 -> gem
-  harp + p5 -> gem
 Questions (answer | kind, rule, depth):
-  Q1. ash + p4 -> harp | shown SEEN 0
-  Q2. fern + p1 -> harp | shown SEEN 0
-  Q3. cup + p2 -> ash | shown SEEN 0
-  Q4. fern + p3 -> drum | shown SEEN 0
+  Q1. fern + p1 -> harp | shown SEEN 0
+  Q2. fern + p3 -> drum | shown SEEN 0
+  Q3. egg + p2 -> fern | shown SEEN 0
+  Q4. cup + p2 -> ash | shown SEEN 0
   Q5. bell + p1 -> cup | shown SEEN 0
-  Q6. harp + p3 -> ash | shown SEEN 0
-  Q7. cup + p4 -> gem | shown SEEN 0
-  Q8. egg + p2 -> fern | shown SEEN 0
+  Q6. ash + p4 -> harp | shown SEEN 0
+  Q7. harp + p3 -> ash | shown SEEN 0
+  Q8. cup + p4 -> gem | shown SEEN 0
 
 Level 2 (one move hidden). Facts:
-  bell + p6 -> egg
-  gem + p1 -> harp
-  drum + p6 -> harp
-  harp + p5 -> gem
-  cup + p4 -> fern
-  fern + p5 -> bell
-  harp + p2 -> cup
-  egg + p1 -> cup
-  fern + p3 -> drum
-  cup + p5 -> egg
-  harp + p4 -> drum
-  gem + p4 -> ash
-  egg + p4 -> bell
-  ash + p2 -> bell
-  egg + p3 -> gem
-  bell + p1 -> fern
-  bell + p3 -> ash
-  fern + p6 -> cup
-  ash + p6 -> gem
   gem + p2 -> egg
-  ash + p1 -> drum
-  cup + p3 -> harp
-  drum + p5 -> ash
+  egg + p6 -> fern
+  cup + p1 -> egg
+  bell + p1 -> ash
+  ash + p4 -> gem
+  bell + p2 -> drum
+  gem + p6 -> ash
+  fern + p4 -> egg
+  drum + p4 -> cup
+  cup + p6 -> drum
+  ash + p2 -> fern
+  harp + p1 -> gem
+  ash + p3 -> bell
+  cup + p5 -> harp
+  bell + p4 -> harp
+  drum + p1 -> fern
+  gem + p3 -> harp
+  harp + p6 -> bell
+  egg + p3 -> cup
+  fern + p3 -> drum
+  fern + p5 -> ash
+  drum + p5 -> bell
+  egg + p5 -> gem
 Questions (answer | kind, rule, depth):
-  Q1. drum + p2 -> fern | derived UNDO 1
-  Q2. cup + p3 -> harp | shown SEEN 0
-  Q3. fern + p3 -> drum | shown SEEN 0
-  Q4. drum + p5 -> ash | shown SEEN 0
-  Q5. gem + p1 -> harp | shown SEEN 0
-  Q6. egg + p3 -> gem | shown SEEN 0
-  Q7. egg + p1 -> cup | shown SEEN 0
-  Q8. drum + p6 -> harp | shown SEEN 0
+  Q1. harp + p1 -> gem | shown SEEN 0
+  Q2. ash + p4 -> gem | shown SEEN 0
+  Q3. bell + p4 -> harp | shown SEEN 0
+  Q4. harp + p2 -> cup | derived UNDO 1
+  Q5. cup + p6 -> drum | shown SEEN 0
+  Q6. gem + p6 -> ash | shown SEEN 0
+  Q7. harp + p6 -> bell | shown SEEN 0
+  Q8. fern + p3 -> drum | shown SEEN 0
 
 Level 3 (one edge hidden). Facts:
-  bell + p2 -> harp
-  gem + p2 -> drum
-  egg + p4 -> fern
-  ash + p5 -> cup
-  egg + p6 -> bell
-  harp + p3 -> bell
-  fern + p5 -> egg
-  egg + p2 -> cup
-  cup + p4 -> ash
-  cup + p3 -> egg
-  fern + p2 -> ash
-  drum + p3 -> gem
-  drum + p5 -> harp
-  cup + p6 -> harp
-  fern + p6 -> gem
-  gem + p5 -> bell
-  bell + p4 -> gem
-  ash + p3 -> fern
-  harp + p4 -> drum
-  harp + p1 -> cup
-  gem + p1 -> fern
-  bell + p1 -> egg
+  bell + p3 -> ash
+  ash + p5 -> drum
+  drum + p2 -> fern
+  drum + p4 -> harp
+  cup + p5 -> fern
+  harp + p6 -> bell
+  ash + p4 -> bell
+  bell + p5 -> harp
+  egg + p6 -> gem
+  ash + p2 -> cup
+  gem + p5 -> egg
+  fern + p4 -> egg
+  harp + p2 -> egg
+  cup + p4 -> gem
+  egg + p1 -> harp
+  cup + p1 -> ash
+  fern + p1 -> drum
+  egg + p3 -> fern
+  harp + p3 -> drum
+  gem + p3 -> cup
+  fern + p6 -> cup
+  drum + p6 -> ash
 Questions (answer | kind, rule, depth):
-  Q1. ash + p6 -> drum | derived SQUARE 1
-  Q2. drum + p1 -> ash | derived SQUARE 1
-  Q3. cup + p3 -> egg | shown SEEN 0
-  Q4. ash + p3 -> fern | shown SEEN 0
-  Q5. egg + p2 -> cup | shown SEEN 0
-  Q6. ash + p5 -> cup | shown SEEN 0
-  Q7. egg + p6 -> bell | shown SEEN 0
-  Q8. harp + p1 -> cup | shown SEEN 0
+  Q1. gem + p1 -> bell | derived SQUARE 1
+  Q2. bell + p2 -> gem | derived SQUARE 1
+  Q3. harp + p6 -> bell | shown SEEN 0
+  Q4. cup + p4 -> gem | shown SEEN 0
+  Q5. drum + p2 -> fern | shown SEEN 0
+  Q6. fern + p4 -> egg | shown SEEN 0
+  Q7. drum + p6 -> ash | shown SEEN 0
+  Q8. bell + p3 -> ash | shown SEEN 0
 
 Level 4 (a few edges hidden, one step each). Facts:
-  fern + p1 -> drum
-  egg + p2 -> ash
-  bell + p4 -> gem
-  drum + p5 -> egg
-  cup + p4 -> fern
-  harp + p5 -> ash
-  drum + p2 -> harp
-  gem + p6 -> fern
-  egg + p4 -> drum
-  gem + p5 -> bell
-  gem + p1 -> harp
-  ash + p6 -> egg
+  gem + p4 -> cup
+  bell + p5 -> drum
+  cup + p6 -> drum
+  drum + p3 -> bell
+  gem + p3 -> harp
+  ash + p2 -> gem
+  gem + p6 -> ash
+  bell + p1 -> egg
+  egg + p5 -> ash
   fern + p5 -> cup
-  drum + p3 -> fern
-  fern + p2 -> gem
-  harp + p6 -> drum
-  ash + p4 -> harp
-  harp + p3 -> gem
+  cup + p3 -> fern
+  fern + p1 -> harp
+  harp + p5 -> gem
+  egg + p4 -> bell
+  ash + p3 -> egg
+  cup + p1 -> gem
+  drum + p2 -> cup
+  harp + p4 -> fern
 Questions (answer | kind, rule, depth):
-  Q1. ash + p3 -> bell | derived SQUARE 1
-  Q2. bell + p1 -> ash | derived SQUARE 1
-  Q3. bell + p6 -> cup | derived SQUARE 1
-  Q4. cup + p1 -> egg | derived SQUARE 1
-  Q5. cup + p2 -> bell | derived SQUARE 1
-  Q6. egg + p3 -> cup | derived SQUARE 1
-  Q7. cup + p4 -> fern | shown SEEN 0
-  Q8. drum + p3 -> fern | shown SEEN 0
+  Q1. fern + p6 -> bell | derived SQUARE 1
+  Q2. harp + p6 -> egg | derived SQUARE 1
+  Q3. ash + p4 -> drum | derived SQUARE 1
+  Q4. drum + p1 -> ash | derived SQUARE 1
+  Q5. fern + p5 -> cup | shown SEEN 0
+  Q6. egg + p2 -> harp | derived SQUARE 1
+  Q7. bell + p2 -> fern | derived SQUARE 1
+  Q8. cup + p3 -> fern | shown SEEN 0
 
 Level 5 (moves hidden, chains of steps). Facts:
-  cup + p1 -> bell
-  fern + p5 -> cup
-  fern + p4 -> ash
-  ash + p1 -> harp
+  ash + p4 -> cup
+  egg + p6 -> bell
+  harp + p3 -> ash
+  cup + p2 -> ash
+  bell + p1 -> harp
+  gem + p5 -> fern
+  drum + p2 -> egg
+  ash + p6 -> harp
+  drum + p6 -> fern
+  bell + p4 -> fern
   gem + p2 -> harp
-  harp + p6 -> ash
-  bell + p6 -> cup
-  drum + p3 -> cup
-  egg + p5 -> bell
-  harp + p5 -> gem
-  gem + p3 -> bell
-  bell + p4 -> gem
-  egg + p6 -> fern
-  drum + p1 -> gem
-  cup + p4 -> drum
-  drum + p2 -> ash
-  gem + p6 -> drum
+  gem + p3 -> cup
+  fern + p2 -> bell
+  cup + p6 -> gem
+  fern + p3 -> drum
+  cup + p5 -> drum
+  fern + p1 -> gem
+  egg + p4 -> drum
 Questions (answer | kind, rule, depth):
-  Q1. ash + p3 -> fern | derived UNDO 1
-  Q2. bell + p2 -> egg | derived UNDO 1
-  Q3. cup + p2 -> fern | derived UNDO 1
-  Q4. harp + p3 -> egg | derived SQUARE 2
-  Q5. ash + p5 -> drum | derived UNDO 1
-  Q6. egg + p4 -> harp | derived SQUARE 2
-  Q7. fern + p1 -> egg | derived UNDO 1
-  Q8. fern + p4 -> ash | shown SEEN 0
+  Q1. drum + p1 -> cup | derived UNDO 1
+  Q2. bell + p3 -> egg | derived UNDO 1
+  Q3. egg + p1 -> ash | derived UNDO 2
+  Q4. harp + p4 -> gem | derived UNDO 1
+  Q5. ash + p5 -> egg | derived SQUARE 1
+  Q6. fern + p2 -> bell | shown SEEN 0
+  Q7. ash + p4 -> cup | shown SEEN 0
+  Q8. harp + p5 -> bell | derived UNDO 1
 
 Level 6 (stays added (noise)). Facts:
-  gem + p4 -> ash
-  bell + p4 -> drum
-  ash + p1 -> fern
-  gem + p6 -> bell
-  bell + p3 -> gem
-  drum + p4 -> drum
+  ash + p4 -> bell
+  cup + p2 -> cup
+  cup + p3 -> drum
+  harp + p6 -> gem
   bell + p6 -> bell
-  drum + p3 -> ash
-  harp + p6 -> harp
-  drum + p2 -> bell
-  ash + p6 -> drum
-  egg + p4 -> fern
-  drum + p5 -> drum
-  harp + p3 -> egg
-  harp + p5 -> bell
-  bell + p1 -> harp
-  cup + p3 -> fern
-  ash + p5 -> ash
-  egg + p5 -> gem
-  drum + p1 -> cup
-  cup + p5 -> drum
-  fern + p2 -> egg
-  fern + p5 -> ash
+  gem + p3 -> gem
+  cup + p6 -> bell
+  egg + p3 -> harp
+  cup + p4 -> cup
+  ash + p6 -> ash
+  egg + p5 -> cup
+  egg + p6 -> fern
+  bell + p3 -> ash
+  ash + p1 -> gem
+  drum + p6 -> ash
+  harp + p5 -> drum
+  bell + p2 -> cup
+  cup + p5 -> cup
+  fern + p5 -> bell
+  egg + p4 -> egg
+  gem + p4 -> fern
+  bell + p1 -> fern
+  drum + p2 -> drum
+  ash + p3 -> ash
+  ash + p2 -> drum
+  fern + p3 -> gem
+  fern + p1 -> fern
+  gem + p2 -> harp
+  drum + p4 -> cup
 Questions (answer | kind, rule, depth):
-  Q1. egg + p6 -> harp | derived UNDO 1
-  Q2. ash + p2 -> gem | derived UNDO 1
-  Q3. gem + p1 -> egg | derived UNDO 1
-  Q4. harp + p4 -> cup | derived SQUARE 1
-  Q5. cup + p2 -> harp | derived SQUARE 1
-  Q6. fern + p6 -> cup | derived UNDO 1
-  Q7. gem + p5 -> gem | derived STAYS 1
-  Q8. fern + p4 -> fern | derived STAYS 1
+  Q1. drum + p1 -> harp | derived UNDO 1
+  Q2. bell + p4 -> bell | derived STAYS 1
+  Q3. fern + p2 -> egg | derived UNDO 1
+  Q4. cup + p1 -> egg | derived UNDO 1
+  Q5. gem + p1 -> gem | derived STAYS 1
+  Q6. harp + p4 -> egg | derived UNDO 1
+  Q7. gem + p5 -> ash | derived UNDO 1
+  Q8. ash + p5 -> ash | derived PSTAY 1
 
 Level 7 (half the experiments). Facts:
-  drum + p3 -> harp
-  harp + p1 -> harp
-  fern + p3 -> gem
-  drum + p1 -> drum
-  bell + p3 -> bell
-  harp + p5 -> cup
-  cup + p4 -> harp
-  harp + p3 -> harp
-  cup + p2 -> gem
-  gem + p2 -> gem
-  egg + p3 -> bell
-  fern + p4 -> egg
-  egg + p1 -> drum
-  bell + p5 -> gem
-  cup + p6 -> ash
-  fern + p1 -> ash
-  fern + p6 -> fern
-  cup + p5 -> cup
   drum + p4 -> drum
-  egg + p5 -> fern
-  drum + p2 -> egg
+  egg + p1 -> egg
+  harp + p5 -> harp
+  drum + p6 -> drum
+  ash + p2 -> ash
   bell + p2 -> bell
+  egg + p6 -> drum
+  cup + p4 -> cup
+  gem + p1 -> gem
+  bell + p6 -> bell
+  bell + p4 -> drum
+  ash + p1 -> gem
+  ash + p3 -> bell
+  drum + p3 -> drum
+  harp + p4 -> harp
+  drum + p5 -> cup
+  gem + p3 -> fern
+  drum + p1 -> egg
+  egg + p5 -> harp
+  egg + p3 -> egg
+  gem + p2 -> gem
+  cup + p2 -> ash
+  cup + p6 -> cup
+  fern + p5 -> gem
+  bell + p3 -> bell
+  drum + p2 -> bell
 Questions (answer | kind, rule, depth):
-  Q1. egg + p2 -> egg | derived STAYS 1
-  Q2. cup + p1 -> cup | derived PSTAY 1
-  Q3. harp + p6 -> drum | derived SQUARE 2
-  Q4. bell + p4 -> bell | derived PSTAY 1
-  Q5. egg + p4 -> egg | derived STAYS 1
-  Q6. drum + p5 -> ash | derived SQUARE 1
-  Q7. ash + p6 -> ash | derived STAYS 1
-  Q8. ash + p1 -> ash | derived STAYS 1
+  Q1. harp + p6 -> cup | derived SQUARE 1
+  Q2. fern + p3 -> fern | derived STAYS 1
+  Q3. harp + p2 -> gem | derived SQUARE 2
+  Q4. fern + p2 -> fern | derived SIDE 1
+  Q5. cup + p1 -> harp | derived SQUARE 1
+  Q6. harp + p1 -> harp | derived SIDE 1
+  Q7. ash + p5 -> ash | derived PSTAY 1
+  Q8. bell + p1 -> fern | derived SQUARE 1
 
 Level 8 (sparse, deeper answers). Facts:
-  bell + p5 -> bell
-  fern + p6 -> drum
-  egg + p6 -> egg
-  harp + p5 -> harp
-  fern + p3 -> fern
-  gem + p6 -> gem
-  gem + p3 -> cup
+  cup + p4 -> cup
+  fern + p1 -> cup
+  drum + p5 -> drum
+  harp + p2 -> egg
+  egg + p4 -> gem
   cup + p3 -> cup
-  bell + p3 -> fern
-  harp + p2 -> bell
-  gem + p1 -> gem
-  egg + p5 -> egg
+  harp + p5 -> harp
+  bell + p3 -> bell
+  gem + p6 -> gem
+  ash + p6 -> ash
+  drum + p4 -> cup
+  harp + p6 -> harp
+  harp + p4 -> ash
+  egg + p6 -> egg
 Questions (answer | kind, rule, depth):
-  Q1. harp + p3 -> ash | elim ELIM 
-  Q2. egg + p3 -> drum | elim ELIM 
-  Q3. egg + p1 -> gem | elim ELIM 
-  Q4. fern + p4 -> fern | elim ELIM 
-  Q5. cup + p6 -> cup | elim ELIM 
-  Q6. bell + p6 -> egg | elim ELIM 
-  Q7. bell + p2 -> bell | derived STAYS 1
-  Q8. egg + p4 -> bell | elim ELIM 
+  Q1. fern + p6 -> gem | elim ELIM 
+  Q2. bell + p1 -> drum | elim ELIM 
+  Q3. gem + p5 -> egg | elim ELIM 
+  Q4. ash + p4 -> ash | derived STAYS 1
+  Q5. ash + p2 -> gem | derived SQUARE 1
+  Q6. egg + p3 -> bell | elim ELIM 
+  Q7. fern + p4 -> fern | elim ELIM 
+  Q8. cup + p1 -> cup | derived STAYS 1
 
 Level 9 (training-like). Facts:
-  ash + p2 -> gem
-  fern + p5 -> fern
-  ash + p6 -> fern
-  cup + p1 -> egg
-  bell + p3 -> bell
-  egg + p2 -> egg
-  harp + p5 -> harp
-  ash + p4 -> ash
-  harp + p2 -> harp
+  cup + p3 -> cup
+  bell + p3 -> harp
+  gem + p1 -> gem
   fern + p4 -> fern
+  ash + p6 -> ash
+  fern + p3 -> fern
+  gem + p3 -> cup
+  bell + p6 -> egg
+  fern + p5 -> harp
+  egg + p3 -> fern
+  gem + p4 -> bell
 Questions (answer | kind, rule, depth):
-  Q1. egg + p6 -> cup | elim ELIM 
-  Q2. gem + p3 -> egg | elim ELIM 
-  Q3. cup + p5 -> harp | elim ELIM 
-  Q4. harp + p3 -> cup | elim ELIM 
-  Q5. gem + p1 -> gem | elim ELIM 
-  Q6. drum + p4 -> drum | elim ELIM 
-  Q7. egg + p5 -> gem | elim ELIM 
-  Q8. egg + p1 -> egg | derived STAYS 1
+  Q1. egg + p6 -> egg | derived STAYS 1
+  Q2. harp + p3 -> harp | derived STAYS 1
+  Q3. cup + p4 -> harp | derived SQUARE 1
+  Q4. fern + p6 -> fern | derived STAYS 2
+  Q5. harp + p6 -> fern | derived SQUARE 1
+  Q6. egg + p5 -> bell | derived UNDO 2
+  Q7. bell + p5 -> bell | derived PSTAY 2
+  Q8. gem + p5 -> gem | elim ELIM 
 
 Level 10 (exam-like: no closed loop, unknowns). Facts:
-  harp + p1 -> cup
-  ash + p2 -> ash
-  egg + p6 -> fern
-  harp + p6 -> harp
-  fern + p4 -> harp
-  bell + p6 -> ash
-  egg + p3 -> egg
+  drum + p5 -> gem
+  cup + p2 -> cup
+  ash + p4 -> fern
+  bell + p5 -> ash
+  egg + p5 -> egg
+  cup + p4 -> cup
+  ash + p2 -> gem
+  gem + p3 -> drum
+  harp + p4 -> harp
+  ash + p5 -> ash
 Questions (answer | kind, rule, depth):
-  Q1. bell + p2 -> bell | elim ELIM 
-  Q2. cup + p2 -> gem (true; label: unknown) | unknown OPEN 
-  Q3. drum + p2 -> drum (true; label: unknown) | unknown OPEN 
-  Q4. ash + p6 -> ash | derived STAYS 1
-  Q5. cup + p3 -> egg (true; label: unknown) | unknown OPEN 
-  Q6. gem + p6 -> drum (true; label: unknown) | unknown OPEN 
-  Q7. drum + p5 -> harp (true; label: unknown) | unknown OPEN 
-  Q8. harp + p5 -> harp (true; label: unknown) | unknown OPEN 
+  Q1. fern + p2 -> egg | elim ELIM 
+  Q2. bell + p1 -> bell | derived SIDE 3
+  Q3. gem + p5 -> gem | derived STAYS 1
+  Q4. gem + p6 -> ash (true; label: unknown) | unknown OPEN 
+  Q5. fern + p3 -> harp | elim ELIM 
+  Q6. ash + p6 -> ash | derived CNT_S 2
+  Q7. harp + p2 -> cup | elim ELIM 
+  Q8. fern + p1 -> ash (true; label: unknown) | unknown OPEN 
 

@@ -1,83 +1,103 @@
-Curriculum built 2027-01-01 21:08, train seed 1, test seed 2, 136 s
+Curriculum built 2027-01-01 21:26, train seed 1, test seed 2, 143 s
 == train (1780 entries) ==
 L1  whole structure                        n   10  accepted  100%  facts 24-24 (moves 24-24)
      kinds {'shown': 80}
      derived rules {}
      derived depth {}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 L2  one move hidden                        n   20  accepted  100%  facts 23-23 (moves 23-23)
      kinds {'derived': 20, 'shown': 140}
      derived rules {'UNDO': 20}
      derived depth {1: 20}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 L3  one edge hidden                        n   40  accepted  100%  facts 22-22 (moves 22-22)
      kinds {'derived': 80, 'shown': 240}
      derived rules {'SQUARE': 80}
      derived depth {1: 80}
-L4  a few edges hidden, one step each      n   60  accepted   79%  facts 18-20 (moves 18-20)
-     kinds {'derived': 282, 'shown': 198}
-     derived rules {'SQUARE': 282}
-     derived depth {1: 282}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+L4  a few edges hidden, one step each      n   60  accepted   82%  facts 18-20 (moves 18-20)
+     kinds {'derived': 290, 'shown': 190}
+     derived rules {'SQUARE': 290}
+     derived depth {1: 290}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 L5  moves hidden, chains of steps          n  100  accepted   33%  facts 16-19 (moves 16-19)
-     kinds {'derived': 713, 'shown': 87}
-     derived rules {'UNDO': 499, 'SQUARE': 214}
-     derived depth {1: 551, 2: 162}
+     kinds {'derived': 701, 'shown': 99}
+     derived rules {'UNDO': 465, 'SQUARE': 236}
+     derived depth {1: 535, 2: 166}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 L6  stays added (noise)                    n  150  accepted   99%  facts 22-30 (moves 18-20)
      kinds {'derived': 1200}
-     derived rules {'UNDO': 595, 'STAYS': 395, 'SQUARE': 142, 'PSTAY': 61, 'SIDE': 4, 'CNT_S': 3}
-     derived depth {1: 1179, 2: 21}
-L7  half the experiments                   n  200  accepted  100%  facts 22-30 (moves  8-20)
+     derived rules {'UNDO': 606, 'STAYS': 368, 'SQUARE': 142, 'PSTAY': 73, 'SIDE': 9, 'CNT_S': 2}
+     derived depth {1: 1173, 2: 27}
+     share 'stays' by question position 0.39 0.43 0.31 0.33 0.40 0.39 0.39 0.39
+L7  half the experiments                   n  200  accepted  100%  facts 22-30 (moves  9-17)
      kinds {'derived': 1600}
-     derived rules {'STAYS': 519, 'UNDO': 384, 'SQUARE': 289, 'PSTAY': 174, 'SIDE': 168, 'PAIR': 45, 'CNT_S': 21}
-     derived depth {1: 1258, 2: 342}
-L8  sparse, deeper answers                 n  300  accepted   88%  facts 12-20 (moves  2-12)
-     kinds {'derived': 1400, 'elim': 1000}
-     derived rules {'STAYS': 463, 'SIDE': 262, 'SQUARE': 216, 'UNDO': 211, 'PSTAY': 133, 'PAIR': 62, 'CNT_S': 53}
-     derived depth {1: 805, 2: 321, 3: 175, 4: 71, 5: 26, 6: 2}
-L9  training-like                          n  400  accepted   95%  facts  8-20 (moves  2-14)
-     kinds {'derived': 1686, 'elim': 1514}
-     derived rules {'STAYS': 619, 'SIDE': 339, 'UNDO': 239, 'SQUARE': 215, 'PSTAY': 162, 'CNT_S': 60, 'PAIR': 52}
-     derived depth {1: 1096, 2: 360, 3: 130, 4: 62, 5: 33, 6: 4, 7: 1}
-L10 exam-like: no closed loop, unknowns    n  500  accepted   47%  facts  6-12 (moves  1- 7)
-     kinds {'derived': 542, 'elim': 1251, 'unknown': 2207}
-     derived rules {'STAYS': 391, 'SIDE': 74, 'UNDO': 24, 'SQUARE': 22, 'PSTAY': 22, 'PAIR': 6, 'CNT_S': 3}
-     derived depth {1: 461, 2: 67, 3: 8, 4: 5, 5: 1}
+     derived rules {'STAYS': 510, 'UNDO': 397, 'SQUARE': 297, 'SIDE': 175, 'PSTAY': 153, 'PAIR': 37, 'CNT_S': 31}
+     derived depth {1: 1252, 2: 348}
+     share 'stays' by question position 0.49 0.59 0.62 0.55 0.57 0.51 0.52 0.49
+L8  sparse, deeper answers                 n  300  accepted   94%  facts 12-20 (moves  3-12)
+     kinds {'derived': 1284, 'elim': 1116}
+     derived rules {'STAYS': 429, 'SIDE': 281, 'SQUARE': 196, 'UNDO': 185, 'PSTAY': 104, 'PAIR': 51, 'CNT_S': 38}
+     derived depth {1: 748, 2: 306, 3: 135, 4: 61, 5: 27, 6: 5, 7: 1, 8: 1}
+     share 'stays' by question position 0.55 0.47 0.47 0.51 0.50 0.49 0.50 0.53
+L9  training-like                          n  400  accepted   94%  facts  8-20 (moves  2-13)
+     kinds {'derived': 1593, 'elim': 1607}
+     derived rules {'STAYS': 620, 'SIDE': 304, 'UNDO': 215, 'SQUARE': 210, 'PSTAY': 145, 'CNT_S': 50, 'PAIR': 49}
+     derived depth {1: 1026, 2: 347, 3: 139, 4: 62, 5: 17, 6: 2}
+     share 'stays' by question position 0.57 0.56 0.52 0.55 0.56 0.58 0.58 0.56
+L10 exam-like: no closed loop, unknowns    n  500  accepted   45%  facts  6-12 (moves  2- 8)
+     kinds {'derived': 624, 'elim': 1153, 'unknown': 2223}
+     derived rules {'STAYS': 395, 'SIDE': 105, 'PSTAY': 38, 'SQUARE': 34, 'UNDO': 32, 'CNT_S': 10, 'PAIR': 10}
+     derived depth {1: 491, 2: 100, 3: 22, 4: 6, 5: 5}
+     share 'stays' by question position 0.51 0.49 0.47 0.56 0.48 0.52 0.51 0.54
 == test (2000 entries) ==
 L1  whole structure                        n  200  accepted  100%  facts 24-24 (moves 24-24)
      kinds {'shown': 1600}
      derived rules {}
      derived depth {}
-L2  one move hidden                        n  200  accepted  100%  facts 23-23 (moves 23-23)
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+L2  one move hidden                        n  200  accepted   99%  facts 23-23 (moves 23-23)
      kinds {'derived': 200, 'shown': 1400}
      derived rules {'UNDO': 200}
      derived depth {1: 200}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 L3  one edge hidden                        n  200  accepted  100%  facts 22-22 (moves 22-22)
      kinds {'derived': 400, 'shown': 1200}
      derived rules {'SQUARE': 400}
      derived depth {1: 400}
-L4  a few edges hidden, one step each      n  200  accepted   80%  facts 18-20 (moves 18-20)
-     kinds {'derived': 932, 'shown': 668}
-     derived rules {'SQUARE': 932}
-     derived depth {1: 932}
-L5  moves hidden, chains of steps          n  200  accepted   35%  facts 16-19 (moves 16-19)
-     kinds {'derived': 1454, 'shown': 146}
-     derived rules {'UNDO': 927, 'SQUARE': 527}
-     derived depth {1: 1108, 2: 345, 3: 1}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+L4  a few edges hidden, one step each      n  200  accepted   84%  facts 18-20 (moves 18-20)
+     kinds {'derived': 966, 'shown': 634}
+     derived rules {'SQUARE': 966}
+     derived depth {1: 966}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
+L5  moves hidden, chains of steps          n  200  accepted   32%  facts 16-19 (moves 16-19)
+     kinds {'derived': 1432, 'shown': 168}
+     derived rules {'UNDO': 966, 'SQUARE': 466}
+     derived depth {1: 1092, 2: 340}
+     share 'stays' by question position 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00
 L6  stays added (noise)                    n  200  accepted  100%  facts 22-30 (moves 18-20)
      kinds {'derived': 1600}
-     derived rules {'UNDO': 823, 'STAYS': 493, 'SQUARE': 179, 'PSTAY': 90, 'SIDE': 13, 'CNT_S': 2}
-     derived depth {1: 1569, 2: 31}
-L7  half the experiments                   n  200  accepted   99%  facts 22-30 (moves  8-18)
+     derived rules {'UNDO': 852, 'STAYS': 484, 'SQUARE': 157, 'PSTAY': 99, 'SIDE': 8}
+     derived depth {1: 1571, 2: 29}
+     share 'stays' by question position 0.39 0.34 0.41 0.41 0.35 0.39 0.32 0.35
+L7  half the experiments                   n  200  accepted   98%  facts 22-30 (moves  8-19)
      kinds {'derived': 1600}
-     derived rules {'STAYS': 516, 'UNDO': 435, 'SQUARE': 268, 'PSTAY': 166, 'SIDE': 153, 'CNT_S': 33, 'PAIR': 29}
-     derived depth {1: 1295, 2: 305}
-L8  sparse, deeper answers                 n  200  accepted   91%  facts 12-20 (moves  3-12)
-     kinds {'derived': 850, 'elim': 750}
-     derived rules {'STAYS': 289, 'SIDE': 162, 'UNDO': 144, 'SQUARE': 137, 'PSTAY': 69, 'CNT_S': 29, 'PAIR': 20}
-     derived depth {1: 521, 2: 199, 3: 81, 4: 37, 5: 8, 6: 4}
-L9  training-like                          n  200  accepted   92%  facts  8-20 (moves  3-14)
-     kinds {'derived': 862, 'elim': 738}
-     derived rules {'STAYS': 321, 'SIDE': 183, 'UNDO': 125, 'SQUARE': 119, 'PSTAY': 81, 'PAIR': 22, 'CNT_S': 11}
-     derived depth {1: 554, 2: 196, 3: 63, 4: 35, 5: 11, 6: 3}
-L10 exam-like: no closed loop, unknowns    n  200  accepted   52%  facts  6-12 (moves  2- 8)
-     kinds {'derived': 201, 'elim': 492, 'unknown': 907}
-     derived rules {'STAYS': 128, 'SIDE': 35, 'UNDO': 15, 'SQUARE': 11, 'PSTAY': 6, 'CNT_S': 4, 'PAIR': 2}
-     derived depth {1: 161, 2: 30, 3: 5, 4: 3, 5: 2}
+     derived rules {'STAYS': 516, 'UNDO': 403, 'SQUARE': 301, 'PSTAY': 172, 'SIDE': 154, 'CNT_S': 28, 'PAIR': 26}
+     derived depth {1: 1264, 2: 336}
+     share 'stays' by question position 0.51 0.52 0.59 0.58 0.56 0.52 0.53 0.54
+L8  sparse, deeper answers                 n  200  accepted   92%  facts 12-20 (moves  2-12)
+     kinds {'derived': 843, 'elim': 757}
+     derived rules {'STAYS': 263, 'SIDE': 203, 'UNDO': 139, 'SQUARE': 110, 'PSTAY': 75, 'PAIR': 34, 'CNT_S': 19}
+     derived depth {1: 492, 2: 182, 3: 96, 4: 48, 5: 19, 6: 1, 7: 3, 8: 2}
+     share 'stays' by question position 0.51 0.49 0.53 0.52 0.46 0.43 0.54 0.50
+L9  training-like                          n  200  accepted   91%  facts  8-20 (moves  2-14)
+     kinds {'derived': 853, 'elim': 747}
+     derived rules {'STAYS': 315, 'SIDE': 174, 'UNDO': 115, 'SQUARE': 114, 'PSTAY': 84, 'CNT_S': 28, 'PAIR': 23}
+     derived depth {1: 533, 2: 179, 3: 65, 4: 55, 5: 17, 6: 3, 7: 1}
+     share 'stays' by question position 0.58 0.57 0.54 0.54 0.52 0.58 0.56 0.54
+L10 exam-like: no closed loop, unknowns    n  200  accepted   48%  facts  6-12 (moves  2- 8)
+     kinds {'derived': 243, 'elim': 459, 'unknown': 898}
+     derived rules {'STAYS': 149, 'SIDE': 39, 'UNDO': 17, 'SQUARE': 16, 'PSTAY': 13, 'PAIR': 5, 'CNT_S': 4}
+     derived depth {1: 200, 2: 38, 3: 4, 4: 1}
+     share 'stays' by question position 0.49 0.48 0.52 0.50 0.51 0.55 0.51 0.48

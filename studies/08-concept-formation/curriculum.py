@@ -13,6 +13,8 @@ later levels. Every entry has 8 questions; each question carries
          no local rule reaches it) | unknown (the facts do not fix it: several outcomes remain possible)
   rule, depth, prem   derive.py's first (shallowest) derivation: rule name, closure round, direct premises
 Stones are 0-7 and potions 0-5 (episode indices); a trainer gives them fresh random tokens per entry.
+Entry layout: {level, input: {facts, questions [[s, p] x 8]}, meta: {sigma, pmap, answers [per question]}}. Only
+`input` may be shown to a model; `meta` holds the targets and the labels (kind and prem tell how to answer).
 """
 import numpy as np
 
@@ -26,10 +28,14 @@ NAMES = {1: "whole structure", 2: "one move hidden", 3: "one edge hidden", 4: "a
          8: "sparse, deeper answers", 9: "training-like", 10: "exam-like: no closed loop, unknowns"}
 
 
-def world(rng):
-    sg, pm = orc.true_world(rng)
+def world_from(sg, pm):
+    sg, pm = np.asarray(sg), np.asarray(pm)
     T = np.array([[orc.outcome(sg, pm, s, p) for p in range(6)] for s in range(8)], np.int64)   # T[s, p]
     return sg, pm, T
+
+
+def world(rng):
+    return world_from(*orc.true_world(rng))
 
 
 def moves_of(T):
@@ -156,19 +162,22 @@ def make(rng, level, lab):
         if level == 10 and not (any(L[e]["kind"] == "unknown" for e in qs) and any(deep(L[e]) for e in qs)):
             return None
     assert len(qs) == NQ and len(set(qs)) == NQ
+    qs = [qs[i] for i in rng.permutation(NQ)]                          # review: no position shortcut
     facts = [list(map(int, facts[i])) for i in rng.permutation(len(facts))]
-    questions = [dict(s=e // 6, p=e % 6, truth=int(T[e // 6, e % 6]), **L[e]) for e in qs]
-    return dict(level=level, sigma=[int(x) for x in sg], pmap=[int(x) for x in pm], facts=facts,
-                questions=questions)
+    return dict(level=level,
+                input=dict(facts=facts, questions=[[e // 6, e % 6] for e in qs]),     # all a model may see
+                meta=dict(sigma=[int(x) for x in sg], pmap=[int(x) for x in pm],
+                          answers=[dict(truth=int(T[e // 6, e % 6]), **L[e]) for e in qs]))
 
 
 def render(entry, stones=("ash", "bell", "cup", "drum", "egg", "fern", "gem", "harp"), unknown_word="unknown"):
     """Plain text of one entry, for reading (not the training format)."""
     st = lambda i: stones[i]                                            # noqa: E731
     lines = ["Level %d (%s). Facts:" % (entry["level"], NAMES[entry["level"]])]
-    lines += ["  %s + p%d -> %s" % (st(s), p + 1, st(o)) for s, p, o in entry["facts"]]
+    lines += ["  %s + p%d -> %s" % (st(s), p + 1, st(o)) for s, p, o in entry["input"]["facts"]]
     lines.append("Questions (answer | kind, rule, depth):")
-    for k, q in enumerate(entry["questions"]):
+    for k, ((qs_, qp_), a) in enumerate(zip(entry["input"]["questions"], entry["meta"]["answers"])):
+        q = dict(a, s=qs_, p=qp_)
         ans = st(q["truth"]) + ("" if q["kind"] != "unknown" else " (true; label: %s)" % unknown_word)
         lines.append("  Q%d. %s + p%d -> %s | %s %s %s" % (k + 1, st(q["s"]), q["p"] + 1, ans, q["kind"], q["rule"],
                                                           "" if q["depth"] is None else q["depth"]))

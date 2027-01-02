@@ -22,6 +22,12 @@ TEST_PER_LEVEL = 200
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+def table_key(e):
+    """Worlds with the same outcome table are the same world (review: compare tables, not (sigma, pmap))."""
+    _sg, _pm, T = CU.world_from(e["meta"]["sigma"], e["meta"]["pmap"])
+    return T.tobytes()
+
+
 def build(rng, lab, sizes, avoid=frozenset()):
     rows, tries = [], collections.Counter()
     for level, n in enumerate(sizes, start=1):
@@ -31,7 +37,7 @@ def build(rng, lab, sizes, avoid=frozenset()):
             e = CU.make(rng, level, lab)
             if e is None:
                 continue
-            key = (tuple(e["sigma"]), tuple(e["pmap"]))
+            key = table_key(e)
             if key in avoid:
                 continue
             got.append(e)
@@ -46,17 +52,20 @@ def stats(rows, tries, title):
         by[r["level"]].append(r)
     for level in sorted(by):
         rs = by[level]
-        qs = [q for r in rs for q in r["questions"]]
+        qs = [q for r in rs for q in r["meta"]["answers"]]
         kinds = collections.Counter(q["kind"] for q in qs)
         rules = collections.Counter(q["rule"] for q in qs if q["kind"] == "derived")
         depth = collections.Counter(q["depth"] for q in qs if q["kind"] == "derived")
-        nf = np.array([len(r["facts"]) for r in rs])
-        nmov = np.array([sum(1 for s, _p, o in r["facts"] if o != s) for r in rs])
+        nf = np.array([len(r["input"]["facts"]) for r in rs])
+        nmov = np.array([sum(1 for s, _p, o in r["input"]["facts"] if o != s) for r in rs])
+        stay_pos = np.array([[a["truth"] == q[0] for q, a in zip(r["input"]["questions"], r["meta"]["answers"])]
+                             for r in rs]).mean(0)
         out.append("L%-2d %-38s n %4d  accepted %4.0f%%  facts %2d-%2d (moves %2d-%2d)" % (
             level, CU.NAMES[level], len(rs), 100 * len(rs) / tries[level], nf.min(), nf.max(), nmov.min(), nmov.max()))
         out.append("     kinds %s" % dict(sorted(kinds.items())))
         out.append("     derived rules %s" % dict(rules.most_common()))
         out.append("     derived depth %s" % dict(sorted(depth.items())))
+        out.append("     share 'stays' by question position %s" % " ".join("%.2f" % x for x in stay_pos))
     return out
 
 
@@ -67,7 +76,7 @@ def main():
     t0 = time.time()
     lab = CU.Labeller()
     train, ttr = build(np.random.default_rng(train_seed), lab, CU.SIZES)
-    seen = frozenset((tuple(e["sigma"]), tuple(e["pmap"])) for e in train)
+    seen = frozenset(table_key(e) for e in train)
     test, tte = build(np.random.default_rng(test_seed), lab, [TEST_PER_LEVEL] * 10, avoid=seen)
     rng = np.random.default_rng(train_seed + 1000)
     for name, rows in (("train", train), ("test", test)):

@@ -2404,3 +2404,10 @@ local rules is largely unsolved, which is where this project aims. Works where t
 steps: Spaun (decoded concepts during rule induction), Fang 2022 (firing chain = reasoning path), Ponulak & Hopfield
 (wavefront + STDP field = planned path), Rueckert 2016 (sampled trajectories vs hippocampal sweeps), SHRUTI (Shastri &
 Ajjanagadde 1993: firing phase shows variable binding). Against STDP for one-shot sequences: Pang & Fairhall 2019.
+
+## Entry 43 (2027-01-02 ~02:10): challenge the teacher
+After Claude offered mechanical fixes for the noisy suite (tolerance, quarantine of suspect tests, weight of
+evidence), his words, recorded by Claude from Allen's own words: "I don't think this is natural process, and I think
+we can make it speak of if the teacher is wrong and if the question is wrong. Like finding errors is an ability as
+well. This is a level of self confidence, but we need to find a way to make this correct. Like it's also another kind
+of loop beyond just answering: challenge -> correct -> enhance; challenge -> wrong -> weaken."

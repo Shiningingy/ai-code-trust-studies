@@ -1,0 +1,83 @@
+Curriculum built 2027-01-01 21:08, train seed 1, test seed 2, 136 s
+== train (1780 entries) ==
+L1  whole structure                        n   10  accepted  100%  facts 24-24 (moves 24-24)
+     kinds {'shown': 80}
+     derived rules {}
+     derived depth {}
+L2  one move hidden                        n   20  accepted  100%  facts 23-23 (moves 23-23)
+     kinds {'derived': 20, 'shown': 140}
+     derived rules {'UNDO': 20}
+     derived depth {1: 20}
+L3  one edge hidden                        n   40  accepted  100%  facts 22-22 (moves 22-22)
+     kinds {'derived': 80, 'shown': 240}
+     derived rules {'SQUARE': 80}
+     derived depth {1: 80}
+L4  a few edges hidden, one step each      n   60  accepted   79%  facts 18-20 (moves 18-20)
+     kinds {'derived': 282, 'shown': 198}
+     derived rules {'SQUARE': 282}
+     derived depth {1: 282}
+L5  moves hidden, chains of steps          n  100  accepted   33%  facts 16-19 (moves 16-19)
+     kinds {'derived': 713, 'shown': 87}
+     derived rules {'UNDO': 499, 'SQUARE': 214}
+     derived depth {1: 551, 2: 162}
+L6  stays added (noise)                    n  150  accepted   99%  facts 22-30 (moves 18-20)
+     kinds {'derived': 1200}
+     derived rules {'UNDO': 595, 'STAYS': 395, 'SQUARE': 142, 'PSTAY': 61, 'SIDE': 4, 'CNT_S': 3}
+     derived depth {1: 1179, 2: 21}
+L7  half the experiments                   n  200  accepted  100%  facts 22-30 (moves  8-20)
+     kinds {'derived': 1600}
+     derived rules {'STAYS': 519, 'UNDO': 384, 'SQUARE': 289, 'PSTAY': 174, 'SIDE': 168, 'PAIR': 45, 'CNT_S': 21}
+     derived depth {1: 1258, 2: 342}
+L8  sparse, deeper answers                 n  300  accepted   88%  facts 12-20 (moves  2-12)
+     kinds {'derived': 1400, 'elim': 1000}
+     derived rules {'STAYS': 463, 'SIDE': 262, 'SQUARE': 216, 'UNDO': 211, 'PSTAY': 133, 'PAIR': 62, 'CNT_S': 53}
+     derived depth {1: 805, 2: 321, 3: 175, 4: 71, 5: 26, 6: 2}
+L9  training-like                          n  400  accepted   95%  facts  8-20 (moves  2-14)
+     kinds {'derived': 1686, 'elim': 1514}
+     derived rules {'STAYS': 619, 'SIDE': 339, 'UNDO': 239, 'SQUARE': 215, 'PSTAY': 162, 'CNT_S': 60, 'PAIR': 52}
+     derived depth {1: 1096, 2: 360, 3: 130, 4: 62, 5: 33, 6: 4, 7: 1}
+L10 exam-like: no closed loop, unknowns    n  500  accepted   47%  facts  6-12 (moves  1- 7)
+     kinds {'derived': 542, 'elim': 1251, 'unknown': 2207}
+     derived rules {'STAYS': 391, 'SIDE': 74, 'UNDO': 24, 'SQUARE': 22, 'PSTAY': 22, 'PAIR': 6, 'CNT_S': 3}
+     derived depth {1: 461, 2: 67, 3: 8, 4: 5, 5: 1}
+== test (2000 entries) ==
+L1  whole structure                        n  200  accepted  100%  facts 24-24 (moves 24-24)
+     kinds {'shown': 1600}
+     derived rules {}
+     derived depth {}
+L2  one move hidden                        n  200  accepted  100%  facts 23-23 (moves 23-23)
+     kinds {'derived': 200, 'shown': 1400}
+     derived rules {'UNDO': 200}
+     derived depth {1: 200}
+L3  one edge hidden                        n  200  accepted  100%  facts 22-22 (moves 22-22)
+     kinds {'derived': 400, 'shown': 1200}
+     derived rules {'SQUARE': 400}
+     derived depth {1: 400}
+L4  a few edges hidden, one step each      n  200  accepted   80%  facts 18-20 (moves 18-20)
+     kinds {'derived': 932, 'shown': 668}
+     derived rules {'SQUARE': 932}
+     derived depth {1: 932}
+L5  moves hidden, chains of steps          n  200  accepted   35%  facts 16-19 (moves 16-19)
+     kinds {'derived': 1454, 'shown': 146}
+     derived rules {'UNDO': 927, 'SQUARE': 527}
+     derived depth {1: 1108, 2: 345, 3: 1}
+L6  stays added (noise)                    n  200  accepted  100%  facts 22-30 (moves 18-20)
+     kinds {'derived': 1600}
+     derived rules {'UNDO': 823, 'STAYS': 493, 'SQUARE': 179, 'PSTAY': 90, 'SIDE': 13, 'CNT_S': 2}
+     derived depth {1: 1569, 2: 31}
+L7  half the experiments                   n  200  accepted   99%  facts 22-30 (moves  8-18)
+     kinds {'derived': 1600}
+     derived rules {'STAYS': 516, 'UNDO': 435, 'SQUARE': 268, 'PSTAY': 166, 'SIDE': 153, 'CNT_S': 33, 'PAIR': 29}
+     derived depth {1: 1295, 2: 305}
+L8  sparse, deeper answers                 n  200  accepted   91%  facts 12-20 (moves  3-12)
+     kinds {'derived': 850, 'elim': 750}
+     derived rules {'STAYS': 289, 'SIDE': 162, 'UNDO': 144, 'SQUARE': 137, 'PSTAY': 69, 'CNT_S': 29, 'PAIR': 20}
+     derived depth {1: 521, 2: 199, 3: 81, 4: 37, 5: 8, 6: 4}
+L9  training-like                          n  200  accepted   92%  facts  8-20 (moves  3-14)
+     kinds {'derived': 862, 'elim': 738}
+     derived rules {'STAYS': 321, 'SIDE': 183, 'UNDO': 125, 'SQUARE': 119, 'PSTAY': 81, 'PAIR': 22, 'CNT_S': 11}
+     derived depth {1: 554, 2: 196, 3: 63, 4: 35, 5: 11, 6: 3}
+L10 exam-like: no closed loop, unknowns    n  200  accepted   52%  facts  6-12 (moves  2- 8)
+     kinds {'derived': 201, 'elim': 492, 'unknown': 907}
+     derived rules {'STAYS': 128, 'SIDE': 35, 'UNDO': 15, 'SQUARE': 11, 'PSTAY': 6, 'CNT_S': 4, 'PAIR': 2}
+     derived depth {1: 161, 2: 30, 3: 5, 4: 3, 5: 2}

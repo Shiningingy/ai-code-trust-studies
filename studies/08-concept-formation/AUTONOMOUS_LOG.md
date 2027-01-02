@@ -2155,3 +2155,18 @@ So within one short episode (the exam row he solved had 9 facts) a closing is ra
 training the model saw about 120k episodes with two routes meeting, each in new symbols. Caveat (Claude): the
 training target is the true outcome of random queries, including experiments not shown (decision 4), so the model
 is also told the completed side on many open squares; seeing closed loops is not its only source. Not yet counted.
+
+## Entry 34 (2027-01-01 ~21:00): his call for a teaching curriculum
+His words, recorded by Claude from Allen's own words: "that's why I think we need to move out of the BP. As BP is
+somehow a beauty of force. But reasoning is from point to line to plane to space, it's a scaling. So before we start
+to discussing this, I want you to generate a new training data for me. It's like a level of teaching: let's say we
+make it level 1-10. In level 1, the facts is the effective potions + stones, given the model full episode with no
+noise, this part can be small. Level 2 is episode minus one effective edge and ask for that missing edge etc. until
+the final level is like the example question: no given closing, noise, multiple questions with some unknowns."
+Later: "in the first few levels we only have a small amount of entries, like level 1 -> 10, level 2 -> 20, and we shall
+use one-shot training ... 2k~5k entries in total is more than enough? even 1k might be enough :)"
+Built (CURRICULUM.md, curriculum.py, 71_make_curriculum.py): train 1,780 entries (10, 20, 40, 60, 100, 150, 200, 300,
+400, 500 for levels 1-10), test 200 per level on worlds not in train; data on E:/alchemy-s08/curriculum/. Labels per
+question: shown / derived (derive.py rule, depth, premises) / elim / unknown (exact oracle). Level 2 answers are all
+UNDO, level 3 all SQUARE, level 10 about 55% unknown. Levels 3-9 are Claude's fill-in; open choices in CURRICULUM.md.
+Blind review of the generator started (results below when in).

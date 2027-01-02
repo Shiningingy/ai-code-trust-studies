@@ -1,0 +1,340 @@
+=== taggate_expand_nostop seed 0: 28 active rules
+level determined learner derive both | depth =/</> (learner vs derive) | size </> | learner-only derive-only | mean learner depth, size
+L2   200  200  200  200 |  200    0    0 |    0    0 |    0    0 | 1.00 1.00
+L3   400  400  400  400 |  400    0    0 |    0    0 |    0    0 | 1.00 1.00
+L4   966  966  966  966 |  966    0    0 |    0    0 |    0    0 | 1.00 1.00
+L5  1432 1432 1432 1432 | 1128  304    0 |  315    3 |    0    0 | 1.03 1.03
+L6  1600 1600 1600 1600 | 1571   29    0 |   29    0 |    0    0 | 1.00 1.00
+L7  1600 1599 1600 1599 | 1337  256    6 |  276   17 |    0    1 | 1.05 1.07
+L8  1600 1414  843  807 |  553  223   31 |  257   40 |  607   36 | 1.75 2.42
+L9  1600 1350  853  814 |  598  187   29 |  219   38 |  536   39 | 1.67 2.21
+L10  702  485  243  233 |  214    6   13 |   10   14 |  252   10 | 1.71 2.07
+rule use in proofs (level: rule id x uses), levels 8-10:
+  L8: r3 x619, r0 x380, r10 x346, r24 x268, r1 x247, r31 x220, r26 x172, r20 x153
+  L9: r3 x636, r0 x335, r10 x320, r24 x209, r31 x175, r1 x169, r11 x149, r26 x131
+  L10: r3 x307, r10 x151, r0 x79, r1 x62, r11 x57, r24 x51, r26 x34, r31 x31
+rules: r0 A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D; r1 A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D; r3 A+p1->B  =>  B+p1->B; r10 A+p1->A, B+p2->A  =>  B+p1->B; r11 A+p1->A, A+p2->B, C+p1->A  =>  B+p1->B; r16 A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  B+p1->A; r17 A+p1->A, A+p2->B, C+p1->D, D+p3->C  =>  B+p1->B; r18 A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  C+p3->C; r20 A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D; r21 A+p1->A, B+p1->C, B+p2->D, D+p3->E  =>  B+p4->B; r22 A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C; r24 A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C; r25 A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B; r26 A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  D+p2->B; r27 A+p1->B, B+p2->C, D+p2->E, F+p3->D  =>  B+p3->A; r28 A+p1->A, B+p2->A, C+p3->B, C+p4->D  =>  C+p5->C; r29 A+p1->B, C+p1->D, E+p1->F, G+p2->B  =>  H+p1->G; r30 A+p1->B, A+p2->C, D+p1->E, E+p3->B  =>  F+p2->F; r31 A+p1->A, A+p2->A, B+p3->A, B+p4->B  =>  A+p4->B; r32 A+p1->B, A+p2->C, D+p1->E, E+p2->F  =>  G+p2->G; r33 A+p1->A, B+p1->C, D+p2->A, E+p3->C  =>  A+p3->D; r34 A+p1->A, A+p2->B, B+p3->C, C+p1->D  =>  B+p1->A; r35 A+p1->A, B+p1->C, D+p2->A, D+p3->E  =>  B+p3->B; r36 A+p1->A, A+p2->B, C+p1->D, D+p3->E  =>  C+p2->C; r37 A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  E+p2->E; r38 A+p1->A, B+p1->C, B+p2->D, E+p3->A  =>  E+p2->E; r39 A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D; r40 A+p1->B, B+p2->C, D+p2->E, F+p3->C  =>  E+p1->F
+-- example L5, both (words stand for this entry's stones):
+   fern + p2 -> harp   [rule 0: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+       ash + p2 -> cup   [rule 1: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           ash + p1 -> drum   [shown]
+           drum + p2 -> egg   [shown]
+           cup + p1 -> egg   [shown]
+       ash + p6 -> fern   [shown]
+       cup + p6 -> harp   [shown]
+-- example L7, both (words stand for this entry's stones):
+   harp + p4 -> harp   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       drum + p4 -> drum   [shown]
+       harp + p5 -> drum   [rule 24: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+           fern + p6 -> ash   [shown]
+           ash + p5 -> fern   [shown]
+           drum + p6 -> harp   [shown]
+-- example L8, both (words stand for this entry's stones):
+   drum + p2 -> drum   [rule 3: A+p1->B  =>  B+p1->B]
+       cup + p2 -> drum   [rule 24: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+           gem + p5 -> fern   [shown]
+           fern + p2 -> gem   [shown]
+           drum + p5 -> cup   [shown]
+-- example L8, learner_only (words stand for this entry's stones):
+   cup + p4 -> gem   [rule 16: A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  B+p1->A]
+       gem + p4 -> gem   [shown]
+       gem + p3 -> cup   [rule 39: A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D]
+           fern + p3 -> fern   [shown]
+           drum + p3 -> egg   [shown]
+           cup + p2 -> fern   [shown]
+           gem + p2 -> bell   [shown]
+       harp + p4 -> ash   [rule 16: A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  B+p1->A]
+           ash + p4 -> ash   [shown]
+           ash + p3 -> harp   [shown]
+           egg + p4 -> drum   [shown]
+           egg + p6 -> harp   [shown]
+       harp + p5 -> cup   [shown]
+-- example L8, learner_only (words stand for this entry's stones):
+   egg + p4 -> egg   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       cup + p4 -> cup   [shown]
+       egg + p1 -> cup   [rule 39: A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D]
+           drum + p1 -> drum   [shown]
+           fern + p1 -> bell   [shown]
+           cup + p2 -> drum   [rule 24: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+               gem + p5 -> fern   [shown]
+               fern + p2 -> gem   [shown]
+               drum + p5 -> cup   [shown]
+           egg + p2 -> ash   [shown]
+-- example L9, both (words stand for this entry's stones):
+   gem + p5 -> gem   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       drum + p5 -> drum   [rule 3: A+p1->B  =>  B+p1->B]
+           egg + p5 -> drum   [shown]
+       gem + p3 -> drum   [shown]
+-- example L9, learner_only (words stand for this entry's stones):
+   bell + p5 -> bell   [rule 3: A+p1->B  =>  B+p1->B]
+       fern + p5 -> bell   [rule 33: A+p1->A, B+p1->C, D+p2->A, E+p3->C  =>  A+p3->D]
+           fern + p3 -> fern   [shown]
+           gem + p3 -> drum   [shown]
+           bell + p4 -> fern   [shown]
+           egg + p5 -> drum   [shown]
+-- example L9, learner_only (words stand for this entry's stones):
+   egg + p2 -> egg   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       drum + p2 -> drum   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+           gem + p2 -> gem   [rule 3: A+p1->B  =>  B+p1->B]
+               cup + p2 -> gem   [shown]
+           drum + p1 -> gem   [shown]
+       egg + p5 -> drum   [shown]
+-- example L10, both (words stand for this entry's stones):
+   ash + p6 -> ash   [rule 3: A+p1->B  =>  B+p1->B]
+       harp + p6 -> ash   [rule 0: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+           gem + p6 -> cup   [shown]
+           gem + p5 -> harp   [shown]
+           cup + p5 -> ash   [shown]
+-- example L10, learner_only (words stand for this entry's stones):
+   drum + p6 -> drum   [rule 11: A+p1->A, A+p2->B, C+p1->A  =>  B+p1->B]
+       gem + p6 -> gem   [shown]
+       gem + p4 -> drum   [shown]
+       bell + p6 -> gem   [shown]
+-- example L10, learner_only (words stand for this entry's stones):
+   harp + p1 -> gem   [rule 1: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       harp + p5 -> ash   [rule 29: A+p1->B, C+p1->D, E+p1->F, G+p2->B  =>  H+p1->G]
+           drum + p5 -> bell   [shown]
+           gem + p5 -> cup   [shown]
+           egg + p5 -> fern   [shown]
+           ash + p4 -> bell   [shown]
+       ash + p1 -> cup   [rule 1: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           ash + p4 -> bell   [shown]
+           bell + p1 -> fern   [shown]
+           cup + p4 -> fern   [rule 0: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+               gem + p4 -> egg   [shown]
+               gem + p5 -> cup   [shown]
+               egg + p5 -> fern   [shown]
+       gem + p5 -> cup   [shown]
+
+=== taggate_expand_nostop seed 1: 26 active rules
+level determined learner derive both | depth =/</> (learner vs derive) | size </> | learner-only derive-only | mean learner depth, size
+L2   200  200  200  200 |  200    0    0 |    0    0 |    0    0 | 1.00 1.00
+L3   400  400  400  400 |  400    0    0 |    0    0 |    0    0 | 1.00 1.00
+L4   966  966  966  966 |  966    0    0 |    0    0 |    0    0 | 1.00 1.00
+L5  1432 1432 1432 1432 | 1126  306    0 |  314    5 |    0    0 | 1.02 1.03
+L6  1600 1600 1600 1600 | 1571   29    0 |   29    0 |    0    0 | 1.00 1.00
+L7  1600 1599 1600 1599 | 1316  279    4 |  309   15 |    0    1 | 1.04 1.05
+L8  1600 1396  843  806 |  521  258   27 |  278   37 |  590   37 | 1.63 2.20
+L9  1600 1353  853  816 |  562  224   30 |  248   35 |  537   37 | 1.56 1.95
+L10  702  470  243  234 |  193   28   13 |   29   13 |  236    9 | 1.60 1.87
+rule use in proofs (level: rule id x uses), levels 8-10:
+  L8: r6 x472, r0 x428, r8 x308, r9 x230, r27 x197, r18 x195, r19 x157, r1 x141
+  L9: r6 x508, r0 x328, r8 x280, r9 x212, r27 x155, r1 x153, r18 x142, r22 x98
+  L10: r6 x250, r8 x139, r0 x92, r9 x88, r27 x45, r1 x36, r22 x30, r18 x30
+rules: r0 A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D; r1 A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D; r6 A+p1->B  =>  B+p1->B; r8 A+p1->A, B+p2->A  =>  B+p1->B; r9 A+p1->B, B+p2->C  =>  C+p1->C; r10 A+p1->B, B+p2->C, C+p3->D, E+p1->D  =>  A+p4->A; r11 A+p1->B, A+p2->C, B+p2->D, D+p3->E  =>  F+p3->F; r18 A+p1->A, A+p2->A, B+p3->A, B+p4->B  =>  A+p4->B; r19 A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D; r20 A+p1->A, B+p2->A, C+p3->B, C+p4->D  =>  D+p1->C; r21 A+p1->A, B+p1->C, B+p2->D, B+p3->E  =>  B+p4->B; r22 A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  F+p1->A; r24 A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C; r26 A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  A+p3->C; r27 A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C; r29 A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B; r30 A+p1->A, B+p1->C, D+p2->A, D+p3->E  =>  B+p3->B; r31 A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  D+p3->A; r33 A+p1->A, A+p2->B, B+p3->C, C+p1->D  =>  B+p1->A; r34 A+p1->B, B+p2->C, D+p1->E, F+p1->G  =>  H+p1->C; r35 A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  B+p2->B; r36 A+p1->A, B+p1->C, C+p2->D, C+p3->E  =>  D+p3->A; r37 A+p1->A, B+p1->C, C+p2->D, E+p3->C  =>  A+p3->D; r38 A+p1->A, A+p2->B, C+p1->D, E+p3->A  =>  C+p2->C; r39 A+p1->B, B+p2->C, D+p2->E, F+p3->C  =>  E+p1->F; r40 A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  C+p3->E
+-- example L5, both (words stand for this entry's stones):
+   gem + p2 -> bell   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       gem + p5 -> drum   [shown]
+       drum + p2 -> egg   [shown]
+       bell + p5 -> egg   [rule 27: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+           ash + p6 -> fern   [shown]
+           fern + p5 -> ash   [shown]
+           egg + p6 -> bell   [shown]
+-- example L7, both (words stand for this entry's stones):
+   cup + p4 -> harp   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       cup + p6 -> ash   [shown]
+       ash + p4 -> egg   [rule 1: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+           drum + p4 -> bell   [shown]
+           drum + p3 -> ash   [shown]
+           bell + p3 -> egg   [shown]
+       harp + p6 -> egg   [shown]
+-- example L8, both (words stand for this entry's stones):
+   ash + p4 -> gem   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       ash + p5 -> egg   [shown]
+       egg + p4 -> fern   [rule 22: A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  F+p1->A]
+           fern + p4 -> fern   [shown]
+           cup + p4 -> drum   [shown]
+           gem + p5 -> fern   [shown]
+           ash + p5 -> egg   [shown]
+       gem + p5 -> fern   [shown]
+-- example L8, learner_only (words stand for this entry's stones):
+   cup + p4 -> gem   [rule 40: A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  C+p3->E]
+       harp + p2 -> egg   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           harp + p5 -> cup   [shown]
+           cup + p2 -> fern   [shown]
+           egg + p5 -> fern   [shown]
+       harp + p5 -> cup   [shown]
+       egg + p4 -> drum   [shown]
+       gem + p2 -> bell   [shown]
+-- example L8, learner_only (words stand for this entry's stones):
+   egg + p4 -> egg   [rule 8: A+p1->A, B+p2->A  =>  B+p1->B]
+       cup + p4 -> cup   [shown]
+       egg + p1 -> cup   [rule 22: A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  F+p1->A]
+           cup + p1 -> cup   [rule 29: A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B]
+               drum + p1 -> drum   [shown]
+               drum + p5 -> cup   [shown]
+               gem + p1 -> harp   [shown]
+               gem + p5 -> fern   [shown]
+           fern + p1 -> bell   [shown]
+           drum + p5 -> cup   [shown]
+           ash + p5 -> egg   [rule 27: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+               fern + p2 -> gem   [shown]
+               gem + p5 -> fern   [shown]
+               egg + p2 -> ash   [shown]
+-- example L9, both (words stand for this entry's stones):
+   harp + p5 -> fern   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       harp + p6 -> ash   [shown]
+       ash + p5 -> bell   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           ash + p2 -> cup   [shown]
+           cup + p5 -> drum   [shown]
+           bell + p2 -> drum   [shown]
+       fern + p6 -> bell   [shown]
+-- example L9, learner_only (words stand for this entry's stones):
+   bell + p5 -> bell   [rule 6: A+p1->B  =>  B+p1->B]
+       fern + p5 -> bell   [rule 26: A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  A+p3->C]
+           fern + p3 -> fern   [shown]
+           drum + p3 -> drum   [rule 6: A+p1->B  =>  B+p1->B]
+               gem + p3 -> drum   [shown]
+           bell + p4 -> fern   [shown]
+           egg + p5 -> drum   [shown]
+-- example L9, learner_only (words stand for this entry's stones):
+   egg + p2 -> egg   [rule 8: A+p1->A, B+p2->A  =>  B+p1->B]
+       drum + p2 -> drum   [rule 9: A+p1->B, B+p2->C  =>  C+p1->C]
+           cup + p2 -> gem   [shown]
+           gem + p3 -> drum   [shown]
+       egg + p5 -> drum   [shown]
+-- example L10, both (words stand for this entry's stones):
+   drum + p4 -> drum   [rule 21: A+p1->A, B+p1->C, B+p2->D, B+p3->E  =>  B+p4->B]
+       ash + p6 -> ash   [shown]
+       drum + p6 -> gem   [shown]
+       drum + p1 -> harp   [rule 1: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+           cup + p1 -> fern   [shown]
+           cup + p2 -> drum   [shown]
+           fern + p2 -> harp   [shown]
+       drum + p5 -> cup   [rule 27: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+           fern + p2 -> harp   [shown]
+           harp + p5 -> fern   [shown]
+           cup + p2 -> drum   [shown]
+-- example L10, learner_only (words stand for this entry's stones):
+   drum + p6 -> drum   [rule 9: A+p1->B, B+p2->C  =>  C+p1->C]
+       bell + p6 -> gem   [shown]
+       gem + p4 -> drum   [shown]
+-- example L10, learner_only (words stand for this entry's stones):
+   drum + p4 -> drum   [rule 8: A+p1->A, B+p2->A  =>  B+p1->B]
+       egg + p4 -> egg   [shown]
+       drum + p1 -> egg   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           drum + p5 -> bell   [shown]
+           bell + p1 -> fern   [shown]
+           egg + p5 -> fern   [shown]
+
+=== taggate_expand_nostop seed 2: 24 active rules
+level determined learner derive both | depth =/</> (learner vs derive) | size </> | learner-only derive-only | mean learner depth, size
+L2   200  200  200  200 |  200    0    0 |    0    0 |    0    0 | 1.00 1.00
+L3   400  400  400  400 |  400    0    0 |    0    0 |    0    0 | 1.00 1.00
+L4   966  966  966  966 |  966    0    0 |    0    0 |    0    0 | 1.00 1.00
+L5  1432 1432 1432 1432 | 1203  229    0 |  262   10 |    0    0 | 1.08 1.09
+L6  1600 1600 1600 1600 | 1573   27    0 |   27    0 |    0    0 | 1.00 1.00
+L7  1600 1599 1600 1599 | 1346  240   13 |  277   29 |    0    1 | 1.07 1.09
+L8  1600 1399  843  808 |  528  243   37 |  278   45 |  591   35 | 1.77 2.46
+L9  1600 1346  853  818 |  569  212   37 |  249   41 |  528   35 | 1.68 2.18
+L10  702  459  243  234 |  192   31   11 |   33   11 |  225    9 | 1.59 1.87
+rule use in proofs (level: rule id x uses), levels 8-10:
+  L8: r8 x541, r0 x474, r7 x344, r9 x315, r10 x305, r24 x237, r1 x181, r15 x150
+  L9: r8 x566, r0 x337, r9 x316, r10 x312, r7 x262, r24 x189, r1 x184, r15 x127
+  L10: r8 x245, r10 x138, r9 x98, r0 x75, r7 x55, r1 x43, r24 x33, r15 x26
+rules: r0 A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D; r1 A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D; r7 A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C; r8 A+p1->B  =>  B+p1->B; r9 A+p1->B, B+p2->C  =>  C+p1->C; r10 A+p1->A, B+p2->A  =>  B+p1->B; r11 A+p1->A, A+p2->B, B+p3->C, C+p1->D  =>  D+p2->C; r13 A+p1->B, A+p2->C, A+p3->D, E+p1->F  =>  E+p2->E; r14 A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  A+p3->C; r15 A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D; r16 A+p1->A, B+p1->C, D+p1->E, F+p1->G  =>  H+p1->A; r17 A+p1->B, B+p2->C, D+p2->E, F+p3->D  =>  A+p3->A; r18 A+p1->B, B+p2->C, D+p1->E, F+p3->B  =>  E+p3->C; r21 A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C; r22 A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B; r23 A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  D+p2->C; r24 A+p1->A, A+p2->A, B+p3->A, B+p4->B  =>  A+p4->B; r25 A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  B+p2->B; r26 A+p1->B, A+p2->C, D+p1->E, E+p3->F  =>  D+p2->D; r27 A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D; r28 A+p1->A, B+p1->A, C+p2->B, C+p3->D  =>  C+p4->C; r29 A+p1->B, A+p2->C, D+p1->E, E+p2->F  =>  G+p2->G; r30 A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  E+p3->E; r31 A+p1->B, B+p2->C, D+p1->E, E+p2->F  =>  G+p2->G
+-- example L5, both (words stand for this entry's stones):
+   cup + p4 -> fern   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       cup + p5 -> harp   [shown]
+       harp + p4 -> ash   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           harp + p6 -> egg   [shown]
+           egg + p4 -> gem   [shown]
+           ash + p6 -> gem   [shown]
+       fern + p5 -> ash   [shown]
+-- example L6, both (words stand for this entry's stones):
+   ash + p4 -> drum   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       ash + p6 -> harp   [shown]
+       harp + p4 -> cup   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           harp + p2 -> fern   [shown]
+           fern + p4 -> gem   [shown]
+           cup + p2 -> gem   [shown]
+       drum + p6 -> cup   [shown]
+-- example L7, both (words stand for this entry's stones):
+   harp + p4 -> harp   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       drum + p4 -> drum   [shown]
+       harp + p5 -> drum   [rule 7: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+           fern + p6 -> ash   [shown]
+           ash + p5 -> fern   [shown]
+           drum + p6 -> harp   [shown]
+-- example L8, both (words stand for this entry's stones):
+   egg + p4 -> fern   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       egg + p3 -> bell   [shown]
+       bell + p4 -> harp   [rule 1: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+           cup + p4 -> drum   [shown]
+           cup + p5 -> bell   [shown]
+           drum + p5 -> harp   [shown]
+       fern + p3 -> harp   [shown]
+-- example L8, learner_only (words stand for this entry's stones):
+   cup + p4 -> gem   [rule 7: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+       drum + p3 -> egg   [shown]
+       egg + p4 -> drum   [shown]
+       gem + p3 -> cup   [rule 15: A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D]
+           fern + p3 -> fern   [shown]
+           drum + p3 -> egg   [shown]
+           cup + p2 -> fern   [shown]
+           gem + p2 -> bell   [shown]
+-- example L8, learner_only (words stand for this entry's stones):
+   egg + p4 -> egg   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       cup + p4 -> cup   [shown]
+       egg + p1 -> cup   [rule 15: A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D]
+           drum + p1 -> drum   [shown]
+           fern + p1 -> bell   [shown]
+           cup + p2 -> drum   [rule 7: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+               gem + p5 -> fern   [shown]
+               fern + p2 -> gem   [shown]
+               drum + p5 -> cup   [shown]
+           egg + p2 -> ash   [shown]
+-- example L9, both (words stand for this entry's stones):
+   gem + p1 -> gem   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       egg + p1 -> egg   [rule 8: A+p1->B  =>  B+p1->B]
+           drum + p1 -> egg   [shown]
+       gem + p5 -> egg   [rule 18: A+p1->B, B+p2->C, D+p1->E, F+p3->B  =>  E+p3->C]
+           bell + p2 -> drum   [shown]
+           drum + p1 -> egg   [shown]
+           harp + p2 -> gem   [shown]
+           cup + p5 -> drum   [shown]
+-- example L9, learner_only (words stand for this entry's stones):
+   bell + p5 -> bell   [rule 8: A+p1->B  =>  B+p1->B]
+       fern + p5 -> bell   [rule 14: A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  A+p3->C]
+           fern + p3 -> fern   [shown]
+           drum + p3 -> drum   [rule 8: A+p1->B  =>  B+p1->B]
+               gem + p3 -> drum   [shown]
+           bell + p4 -> fern   [shown]
+           egg + p5 -> drum   [shown]
+-- example L9, learner_only (words stand for this entry's stones):
+   egg + p2 -> egg   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+       drum + p2 -> drum   [rule 9: A+p1->B, B+p2->C  =>  C+p1->C]
+           cup + p2 -> gem   [shown]
+           gem + p3 -> drum   [shown]
+       egg + p5 -> drum   [shown]
+-- example L10, both (words stand for this entry's stones):
+   drum + p4 -> drum   [rule 28: A+p1->A, B+p1->A, C+p2->B, C+p3->D  =>  C+p4->C]
+       fern + p1 -> fern   [shown]
+       cup + p1 -> fern   [shown]
+       drum + p5 -> cup   [rule 7: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C]
+           fern + p2 -> harp   [shown]
+           harp + p5 -> fern   [shown]
+           cup + p2 -> drum   [shown]
+       drum + p6 -> gem   [shown]
+-- example L10, learner_only (words stand for this entry's stones):
+   drum + p6 -> drum   [rule 9: A+p1->B, B+p2->C  =>  C+p1->C]
+       bell + p6 -> gem   [shown]
+       gem + p4 -> drum   [shown]
+-- example L10, learner_only (words stand for this entry's stones):
+   harp + p1 -> gem   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+       harp + p5 -> ash   [rule 16: A+p1->A, B+p1->C, D+p1->E, F+p1->G  =>  H+p1->A]
+           ash + p5 -> ash   [rule 10: A+p1->A, B+p2->A  =>  B+p1->B]
+               bell + p5 -> bell   [shown]
+               ash + p4 -> bell   [shown]
+           drum + p5 -> bell   [shown]
+           gem + p5 -> cup   [shown]
+           egg + p5 -> fern   [shown]
+       ash + p1 -> cup   [rule 0: A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D]
+           ash + p4 -> bell   [shown]
+           bell + p1 -> fern   [shown]
+           cup + p4 -> fern   [rule 1: A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D]
+               gem + p4 -> egg   [shown]
+               gem + p5 -> cup   [shown]
+               egg + p5 -> fern   [shown]
+       gem + p5 -> cup   [shown]
+

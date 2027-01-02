@@ -2483,3 +2483,21 @@ I think it's pretty hard to put a cold number here to represent the model's conf
 combined + experience."
 (Before this he asked whether only answers or also the process are checked; Claude proposed a process audit: record
 each derived fact's premises to rebuild proof trees and compare them with derive.py's. Not yet decided.)
+
+## Entry 45 (2027-01-02 ~04:10): process audit (provisional until review)
+His go ("sure, go ahead") for: process audit first, then the multi-source belief structure. taggate.closure now also
+records each derived fact's premise keys (known value (o, rule id, premise keys)); reruns of 72 / 73 / 74 seed 0 give
+byte-identical rules. 76_process_audit.py replays a run's active rules on the test sets, rebuilds every answer's proof
+tree, and compares it with derive.py's proof of the same fact (depth = longest chain from shown facts; size = rule
+applications). Output: output/process_audit/<run>.txt (per-level table, rule use, readable proof examples) and .json.
+No-stop step b (seeds 0 / 1 / 2), L8-L10 determined non-recall questions:
+- Where both provers reach an answer, the learner's proof has the same depth in 64-86% and is shallower in 3-28%,
+  deeper in 2-5%; smaller in about 30% at L8-L9. Its rules fold several of derive.py's steps into one (e.g. backward
+  SQUARE, and rules mixing UNDO and SIDE).
+- Learner-only answers (derive.py's rules do not reach them): L8 607 / 590 / 591, L9 536 / 537 / 528, L10 252 / 236
+  / 225; derive-only: L8 35-37, L9 35-39, L10 9-10. The learner proves about 15-20 times as many questions beyond
+  derive.py as the reverse. (v0 seed 0 for contrast: learner-only 111 / 126 / 123, derive-only 118 / 114 / 15.)
+- Mean proof depth of learner answers at L8-L10: 1.6-1.8 (size 1.9-2.5); at L2-L7 about 1.0-1.1.
+- Most used rules at L8-L10: STAYS, SQUARE, A+p1->A, B+p2->A => B+p1->B, UNDO, backward SQUARE; the PAIR-shaped fresh
+  rule (r29 in s0) appears inside level-10 proofs (example in the report: a three-step proof chaining backward SQUARE
+  twice through a PAIR step).

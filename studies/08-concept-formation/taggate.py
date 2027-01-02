@@ -108,10 +108,11 @@ def conclusions(rule, sb, pb, ix):
 
 
 def closure(shown, rules, known=None):
-    """Forward chaining to a fixed point. Returns (known: (s, p) -> (o, rule id or None), conflicts: list of
-    (rule id, (s, p), o) where a rule's conclusion disagrees with what is known). known may be given to continue from."""
+    """Forward chaining to a fixed point. Returns (known: (s, p) -> (o, rule id or None, premise keys), conflicts:
+    list of (rule id, (s, p), o) where a rule's conclusion disagrees with what is known). known may be given to continue
+    from. The premise keys ((s, p) of the facts the rule was applied to) let a proof tree be rebuilt (process audit)."""
     if known is None:
-        known = {(s, p): (o, None) for s, p, o in shown}
+        known = {(s, p): (o, None, ()) for s, p, o in shown}
     else:
         known = dict(known)
     strength = {r.id: r.good - r.bad for r in rules}
@@ -121,6 +122,7 @@ def closure(shown, rules, known=None):
         new = {}
         for r in rules:
             for sb, pb in matches(r.prem, ix):
+                pk = tuple((sb[a], pb[b]) for a, b, _c in r.prem)
                 for key, o in conclusions(r, sb, pb, ix):
                     if key in known:
                         if known[key][0] != o:
@@ -131,9 +133,9 @@ def closure(shown, rules, known=None):
                             conflicts.append((r.id, key, o))
                             if strength[r.id] > strength[other]:           # the stronger rule wins the slot
                                 conflicts.append((other, key, new[key][0]))
-                                new[key] = (o, r.id)
+                                new[key] = (o, r.id, pk)
                     else:
-                        new[key] = (o, r.id)
+                        new[key] = (o, r.id, pk)
         if not new:
             break
         known.update(new)

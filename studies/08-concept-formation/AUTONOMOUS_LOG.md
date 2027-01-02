@@ -2390,3 +2390,17 @@ Results of the two variants:
   stores the teacher's answers, 5% of them wrong; any sound rule that fires widely meets a corrupted suite answer and
   counts as a new wrong answer, so zero-broken rejects every sound rule. A zero-broken gate assumes the tests are
   right; with wrong tests it needs a way to handle bad tests (in software terms, flaky-test triage). Options for him.
+SNN claim checked (agent, primary sources; some numbers marked unverified in its report): Claude's "spiking networks
+have kept doing poorly on reasoning" was too broad. Backprop-trained (surrogate gradient / distilled) SNNs come close
+to non-spiking models: Spiking RelNet (Rao, Plank, Wild, Maass 2022, Nat. Mach. Intell.) solved 16 of 17 bAbI tasks
+below 5% error; delay-coded SNNs for knowledge-graph reasoning (Xiao et al. 2024, ICML: FB15k-237 MRR 0.368, delays
+beat weights 0.311); spiking LLMs converted from backprop models trail their parents by a few points (SpikingBrain
+2025: MMLU 65.8 vs 74.2). Hand-built spiking models reason (Spaun, Eliasmith et al. 2012: Raven-style induction 88% vs
+humans 89%; Rasmussen & Eliasmith 2011). Local-rule SNNs (STDP, reward-modulated STDP, e-prop) have only small
+demonstrations: HMM / grammar learning (Kappel, Nessler, Maass 2014), planning (Rueckert et al. 2016; Ponulak &
+Hopfield 2013), a commonsense graph (Fang et al. 2022, no numbers), and no shared reasoning benchmarks. A claimed
+learned-SNN Raven result (Omari et al. 2020) was withdrawn. So: not "poorly", but learning multi-step reasoning with
+local rules is largely unsolved, which is where this project aims. Works where the spiking process shows the reasoning
+steps: Spaun (decoded concepts during rule induction), Fang 2022 (firing chain = reasoning path), Ponulak & Hopfield
+(wavefront + STDP field = planned path), Rueckert 2016 (sampled trajectories vs hippocampal sweeps), SHRUTI (Shastri &
+Ajjanagadde 1993: firing phase shows variable binding). Against STDP for one-shot sequences: Pang & Fairhall 2019.

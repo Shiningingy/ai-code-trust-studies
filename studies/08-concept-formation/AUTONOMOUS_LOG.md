@@ -2188,3 +2188,18 @@ input/meta split (only `input` goes to a model), overlap check on outcome tables
 CURRICULUM.md and entry 34. Regenerated (same seeds): "stays" share now flat across question positions. New open
 choices in CURRICULUM.md: level 2 vs his "minus one effective edge"; levels 1-3 each one problem up to renaming;
 level 10 allows 3 of a face's 4 edges.
+
+## Entry 36 (2027-01-01 ~21:50): symbols as a hidden task; randomness only at an impasse
+His words, recorded by Claude from Allen's own words: "on the gate method this is somehow mixed. Since we can not just
+say it's stone 1 stone 2 ..., it's still what we telling the model, like that's pillow, that's p1 and pillow met p1
+becomes copper like that? So actually on level 0, it's hard memorizing different worlds, and of course this won't work
+when the world changed. I think we actually have a hidden task to make the model learn those symbolic representation
+and of course this will change. So our eval need to check if that is unified. Let's say if Q1 and Q2's question is
+pillow, but pillow is S1 in Q1 and S2 in Q2, but the answer for the model is the same symbol pillow, it should be the
+same representation. And this may change during the training process; what we need to find is the process it's
+changed, and if we can have that unified at the end."
+"Then back to the gate: randomness should be something, but it's more like if I can't solve this, I will try some
+random methods, like you know there are some stories where great ideas come from coincidence, but on the model this
+might lead to such a chaos. So the first step is to make the model somehow to speak, and then we can have a state when
+those facts are fed, there must be something internal. Check if there do have some biological thing we can refer or
+other rough ideas researches tried, even it leads to failure."

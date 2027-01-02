@@ -2292,3 +2292,16 @@ follow up again and test this idea there?" Data still on E: (E:/lhb-final, E:/lh
 signal there is coarser (the qualifying set per document, not per clause), the hypothesis space (text templates) is
 larger, and Study 06 found the training documents could not tell some readings apart, so the test is whether the
 learner flags those clauses as unknown rather than whether it resolves them.
+His follow-up, recorded by Claude from Allen's own words: "and this can be something extends to a harness design on
+study 06 follow up right?" Claude's mapping (kept here, not in Study 06's files, at his choice: "keep it in the log in
+study 08"), answering Study 06's open direction (widen, then choose by workload):
+- clause ledger = tag store (Study 06: every missed trap was on a line the model never saw);
+- rule library + fixed regression gate = rule set + zero-broken acceptance (Study 06: the agent-written check was
+  passed by relabelling; here the check is fixed code the learner cannot change);
+- impasse-triggered learning = pay to learn only for a query-relevant clause nothing parses;
+- "unknown" routing = the untested cascade from Study 06: code first, an LLM only for unknown clauses;
+- self-record = which clause types it cannot handle, deciding when to call a model or stop and ask;
+- sleep = an automatic, ongoing form of Study 06's reconcile of three learners.
+In Study 06's frame an LLM may be the proposer (the question there is a harness for LLMs); three proposers can then be
+compared: random, LLM, and one that learns to propose from its own record. Study 08 keeps to the no-backprop ones.
+A search agent was sent to check whether an open-source harness already does this (results below when in).

@@ -1,0 +1,45 @@
+=== taggate_trust seed 0: 11268 decisions
+experiment rate by teacher x true type (true error rate of that teacher there), per level band:
+  L2-5: A-closure 0.08 (err 0.01, n 608); A-other nan (err nan, n 0); B-closure 0.31 (err 0.27, n 483); B-other nan (err nan, n 0)
+  L6-7: A-closure 0.05 (err 0.01, n 777); A-other 0.34 (err 0.28, n 711); B-closure 0.35 (err 0.31, n 665); B-other 0.11 (err 0.02, n 647)
+  L8-10: A-closure 0.13 (err 0.02, n 481); A-other 0.32 (err 0.31, n 3289); B-closure 0.29 (err 0.26, n 391); B-other 0.06 (err 0.02, n 3216)
+experiment rate by state, per level band (agree / disagree / none):
+  L2-5: agree 0.08 (n 951); disagree 0.93 (n 135); none 0.60 (n 5)
+  L6-7: agree 0.07 (n 2031); disagree 0.95 (n 352); none 0.24 (n 417)
+  L8-10: agree 0.11 (n 2664); disagree 0.89 (n 485); none 0.17 (n 4228)
+state 'none' (no own answer) by teacher x true type, L8-10:
+  A-closure 0.33 (n 21); A-other 0.30 (n 2127); B-closure 0.05 (n 21); B-other 0.03 (n 2059)
+followed without testing while the teacher was wrong: 613; by (teacher, type, state): {('A', 'other', 'none'): 488, ('A', 'other', 'disagree'): 54, ('B', 'other', 'none'): 38, ('B', 'closure', 'disagree'): 18, ('B', 'other', 'disagree'): 6, ('B', 'closure', 'none'): 5, ('A', 'closure', 'disagree'): 4}
+disagreements: 972, of which teacher wrong 972, tested 890
+most tested cells (teacher|own category|state: useful/tried, propensity): A|none|none 219/725 0.30; B|r0|disagree 303/303 1.00; A|r2|disagree 138/138 0.99; A|r4|disagree 115/115 0.99; B|none|none 1/79 0.03; B|r1|disagree 78/78 0.99; A|r0|agree 0/53 0.02; A|r0|disagree 49/49 0.98; B|r0|agree 0/42 0.02; B|r4|agree 0/27 0.03
+
+=== taggate_trust seed 1: 11268 decisions
+experiment rate by teacher x true type (true error rate of that teacher there), per level band:
+  L2-5: A-closure 0.08 (err 0.01, n 608); A-other nan (err nan, n 0); B-closure 0.33 (err 0.27, n 483); B-other nan (err nan, n 0)
+  L6-7: A-closure 0.04 (err 0.01, n 777); A-other 0.33 (err 0.28, n 711); B-closure 0.34 (err 0.31, n 665); B-other 0.12 (err 0.02, n 647)
+  L8-10: A-closure 0.12 (err 0.02, n 481); A-other 0.33 (err 0.31, n 3289); B-closure 0.25 (err 0.26, n 391); B-other 0.09 (err 0.02, n 3216)
+experiment rate by state, per level band (agree / disagree / none):
+  L2-5: agree 0.08 (n 950); disagree 0.95 (n 137); none 0.00 (n 4)
+  L6-7: agree 0.07 (n 2343); disagree 0.93 (n 413); none 0.27 (n 44)
+  L8-10: agree 0.10 (n 3323); disagree 0.89 (n 628); none 0.19 (n 3426)
+state 'none' (no own answer) by teacher x true type, L8-10:
+  A-closure 0.34 (n 82); A-other 0.30 (n 1630); B-closure 0.09 (n 56); B-other 0.08 (n 1658)
+followed without testing while the teacher was wrong: 486; by (teacher, type, state): {('A', 'other', 'none'): 342, ('A', 'other', 'disagree'): 72, ('B', 'other', 'none'): 31, ('B', 'closure', 'disagree'): 14, ('B', 'other', 'disagree'): 11, ('B', 'closure', 'none'): 11, ('A', 'closure', 'disagree'): 5}
+disagreements: 1178, of which teacher wrong 1178, tested 1076
+most tested cells (teacher|own category|state: useful/tried, propensity): A|none|none 155/519 0.30; B|r0|disagree 312/312 1.00; A|r2|disagree 195/195 0.99; B|none|none 6/143 0.05; A|r8|disagree 121/121 0.99; A|r4|disagree 110/110 0.99; B|r1|disagree 88/88 0.99; A|r7|disagree 75/75 0.99; A|r0|agree 0/54 0.02; B|r2|agree 0/43 0.02
+
+=== taggate_trust seed 2: 11268 decisions
+experiment rate by teacher x true type (true error rate of that teacher there), per level band:
+  L2-5: A-closure 0.07 (err 0.01, n 608); A-other nan (err nan, n 0); B-closure 0.33 (err 0.27, n 483); B-other nan (err nan, n 0)
+  L6-7: A-closure 0.04 (err 0.01, n 777); A-other 0.32 (err 0.28, n 711); B-closure 0.30 (err 0.31, n 665); B-other 0.13 (err 0.02, n 647)
+  L8-10: A-closure 0.16 (err 0.02, n 481); A-other 0.31 (err 0.31, n 3289); B-closure 0.20 (err 0.26, n 391); B-other 0.13 (err 0.02, n 3216)
+experiment rate by state, per level band (agree / disagree / none):
+  L2-5: agree 0.07 (n 897); disagree 0.92 (n 130); none 0.30 (n 64)
+  L6-7: agree 0.06 (n 2099); disagree 0.94 (n 367); none 0.19 (n 334)
+  L8-10: agree 0.11 (n 2741); disagree 0.92 (n 541); none 0.20 (n 4095)
+state 'none' (no own answer) by teacher x true type, L8-10:
+  A-closure 0.23 (n 321); A-other 0.26 (n 1734); B-closure 0.17 (n 275); B-other 0.15 (n 1765)
+followed without testing while the teacher was wrong: 584; by (teacher, type, state): {('A', 'other', 'none'): 379, ('B', 'closure', 'none'): 93, ('A', 'other', 'disagree'): 55, ('B', 'other', 'none'): 29, ('B', 'closure', 'disagree'): 10, ('B', 'other', 'disagree'): 7, ('A', 'closure', 'none'): 6, ('A', 'closure', 'disagree'): 5}
+disagreements: 1038, of which teacher wrong 1038, tested 961
+most tested cells (teacher|own category|state: useful/tried, propensity): A|none|none 145/545 0.27; B|none|none 33/363 0.09; B|r0|disagree 306/306 1.00; A|r1|disagree 204/204 0.99; A|r2|disagree 111/111 0.99; A|r5|disagree 108/108 0.99; A|r0|agree 0/49 0.02; A|r4|disagree 46/46 0.98; B|r0|agree 0/42 0.02; B|r1|agree 0/38 0.03
+

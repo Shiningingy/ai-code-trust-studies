@@ -2553,3 +2553,25 @@ as reference: a spiking tag store (one-shot local plasticity, per-episode sparse
 spike-coincidence circuits on it (answers compared with the script learner; first-spike latency vs proof depth), the
 impasse / regression / gate protocol with a three-factor rule gating rule modules; (3) Study 06 follow-up if time
 allows; (4) a report, plus a reading order for the reading list. Stop near 85% of subscription usage.
+
+## Entry 48 (2027-01-02 ~06:30): two teachers: trust is read out, and it matches who is reliable on what (provisional)
+77_taggate_trust.py, seeds 0-2 (~17-34 min each), 11,268 teacher decisions each; 78_trust_analysis.py.
+- Experiment rate by teacher x true type (the learner never saw the type), L8-L10, seeds 0 / 1 / 2: A-closure 0.13 /
+  0.12 / 0.16 (A's true error 0.02), A-other 0.32 / 0.33 / 0.31 (error 0.31), B-closure 0.29 / 0.25 / 0.20 (error
+  0.26), B-other 0.06 / 0.09 / 0.13 (error 0.02). Same pattern at L6-L7. The rate follows each teacher's true error
+  rate on each type: it learned who is reliable on what, through its own categories (e.g. cell A|none|none
+  propensity 0.27-0.30 vs B|none|none 0.03-0.09: questions it cannot answer are mostly the "other" type, A's weak one).
+- By state, L8-L10: agree 0.10-0.11, disagree 0.89-0.92, no own answer 0.17-0.20. It learned by itself that
+  disagreeing with a teacher is worth a test (no such rule was written); every disagreement (972 / 1,178 / 1,038) was
+  a teacher error (its rules are sound), and 89-92% were tested.
+- Cost: followed the teacher untested while the teacher was wrong 613 / 486 / 584 times, mostly A on "other"
+  questions it could not answer itself (488 / 342 / 379). Mechanism: the propensity is the estimated chance that a test
+  shows the teacher wrong, so it tests at about the teacher's error rate (probability matching); with no cost on
+  experiments, testing more would pay, but nothing in the design asks it to weigh that.
+- Consequence for learning: teacher errors left in the stored answers 604 / 483 / 567; candidate rules rejected by the
+  3-conflict cap 2,015 / 345 / 404; test accuracy fell: L8 0.57 / 0.55 / 0.45, L9 0.50 / 0.57 / 0.47, L10 0.26 / 0.50 /
+  0.45, with dips at L5-L7 in s0 and s2 (L6 0.83 / 1.00 / 0.96); wrong answers on test 0; 42-61 active rules.
+  Experiments 2,212 / 2,308 / 2,368 (about 20% of decisions).
+Reading: his read-out works (the experiment rate is a faithful map of trust by teacher and type, and of the value of
+disagreement), but calibrated trust is not the same as enough checking: matching the error rate leaves the errors it
+does not test in memory, and the strict regression gate then blocks sound rules.

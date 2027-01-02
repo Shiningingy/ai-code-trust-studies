@@ -1,0 +1,11 @@
+  0 on  good 2490 bad 0 born   10  A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D                          
+  1 on  good  654 bad 0 born  132  A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D                          
+  2 OFF good  300 bad 0 born  230  A+p1->A, B+p1->A, C+p1->D  =>  D+p1->D                          redundant (sleep L6)
+  3 OFF good  149 bad 0 born  230  A+p1->B, C+p2->B  =>  B+p1->B                                   redundant (sleep L6)
+  4 OFF good    0 bad 0 born   -6  A+p1->B, C+p1->D  =>  B+p1->B                                  generalised from 2 redundant (sleep L6)
+  5 OFF good    0 bad 0 born   -6  A+p1->A, B+p1->C  =>  C+p1->C                                  generalised from 2 redundant (sleep L6)
+  6 on  good 2090 bad 0 born   -6  A+p1->B  =>  B+p1->B                                           generalised from 3 
+  7 OFF good  168 bad 0 born  380  A+p1->A, A+p2->B, C+p1->A  =>  B+p1->B                          redundant (sleep L7)
+  8 on  good 1198 bad 0 born  384  A+p1->A, B+p2->A  =>  B+p1->B                                   
+  9 on  good  463 bad 0 born   -7  A+p1->B, B+p2->C  =>  C+p1->C                                  generalised from 7 
+ 10 on  good  229 bad 0 born  612  A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C                          

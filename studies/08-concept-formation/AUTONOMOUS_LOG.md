@@ -2246,3 +2246,19 @@ are sound on the full outcome tables; all 1,780 cached suite closures equal fres
   (e.g. A+p1->B, B+p2->C, D+p3->C => A+p3->A).
 - The impasse test uses the teacher's "this is fixed / unknown" signal (oracle certainty): CURRICULUM open choice 1,
   now stated in TAGGATE_DESIGN.md.
+
+## Entry 39 (2027-01-01 ~23:20): one by one; and self-representation
+His words, recorded by Claude from Allen's own words: "I think we can do them one by one? And also we need to explore
+that how can we make model somehow to represent itself? XD" (on the three next steps after v0: a consolidation,
+b expressiveness, c a neural v1). Order taken: a, then b, then c; self-representation to be discussed alongside.
+Step a, consolidation (73_taggate_consolidate.py; provisional until its review): after each level, offline over the
+suite, (1) generalise: try every rule with one premise dropped, keep a version that passes the new-rule acceptance on
+every suite entry; (2) prune: gate off each rule (most premises, least used first) and keep it off if no suite
+question goes from right to not right. Seeds 0-2, ~40 s each.
+Result: the three seeds, with different histories (7-9 rules made, in different orders), end with the SAME 6 active
+rules, 14 premises in all: SQUARE (A+p1->B, A+p2->C, B+p2->D => C+p1->D); backward SQUARE (A+p1->B, B+p2->C, D+p1->C =>
+A+p2->D); STAYS (A+p1->B => B+p1->B); A+p1->B, B+p2->C => C+p1->C; A+p1->A, B+p2->A => B+p1->B; UNDO (A+p1->B, B+p2->A,
+C+p1->D => D+p2->C). Test numbers after L10 unchanged from v0 (the language's ceiling); wrong answers 0; the gate is
+now used (pruning). Cost seen: after the level-6 sleep, test accuracy on L7-L10 dipped slightly below v0 at the same
+point (seed 0: L8 0.38 vs 0.41, L10 0.29 vs 0.31): rules redundant on the suite were not redundant on the test, i.e.
+pruning against a suite with thin coverage; recovered by level 7-8.

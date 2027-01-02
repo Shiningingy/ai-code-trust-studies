@@ -2119,3 +2119,23 @@ Qwen3-VL-4B-Thinking with native tools (run_tool.py; draw / note arms, seeds 0-1
   code, not python's. Counted as a failed run, not rerun.
 Summary of the day's LLM side: drafts (canvas or notepad) are used, if at all, after the reasoning and as a record of
 it; none of the models (Qwen VL, Sonnet) used one as a working space while thinking.
+
+## Entry 32 (2027-01-01 ~20:30): his solve of one exam item without the cube
+Item: exam row 1454 (episode 279), no-rules prompt. He answered as if he did not know the cube: Q1 "unknown: falcon
+is not appeared in facts, known p6 moves copper to pillow"; Q2 "unknown, the graph only shows anchor + p5 -> lemon
+and pillow + p5 -> copper". His draft: a directed graph P <-> C (p5/p6), C -p2 loop, L -p7-> C, L -p4-> R,
+G -p9-> R, G -p7 loop, A -p5-> L, A -p2 loop; a chain, no closed loop (like the Qwen drawings).
+Claude's check: no scored answer in the exam is fixed by the shown facts alone; every one needs assumed world rules.
+Q2 (anchor + p7 -> pillow, SQUARE) needs UNDO first (p5/p6 cancel on copper/pillow, assumed to cancel everywhere,
+giving lemon + p6 -> anchor), then the square lemon-copper-pillow-anchor closed by commutation. Of 246 SQUARE
+items, 74 have three sides directly in the shown facts; the rest need another rule (mostly UNDO) first.
+His words, recorded by Claude from Allen's own words: "the facts here does not contain a known closing, and the
+model have to guess. Like one possible step here is to assume Lemon + p6 -> anchor and somehow stretch the graph to
+put pillow and anchor at the same level, then assume the direction is the same. But moving from my draft to this
+step that reveals the first closing loop need an hypothesis first, then you need to redraw the graph with the right
+method. And then you can assume the same rule happens to the other side."
+Claude's reading of his steps: (1) a hypothesis not in the facts (the reverse of p5 is p6 everywhere); (2) redraw
+the graph with a new method (same potion = same direction, so parallel moves are drawn parallel); (3) the first
+closed loop appears and the missing side is read off; (4) the rule is carried to the other sides. Step 2 is a change
+of representation, and no model in Study 08 made one: the small model's canvas kept one slot per start stone, Qwen
+drew a chain or a table once and never redrew, Sonnet did not draw.

@@ -14,7 +14,9 @@ On a challenge the teacher looks again and gives the true answer (assumption: a 
   lost (teacher right): the rule is gated off (or the candidate rejected), and confidence falls: theta -> 2 theta.
 Not yet: challenging the question itself (the fixed/unknown signal is kept right).
 Review fixes (after the 77 review): a conflict counts only where the candidate changes the answer (an old disagreement
-of the current rules is not blamed on it); a candidate rejected for conflicts or support is not banned for good.
+of the current rules is not blamed on it); a candidate rejected for conflicts or support is not banned for good but
+cools down for COOLDOWN entries; the conflict bound scales with support (support >= theta x conflicts), with only a
+hard stop at MAX_CONFLICTS (was a fixed 3, which rejected the broadest sound rules).
 Usage: python 75_taggate_challenge.py [seed] [K] [levels] [W]; env NOISE, NOISE_SEED, TAG, NO_STOP, THETA0 (default 5).
 Writes output/taggate_challenge<TAG>/s<seed>/: log.txt, rules.txt, result.json, self_report.json, challenges.jsonl.
 """
@@ -35,13 +37,15 @@ _spec.loader.exec_module(X)
 M, C = X.M, X.C
 OUT = os.path.join(HERE, "output", "taggate_challenge" + os.environ.get("TAG", ""), "s%d" % M.SEED)
 THETA0 = float(os.environ.get("THETA0", "5"))
-MAX_CONFLICTS = 3
+MAX_CONFLICTS = int(os.environ.get("MAX_CONFLICTS", "50"))   # hard stop only; the real bound is support >= theta x conflicts
+COOLDOWN = int(os.environ.get("COOLDOWN", "25"))             # entries before a rejected candidate may be drawn again
 
 
 class Learner(X.Learner):
     def __init__(self, rng, log, chlog):
         super().__init__(rng, log)
         self.theta = THETA0
+        self.cool = {}
         self.chlog = chlog
         self.ch = collections.Counter()
 
@@ -146,6 +150,8 @@ class Learner(X.Learner):
             v = TG.variabilise(sub, (s, q, o), allow_fresh=lang["fresh"])
             if v is None or v in self.tried:
                 continue
+            if n_entry - self.cool.get(v, -10 ** 9) < COOLDOWN:
+                continue
             self.tried.add(v)
             cand = TG.Rule(self.next_id, v[0], v[1], n_entry)
             hard, conflicts, support, known_e = self.judge(cand, e, e.known)
@@ -171,11 +177,13 @@ class Learner(X.Learner):
                 self.stats["rejected_suite"] += 1
                 if len(allc) > MAX_CONFLICTS:
                     self.tried.discard(v)                      # review fix (77): a conflict rejection is not a ban
+                    self.cool[v] = n_entry
                 continue
             if allc:
                 if support < self.theta * len(allc):
                     self.stats["rejected_suite"] += 1
                     self.tried.discard(v)
+                    self.cool[v] = n_entry
                     continue
                 won = True
                 for x, j, a in allc:
@@ -186,6 +194,7 @@ class Learner(X.Learner):
                 if not won:
                     self.stats["rejected_after_challenge"] += 1
                     self.tried.discard(v)
+                    self.cool[v] = n_entry
                     continue
             self.next_id += 1
             cand.language = self.lang

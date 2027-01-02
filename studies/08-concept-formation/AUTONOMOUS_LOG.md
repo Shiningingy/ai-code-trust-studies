@@ -2624,3 +2624,9 @@ memory recalls shown facts right 0.763, wrong 0.000, missed 0.237; pairs never s
 memories). With rules: L1-L7 0.94-1.00 on recalled facts (vs 1.00 on true facts: the rules re-derive forgotten facts),
 L8 0.53 vs 0.94, L9 0.64 vs 0.88, L10 0.43 vs 0.65; wrong answers 0 (memory errors are omissions only, rules are
 sound); unknowns kept 1.00. Full run (64 entries per level) running.
+Trust rerun with the blame fix alone (TAG _fix): seeds 0 and 2 stalled at L6 (entry ~230, >25 min): the general STAYS
+rule now met more than 3 genuine conflicts (stored teacher errors on stay questions, A is 70% there), was rejected,
+no longer banned, and was drawn and fully re-checked at every impasse without ever passing. Stopped by Claude (its own
+processes). Seed 1 left to finish as a reference. 75 changed again: the conflict bound scales with support (accept
+only if support >= theta x conflicts; hard stop at MAX_CONFLICTS 50, was a fixed 3) and a rejected candidate cools
+down for 25 entries instead of a permanent ban or none. Rerunning all three seeds (TAG _fix2).

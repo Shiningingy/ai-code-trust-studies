@@ -2230,3 +2230,19 @@ handed over, and a small hypothesis space); the plateau on elim items is its exp
 CNT_S / PAIR / global answers cannot be written). The gate was never exercised: the regression check rejected the
 unsound candidates (6-10 per seed) before they could answer wrongly. Small model (backprop, 1.28M episodes) for
 contrast on the exam items: c-base d>=2 0.912, ELIM 0.716.
+Review of v0 (blind subagent; scripts tg_check.py, tg_ceiling.py, tg_reasons.py in the session scratchpad): numbers
+trusted, no must-fix. Its independent re-application of s0's rules reproduces every test number; all 35 learned rules
+are sound on the full outcome tables; all 1,780 cached suite closures equal fresh ones. Corrections to entry 38:
+- "broken 0" and "unknown 100%" hold by construction (no gate-offs, accept_test forbids right-to-wrong; default
+  "unknown" plus sound rules), not findings; a learner with no rules scores the same on unknowns.
+- The gate is untested in v0, not "not needed".
+- Rejections: the suite rejected 7 / 10 / 6 candidates per seed, the current entry 73 / 70 / 74; in s0, 75 of 80
+  rejections came from the check against the entry's own shown facts, which needs no teacher.
+- The plateau is the ceiling of the rule language, exactly: all sound rules with 1-3 premises (248; 12 minimal)
+  applied together give the learner's test numbers at L7-L10, so all three seeds reached the full closure. About 2,400
+  impasses and 700k draws after L8 could not succeed, and the learner cannot tell.
+- "Elim = beyond local rules" was overstated: 3-premise rules answer 15-27% of elim items and beat derive.py's rules
+  on L10 (0.500 vs 0.346) and L9 (0.541 vs 0.533); derive.py is not complete even for 3-premise rules
+  (e.g. A+p1->B, B+p2->C, D+p3->C => A+p3->A).
+- The impasse test uses the teacher's "this is fixed / unknown" signal (oracle certainty): CURRICULUM open choice 1,
+  now stated in TAGGATE_DESIGN.md.

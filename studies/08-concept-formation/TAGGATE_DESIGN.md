@@ -36,3 +36,15 @@ representations). If the protocol fails on a readable learner, it will not work 
   and forgetting).
 - Broken count: suite questions once right, now wrong (after gate-offs).
 - The rule list in readable form, compared with derive.py's rules.
+
+## As built and reviewed (2027-01-01)
+- Teacher signal: besides the true answer after the learner has answered, the teacher says whether a question is fixed
+  by the facts (oracle certainty; CURRICULUM open choice 1). The learner uses it only to decide what counts as an
+  impasse and, in the suite, to treat an answer to an unfixed question as broken.
+- The suite check is stricter than above: a new wrong answer on a question that was unanswered also rejects.
+- Known simplifications, inactive in the runs because every learned rule was sound: "stronger rule wins" only between
+  two facts new in the same round; the teacher blames only the last rule of a chain; `ever_right` is set when an entry
+  joins the suite, so `broken()` misses questions that became right later; a rejected candidate is banned for good;
+  cached closures are not recomputed when strengths change.
+- Review findings: no leak; the learned rules are sound; the final numbers equal the closure of all sound 1-3-premise
+  rules, i.e. the language's ceiling; the gate was never exercised.

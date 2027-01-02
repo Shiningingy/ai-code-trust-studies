@@ -1,0 +1,453 @@
+{
+ "seed": 0,
+ "noise": 0.05,
+ "noisy_answers": 589,
+ "theta0": 5.0,
+ "matrix": {
+  "1": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 0.875,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 0.75,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 0.396,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 0.105,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 0.0,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.0,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.0,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.0,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.0,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "2": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 0.855,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 0.611,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.306,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.051,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.042,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.019,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "3": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 0.855,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 0.611,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.306,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.051,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.042,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.019,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "4": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 0.855,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 0.611,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.306,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.051,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.042,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.019,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "5": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 0.631,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.444,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.134,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.113,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.046,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "6": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.964,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.376,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.378,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.286,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "7": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.988,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.491,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.512,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.45,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "8": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.999,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.865,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.829,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.634,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "9": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.999,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.881,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.843,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.664,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  },
+  "10": {
+   "1": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "2": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "3": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "4": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "5": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "6": {
+    "det": 1.0,
+    "det_wrong": 0
+   },
+   "7": {
+    "det": 0.999,
+    "det_wrong": 0
+   },
+   "8": {
+    "det": 0.881,
+    "det_wrong": 0
+   },
+   "9": {
+    "det": 0.846,
+    "det_wrong": 0
+   },
+   "10": {
+    "det": 0.674,
+    "unk": 1.0,
+    "det_wrong": 0
+   }
+  }
+ },
+ "challenges": {
+  "fact_won": 35,
+  "answer_won": 472,
+  "learn_won": 13
+ },
+ "stats": {
+  "impasses": 1751,
+  "proposals": 510631,
+  "accepted": 34,
+  "impasses_solved": 34,
+  "rejected_current": 13277,
+  "rejected_suite": 290,
+  "gate_off_teacher": 1
+ },
+ "minutes": 14.7
+}

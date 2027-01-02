@@ -1,0 +1,71 @@
+seed 2 K 300 levels 1-10 W 100; noise 0.050 (589 wrong answers); theta0 5.0
+after L1 (0 s): language 0; active rules 0; theta 5.0; challenges {'fact_won': 5}; teacher errors still in suite 0; wrong on test 0; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+    + rule 0 (entry 10, L2, language 0, challenged 0): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
+after L2 (1 s): language 0; active rules 1; theta 4.0; challenges {'fact_won': 15, 'answer_won': 1}; teacher errors still in suite 0; wrong on test 0; stats {'impasses': 1, 'proposals': 133, 'rejected_current': 1, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+after L3 (1 s): language 0; active rules 1; theta 3.0; challenges {'fact_won': 23, 'answer_won': 2}; teacher errors still in suite 0; wrong on test 0; stats {'impasses': 1, 'proposals': 133, 'rejected_current': 1, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+after L4 (2 s): language 0; active rules 1; theta 1.0; challenges {'fact_won': 32, 'answer_won': 22}; teacher errors still in suite 0; wrong on test 0; stats {'impasses': 1, 'proposals': 133, 'rejected_current': 1, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+    + rule 1 (entry 132, L5, language 0, challenged 0): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
+after L5 (3 s): language 0; active rules 2; theta 1.0; challenges {'fact_won': 35, 'answer_won': 54}; teacher errors still in suite 0; wrong on test 0; stats {'impasses': 3, 'proposals': 446, 'rejected_current': 2, 'accepted': 2, 'impasses_solved': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05
+    + rule 2 (entry 230, L6, language 0, challenged 0): A+p1->B, C+p1->D, E+p1->F  =>  B+p1->B
+    sleep L6: + rule 3 generalised from 2: A+p1->B, C+p1->D  =>  B+p1->B
+    sleep L6: gate off rule 2 (redundant): A+p1->B, C+p1->D, E+p1->F  =>  B+p1->B
+after L6 (10 s): language 0; active rules 3; theta 1.0; challenges {'fact_won': 35, 'answer_won': 109}; teacher errors still in suite 0; wrong on test 0; stats {'impasses': 4, 'proposals': 450, 'rejected_current': 2, 'accepted': 3, 'impasses_solved': 3}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.96 L8 0.36 L9 0.33 L10 0.18
+    + rule 4 (entry 380, L7, language 0, challenged 0): A+p1->A, A+p2->B, B+p3->C  =>  C+p2->C
+    + rule 5 (entry 384, L7, language 0, challenged 0): A+p1->A, B+p2->A, B+p3->C  =>  B+p1->B
+    + rule 6 (entry 385, L7, language 0, challenged 0): A+p1->A, B+p2->A, C+p2->D  =>  B+p1->B
+    + rule 7 (entry 401, L7, language 0, challenged 0): A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C
+    + rule 8 (entry 427, L7, language 0, challenged 0): A+p1->B  =>  B+p1->B
+    sleep L7: + rule 9 generalised from 4: A+p1->B, B+p2->C  =>  C+p1->C
+    sleep L7: + rule 10 generalised from 5: A+p1->A, B+p2->A  =>  B+p1->B
+    sleep L7: gate off rule 6 (redundant): A+p1->A, B+p2->A, C+p2->D  =>  B+p1->B
+    sleep L7: gate off rule 5 (redundant): A+p1->A, B+p2->A, B+p3->C  =>  B+p1->B
+    sleep L7: gate off rule 4 (redundant): A+p1->A, A+p2->B, B+p3->C  =>  C+p2->C
+    sleep L7: gate off rule 3 (redundant): A+p1->B, C+p1->D  =>  B+p1->B
+after L7 (23 s): language 0; active rules 6; theta 1.0; challenges {'fact_won': 35, 'answer_won': 190}; teacher errors still in suite 2; wrong on test 0; stats {'impasses': 46, 'proposals': 11840, 'rejected_current': 15, 'accepted': 8, 'impasses_solved': 8}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.52 L9 0.54 L10 0.50
+  SELF: language 0 spent (100 impasses failed in a row) at entry 601, L8 -> language 1
+    + rule 11 (entry 602, L8, language 1, challenged 0): A+p1->A, A+p2->B, B+p3->C, C+p1->D  =>  D+p2->C
+    + rule 12 (entry 607, L8, language 1, challenged 2): A+p1->A, A+p2->B, B+p3->B, C+p4->A  =>  B+p1->A
+    + rule 13 (entry 615, L8, language 1, challenged 0): A+p1->B, A+p2->C, A+p3->D, E+p1->F  =>  E+p2->E
+    + rule 14 (entry 615, L8, language 1, challenged 1): A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  A+p3->C
+    + rule 15 (entry 617, L8, language 1, challenged 0): A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  E+p1->D
+    + rule 16 (entry 626, L8, language 1, challenged 1): A+p1->A, B+p1->C, D+p1->E, F+p1->G  =>  H+p1->A
+    + rule 17 (entry 627, L8, language 1, challenged 0): A+p1->B, B+p2->C, D+p2->E, F+p3->D  =>  A+p3->A
+  SELF: last language judged spent at entry 706, L8 (NO_STOP: drawing goes on)
+    + rule 18 (entry 718, L8, language 1, challenged 0): A+p1->B, B+p2->C, D+p1->E, F+p3->B  =>  E+p3->C
+    + rule 19 (entry 728, L8, language 1, challenged 0): A+p1->A, A+p2->B, A+p3->C, B+p4->D  =>  A+p5->A
+    + rule 20 (entry 744, L8, language 1, challenged 0): A+p1->A, B+p1->C, C+p2->D, E+p3->D  =>  A+p2->E
+    gate off rule 20 (teacher): A+p1->A, B+p1->C, C+p2->D, E+p3->D  =>  A+p2->E
+    + rule 21 (entry 803, L8, language 1, challenged 1): A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C
+after L8 (227 s): language 1; active rules 16; theta 1.0; challenges {'fact_won': 35, 'answer_won': 287, 'learn_won': 5}; teacher errors still in suite 17; wrong on test 0; stats {'impasses': 492, 'proposals': 143711, 'rejected_current': 9136, 'accepted': 19, 'impasses_solved': 19, 'rejected_suite': 111, 'gate_off_teacher': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.84 L9 0.82 L10 0.62
+  SELF: last language judged spent at entry 893, L9 (NO_STOP: drawing goes on)
+    + rule 22 (entry 915, L9, language 1, challenged 0): A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  F+p3->F
+    + rule 23 (entry 933, L9, language 1, challenged 0): A+p1->B, B+p2->C, D+p1->E, F+p3->C  =>  G+p2->G
+    gate off rule 22 (teacher): A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  F+p3->F
+  SELF: last language judged spent at entry 995, L9 (NO_STOP: drawing goes on)
+    + rule 24 (entry 1007, L9, language 1, challenged 0): A+p1->A, B+p1->C, B+p2->D, C+p3->E  =>  A+p2->A
+    + rule 25 (entry 1032, L9, language 1, challenged 1): A+p1->A, A+p2->B, B+p3->B, C+p4->B  =>  B+p1->A
+    + rule 26 (entry 1089, L9, language 1, challenged 3): A+p1->A, B+p1->C, C+p2->D, C+p3->E  =>  D+p3->A
+    + rule 27 (entry 1111, L9, language 1, challenged 0): A+p1->B, A+p2->C, D+p1->E, D+p3->F  =>  B+p3->B
+    + rule 28 (entry 1161, L9, language 1, challenged 1): A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  D+p2->B
+  SELF: last language judged spent at entry 1237, L9 (NO_STOP: drawing goes on)
+    + rule 29 (entry 1258, L9, language 1, challenged 1): A+p1->A, A+p2->B, C+p1->D, D+p3->C  =>  B+p1->B
+    sleep L9: gate off rule 18 (redundant): A+p1->B, B+p2->C, D+p1->E, F+p3->B  =>  E+p3->C
+    sleep L9: gate off rule 13 (redundant): A+p1->B, A+p2->C, A+p3->D, E+p1->F  =>  E+p2->E
+after L9 (530 s): language 1; active rules 21; theta 1.0; challenges {'fact_won': 35, 'answer_won': 414, 'learn_won': 11}; teacher errors still in suite 48; wrong on test 0; stats {'impasses': 1133, 'proposals': 331925, 'rejected_current': 12221, 'accepted': 27, 'impasses_solved': 27, 'rejected_suite': 206, 'gate_off_teacher': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.88 L9 0.85 L10 0.68
+    + rule 30 (entry 1288, L10, language 1, challenged 0): A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  D+p2->C
+  SELF: last language judged spent at entry 1384, L10 (NO_STOP: drawing goes on)
+    + rule 31 (entry 1445, L10, language 1, challenged 1): A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D
+  SELF: last language judged spent at entry 1536, L10 (NO_STOP: drawing goes on)
+  SELF: last language judged spent at entry 1612, L10 (NO_STOP: drawing goes on)
+  SELF: last language judged spent at entry 1702, L10 (NO_STOP: drawing goes on)
+after L10 (824 s): language 1; active rules 23; theta 1.0; challenges {'fact_won': 35, 'answer_won': 473, 'learn_won': 12}; teacher errors still in suite 69; wrong on test 0; stats {'impasses': 1708, 'proposals': 499733, 'rejected_current': 13301, 'accepted': 29, 'impasses_solved': 29, 'rejected_suite': 274, 'gate_off_teacher': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.89 L9 0.85 L10 0.69

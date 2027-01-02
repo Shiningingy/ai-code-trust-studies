@@ -1,0 +1,205 @@
+{
+ "what_i_know": [
+  {
+   "id": 0,
+   "rule": "A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D",
+   "used_right": 2698,
+   "language": 0
+  },
+  {
+   "id": 1,
+   "rule": "A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D",
+   "used_right": 738,
+   "language": 0
+  },
+  {
+   "id": 6,
+   "rule": "A+p1->B  =>  B+p1->B",
+   "used_right": 2088,
+   "language": 0
+  },
+  {
+   "id": 8,
+   "rule": "A+p1->A, B+p2->A  =>  B+p1->B",
+   "used_right": 1183,
+   "language": 0
+  },
+  {
+   "id": 9,
+   "rule": "A+p1->B, B+p2->C  =>  C+p1->C",
+   "used_right": 485,
+   "language": 0
+  },
+  {
+   "id": 10,
+   "rule": "A+p1->B, B+p2->C, C+p3->D, E+p1->D  =>  A+p4->A",
+   "used_right": 91,
+   "language": 1
+  },
+  {
+   "id": 11,
+   "rule": "A+p1->B, A+p2->C, B+p2->D, D+p3->E  =>  F+p3->F",
+   "used_right": 78,
+   "language": 1
+  },
+  {
+   "id": 12,
+   "rule": "A+p1->B, C+p1->D, E+p1->F, G+p2->B  =>  H+p2->A",
+   "used_right": 105,
+   "language": 1
+  },
+  {
+   "id": 16,
+   "rule": "A+p1->B, A+p2->C, B+p3->D, D+p4->E  =>  B+p4->A",
+   "used_right": 55,
+   "language": 1
+  },
+  {
+   "id": 17,
+   "rule": "A+p1->A, B+p1->A, B+p2->C, B+p3->D  =>  B+p4->B",
+   "used_right": 9,
+   "language": 1
+  },
+  {
+   "id": 18,
+   "rule": "A+p1->A, B+p1->C, B+p2->D, C+p3->E  =>  A+p2->A",
+   "used_right": 63,
+   "language": 1
+  },
+  {
+   "id": 19,
+   "rule": "A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  F+p1->A",
+   "used_right": 96,
+   "language": 1
+  },
+  {
+   "id": 21,
+   "rule": "A+p1->A, B+p1->C, D+p2->A, E+p3->C  =>  A+p3->D",
+   "used_right": 49,
+   "language": 1
+  },
+  {
+   "id": 22,
+   "rule": "A+p1->A, B+p1->C, C+p2->D, E+p3->D  =>  A+p2->E",
+   "used_right": 40,
+   "language": 1
+  },
+  {
+   "id": 23,
+   "rule": "A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C",
+   "used_right": 32,
+   "language": 1
+  },
+  {
+   "id": 24,
+   "rule": "A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C",
+   "used_right": 161,
+   "language": 0
+  },
+  {
+   "id": 25,
+   "rule": "A+p1->A, B+p1->C, D+p2->A, E+p3->D  =>  E+p2->C",
+   "used_right": 28,
+   "language": 1
+  },
+  {
+   "id": 26,
+   "rule": "A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B",
+   "used_right": 9,
+   "language": 1
+  },
+  {
+   "id": 27,
+   "rule": "A+p1->A, B+p1->C, D+p2->A, D+p3->E  =>  B+p3->B",
+   "used_right": 32,
+   "language": 1
+  },
+  {
+   "id": 29,
+   "rule": "A+p1->A, A+p2->B, B+p3->C, C+p1->D  =>  D+p2->C",
+   "used_right": 10,
+   "language": 1
+  },
+  {
+   "id": 30,
+   "rule": "A+p1->B, A+p2->C, D+p1->E, F+p3->D  =>  C+p3->A",
+   "used_right": 4,
+   "language": 1
+  },
+  {
+   "id": 31,
+   "rule": "A+p1->A, B+p1->C, D+p1->E, F+p1->G  =>  H+p1->A",
+   "used_right": 12,
+   "language": 1
+  },
+  {
+   "id": 33,
+   "rule": "A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  D+p2->C",
+   "used_right": 2,
+   "language": 1
+  },
+  {
+   "id": 34,
+   "rule": "A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  B+p3->A",
+   "used_right": 4,
+   "language": 1
+  },
+  {
+   "id": 35,
+   "rule": "A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D",
+   "used_right": 6,
+   "language": 1
+  },
+  {
+   "id": 36,
+   "rule": "A+p1->A, A+p2->B, C+p1->D, E+p3->A  =>  C+p2->C",
+   "used_right": 8,
+   "language": 1
+  },
+  {
+   "id": 37,
+   "rule": "A+p1->A, A+p2->B, C+p1->D, D+p3->E  =>  C+p2->C",
+   "used_right": 2,
+   "language": 1
+  }
+ ],
+ "what_i_cannot": [
+  {
+   "language": 0,
+   "premises_max": 3,
+   "fresh_variables": false,
+   "impasses_met": 109,
+   "impasses_solved": 6,
+   "draws": 31434,
+   "judged_spent_at": {
+    "entry": 599,
+    "level": 8,
+    "after_failed_in_a_row": 100
+   }
+  },
+  {
+   "language": 1,
+   "premises_max": 4,
+   "fresh_variables": true,
+   "impasses_met": 2288,
+   "impasses_solved": 27,
+   "draws": 674542,
+   "judged_spent_at": {
+    "entry": 1739,
+    "level": 10,
+    "after_failed_in_a_row": 100
+   }
+  }
+ ],
+ "stopped_drawing": false,
+ "impasses_skipped_after_stop": 0,
+ "gate_offs": {
+  "gate_off_teacher": 1
+ },
+ "challenges": {
+  "fact_won": 35,
+  "answer_won": 438,
+  "learn_won": 16
+ },
+ "theta_final": 1.0
+}

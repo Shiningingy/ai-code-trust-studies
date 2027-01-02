@@ -446,7 +446,8 @@
   "accepted": 13,
   "impasses_solved": 13,
   "rejected_suite": 293,
+  "rejected_conflict_cap": 4,
   "skipped_spent": 2484
  },
- "minutes": 5.0
+ "minutes": 3.9
 }

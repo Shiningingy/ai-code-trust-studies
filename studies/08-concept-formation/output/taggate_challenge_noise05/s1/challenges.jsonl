@@ -1,445 +1,445 @@
-{"entry": 0, "level": 1, "kind": "fact", "question": [5, 3], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 4.0}
-{"entry": 2, "level": 1, "kind": "fact", "question": [2, 2], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 3.0}
-{"entry": 2, "level": 1, "kind": "fact", "question": [1, 3], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 3.0, "theta_after": 2.0}
-{"entry": 3, "level": 1, "kind": "fact", "question": [6, 4], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 2.0, "theta_after": 1.0}
-{"entry": 4, "level": 1, "kind": "fact", "question": [1, 0], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 10, "level": 2, "kind": "fact", "question": [6, 1], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 11, "level": 2, "kind": "fact", "question": [2, 3], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 11, "level": 2, "kind": "fact", "question": [7, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 13, "level": 2, "kind": "fact", "question": [1, 0], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 14, "level": 2, "kind": "fact", "question": [1, 3], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 22, "level": 2, "kind": "fact", "question": [0, 1], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 22, "level": 2, "kind": "fact", "question": [4, 3], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 23, "level": 2, "kind": "fact", "question": [3, 0], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 23, "level": 2, "kind": "answer", "question": [3, 4], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 24, "level": 2, "kind": "fact", "question": [3, 1], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 28, "level": 2, "kind": "fact", "question": [4, 2], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 37, "level": 3, "kind": "fact", "question": [7, 3], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 41, "level": 3, "kind": "fact", "question": [1, 0], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 42, "level": 3, "kind": "fact", "question": [5, 3], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 46, "level": 3, "kind": "fact", "question": [6, 4], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 51, "level": 3, "kind": "fact", "question": [0, 2], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 53, "level": 3, "kind": "fact", "question": [6, 2], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 57, "level": 3, "kind": "answer", "question": [2, 3], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 68, "level": 3, "kind": "fact", "question": [1, 4], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 68, "level": 3, "kind": "fact", "question": [4, 4], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 70, "level": 4, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 71, "level": 4, "kind": "fact", "question": [4, 1], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 72, "level": 4, "kind": "fact", "question": [2, 4], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 75, "level": 4, "kind": "fact", "question": [2, 4], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 76, "level": 4, "kind": "answer", "question": [7, 4], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 79, "level": 4, "kind": "fact", "question": [7, 0], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 83, "level": 4, "kind": "answer", "question": [2, 3], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 84, "level": 4, "kind": "answer", "question": [3, 1], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 88, "level": 4, "kind": "answer", "question": [5, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 91, "level": 4, "kind": "answer", "question": [0, 5], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 93, "level": 4, "kind": "fact", "question": [2, 0], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 96, "level": 4, "kind": "fact", "question": [6, 0], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 102, "level": 4, "kind": "answer", "question": [3, 1], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 105, "level": 4, "kind": "answer", "question": [7, 4], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 105, "level": 4, "kind": "answer", "question": [0, 1], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 105, "level": 4, "kind": "answer", "question": [6, 1], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 106, "level": 4, "kind": "answer", "question": [4, 5], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 107, "level": 4, "kind": "answer", "question": [6, 0], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 107, "level": 4, "kind": "answer", "question": [5, 1], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 108, "level": 4, "kind": "answer", "question": [3, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 110, "level": 4, "kind": "answer", "question": [3, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 111, "level": 4, "kind": "answer", "question": [7, 1], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 112, "level": 4, "kind": "fact", "question": [2, 4], "teacher": 5, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 113, "level": 4, "kind": "answer", "question": [1, 4], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 116, "level": 4, "kind": "answer", "question": [5, 4], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 117, "level": 4, "kind": "answer", "question": [5, 3], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 123, "level": 4, "kind": "fact", "question": [7, 0], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 126, "level": 4, "kind": "answer", "question": [0, 3], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 126, "level": 4, "kind": "fact", "question": [5, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 131, "level": 5, "kind": "answer", "question": [4, 0], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 132, "level": 5, "kind": "answer", "question": [4, 5], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 133, "level": 5, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 138, "level": 5, "kind": "answer", "question": [3, 4], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 147, "level": 5, "kind": "answer", "question": [7, 3], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 150, "level": 5, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 151, "level": 5, "kind": "answer", "question": [5, 1], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 152, "level": 5, "kind": "answer", "question": [7, 2], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 154, "level": 5, "kind": "answer", "question": [4, 4], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 164, "level": 5, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 169, "level": 5, "kind": "answer", "question": [5, 4], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 178, "level": 5, "kind": "answer", "question": [3, 0], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 179, "level": 5, "kind": "answer", "question": [0, 0], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 184, "level": 5, "kind": "answer", "question": [6, 0], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 185, "level": 5, "kind": "answer", "question": [6, 2], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 189, "level": 5, "kind": "fact", "question": [6, 3], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 190, "level": 5, "kind": "answer", "question": [4, 1], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 193, "level": 5, "kind": "fact", "question": [1, 4], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 194, "level": 5, "kind": "answer", "question": [0, 4], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 199, "level": 5, "kind": "answer", "question": [6, 3], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 200, "level": 5, "kind": "answer", "question": [6, 2], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 203, "level": 5, "kind": "fact", "question": [6, 0], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 203, "level": 5, "kind": "answer", "question": [4, 0], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 205, "level": 5, "kind": "answer", "question": [5, 1], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 206, "level": 5, "kind": "answer", "question": [0, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 206, "level": 5, "kind": "answer", "question": [6, 5], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 214, "level": 5, "kind": "answer", "question": [3, 4], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 214, "level": 5, "kind": "answer", "question": [6, 1], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 215, "level": 5, "kind": "answer", "question": [5, 3], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 218, "level": 5, "kind": "answer", "question": [4, 5], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 218, "level": 5, "kind": "answer", "question": [7, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 224, "level": 5, "kind": "answer", "question": [5, 3], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 227, "level": 5, "kind": "answer", "question": [6, 5], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 228, "level": 5, "kind": "answer", "question": [3, 4], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 229, "level": 5, "kind": "answer", "question": [2, 0], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 235, "level": 6, "kind": "answer", "question": [7, 3], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 242, "level": 6, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 243, "level": 6, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 246, "level": 6, "kind": "answer", "question": [2, 2], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 248, "level": 6, "kind": "answer", "question": [7, 1], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 249, "level": 6, "kind": "answer", "question": [4, 1], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 250, "level": 6, "kind": "answer", "question": [3, 2], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 250, "level": 6, "kind": "answer", "question": [0, 2], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 254, "level": 6, "kind": "answer", "question": [0, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 255, "level": 6, "kind": "answer", "question": [1, 5], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 256, "level": 6, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 259, "level": 6, "kind": "answer", "question": [3, 1], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 269, "level": 6, "kind": "answer", "question": [4, 2], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 269, "level": 6, "kind": "answer", "question": [0, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 272, "level": 6, "kind": "answer", "question": [5, 2], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 273, "level": 6, "kind": "answer", "question": [4, 2], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 277, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 278, "level": 6, "kind": "answer", "question": [7, 2], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 281, "level": 6, "kind": "answer", "question": [6, 5], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 283, "level": 6, "kind": "answer", "question": [0, 5], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 285, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 287, "level": 6, "kind": "answer", "question": [1, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 287, "level": 6, "kind": "answer", "question": [1, 2], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 290, "level": 6, "kind": "answer", "question": [5, 4], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 292, "level": 6, "kind": "answer", "question": [5, 1], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 301, "level": 6, "kind": "answer", "question": [2, 3], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 301, "level": 6, "kind": "answer", "question": [2, 4], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 304, "level": 6, "kind": "answer", "question": [3, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 306, "level": 6, "kind": "answer", "question": [1, 2], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 308, "level": 6, "kind": "answer", "question": [2, 0], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 310, "level": 6, "kind": "answer", "question": [4, 0], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 317, "level": 6, "kind": "answer", "question": [7, 0], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 320, "level": 6, "kind": "answer", "question": [3, 0], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 321, "level": 6, "kind": "answer", "question": [6, 0], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 322, "level": 6, "kind": "answer", "question": [4, 0], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 323, "level": 6, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 323, "level": 6, "kind": "answer", "question": [1, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 324, "level": 6, "kind": "answer", "question": [6, 4], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 326, "level": 6, "kind": "answer", "question": [3, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 335, "level": 6, "kind": "answer", "question": [1, 1], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 336, "level": 6, "kind": "answer", "question": [5, 5], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 341, "level": 6, "kind": "answer", "question": [4, 4], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 342, "level": 6, "kind": "answer", "question": [6, 2], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 351, "level": 6, "kind": "answer", "question": [2, 3], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 358, "level": 6, "kind": "answer", "question": [5, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 359, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 360, "level": 6, "kind": "answer", "question": [6, 3], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 362, "level": 6, "kind": "answer", "question": [0, 3], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 362, "level": 6, "kind": "answer", "question": [4, 4], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 364, "level": 6, "kind": "answer", "question": [0, 0], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 365, "level": 6, "kind": "answer", "question": [3, 1], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 371, "level": 6, "kind": "answer", "question": [5, 3], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 373, "level": 6, "kind": "answer", "question": [4, 2], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 378, "level": 6, "kind": "answer", "question": [3, 4], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 378, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 380, "level": 7, "kind": "answer", "question": [7, 4], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 382, "level": 7, "kind": "answer", "question": [6, 0], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 383, "level": 7, "kind": "answer", "question": [2, 2], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 383, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 392, "level": 7, "kind": "answer", "question": [2, 1], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 393, "level": 7, "kind": "answer", "question": [0, 0], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 394, "level": 7, "kind": "answer", "question": [1, 5], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 395, "level": 7, "kind": "answer", "question": [4, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 397, "level": 7, "kind": "answer", "question": [6, 5], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 399, "level": 7, "kind": "answer", "question": [2, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 399, "level": 7, "kind": "answer", "question": [6, 3], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 401, "level": 7, "kind": "answer", "question": [1, 3], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 409, "level": 7, "kind": "answer", "question": [1, 1], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 413, "level": 7, "kind": "answer", "question": [1, 3], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 413, "level": 7, "kind": "answer", "question": [3, 2], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 414, "level": 7, "kind": "answer", "question": [0, 2], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 416, "level": 7, "kind": "answer", "question": [4, 0], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 417, "level": 7, "kind": "answer", "question": [7, 0], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 420, "level": 7, "kind": "answer", "question": [7, 3], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 421, "level": 7, "kind": "answer", "question": [3, 0], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 422, "level": 7, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 426, "level": 7, "kind": "answer", "question": [6, 1], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 430, "level": 7, "kind": "answer", "question": [6, 4], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 431, "level": 7, "kind": "answer", "question": [5, 4], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 431, "level": 7, "kind": "answer", "question": [5, 1], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 447, "level": 7, "kind": "answer", "question": [2, 2], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 455, "level": 7, "kind": "answer", "question": [1, 0], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 455, "level": 7, "kind": "answer", "question": [5, 1], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 459, "level": 7, "kind": "answer", "question": [3, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 463, "level": 7, "kind": "answer", "question": [0, 3], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 470, "level": 7, "kind": "answer", "question": [5, 2], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 471, "level": 7, "kind": "answer", "question": [3, 5], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 473, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 473, "level": 7, "kind": "answer", "question": [4, 2], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 475, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 478, "level": 7, "kind": "answer", "question": [0, 5], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 478, "level": 7, "kind": "answer", "question": [2, 4], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 478, "level": 7, "kind": "answer", "question": [6, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 479, "level": 7, "kind": "answer", "question": [3, 0], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 493, "level": 7, "kind": "answer", "question": [6, 1], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 495, "level": 7, "kind": "answer", "question": [6, 5], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 496, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 498, "level": 7, "kind": "answer", "question": [2, 2], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 499, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 500, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 500, "level": 7, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 501, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 503, "level": 7, "kind": "answer", "question": [6, 2], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 507, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 508, "level": 7, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 510, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 512, "level": 7, "kind": "answer", "question": [1, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 513, "level": 7, "kind": "answer", "question": [2, 4], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 514, "level": 7, "kind": "answer", "question": [4, 2], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 515, "level": 7, "kind": "answer", "question": [3, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 516, "level": 7, "kind": "answer", "question": [5, 3], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 516, "level": 7, "kind": "answer", "question": [7, 2], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 517, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 518, "level": 7, "kind": "answer", "question": [7, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 523, "level": 7, "kind": "answer", "question": [7, 5], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 531, "level": 7, "kind": "answer", "question": [6, 5], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 531, "level": 7, "kind": "answer", "question": [4, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 536, "level": 7, "kind": "answer", "question": [3, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 536, "level": 7, "kind": "answer", "question": [0, 5], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 537, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 539, "level": 7, "kind": "answer", "question": [1, 0], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 539, "level": 7, "kind": "answer", "question": [7, 3], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 539, "level": 7, "kind": "answer", "question": [3, 1], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 545, "level": 7, "kind": "answer", "question": [1, 1], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 547, "level": 7, "kind": "answer", "question": [7, 2], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 548, "level": 7, "kind": "answer", "question": [2, 0], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 548, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 554, "level": 7, "kind": "answer", "question": [5, 3], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 559, "level": 7, "kind": "answer", "question": [4, 3], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 559, "level": 7, "kind": "answer", "question": [5, 5], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 564, "level": 7, "kind": "answer", "question": [0, 2], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 566, "level": 7, "kind": "answer", "question": [6, 4], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 569, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 577, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 577, "level": 7, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 578, "level": 7, "kind": "answer", "question": [3, 0], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 585, "level": 8, "kind": "answer", "question": [4, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 592, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 595, "level": 8, "kind": "answer", "question": [1, 1], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 609, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 623, "level": 8, "kind": "answer", "question": [0, 5], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 625, "level": 8, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 625, "level": 8, "kind": "answer", "question": [4, 2], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 626, "level": 8, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 628, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 630, "level": 8, "kind": "answer", "question": [2, 3], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 631, "level": 8, "kind": "answer", "question": [1, 0], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 632, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 637, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 637, "level": 8, "kind": "answer", "question": [1, 3], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 643, "level": 8, "kind": "answer", "question": [1, 5], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 654, "level": 8, "kind": "answer", "question": [0, 2], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 657, "level": 8, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 659, "level": 8, "kind": "answer", "question": [0, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 663, "level": 8, "kind": "answer", "question": [5, 3], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 667, "level": 8, "kind": "answer", "question": [1, 3], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 669, "level": 8, "kind": "answer", "question": [6, 1], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 670, "level": 8, "kind": "answer", "question": [7, 3], "teacher": 5, "learner": 7, "true": 7, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 673, "level": 8, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 673, "level": 8, "kind": "answer", "question": [0, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 673, "level": 8, "kind": "answer", "question": [0, 5], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 674, "level": 8, "kind": "answer", "question": [1, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 681, "level": 8, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 688, "level": 8, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 688, "level": 8, "kind": "answer", "question": [5, 0], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 689, "level": 8, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 692, "level": 8, "kind": "answer", "question": [1, 5], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 699, "level": 8, "kind": "answer", "question": [2, 1], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 701, "level": 8, "kind": "answer", "question": [4, 4], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 703, "level": 8, "kind": "answer", "question": [1, 3], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 707, "level": 8, "kind": "answer", "question": [7, 1], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 711, "level": 8, "kind": "answer", "question": [7, 2], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 714, "level": 8, "kind": "answer", "question": [5, 4], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 716, "level": 8, "kind": "answer", "question": [5, 2], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 721, "level": 8, "kind": "answer", "question": [0, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 725, "level": 8, "kind": "answer", "question": [4, 0], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 739, "level": 8, "kind": "answer", "question": [7, 2], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 745, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 746, "level": 8, "kind": "answer", "question": [4, 3], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 750, "level": 8, "kind": "answer", "question": [3, 3], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 752, "level": 8, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 758, "level": 8, "kind": "answer", "question": [5, 4], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 761, "level": 8, "kind": "answer", "question": [3, 1], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 769, "level": 8, "kind": "answer", "question": [4, 3], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 769, "level": 8, "kind": "answer", "question": [7, 3], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 769, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 770, "level": 8, "kind": "answer", "question": [5, 4], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 778, "level": 8, "kind": "answer", "question": [4, 1], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 782, "level": 8, "kind": "answer", "question": [2, 5], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 782, "level": 8, "kind": "answer", "question": [0, 4], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 784, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 785, "level": 8, "kind": "answer", "question": [3, 3], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 787, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 789, "level": 8, "kind": "answer", "question": [7, 2], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 795, "level": 8, "kind": "answer", "question": [3, 5], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 798, "level": 8, "kind": "answer", "question": [2, 4], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 812, "level": 8, "kind": "answer", "question": [4, 0], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 820, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 822, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 12, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 832, "level": 8, "kind": "answer", "question": [1, 0], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 835, "level": 8, "kind": "answer", "question": [5, 3], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 840, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 840, "level": 8, "kind": "answer", "question": [5, 5], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 840, "level": 8, "kind": "answer", "question": [1, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 845, "level": 8, "kind": "answer", "question": [4, 1], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 845, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 12, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 852, "level": 8, "kind": "answer", "question": [3, 3], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 856, "level": 8, "kind": "answer", "question": [0, 4], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 861, "level": 8, "kind": "answer", "question": [3, 2], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 862, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 862, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 866, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 878, "level": 8, "kind": "answer", "question": [1, 5], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 879, "level": 8, "kind": "answer", "question": [6, 1], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 894, "level": 9, "kind": "answer", "question": [3, 4], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 898, "level": 9, "kind": "answer", "question": [5, 1], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 907, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 910, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 912, "level": 9, "kind": "answer", "question": [6, 1], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 12, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 925, "level": 9, "kind": "answer", "question": [4, 4], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 934, "level": 9, "kind": "answer", "question": [2, 1], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 939, "level": 9, "kind": "answer", "question": [6, 5], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 939, "level": 9, "kind": "answer", "question": [4, 1], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 941, "level": 9, "kind": "answer", "question": [2, 4], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 943, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 944, "level": 9, "kind": "answer", "question": [7, 4], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 944, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 947, "level": 9, "kind": "answer", "question": [4, 0], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 947, "level": 9, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 953, "level": 9, "kind": "answer", "question": [2, 3], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 954, "level": 9, "kind": "answer", "question": [7, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 955, "level": 9, "kind": "answer", "question": [1, 0], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 956, "level": 9, "kind": "answer", "question": [2, 5], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 961, "level": 9, "kind": "answer", "question": [4, 3], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 967, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 975, "level": 9, "kind": "answer", "question": [2, 4], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 984, "level": 9, "kind": "answer", "question": [3, 1], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 986, "level": 9, "kind": "answer", "question": [3, 2], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 986, "level": 9, "kind": "answer", "question": [5, 5], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 988, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 993, "level": 9, "kind": "answer", "question": [7, 1], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 999, "level": 9, "kind": "answer", "question": [3, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1007, "level": 9, "kind": "answer", "question": [6, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1013, "level": 9, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1016, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1020, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1022, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1027, "level": 9, "kind": "answer", "question": [1, 3], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1031, "level": 9, "kind": "answer", "question": [3, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1035, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1036, "level": 9, "kind": "answer", "question": [6, 2], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1042, "level": 9, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1043, "level": 9, "kind": "answer", "question": [4, 0], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1045, "level": 9, "kind": "answer", "question": [6, 4], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1049, "level": 9, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1052, "level": 9, "kind": "answer", "question": [3, 1], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1055, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1056, "level": 9, "kind": "answer", "question": [2, 5], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1057, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 5, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1058, "level": 9, "kind": "answer", "question": [6, 0], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1063, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1064, "level": 9, "kind": "answer", "question": [6, 1], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1075, "level": 9, "kind": "answer", "question": [6, 0], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1077, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1082, "level": 9, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1084, "level": 9, "kind": "answer", "question": [4, 5], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1096, "level": 9, "kind": "answer", "question": [4, 1], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1100, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1119, "level": 9, "kind": "answer", "question": [7, 0], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1126, "level": 9, "kind": "answer", "question": [0, 5], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1127, "level": 9, "kind": "answer", "question": [2, 0], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1127, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1146, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1149, "level": 9, "kind": "answer", "question": [5, 4], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1151, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1152, "level": 9, "kind": "answer", "question": [0, 2], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1157, "level": 9, "kind": "answer", "question": [6, 4], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1158, "level": 9, "kind": "answer", "question": [1, 4], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1162, "level": 9, "kind": "answer", "question": [6, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1164, "level": 9, "kind": "answer", "question": [1, 2], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1168, "level": 9, "kind": "answer", "question": [6, 1], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1168, "level": 9, "kind": "answer", "question": [0, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1172, "level": 9, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1173, "level": 9, "kind": "answer", "question": [1, 2], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1174, "level": 9, "kind": "answer", "question": [4, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1175, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1186, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1192, "level": 9, "kind": "answer", "question": [1, 2], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1203, "level": 9, "kind": "answer", "question": [6, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1204, "level": 9, "kind": "answer", "question": [1, 1], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1204, "level": 9, "kind": "answer", "question": [2, 2], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1208, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1212, "level": 9, "kind": "answer", "question": [5, 1], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1214, "level": 9, "kind": "answer", "question": [0, 5], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1217, "level": 9, "kind": "answer", "question": [3, 0], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1227, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1228, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1235, "level": 9, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1235, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1239, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1240, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1244, "level": 9, "kind": "answer", "question": [3, 0], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1246, "level": 9, "kind": "answer", "question": [5, 3], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1248, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1263, "level": 9, "kind": "answer", "question": [4, 1], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1265, "level": 9, "kind": "answer", "question": [5, 2], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1266, "level": 9, "kind": "answer", "question": [5, 2], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1270, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1274, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1278, "level": 9, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1282, "level": 10, "kind": "answer", "question": [4, 2], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1282, "level": 10, "kind": "answer", "question": [3, 4], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1297, "level": 10, "kind": "answer", "question": [4, 1], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1335, "level": 10, "kind": "answer", "question": [0, 2], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1355, "level": 10, "kind": "answer", "question": [0, 0], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1360, "level": 10, "kind": "answer", "question": [0, 1], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1416, "level": 10, "kind": "answer", "question": [2, 4], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1420, "level": 10, "kind": "answer", "question": [0, 5], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1426, "level": 10, "kind": "answer", "question": [0, 3], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1442, "level": 10, "kind": "answer", "question": [7, 0], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1449, "level": 10, "kind": "answer", "question": [1, 2], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1469, "level": 10, "kind": "answer", "question": [5, 1], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1474, "level": 10, "kind": "answer", "question": [2, 2], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1482, "level": 10, "kind": "answer", "question": [5, 5], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1485, "level": 10, "kind": "answer", "question": [5, 0], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1487, "level": 10, "kind": "answer", "question": [0, 2], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1509, "level": 10, "kind": "answer", "question": [5, 3], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1533, "level": 10, "kind": "answer", "question": [3, 4], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1543, "level": 10, "kind": "answer", "question": [6, 4], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1545, "level": 10, "kind": "answer", "question": [0, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1545, "level": 10, "kind": "answer", "question": [7, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1575, "level": 10, "kind": "answer", "question": [7, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1577, "level": 10, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1579, "level": 10, "kind": "answer", "question": [5, 5], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1580, "level": 10, "kind": "answer", "question": [2, 3], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1589, "level": 10, "kind": "answer", "question": [7, 1], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1604, "level": 10, "kind": "answer", "question": [4, 0], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1622, "level": 10, "kind": "answer", "question": [5, 5], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1622, "level": 10, "kind": "answer", "question": [2, 3], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1629, "level": 10, "kind": "answer", "question": [2, 1], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1644, "level": 10, "kind": "answer", "question": [3, 4], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1652, "level": 10, "kind": "answer", "question": [5, 2], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1671, "level": 10, "kind": "answer", "question": [4, 5], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1679, "level": 10, "kind": "answer", "question": [0, 0], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1682, "level": 10, "kind": "answer", "question": [5, 2], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1696, "level": 10, "kind": "answer", "question": [1, 5], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1699, "level": 10, "kind": "answer", "question": [0, 0], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1701, "level": 10, "kind": "answer", "question": [2, 1], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1714, "level": 10, "kind": "answer", "question": [6, 1], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1725, "level": 10, "kind": "answer", "question": [2, 2], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1727, "level": 10, "kind": "answer", "question": [2, 1], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1729, "level": 10, "kind": "answer", "question": [5, 0], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1741, "level": 10, "kind": "answer", "question": [7, 1], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1751, "level": 10, "kind": "answer", "question": [6, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1773, "level": 10, "kind": "answer", "question": [2, 2], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
-{"entry": 1773, "level": 10, "kind": "answer", "question": [1, 1], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 0, "question_entry": 0, "level": 1, "kind": "fact", "question": [5, 3], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 2, "question_entry": 2, "level": 1, "kind": "fact", "question": [2, 2], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 2, "question_entry": 2, "level": 1, "kind": "fact", "question": [1, 3], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 3, "question_entry": 3, "level": 1, "kind": "fact", "question": [6, 4], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 4, "question_entry": 4, "level": 1, "kind": "fact", "question": [1, 0], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 10, "question_entry": 10, "level": 2, "kind": "fact", "question": [6, 1], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 11, "question_entry": 11, "level": 2, "kind": "fact", "question": [2, 3], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 11, "question_entry": 11, "level": 2, "kind": "fact", "question": [7, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 13, "question_entry": 13, "level": 2, "kind": "fact", "question": [1, 0], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 14, "question_entry": 14, "level": 2, "kind": "fact", "question": [1, 3], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 22, "question_entry": 22, "level": 2, "kind": "fact", "question": [0, 1], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 22, "question_entry": 22, "level": 2, "kind": "fact", "question": [4, 3], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 23, "question_entry": 23, "level": 2, "kind": "fact", "question": [3, 0], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 5.0, "theta_after": 5.0}
+{"entry": 23, "question_entry": 23, "level": 2, "kind": "answer", "question": [3, 4], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 5.0, "theta_after": 4.0}
+{"entry": 24, "question_entry": 24, "level": 2, "kind": "fact", "question": [3, 1], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 28, "question_entry": 28, "level": 2, "kind": "fact", "question": [4, 2], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 37, "question_entry": 37, "level": 3, "kind": "fact", "question": [7, 3], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 41, "question_entry": 41, "level": 3, "kind": "fact", "question": [1, 0], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 42, "question_entry": 42, "level": 3, "kind": "fact", "question": [5, 3], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 46, "question_entry": 46, "level": 3, "kind": "fact", "question": [6, 4], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 51, "question_entry": 51, "level": 3, "kind": "fact", "question": [0, 2], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 53, "question_entry": 53, "level": 3, "kind": "fact", "question": [6, 2], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 4.0, "theta_after": 4.0}
+{"entry": 57, "question_entry": 57, "level": 3, "kind": "answer", "question": [2, 3], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 4.0, "theta_after": 3.0}
+{"entry": 68, "question_entry": 68, "level": 3, "kind": "fact", "question": [1, 4], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": null, "theta_before": 3.0, "theta_after": 3.0}
+{"entry": 68, "question_entry": 68, "level": 3, "kind": "fact", "question": [4, 4], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 3.0, "theta_after": 3.0}
+{"entry": 70, "question_entry": 70, "level": 4, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 3.0, "theta_after": 2.0}
+{"entry": 71, "question_entry": 71, "level": 4, "kind": "fact", "question": [4, 1], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": null, "theta_before": 2.0, "theta_after": 2.0}
+{"entry": 72, "question_entry": 72, "level": 4, "kind": "fact", "question": [2, 4], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": null, "theta_before": 2.0, "theta_after": 2.0}
+{"entry": 75, "question_entry": 75, "level": 4, "kind": "fact", "question": [2, 4], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": null, "theta_before": 2.0, "theta_after": 2.0}
+{"entry": 76, "question_entry": 76, "level": 4, "kind": "answer", "question": [7, 4], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 2.0, "theta_after": 1.0}
+{"entry": 79, "question_entry": 79, "level": 4, "kind": "fact", "question": [7, 0], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 83, "question_entry": 83, "level": 4, "kind": "answer", "question": [2, 3], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 84, "question_entry": 84, "level": 4, "kind": "answer", "question": [3, 1], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 88, "question_entry": 88, "level": 4, "kind": "answer", "question": [5, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 91, "question_entry": 91, "level": 4, "kind": "answer", "question": [0, 5], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 93, "question_entry": 93, "level": 4, "kind": "fact", "question": [2, 0], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 96, "question_entry": 96, "level": 4, "kind": "fact", "question": [6, 0], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 102, "question_entry": 102, "level": 4, "kind": "answer", "question": [3, 1], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 105, "question_entry": 105, "level": 4, "kind": "answer", "question": [7, 4], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 105, "question_entry": 105, "level": 4, "kind": "answer", "question": [0, 1], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 105, "question_entry": 105, "level": 4, "kind": "answer", "question": [6, 1], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 106, "question_entry": 106, "level": 4, "kind": "answer", "question": [4, 5], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 107, "question_entry": 107, "level": 4, "kind": "answer", "question": [6, 0], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 107, "question_entry": 107, "level": 4, "kind": "answer", "question": [5, 1], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 108, "question_entry": 108, "level": 4, "kind": "answer", "question": [3, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 110, "question_entry": 110, "level": 4, "kind": "answer", "question": [3, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 111, "question_entry": 111, "level": 4, "kind": "answer", "question": [7, 1], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 112, "question_entry": 112, "level": 4, "kind": "fact", "question": [2, 4], "teacher": 5, "learner": 7, "true": 7, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 113, "question_entry": 113, "level": 4, "kind": "answer", "question": [1, 4], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 116, "question_entry": 116, "level": 4, "kind": "answer", "question": [5, 4], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 117, "question_entry": 117, "level": 4, "kind": "answer", "question": [5, 3], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 123, "question_entry": 123, "level": 4, "kind": "fact", "question": [7, 0], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 126, "question_entry": 126, "level": 4, "kind": "answer", "question": [0, 3], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 126, "question_entry": 126, "level": 4, "kind": "fact", "question": [5, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 131, "question_entry": 131, "level": 5, "kind": "answer", "question": [4, 0], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 132, "question_entry": 132, "level": 5, "kind": "answer", "question": [4, 5], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 133, "question_entry": 133, "level": 5, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 138, "question_entry": 138, "level": 5, "kind": "answer", "question": [3, 4], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 147, "question_entry": 147, "level": 5, "kind": "answer", "question": [7, 3], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 150, "question_entry": 150, "level": 5, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 151, "question_entry": 151, "level": 5, "kind": "answer", "question": [5, 1], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 152, "question_entry": 152, "level": 5, "kind": "answer", "question": [7, 2], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 154, "question_entry": 154, "level": 5, "kind": "answer", "question": [4, 4], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 164, "question_entry": 164, "level": 5, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 169, "question_entry": 169, "level": 5, "kind": "answer", "question": [5, 4], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 178, "question_entry": 178, "level": 5, "kind": "answer", "question": [3, 0], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 179, "question_entry": 179, "level": 5, "kind": "answer", "question": [0, 0], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 184, "question_entry": 184, "level": 5, "kind": "answer", "question": [6, 0], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 185, "question_entry": 185, "level": 5, "kind": "answer", "question": [6, 2], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 189, "question_entry": 189, "level": 5, "kind": "fact", "question": [6, 3], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 190, "question_entry": 190, "level": 5, "kind": "answer", "question": [4, 1], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 193, "question_entry": 193, "level": 5, "kind": "fact", "question": [1, 4], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 194, "question_entry": 194, "level": 5, "kind": "answer", "question": [0, 4], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 199, "question_entry": 199, "level": 5, "kind": "answer", "question": [6, 3], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 200, "question_entry": 200, "level": 5, "kind": "answer", "question": [6, 2], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 203, "question_entry": 203, "level": 5, "kind": "fact", "question": [6, 0], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": null, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 203, "question_entry": 203, "level": 5, "kind": "answer", "question": [4, 0], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 205, "question_entry": 205, "level": 5, "kind": "answer", "question": [5, 1], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 206, "question_entry": 206, "level": 5, "kind": "answer", "question": [0, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 206, "question_entry": 206, "level": 5, "kind": "answer", "question": [6, 5], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 214, "question_entry": 214, "level": 5, "kind": "answer", "question": [3, 4], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 214, "question_entry": 214, "level": 5, "kind": "answer", "question": [6, 1], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 215, "question_entry": 215, "level": 5, "kind": "answer", "question": [5, 3], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 218, "question_entry": 218, "level": 5, "kind": "answer", "question": [4, 5], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 218, "question_entry": 218, "level": 5, "kind": "answer", "question": [7, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 224, "question_entry": 224, "level": 5, "kind": "answer", "question": [5, 3], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 227, "question_entry": 227, "level": 5, "kind": "answer", "question": [6, 5], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 228, "question_entry": 228, "level": 5, "kind": "answer", "question": [3, 4], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 229, "question_entry": 229, "level": 5, "kind": "answer", "question": [2, 0], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 235, "question_entry": 235, "level": 6, "kind": "answer", "question": [7, 3], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 242, "question_entry": 242, "level": 6, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 243, "question_entry": 243, "level": 6, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 246, "question_entry": 246, "level": 6, "kind": "answer", "question": [2, 2], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 248, "question_entry": 248, "level": 6, "kind": "answer", "question": [7, 1], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 249, "question_entry": 249, "level": 6, "kind": "answer", "question": [4, 1], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 250, "question_entry": 250, "level": 6, "kind": "answer", "question": [3, 2], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 250, "question_entry": 250, "level": 6, "kind": "answer", "question": [0, 2], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 254, "question_entry": 254, "level": 6, "kind": "answer", "question": [0, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 255, "question_entry": 255, "level": 6, "kind": "answer", "question": [1, 5], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 256, "question_entry": 256, "level": 6, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 259, "question_entry": 259, "level": 6, "kind": "answer", "question": [3, 1], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 269, "question_entry": 269, "level": 6, "kind": "answer", "question": [4, 2], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 269, "question_entry": 269, "level": 6, "kind": "answer", "question": [0, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 272, "question_entry": 272, "level": 6, "kind": "answer", "question": [5, 2], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 273, "question_entry": 273, "level": 6, "kind": "answer", "question": [4, 2], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 277, "question_entry": 277, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 278, "question_entry": 278, "level": 6, "kind": "answer", "question": [7, 2], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 281, "question_entry": 281, "level": 6, "kind": "answer", "question": [6, 5], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 283, "question_entry": 283, "level": 6, "kind": "answer", "question": [0, 5], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 285, "question_entry": 285, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 287, "question_entry": 287, "level": 6, "kind": "answer", "question": [1, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 287, "question_entry": 287, "level": 6, "kind": "answer", "question": [1, 2], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 290, "question_entry": 290, "level": 6, "kind": "answer", "question": [5, 4], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 292, "question_entry": 292, "level": 6, "kind": "answer", "question": [5, 1], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 301, "question_entry": 301, "level": 6, "kind": "answer", "question": [2, 3], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 301, "question_entry": 301, "level": 6, "kind": "answer", "question": [2, 4], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 304, "question_entry": 304, "level": 6, "kind": "answer", "question": [3, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 306, "question_entry": 306, "level": 6, "kind": "answer", "question": [1, 2], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 308, "question_entry": 308, "level": 6, "kind": "answer", "question": [2, 0], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 310, "question_entry": 310, "level": 6, "kind": "answer", "question": [4, 0], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 317, "question_entry": 317, "level": 6, "kind": "answer", "question": [7, 0], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 320, "question_entry": 320, "level": 6, "kind": "answer", "question": [3, 0], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 321, "question_entry": 321, "level": 6, "kind": "answer", "question": [6, 0], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 322, "question_entry": 322, "level": 6, "kind": "answer", "question": [4, 0], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 323, "question_entry": 323, "level": 6, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 323, "question_entry": 323, "level": 6, "kind": "answer", "question": [1, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 324, "question_entry": 324, "level": 6, "kind": "answer", "question": [6, 4], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 326, "question_entry": 326, "level": 6, "kind": "answer", "question": [3, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 335, "question_entry": 335, "level": 6, "kind": "answer", "question": [1, 1], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 336, "question_entry": 336, "level": 6, "kind": "answer", "question": [5, 5], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 341, "question_entry": 341, "level": 6, "kind": "answer", "question": [4, 4], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 342, "question_entry": 342, "level": 6, "kind": "answer", "question": [6, 2], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 351, "question_entry": 351, "level": 6, "kind": "answer", "question": [2, 3], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 358, "question_entry": 358, "level": 6, "kind": "answer", "question": [5, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 359, "question_entry": 359, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 360, "question_entry": 360, "level": 6, "kind": "answer", "question": [6, 3], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 362, "question_entry": 362, "level": 6, "kind": "answer", "question": [0, 3], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 362, "question_entry": 362, "level": 6, "kind": "answer", "question": [4, 4], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 364, "question_entry": 364, "level": 6, "kind": "answer", "question": [0, 0], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 365, "question_entry": 365, "level": 6, "kind": "answer", "question": [3, 1], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 371, "question_entry": 371, "level": 6, "kind": "answer", "question": [5, 3], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 3, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 373, "question_entry": 373, "level": 6, "kind": "answer", "question": [4, 2], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 378, "question_entry": 378, "level": 6, "kind": "answer", "question": [3, 4], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 2, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 378, "question_entry": 378, "level": 6, "kind": "answer", "question": [4, 3], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 380, "question_entry": 380, "level": 7, "kind": "answer", "question": [7, 4], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 382, "question_entry": 382, "level": 7, "kind": "answer", "question": [6, 0], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 383, "question_entry": 383, "level": 7, "kind": "answer", "question": [2, 2], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 383, "question_entry": 383, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 392, "question_entry": 392, "level": 7, "kind": "answer", "question": [2, 1], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 393, "question_entry": 393, "level": 7, "kind": "answer", "question": [0, 0], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 394, "question_entry": 394, "level": 7, "kind": "answer", "question": [1, 5], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 395, "question_entry": 395, "level": 7, "kind": "answer", "question": [4, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 397, "question_entry": 397, "level": 7, "kind": "answer", "question": [6, 5], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 399, "question_entry": 399, "level": 7, "kind": "answer", "question": [2, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 399, "question_entry": 399, "level": 7, "kind": "answer", "question": [6, 3], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 401, "question_entry": 401, "level": 7, "kind": "answer", "question": [1, 3], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 409, "question_entry": 409, "level": 7, "kind": "answer", "question": [1, 1], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 413, "question_entry": 413, "level": 7, "kind": "answer", "question": [1, 3], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 413, "question_entry": 413, "level": 7, "kind": "answer", "question": [3, 2], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 414, "question_entry": 414, "level": 7, "kind": "answer", "question": [0, 2], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 416, "question_entry": 416, "level": 7, "kind": "answer", "question": [4, 0], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 417, "question_entry": 417, "level": 7, "kind": "answer", "question": [7, 0], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 420, "question_entry": 420, "level": 7, "kind": "answer", "question": [7, 3], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 421, "question_entry": 421, "level": 7, "kind": "answer", "question": [3, 0], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 422, "question_entry": 422, "level": 7, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 426, "question_entry": 426, "level": 7, "kind": "answer", "question": [6, 1], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 430, "question_entry": 430, "level": 7, "kind": "answer", "question": [6, 4], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 431, "question_entry": 431, "level": 7, "kind": "answer", "question": [5, 4], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 431, "question_entry": 431, "level": 7, "kind": "answer", "question": [5, 1], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 447, "question_entry": 447, "level": 7, "kind": "answer", "question": [2, 2], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 455, "question_entry": 455, "level": 7, "kind": "answer", "question": [1, 0], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 455, "question_entry": 455, "level": 7, "kind": "answer", "question": [5, 1], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 459, "question_entry": 459, "level": 7, "kind": "answer", "question": [3, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 463, "question_entry": 463, "level": 7, "kind": "answer", "question": [0, 3], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 470, "question_entry": 470, "level": 7, "kind": "answer", "question": [5, 2], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 471, "question_entry": 471, "level": 7, "kind": "answer", "question": [3, 5], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 473, "question_entry": 473, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 473, "question_entry": 473, "level": 7, "kind": "answer", "question": [4, 2], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 475, "question_entry": 475, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 478, "question_entry": 478, "level": 7, "kind": "answer", "question": [0, 5], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 478, "question_entry": 478, "level": 7, "kind": "answer", "question": [2, 4], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 478, "question_entry": 478, "level": 7, "kind": "answer", "question": [6, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 479, "question_entry": 479, "level": 7, "kind": "answer", "question": [3, 0], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 493, "question_entry": 493, "level": 7, "kind": "answer", "question": [6, 1], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 495, "question_entry": 495, "level": 7, "kind": "answer", "question": [6, 5], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 496, "question_entry": 496, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 498, "question_entry": 498, "level": 7, "kind": "answer", "question": [2, 2], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 499, "question_entry": 499, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 500, "question_entry": 500, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 500, "question_entry": 500, "level": 7, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 501, "question_entry": 501, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 503, "question_entry": 503, "level": 7, "kind": "answer", "question": [6, 2], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 507, "question_entry": 507, "level": 7, "kind": "answer", "question": [5, 0], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 508, "question_entry": 508, "level": 7, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 510, "question_entry": 510, "level": 7, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 512, "question_entry": 512, "level": 7, "kind": "answer", "question": [1, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 513, "question_entry": 513, "level": 7, "kind": "answer", "question": [2, 4], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 514, "question_entry": 514, "level": 7, "kind": "answer", "question": [4, 2], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 515, "question_entry": 515, "level": 7, "kind": "answer", "question": [3, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 516, "question_entry": 516, "level": 7, "kind": "answer", "question": [5, 3], "teacher": 0, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 516, "question_entry": 516, "level": 7, "kind": "answer", "question": [7, 2], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 517, "question_entry": 517, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 518, "question_entry": 518, "level": 7, "kind": "answer", "question": [7, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 523, "question_entry": 523, "level": 7, "kind": "answer", "question": [7, 5], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 531, "question_entry": 531, "level": 7, "kind": "answer", "question": [6, 5], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 531, "question_entry": 531, "level": 7, "kind": "answer", "question": [4, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 536, "question_entry": 536, "level": 7, "kind": "answer", "question": [3, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 536, "question_entry": 536, "level": 7, "kind": "answer", "question": [0, 5], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 537, "question_entry": 537, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 539, "question_entry": 539, "level": 7, "kind": "answer", "question": [1, 0], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 539, "question_entry": 539, "level": 7, "kind": "answer", "question": [7, 3], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 539, "question_entry": 539, "level": 7, "kind": "answer", "question": [3, 1], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 545, "question_entry": 545, "level": 7, "kind": "answer", "question": [1, 1], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 547, "question_entry": 547, "level": 7, "kind": "answer", "question": [7, 2], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 7, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 548, "question_entry": 548, "level": 7, "kind": "answer", "question": [2, 0], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 548, "question_entry": 548, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 554, "question_entry": 554, "level": 7, "kind": "answer", "question": [5, 3], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 559, "question_entry": 559, "level": 7, "kind": "answer", "question": [4, 3], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 559, "question_entry": 559, "level": 7, "kind": "answer", "question": [5, 5], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 564, "question_entry": 564, "level": 7, "kind": "answer", "question": [0, 2], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 566, "question_entry": 566, "level": 7, "kind": "answer", "question": [6, 4], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 569, "question_entry": 569, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 577, "question_entry": 577, "level": 7, "kind": "answer", "question": [0, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 577, "question_entry": 577, "level": 7, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 578, "question_entry": 578, "level": 7, "kind": "answer", "question": [3, 0], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 585, "question_entry": 585, "level": 8, "kind": "answer", "question": [4, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 592, "question_entry": 592, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 595, "question_entry": 595, "level": 8, "kind": "answer", "question": [1, 1], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 609, "question_entry": 609, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 623, "question_entry": 623, "level": 8, "kind": "answer", "question": [0, 5], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 625, "question_entry": 625, "level": 8, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 625, "question_entry": 625, "level": 8, "kind": "answer", "question": [4, 2], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 626, "question_entry": 626, "level": 8, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 628, "question_entry": 628, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 630, "question_entry": 630, "level": 8, "kind": "answer", "question": [2, 3], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 631, "question_entry": 631, "level": 8, "kind": "answer", "question": [1, 0], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 632, "question_entry": 632, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 637, "question_entry": 637, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 637, "question_entry": 637, "level": 8, "kind": "answer", "question": [1, 3], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 643, "question_entry": 643, "level": 8, "kind": "answer", "question": [1, 5], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 654, "question_entry": 654, "level": 8, "kind": "answer", "question": [0, 2], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 657, "question_entry": 657, "level": 8, "kind": "answer", "question": [4, 3], "teacher": 7, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 659, "question_entry": 659, "level": 8, "kind": "answer", "question": [0, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 663, "question_entry": 663, "level": 8, "kind": "answer", "question": [5, 3], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 667, "question_entry": 667, "level": 8, "kind": "answer", "question": [1, 3], "teacher": 4, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 669, "question_entry": 669, "level": 8, "kind": "answer", "question": [6, 1], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 670, "question_entry": 670, "level": 8, "kind": "answer", "question": [7, 3], "teacher": 5, "learner": 7, "true": 7, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 673, "question_entry": 673, "level": 8, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 673, "question_entry": 673, "level": 8, "kind": "answer", "question": [0, 3], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 673, "question_entry": 673, "level": 8, "kind": "answer", "question": [0, 5], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 674, "question_entry": 674, "level": 8, "kind": "answer", "question": [1, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 681, "question_entry": 681, "level": 8, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 688, "question_entry": 688, "level": 8, "kind": "answer", "question": [2, 2], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 688, "question_entry": 688, "level": 8, "kind": "answer", "question": [5, 0], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 689, "question_entry": 689, "level": 8, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 692, "question_entry": 692, "level": 8, "kind": "answer", "question": [1, 5], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 699, "question_entry": 699, "level": 8, "kind": "answer", "question": [2, 1], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 701, "question_entry": 701, "level": 8, "kind": "answer", "question": [4, 4], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 703, "question_entry": 703, "level": 8, "kind": "answer", "question": [1, 3], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 707, "question_entry": 707, "level": 8, "kind": "answer", "question": [7, 1], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 711, "question_entry": 711, "level": 8, "kind": "answer", "question": [7, 2], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 714, "question_entry": 714, "level": 8, "kind": "answer", "question": [5, 4], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 716, "question_entry": 716, "level": 8, "kind": "answer", "question": [5, 2], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 721, "question_entry": 721, "level": 8, "kind": "answer", "question": [0, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 725, "question_entry": 725, "level": 8, "kind": "answer", "question": [4, 0], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 739, "question_entry": 739, "level": 8, "kind": "answer", "question": [7, 2], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 745, "question_entry": 745, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 746, "question_entry": 746, "level": 8, "kind": "answer", "question": [4, 3], "teacher": 4, "learner": 7, "true": 7, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 750, "question_entry": 750, "level": 8, "kind": "answer", "question": [3, 3], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 752, "question_entry": 752, "level": 8, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 758, "question_entry": 758, "level": 8, "kind": "answer", "question": [5, 4], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 761, "question_entry": 761, "level": 8, "kind": "answer", "question": [3, 1], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 769, "question_entry": 769, "level": 8, "kind": "answer", "question": [4, 3], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 769, "question_entry": 769, "level": 8, "kind": "answer", "question": [7, 3], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 769, "question_entry": 769, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 770, "question_entry": 770, "level": 8, "kind": "answer", "question": [5, 4], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 778, "question_entry": 778, "level": 8, "kind": "answer", "question": [4, 1], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 782, "question_entry": 782, "level": 8, "kind": "answer", "question": [2, 5], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 782, "question_entry": 782, "level": 8, "kind": "answer", "question": [0, 4], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 784, "question_entry": 784, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 3, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 785, "question_entry": 785, "level": 8, "kind": "answer", "question": [3, 3], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 787, "question_entry": 787, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 13, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 789, "question_entry": 789, "level": 8, "kind": "answer", "question": [7, 2], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 795, "question_entry": 795, "level": 8, "kind": "answer", "question": [3, 5], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 798, "question_entry": 798, "level": 8, "kind": "answer", "question": [2, 4], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 812, "question_entry": 812, "level": 8, "kind": "answer", "question": [4, 0], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 820, "question_entry": 820, "level": 8, "kind": "answer", "question": [6, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 822, "question_entry": 822, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 12, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 832, "question_entry": 832, "level": 8, "kind": "answer", "question": [1, 0], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 835, "question_entry": 835, "level": 8, "kind": "answer", "question": [5, 3], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 840, "question_entry": 840, "level": 8, "kind": "answer", "question": [3, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 840, "question_entry": 840, "level": 8, "kind": "answer", "question": [5, 5], "teacher": 2, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 840, "question_entry": 840, "level": 8, "kind": "answer", "question": [1, 4], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 845, "question_entry": 845, "level": 8, "kind": "answer", "question": [4, 1], "teacher": 2, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 845, "question_entry": 845, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 12, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 852, "question_entry": 852, "level": 8, "kind": "answer", "question": [3, 3], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 856, "question_entry": 856, "level": 8, "kind": "answer", "question": [0, 4], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 861, "question_entry": 861, "level": 8, "kind": "answer", "question": [3, 2], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 862, "question_entry": 862, "level": 8, "kind": "answer", "question": [7, 0], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 862, "question_entry": 862, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 866, "question_entry": 866, "level": 8, "kind": "answer", "question": [6, 2], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 878, "question_entry": 878, "level": 8, "kind": "answer", "question": [1, 5], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 879, "question_entry": 879, "level": 8, "kind": "answer", "question": [6, 1], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 894, "question_entry": 894, "level": 9, "kind": "answer", "question": [3, 4], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 898, "question_entry": 898, "level": 9, "kind": "answer", "question": [5, 1], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 907, "question_entry": 907, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 910, "question_entry": 910, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 912, "question_entry": 912, "level": 9, "kind": "answer", "question": [6, 1], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 12, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 925, "question_entry": 925, "level": 9, "kind": "answer", "question": [4, 4], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 934, "question_entry": 934, "level": 9, "kind": "answer", "question": [2, 1], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 939, "question_entry": 939, "level": 9, "kind": "answer", "question": [6, 5], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 939, "question_entry": 939, "level": 9, "kind": "answer", "question": [4, 1], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 941, "question_entry": 941, "level": 9, "kind": "answer", "question": [2, 4], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 943, "question_entry": 943, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 944, "question_entry": 944, "level": 9, "kind": "answer", "question": [7, 4], "teacher": 5, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 944, "question_entry": 944, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 947, "question_entry": 947, "level": 9, "kind": "answer", "question": [4, 0], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 947, "question_entry": 947, "level": 9, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 953, "question_entry": 953, "level": 9, "kind": "answer", "question": [2, 3], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 954, "question_entry": 954, "level": 9, "kind": "answer", "question": [7, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 955, "question_entry": 955, "level": 9, "kind": "answer", "question": [1, 0], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 956, "question_entry": 956, "level": 9, "kind": "answer", "question": [2, 5], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 961, "question_entry": 961, "level": 9, "kind": "answer", "question": [4, 3], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 967, "question_entry": 967, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 975, "question_entry": 975, "level": 9, "kind": "answer", "question": [2, 4], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 984, "question_entry": 984, "level": 9, "kind": "answer", "question": [3, 1], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 986, "question_entry": 986, "level": 9, "kind": "answer", "question": [3, 2], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 986, "question_entry": 986, "level": 9, "kind": "answer", "question": [5, 5], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 988, "question_entry": 988, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 3, "learner": 6, "true": 6, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 993, "question_entry": 993, "level": 9, "kind": "answer", "question": [7, 1], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 999, "question_entry": 999, "level": 9, "kind": "answer", "question": [3, 1], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1007, "question_entry": 1007, "level": 9, "kind": "answer", "question": [6, 3], "teacher": 4, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1013, "question_entry": 1013, "level": 9, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1016, "question_entry": 1016, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1020, "question_entry": 1020, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1022, "question_entry": 1022, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 6, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1027, "question_entry": 1027, "level": 9, "kind": "answer", "question": [1, 3], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1031, "question_entry": 1031, "level": 9, "kind": "answer", "question": [3, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1035, "question_entry": 1035, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1036, "question_entry": 1036, "level": 9, "kind": "answer", "question": [6, 2], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1042, "question_entry": 1042, "level": 9, "kind": "answer", "question": [6, 3], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1043, "question_entry": 1043, "level": 9, "kind": "answer", "question": [4, 0], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1045, "question_entry": 1045, "level": 9, "kind": "answer", "question": [6, 4], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1049, "question_entry": 1049, "level": 9, "kind": "answer", "question": [4, 5], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1052, "question_entry": 1052, "level": 9, "kind": "answer", "question": [3, 1], "teacher": 0, "learner": 7, "true": 7, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1055, "question_entry": 1055, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1056, "question_entry": 1056, "level": 9, "kind": "answer", "question": [2, 5], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1057, "question_entry": 1057, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 5, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1058, "question_entry": 1058, "level": 9, "kind": "answer", "question": [6, 0], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 10, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1063, "question_entry": 1063, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1064, "question_entry": 1064, "level": 9, "kind": "answer", "question": [6, 1], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1075, "question_entry": 1075, "level": 9, "kind": "answer", "question": [6, 0], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1077, "question_entry": 1077, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1082, "question_entry": 1082, "level": 9, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1084, "question_entry": 1084, "level": 9, "kind": "answer", "question": [4, 5], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1096, "question_entry": 1096, "level": 9, "kind": "answer", "question": [4, 1], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1100, "question_entry": 1100, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1119, "question_entry": 1119, "level": 9, "kind": "answer", "question": [7, 0], "teacher": 2, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1126, "question_entry": 1126, "level": 9, "kind": "answer", "question": [0, 5], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1127, "question_entry": 1127, "level": 9, "kind": "answer", "question": [2, 0], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1127, "question_entry": 1127, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1146, "question_entry": 1146, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 6, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1149, "question_entry": 1149, "level": 9, "kind": "answer", "question": [5, 4], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1151, "question_entry": 1151, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 1, "learner": 4, "true": 4, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1152, "question_entry": 1152, "level": 9, "kind": "answer", "question": [0, 2], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1157, "question_entry": 1157, "level": 9, "kind": "answer", "question": [6, 4], "teacher": 2, "learner": 6, "true": 6, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1158, "question_entry": 1158, "level": 9, "kind": "answer", "question": [1, 4], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1162, "question_entry": 1162, "level": 9, "kind": "answer", "question": [6, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1164, "question_entry": 1164, "level": 9, "kind": "answer", "question": [1, 2], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1168, "question_entry": 1168, "level": 9, "kind": "answer", "question": [6, 1], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1168, "question_entry": 1168, "level": 9, "kind": "answer", "question": [0, 5], "teacher": 7, "learner": 3, "true": 3, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1172, "question_entry": 1172, "level": 9, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1173, "question_entry": 1173, "level": 9, "kind": "answer", "question": [1, 2], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1174, "question_entry": 1174, "level": 9, "kind": "answer", "question": [4, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1175, "question_entry": 1175, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1186, "question_entry": 1186, "level": 9, "kind": "answer", "question": [7, 3], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1192, "question_entry": 1192, "level": 9, "kind": "answer", "question": [1, 2], "teacher": 5, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1203, "question_entry": 1203, "level": 9, "kind": "answer", "question": [6, 5], "teacher": 0, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1204, "question_entry": 1204, "level": 9, "kind": "answer", "question": [1, 1], "teacher": 7, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1204, "question_entry": 1204, "level": 9, "kind": "answer", "question": [2, 2], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1208, "question_entry": 1208, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1212, "question_entry": 1212, "level": 9, "kind": "answer", "question": [5, 1], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1214, "question_entry": 1214, "level": 9, "kind": "answer", "question": [0, 5], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1217, "question_entry": 1217, "level": 9, "kind": "answer", "question": [3, 0], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1227, "question_entry": 1227, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1228, "question_entry": 1228, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1235, "question_entry": 1235, "level": 9, "kind": "answer", "question": [5, 4], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 11, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1235, "question_entry": 1235, "level": 9, "kind": "answer", "question": [0, 4], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1239, "question_entry": 1239, "level": 9, "kind": "answer", "question": [3, 3], "teacher": 5, "learner": 4, "true": 4, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1240, "question_entry": 1240, "level": 9, "kind": "answer", "question": [3, 5], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1244, "question_entry": 1244, "level": 9, "kind": "answer", "question": [3, 0], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 14, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1246, "question_entry": 1246, "level": 9, "kind": "answer", "question": [5, 3], "teacher": 4, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1248, "question_entry": 1248, "level": 9, "kind": "answer", "question": [0, 1], "teacher": 1, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1263, "question_entry": 1263, "level": 9, "kind": "answer", "question": [4, 1], "teacher": 1, "learner": 2, "true": 2, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1265, "question_entry": 1265, "level": 9, "kind": "answer", "question": [5, 2], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1266, "question_entry": 1266, "level": 9, "kind": "answer", "question": [5, 2], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1270, "question_entry": 1270, "level": 9, "kind": "answer", "question": [1, 5], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1274, "question_entry": 1274, "level": 9, "kind": "answer", "question": [0, 3], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1278, "question_entry": 1278, "level": 9, "kind": "answer", "question": [2, 4], "teacher": 3, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1282, "question_entry": 1282, "level": 10, "kind": "answer", "question": [4, 2], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1282, "question_entry": 1282, "level": 10, "kind": "answer", "question": [3, 4], "teacher": 0, "learner": 3, "true": 3, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1297, "question_entry": 1297, "level": 10, "kind": "answer", "question": [4, 1], "teacher": 6, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1335, "question_entry": 1335, "level": 10, "kind": "answer", "question": [0, 2], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1355, "question_entry": 1355, "level": 10, "kind": "answer", "question": [0, 0], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1360, "question_entry": 1360, "level": 10, "kind": "answer", "question": [0, 1], "teacher": 5, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1416, "question_entry": 1416, "level": 10, "kind": "answer", "question": [2, 4], "teacher": 6, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1420, "question_entry": 1420, "level": 10, "kind": "answer", "question": [0, 5], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 1, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1426, "question_entry": 1426, "level": 10, "kind": "answer", "question": [0, 3], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1442, "question_entry": 1442, "level": 10, "kind": "answer", "question": [7, 0], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1449, "question_entry": 1449, "level": 10, "kind": "answer", "question": [1, 2], "teacher": 2, "learner": 0, "true": 0, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1469, "question_entry": 1469, "level": 10, "kind": "answer", "question": [5, 1], "teacher": 6, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1474, "question_entry": 1474, "level": 10, "kind": "answer", "question": [2, 2], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1482, "question_entry": 1482, "level": 10, "kind": "answer", "question": [5, 5], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1485, "question_entry": 1485, "level": 10, "kind": "answer", "question": [5, 0], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1487, "question_entry": 1487, "level": 10, "kind": "answer", "question": [0, 2], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1509, "question_entry": 1509, "level": 10, "kind": "answer", "question": [5, 3], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1533, "question_entry": 1533, "level": 10, "kind": "answer", "question": [3, 4], "teacher": 5, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1543, "question_entry": 1543, "level": 10, "kind": "answer", "question": [6, 4], "teacher": 1, "learner": 6, "true": 6, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1545, "question_entry": 1545, "level": 10, "kind": "answer", "question": [0, 1], "teacher": 4, "learner": 0, "true": 0, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1545, "question_entry": 1545, "level": 10, "kind": "answer", "question": [7, 4], "teacher": 1, "learner": 7, "true": 7, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1575, "question_entry": 1575, "level": 10, "kind": "answer", "question": [7, 4], "teacher": 4, "learner": 3, "true": 3, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1577, "question_entry": 1577, "level": 10, "kind": "answer", "question": [1, 4], "teacher": 0, "learner": 1, "true": 1, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1579, "question_entry": 1579, "level": 10, "kind": "answer", "question": [5, 5], "teacher": 7, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1580, "question_entry": 1580, "level": 10, "kind": "answer", "question": [2, 3], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1589, "question_entry": 1589, "level": 10, "kind": "answer", "question": [7, 1], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 16, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1604, "question_entry": 1604, "level": 10, "kind": "answer", "question": [4, 0], "teacher": 0, "learner": 4, "true": 4, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1622, "question_entry": 1622, "level": 10, "kind": "answer", "question": [5, 5], "teacher": 3, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1622, "question_entry": 1622, "level": 10, "kind": "answer", "question": [2, 3], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1629, "question_entry": 1629, "level": 10, "kind": "answer", "question": [2, 1], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1644, "question_entry": 1644, "level": 10, "kind": "answer", "question": [3, 4], "teacher": 2, "learner": 3, "true": 3, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1652, "question_entry": 1652, "level": 10, "kind": "answer", "question": [5, 2], "teacher": 1, "learner": 5, "true": 5, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1671, "question_entry": 1671, "level": 10, "kind": "answer", "question": [4, 5], "teacher": 3, "learner": 4, "true": 4, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1679, "question_entry": 1679, "level": 10, "kind": "answer", "question": [0, 0], "teacher": 7, "learner": 0, "true": 0, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1682, "question_entry": 1682, "level": 10, "kind": "answer", "question": [5, 2], "teacher": 7, "learner": 2, "true": 2, "won": true, "rule": 17, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1696, "question_entry": 1696, "level": 10, "kind": "answer", "question": [1, 5], "teacher": 6, "learner": 1, "true": 1, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1699, "question_entry": 1699, "level": 10, "kind": "answer", "question": [0, 0], "teacher": 3, "learner": 0, "true": 0, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1701, "question_entry": 1701, "level": 10, "kind": "answer", "question": [2, 1], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1714, "question_entry": 1714, "level": 10, "kind": "answer", "question": [6, 1], "teacher": 7, "learner": 6, "true": 6, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1725, "question_entry": 1725, "level": 10, "kind": "answer", "question": [2, 2], "teacher": 5, "learner": 2, "true": 2, "won": true, "rule": 9, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1727, "question_entry": 1727, "level": 10, "kind": "answer", "question": [2, 1], "teacher": 0, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1729, "question_entry": 1729, "level": 10, "kind": "answer", "question": [5, 0], "teacher": 2, "learner": 5, "true": 5, "won": true, "rule": 8, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1741, "question_entry": 1741, "level": 10, "kind": "answer", "question": [7, 1], "teacher": 6, "learner": 7, "true": 7, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1751, "question_entry": 1751, "level": 10, "kind": "answer", "question": [6, 4], "teacher": 1, "learner": 3, "true": 3, "won": true, "rule": 0, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1773, "question_entry": 1773, "level": 10, "kind": "answer", "question": [2, 2], "teacher": 4, "learner": 2, "true": 2, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}
+{"entry": 1773, "question_entry": 1773, "level": 10, "kind": "answer", "question": [1, 1], "teacher": 3, "learner": 1, "true": 1, "won": true, "rule": 6, "theta_before": 1.0, "theta_after": 1.0}

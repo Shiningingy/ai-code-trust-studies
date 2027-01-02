@@ -2462,3 +2462,12 @@ rejections by the absolute conflict cap are counted. Corrections to the "Challen
 - The three seeds share one noise draw (NOISE_SEED 7, 589 errors); only the learner's randomness varies.
 Rerunning with the fixes: NOISE 0.05 with stop (TAG _noise05, overwriting), with NO_STOP (TAG _noise05_nostop), and
 the clean control.
+Reruns with the review fixes (theta now moved only by answering / learning challenges):
+- Stop version (TAG _noise05): numbers identical to before (the L10 bug did not act, drawing had stopped by L8);
+  theta still fell 5 -> 1 within the first four rule challenges (all won) and stayed; conflict-cap rejections 0 / 4 / 0.
+- No-stop version (TAG _noise05_nostop): L8 / L9 / L10 = 0.88 / 0.85 / 0.67 (s0), 0.77 / 0.76 / 0.65 (s1), 0.89 /
+  0.85 / 0.69 (s2), against the clean no-stop step b 0.88 / 0.84 / 0.69, 0.87 / 0.85 / 0.67, 0.87 / 0.84 / 0.65: at or
+  near clean level except s1 at L8-L9. Wrong on test 0. Challenges all won: answering 472 / 438 / 473, learning 13 /
+  16 / 12, facts 35; teacher errors corrected 520 / 489 / 520 of 589 (88 / 83 / 88%), left 69 / 100 / 69. Wrongful
+  gate-offs of sound rules on corrupted answers 1 / 1 / 2; conflict-cap rejections 0 / 11 / 0. 12-15 min a seed.
+- Clean control: 0 challenges, theta 5, identical to step b seed 0.

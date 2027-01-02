@@ -2515,3 +2515,13 @@ Adopted: no budget and no rule for when to experiment; a learned propensity per 
 disagree / no own answer), raised when an experiment reveals a teacher error and lowered when it confirms the teacher,
 starting at 0.5; the experiment rate is the read-out of trust. The free "second look" of step 75 is removed: only
 experiments reveal the truth; without one the learner follows the teacher.
+Built 77_taggate_trust.py (provisional, not yet reviewed): two teachers (A: closure-type questions, derive rule SQUARE
+/ UNDO, right 98%, other determined questions 70%; B the reverse; recall always right; one teacher per entry, drawn
+with TEACH_SEED 11; the question's true type only drives teacher errors, the learner never sees it); experiments are
+the only ground truth, no budget, no rule for when; propensity per (teacher, own category = top rule of its own proof
+or "none", state = agree / disagree / none) = (useful + 1) / (tried + 2), useful = the experiment showed the teacher
+wrong; after an experiment the stored answer is the truth, the own rule is strengthened or gated off; without one it
+follows the teacher and does not gate its rule; recall contradictions are seen at once; candidate-rule conflicts are
+tested with the (teacher, "candidate", disagree) propensity. NO_STOP on. Smoke test (levels 1-5) ran; full runs,
+seeds 0-2, started. decisions.jsonl records every decision with the true type and whether teacher / learner were right
+(for analysis only).

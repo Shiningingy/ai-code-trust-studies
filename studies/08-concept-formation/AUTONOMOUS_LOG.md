@@ -2426,3 +2426,15 @@ with the stop; wrong 0, L10 unknowns 1.00, broken 0; 24-28 active rules; ~500-53
 rules kept coming after each: at W = 100 the judgement is mostly a false alarm, so the self-record's stop signal is
 not yet reliable. The no-stop seeds reach or pass the union-of-seeds estimate (0.881 / 0.851 / 0.678); the exact
 ceiling is still not computed and may be higher (seeds were still finding rules near the end).
+Challenge runs (provisional until review; output/taggate_challenge_noise05, _clean): teacher wrong on 589 training
+answers (5%). After L10, L8 / L9 / L10 = 0.86 / 0.81 / 0.61 (s0), 0.65 / 0.65 / 0.52 (s1), 0.82 / 0.80 / 0.60 (s2),
+against 0 rules and recall-only scores without challenges, and 0.85 / 0.81 / 0.60 etc. for the clean stop version:
+s0 and s2 fully recovered, s1 partly. Wrong on test 0. Challenges: all won, none lost: facts 35, answering 466 / 410 /
+463, learning 8 / 0 / 4; teacher errors found and corrected 509 / 445 / 502 of 589 (86 / 76 / 85%), left in the suite
+80 / 144 / 87 (those the learner could not answer). theta went 5 -> 1 within the first four challenges in every seed
+and stayed at 1. The "lose -> weaken" half of his loop was never exercised: every rule is sound, so every
+disagreement was a teacher error. The gate fired once for a wrong answer (s0 rule 13, a sound new rule with strength 0
+< theta, gated off on a corrupted teacher answer): the first real gate-off, and a wrongful one; new rules are exposed
+until they have a record. s1's lower score: more uncorrected errors (144) and more candidates rejected (293 in the
+suite step; learning challenges 0). Clean control (seed 0): 0 challenges, theta stays 5, results equal to step b's
+seed 0, so the challenge machinery is inert when the teacher is right.

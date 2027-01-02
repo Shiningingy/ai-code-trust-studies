@@ -2085,3 +2085,37 @@ Pilot, Sonnet 5.6, effort medium, told the cube rules (RULES), 50 rows with a de
 right (small model on the same items: c-base 0.886, W-exam 0.758, canvas-exam 0.814; PAIR 11/11 vs 0.545); ~1400
 output tokens per row, $0.77. Told the rules, the exam is a logic puzzle; the fair contrast is without the rules.
 Running: all 422 rows with a depth>=2 item, rules and norules (run_one's UNKNOWN paragraph).
+
+## Entry 31 (2027-01-01 ~19:50): the exam results, and the native-tool chain
+Claude's exam, all 422 rows with a depth>=2 item (1066 items), Sonnet 5.6, effort medium, same items as the small
+model's round-3A test (analyze_exam.py; small model = mean of 2 seeds):
+- Told the cube rules: 0.998 (1064/1066; the only 2 misses are 2 answers the parser could not read, scored wrong);
+  every rule group 0.99-1.00. 589k output tokens (412k thinking), ~$6.37.
+- Without the rules (run_one's UNKNOWN paragraph): 0.462. STAYS 0.78, PSTAY 0.64, SIDE 0.78, CNT_S 0.83, UNDO 0.14,
+  SQUARE 0.18, PAIR 0.09; SQUARE+UNDO n_der=1 0.17. 289k output tokens, ~$3.26, 0 unparsed.
+- Small model on the same items: c-base 0.912, W-exam 0.775, canvas-exam 0.826 (SQUARE 0.87/0.69/0.76, PAIR
+  0.84/0.57/0.68).
+- Without the rules, most wrong answers are the question's own stone ("no change": SQUARE 53%, UNDO 65%, PAIR 70%
+  of wrong answers): it declares the item undetermined by the given facts and defaults to "stays unchanged". The
+  stays-type groups (STAYS, PSTAY, SIDE, CNT_S) are scored high partly because that default is their right answer.
+Reading: told the structure, the exam is trivial for Sonnet; not told, it does not build the structure from the
+episode's facts the way the small model learned to from experience across episodes. It treats each episode as a
+one-off text and, where the facts do not fix an answer, defaults to "no change" (on the single canvas item it did
+assume commutation, as an explicit assumption; on the exam's wrong answers it took the default instead). Not a claim that Sonnet cannot learn the world: it was given one episode, no
+experience of other worlds; the reference-world condition (one complete example world in the prompt) is the
+matching next test.
+Qwen3-VL-4B-Thinking with native tools (run_tool.py; draw / note arms, seeds 0-1, 16000-token budget, max 8 calls):
+- All 4 runs: exactly one call, and it came AFTER </think> (call_inside_think False in every case). No call inside
+  the thinking in ~40k tokens of thinking; the tool was used to write down a conclusion already reached, not as a
+  draft while reasoning.
+- draw s0: thinking concluded garden (wrong); the drawing put pebble+p4->garden and pebble+p6->marble on the same
+  arrow, plus the text "Answer: garden"; after seeing its own picture it wrote "the user's answer was shown as
+  'Answer: garden'" and answered garden: its own drawing read back as outside confirmation.
+- note s0 / note s1: thinking concluded forest via commutation ("(pebble + p6) + p4 = pebble + p4 + p6"), the note
+  recorded that, the reply repeated it: forest, correct.
+- draw s1: thinking concluded garden; the call's commands degenerated into one arrow repeated hundreds of times
+  ("arrow 1 1 10 1 'p4'"), never closing </tool_call>; killed by the chain's 60-minute timeout, so no result.json
+  (run_tool saves only when a segment ends) and no answer. Chain-script bug: the printed "exit 0" was date's exit
+  code, not python's. Counted as a failed run, not rerun.
+Summary of the day's LLM side: drafts (canvas or notepad) are used, if at all, after the reasoning and as a record of
+it; none of the models (Qwen VL, Sonnet) used one as a working space while thinking.

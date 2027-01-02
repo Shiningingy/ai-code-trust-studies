@@ -2170,3 +2170,14 @@ Built (CURRICULUM.md, curriculum.py, 71_make_curriculum.py): train 1,780 entries
 question: shown / derived (derive.py rule, depth, premises) / elim / unknown (exact oracle). Level 2 answers are all
 UNDO, level 3 all SQUARE, level 10 about 55% unknown. Levels 3-9 are Claude's fill-in; open choices in CURRICULUM.md.
 Blind review of the generator started (results below when in).
+
+## Entry 35 (2027-01-01 ~21:30): his rough idea for learning without BP (tag + gate)
+Context: Claude listed "reasoning engines" (reasoning models, LLM + symbolic solver, AlphaGeometry's proposer +
+deduction engine, search frameworks, program-aided); he answered "I think none of them".
+His words, recorded by Claude from Allen's own words: "the first step is very hard here as we need to make the model
+able to speak and it can use a forward pass to correct itself. I have some very rough idea: in the step 0, the model
+mostly doing hard memorize, so instead of doing the optimizing (BP), we just tag the result to whatever
+representation the model is given. And the training is somehow different, we somehow use a gate there: instead of
+optimizing the weights, we make the model learn how to use the gate to change its cells' connections, while we do
+still use a rule to strengthen/weaken links between its cells, but we have the gate to disable that connection no
+matter how strong that connection is; if that's irrelevant, we suppress it."

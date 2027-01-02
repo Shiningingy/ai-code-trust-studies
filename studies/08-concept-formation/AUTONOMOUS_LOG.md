@@ -2337,3 +2337,8 @@ e.g. seed 2: A+p1->A, B+p1->C, D+p1->E, F+p1->G => H+p1->A (three moves of p1 kn
 fourth stone H goes to A; derive.py's PAIR shape). Limits: rules with fresh variables are never generalised in sleep
 (dropping a premise leaves the fresh variable, variabilise without allow_fresh returns None); stopping is final, so
 impasses after the stop were never tried; fresh variables range over symbols in the known facts only.
+
+## Entry 42 (2027-01-02 ~01:20): how v1 learns representations without backprop
+His words, recorded by Claude from Allen's own words: "from my knowledge if we need to go this way, we might stay with
+biology simulation? At least we need some fundamental in biology. And for the inner NN, maybe use spike NN but with
+some modification to fit our theory? Or you have any other suggestions here?"

@@ -2203,3 +2203,10 @@ random methods, like you know there are some stories where great ideas come from
 might lead to such a chaos. So the first step is to make the model somehow to speak, and then we can have a state when
 those facts are fed, there must be something internal. Check if there do have some biological thing we can refer or
 other rough ideas researches tried, even it leads to failure."
+Reading list: Part G added to E:/ideas/study-08-reading-list.md (items 22-43: binding, impasse-driven exploration,
+gates/tags/three-factor rules, no-backprop attempts with their outcomes), all 22 sources checked by a fetch agent.
+
+## Entry 37 (2027-01-01 ~22:10): consolidation as a regression test
+His words, recorded by Claude from Allen's own words: "I'm thinking of regression test, and that might be something
+similar to consolidation? Like if we transfer a hard memory to weight/gate control, we should break least existing
+known solution. Of course in SDE, the broken test should be zero, but we can do that here and target zero broken."

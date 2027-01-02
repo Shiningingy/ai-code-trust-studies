@@ -11,7 +11,8 @@ counted). The self-record (what it knows, what failed, when it moved) goes to se
 Usage: python 74_taggate_expand.py [seed] [K] [levels] [W]
 Env: NOISE=<rate> makes the teacher wrong on that share of determined training questions (a random other stone,
 fixed per question, drawn with NOISE_SEED, default 7; the fixed/unknown signal stays right; test sets stay clean);
-TAG=<suffix> writes to output/taggate_expand<suffix>/.
+TAG=<suffix> writes to output/taggate_expand<suffix>/; NO_STOP=1 keeps drawing after the last language is judged
+spent (the judgement is still recorded; moving between languages is unchanged).
 Writes output/taggate_expand<TAG>/s<seed>/: log.txt, rules.txt, result.json, self_report.json.
 """
 import collections
@@ -39,6 +40,7 @@ M = _load("tg72", "72_taggate_v0.py")
 C = _load("tg73", "73_taggate_consolidate.py")
 W = int(sys.argv[4]) if len(sys.argv) > 4 else 100
 NOISE = float(os.environ.get("NOISE", "0"))
+NO_STOP = os.environ.get("NO_STOP", "0") == "1"
 NOISE_SEED = int(os.environ.get("NOISE_SEED", "7"))
 OUT = os.path.join(HERE, "output", "taggate_expand" + os.environ.get("TAG", ""), "s%d" % M.SEED)
 
@@ -85,6 +87,9 @@ class Learner(M.Learner):
                 self.lang += 1
                 self.log("  SELF: language %d spent (%d impasses failed in a row) at entry %d, L%d -> language %d"
                          % (self.lang - 1, W, n_entry, e.level, self.lang))
+            elif NO_STOP:
+                self.log("  SELF: last language judged spent at entry %d, L%d (NO_STOP: drawing goes on)"
+                         % (n_entry, e.level))
             else:
                 self.spent = True
                 self.log("  SELF: last language spent at entry %d, L%d -> stop drawing" % (n_entry, e.level))

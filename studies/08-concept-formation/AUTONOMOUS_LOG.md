@@ -2380,3 +2380,13 @@ entry; its own forward chaining reproduces every test number. Corrections to ent
   only); 74 does not record the one-shot curve.
 The PAIR example (s2 r16) is sound; it fires only when all 8 stones appear in the known facts (H is then the one
 remaining stone); strictly STAYS plus PAIR.
+Results of the two variants:
+- The first "no stop" runs were a design error by Claude: W = 1e9 also disabled moving to language 1, so they stayed
+  in language 0 and reproduced v0 exactly. Removed; 74 gained NO_STOP=1 (move on after W failures as before, but keep
+  drawing after the last language is judged spent); rerunning (TAG _nostop, W 100).
+- Noisy teacher (5% of determined training answers wrong; output/taggate_expand_noise05): learning collapsed. All
+  three seeds accepted 0 rules, the gate never fired (nothing to gate), test fell to recall only (L2 0.88 ... L6-L10
+  0.00); language 0 judged spent at entry 69 (L3), language 1 at entry 90 (L4), then no drawing. Cause: the suite
+  stores the teacher's answers, 5% of them wrong; any sound rule that fires widely meets a corrupted suite answer and
+  counts as a new wrong answer, so zero-broken rejects every sound rule. A zero-broken gate assumes the tests are
+  right; with wrong tests it needs a way to handle bad tests (in software terms, flaky-test triage). Options for him.

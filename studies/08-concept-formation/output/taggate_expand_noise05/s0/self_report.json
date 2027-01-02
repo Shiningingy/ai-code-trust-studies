@@ -1,0 +1,34 @@
+{
+ "what_i_know": [],
+ "what_i_cannot": [
+  {
+   "language": 0,
+   "premises_max": 3,
+   "fresh_variables": false,
+   "impasses_met": 100,
+   "impasses_solved": 0,
+   "draws": 30000,
+   "judged_spent_at": {
+    "entry": 69,
+    "level": 3,
+    "after_failed_in_a_row": 100
+   }
+  },
+  {
+   "language": 1,
+   "premises_max": 4,
+   "fresh_variables": true,
+   "impasses_met": 100,
+   "impasses_solved": 0,
+   "draws": 30000,
+   "judged_spent_at": {
+    "entry": 90,
+    "level": 4,
+    "after_failed_in_a_row": 100
+   }
+  }
+ ],
+ "stopped_drawing": true,
+ "impasses_skipped_after_stop": 11068,
+ "gate_offs": {}
+}

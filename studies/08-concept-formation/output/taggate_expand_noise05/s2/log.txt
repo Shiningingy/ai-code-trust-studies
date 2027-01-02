@@ -1,0 +1,33 @@
+seed 2 K 300 levels 1-10 W 100; train 1780 entries; languages ({'max_prem': 3, 'fresh': False}, {'max_prem': 4, 'fresh': True}); teacher noise 0.050 (589 answers wrong)
+after L1 (0 s): language 0; active rules 0; sleep {}; broken 0; wrong on test 0; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L2 (0 s): language 0; active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 20, 'proposals': 6000, 'rejected_current': 15}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+  SELF: language 0 spent (100 impasses failed in a row) at entry 69, L3 -> language 1
+after L3 (0 s): language 1; active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 100, 'proposals': 30000, 'rejected_current': 26}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+  SELF: last language spent at entry 90, L4 -> stop drawing
+after L4 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 390, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 190}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L5 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 1091, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 891}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L6 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 2291, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 2091}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L7 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 3891, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 3691}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L8 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 6291, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 6091}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L9 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 9491, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 9291}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+after L10 (24 s): language 1 (spent, not drawing); active rules 0; sleep {}; broken 0; wrong on test 0; stats {'impasses': 11268, 'proposals': 60000, 'rejected_current': 2312, 'rejected_suite': 17, 'skipped_spent': 11068}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00

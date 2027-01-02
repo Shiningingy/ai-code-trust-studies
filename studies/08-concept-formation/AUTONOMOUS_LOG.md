@@ -2139,3 +2139,19 @@ the graph with a new method (same potion = same direction, so parallel moves are
 closed loop appears and the missing side is read off; (4) the rule is carried to the other sides. Step 2 is a change
 of representation, and no model in Study 08 made one: the small model's canvas kept one slot per start stone, Qwen
 drew a chain or a table once and never redrew, Sonnet did not draw.
+
+## Entry 33 (2027-01-01 ~20:50): how many training episodes show a closed loop
+His question: "in the small model's training, how many entries gave it a closing loop?" (he does not need Sonnet
+for the "same potion = same direction" test). research/closing_loops/count_loops.py draws episodes with the training
+generator itself (worlds.make_episode, cube3, max_exp 20) and counts closings among the shown moves. Check: with all
+48 experiments shown it gives 6 faces, 12 two-cycles, 24 commuting squares in every world (correct). Result, 200k
+episodes, seed 1 (count_loops_200k_s1.txt); per model 10000 batches x 128 = 1.28M training episodes:
+- mean 10.0 shown experiments, 5.0 of them moves (the rest "no change");
+- move + its undo (x -p-> y, y -q-> x): 42.9% of episodes (~550k);
+- a whole cube face shown (4 edges, any direction): 18.5% (~237k);
+- two routes that meet (A -p1-> B -p2-> C and A -p2-> D -p1-> C all shown): 9.5% (~121k);
+- by length: 0-5 experiments ~0% faces; 6-10: 3.4% faces, 1.1% meeting routes; 11-15: 21% / 8.7%; 16-20: 53% / 30%.
+So within one short episode (the exam row he solved had 9 facts) a closing is rarely visible (~3%), while across
+training the model saw about 120k episodes with two routes meeting, each in new symbols. Caveat (Claude): the
+training target is the true outcome of random queries, including experiments not shown (decision 4), so the model
+is also told the completed side on many open squares; seeing closed loops is not its only source. Not yet counted.

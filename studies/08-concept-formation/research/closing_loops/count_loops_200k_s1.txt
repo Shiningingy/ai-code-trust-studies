@@ -1,0 +1,9 @@
+episodes simulated 200000 (seed 1); shown experiments per episode mean 10.01, moves mean 5.01
+two-cycle  episodes with >=1: 0.4294 (about 549645 of 1280000 training episodes); mean count 0.6765
+face       episodes with >=1: 0.1854 (about 237331 of 1280000 training episodes); mean count 0.2451
+commute    episodes with >=1: 0.0949 (about 121446 of 1280000 training episodes); mean count 0.1192
+by number of shown experiments (share of episodes with >=1 face / commute / two-cycle):
+  L  0- 5  n  57116  face 0.0004  commute 0.0001  two-cycle 0.0353
+  L  6-10  n  47511  face 0.0341  commute 0.0110  two-cycle 0.2823
+  L 11-15  n  47669  face 0.2127  commute 0.0870  two-cycle 0.6129
+  L 16-20  n  47704  face 0.5304  commute 0.2998  two-cycle 0.8644

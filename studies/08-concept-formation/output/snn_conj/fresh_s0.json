@@ -1,0 +1,70 @@
+{
+ "cond": "fresh",
+ "seed": 0,
+ "episodes": 3200,
+ "W_C": 0.025,
+ "ETA_F": 0.8,
+ "ETA_W": 0.1,
+ "log": [
+  {
+   "episodes": 640,
+   "seconds": 158,
+   "shown": 0.7506510416666666,
+   "shown_code": 0.7903645833333334,
+   "shown_silent": 0.208984375,
+   "shown_answer_spikes": 16.002604166666668,
+   "derived": 0.0,
+   "derived_code": 0.0,
+   "derived_silent": 1.0,
+   "derived_answer_spikes": 0.0
+  },
+  {
+   "episodes": 1280,
+   "seconds": 385,
+   "shown": 0.3990885416666667,
+   "shown_code": 0.7936197916666666,
+   "shown_silent": 0.20638020833333334,
+   "shown_answer_spikes": 15.989583333333334,
+   "derived": 0.0,
+   "derived_code": 0.0,
+   "derived_silent": 1.0,
+   "derived_answer_spikes": 0.0
+  },
+  {
+   "episodes": 1920,
+   "seconds": 559,
+   "shown": 0.16666666666666666,
+   "shown_code": 0.7903645833333334,
+   "shown_silent": 0.20963541666666666,
+   "shown_answer_spikes": 15.975911458333334,
+   "derived": 0.0,
+   "derived_code": 0.0,
+   "derived_silent": 1.0,
+   "derived_answer_spikes": 0.0
+  },
+  {
+   "episodes": 2560,
+   "seconds": 703,
+   "shown": 0.08203125,
+   "shown_code": 0.7975260416666666,
+   "shown_silent": 0.20247395833333334,
+   "shown_answer_spikes": 16.067708333333332,
+   "derived": 0.0,
+   "derived_code": 0.0,
+   "derived_silent": 1.0,
+   "derived_answer_spikes": 0.0
+  },
+  {
+   "episodes": 3200,
+   "seconds": 848,
+   "shown": 0.050130208333333336,
+   "shown_code": 0.7799479166666666,
+   "shown_silent": 0.21940104166666666,
+   "shown_answer_spikes": 15.779947916666666,
+   "derived": 0.0,
+   "derived_code": 0.0,
+   "derived_silent": 1.0,
+   "derived_answer_spikes": 0.0
+  }
+ ]
+}

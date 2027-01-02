@@ -2665,3 +2665,7 @@ tokens, ~$0.003. Caveat: all 8 flagged people are in the gold answer, so "always
 measures the flag (no false alarms), not the model's judgement. Remaining errors: the 6 instances step 5 listed
 (00005, 00006, 00011 partly, 00013, 00022, 00023 pattern) need other kinds of flags (unparsed clauses, not readings).
 Commits in G:/PhD-Prototype-s06f, branch study-06-followup: 0364681 and the next; not pushed (his call).
+S1b final runs (3,200 episodes, seeds 0 / 1, readout rate 0.1): recall decoded from the answer layer 0.78-0.80 all
+through; the learned readout peaked at 0.75 (640 episodes) and drifted down to 0.05 / 0.08; inferred silent 100%.
+Readout rate 0.01 (seed 5): slower, then stable: 0.36 at 1,280, 0.80 at 1,920, 0.78-0.79 to 3,200 episodes, equal to
+the answer-layer decoding, i.e. the memory's own ceiling. The drift was a too-high rate, not a flaw of the rule.

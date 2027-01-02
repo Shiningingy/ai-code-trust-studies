@@ -1,0 +1,22 @@
+{
+ "cond": "fresh",
+ "seed": 2,
+ "episodes": 640,
+ "W_C": 0.025,
+ "ETA_F": 0.8,
+ "ETA_W": 0.1,
+ "log": [
+  {
+   "episodes": 640,
+   "seconds": 154,
+   "shown": 0.7434895833333334,
+   "shown_code": 0.7955729166666666,
+   "shown_silent": 0.203125,
+   "shown_answer_spikes": 16.12890625,
+   "derived": 0.0,
+   "derived_code": 0.0,
+   "derived_silent": 0.998046875,
+   "derived_answer_spikes": 0.0390625
+  }
+ ]
+}

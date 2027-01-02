@@ -2320,3 +2320,20 @@ compression), Popper (failures become constraints), Snorkel-style labelling func
 FrugalGPT, ExpeL, AWM, AlphaCodium. Reading: the parts exist; new is the combination and the exact forms of four
 parts: a clause ledger tracking input coverage; a gate the learner cannot edit with zero per-example regressions;
 learning triggered per query only by an unparsed query-relevant clause; a failure record that decides escalation.
+
+## Entry 41 (2027-01-02 ~01:10): step b, expressiveness raised by the learner's own failure record (provisional)
+74_taggate_expand.py (taggate.py now allows fresh conclusion variables; v0 and step-a reruns identical but for
+timings). Language 0 = v0 (1-3 premises, closed conclusion); language 1 = 1-4 premises, fresh conclusion variables
+allowed (bound to any known symbol of their sort no premise variable holds). Self-record: after W=100 impasses failed
+in a row the language is judged spent; the learner moves on, and stops drawing when the last is spent. Sleep as step
+a. Seeds 0-2, 6-12 min each.
+Results after L10: test det L1-L7 1.00; L8 0.85 / 0.87 / 0.82 (v0 0.52); L9 0.81 / 0.84 / 0.80 (v0 0.54); L10 0.60 /
+0.65 / 0.60 (v0 0.50); wrong answers on test 0 at every level; L10 unknowns 1.00; broken 0; gate-offs 0. Self-record:
+language 0 judged spent at entry 613 / 599 / 601 (all in L8, 100 failures in a row); language 1 judged spent at entry
+809 / 1175 / 706, then drawing stopped (impasses skipped 1,589 / 782 / 1,685). Draws in all: 123k / 306k / 84k
+against ~1.05M in v0. Active rules 14 / 22 / 13; language-1 rules are 4-premise and many (8-17 per seed), less alike
+across seeds than the language-0 core, which is the same as in step a. Language-1 rules include counting-like forms,
+e.g. seed 2: A+p1->A, B+p1->C, D+p1->E, F+p1->G => H+p1->A (three moves of p1 known and A left in place: a fresh
+fourth stone H goes to A; derive.py's PAIR shape). Limits: rules with fresh variables are never generalised in sleep
+(dropping a premise leaves the fresh variable, variabilise without allow_fresh returns None); stopping is final, so
+impasses after the stop were never tried; fresh variables range over symbols in the known facts only.

@@ -21,18 +21,21 @@ class Rule:
         return "%s  =>  %s" % (", ".join(f(a) for a in self.prem), f(self.concl))
 
 
-def variabilise(prem_facts, concl):
+def variabilise(prem_facts, concl, allow_fresh=False):
     """Canonical (prem, concl) for these facts and conclusion, or None if the conclusion uses a symbol not in the
-    premises. Canonical = smallest over premise orders, so the same rule drawn twice has one key."""
+    premises (unless allow_fresh: such a symbol becomes a fresh variable, which at use binds to any known symbol of its
+    sort that no premise variable holds). Canonical = smallest over premise orders, so the same rule drawn twice has
+    one key."""
     best = None
     for order in itertools.permutations(prem_facts):
         sm, pm = {}, {}
         prem = tuple((sm.setdefault(s, len(sm)), pm.setdefault(p, len(pm)), sm.setdefault(o, len(sm)))
                      for s, p, o in order)
         s, p, o = concl
-        if s not in sm or p not in pm or o not in sm:
+        if not allow_fresh and (s not in sm or p not in pm or o not in sm):
             return None
-        key = (prem, (sm[s], pm[p], sm[o]))
+        sm2, pm2 = dict(sm), dict(pm)
+        key = (prem, (sm2.setdefault(s, len(sm2)), pm2.setdefault(p, len(pm2)), sm2.setdefault(o, len(sm2))))
         if best is None or key < best:
             best = key
     return best
@@ -87,6 +90,23 @@ def matches(prem, ix):
     yield from rec(0, {}, {})
 
 
+def conclusions(rule, sb, pb, ix):
+    """(key, outcome) for one premise binding; fresh conclusion variables range over the known symbols of their sort
+    not held by a premise variable (distinct from each other too)."""
+    a, b, c = rule.concl
+    free_s = [v for v in dict.fromkeys((a, c)) if v not in sb]
+    if b in pb and not free_s:
+        yield (sb[a], pb[b]), sb[c]
+        return
+    stones = [x for x in {f[0] for f in ix["all"]} | {f[2] for f in ix["all"]} if x not in sb.values()]
+    pots = [x for x in {f[1] for f in ix["all"]} if x not in pb.values()] if b not in pb else [pb[b]]
+    for vals in itertools.permutations(stones, len(free_s)):
+        s2 = dict(sb)
+        s2.update(zip(free_s, vals))
+        for pv in pots:
+            yield (s2[a], pv), s2[c]
+
+
 def closure(shown, rules, known=None):
     """Forward chaining to a fixed point. Returns (known: (s, p) -> (o, rule id or None), conflicts: list of
     (rule id, (s, p), o) where a rule's conclusion disagrees with what is known). known may be given to continue from."""
@@ -100,21 +120,20 @@ def closure(shown, rules, known=None):
         ix = index(known)
         new = {}
         for r in rules:
-            a, b, c = r.concl
             for sb, pb in matches(r.prem, ix):
-                key, o = (sb[a], pb[b]), sb[c]
-                if key in known:
-                    if known[key][0] != o:
-                        conflicts.append((r.id, key, o))
-                elif key in new:
-                    if new[key][0] != o:
-                        other = new[key][1]
-                        conflicts.append((r.id, key, o))
-                        if strength[r.id] > strength[other]:           # the stronger rule wins the slot
-                            conflicts.append((other, key, new[key][0]))
-                            new[key] = (o, r.id)
-                else:
-                    new[key] = (o, r.id)
+                for key, o in conclusions(r, sb, pb, ix):
+                    if key in known:
+                        if known[key][0] != o:
+                            conflicts.append((r.id, key, o))
+                    elif key in new:
+                        if new[key][0] != o:
+                            other = new[key][1]
+                            conflicts.append((r.id, key, o))
+                            if strength[r.id] > strength[other]:           # the stronger rule wins the slot
+                                conflicts.append((other, key, new[key][0]))
+                                new[key] = (o, r.id)
+                    else:
+                        new[key] = (o, r.id)
         if not new:
             break
         known.update(new)
@@ -123,11 +142,11 @@ def closure(shown, rules, known=None):
 
 def fires(rule, known):
     """Does the rule conclude anything new or conflicting on this closure (so the closure would change)?"""
-    a, b, c = rule.concl
-    for sb, pb in matches(rule.prem, index(known)):
-        key, o = (sb[a], pb[b]), sb[c]
-        if key not in known or known[key][0] != o:
-            return True
+    ix = index(known)
+    for sb, pb in matches(rule.prem, ix):
+        for key, o in conclusions(rule, sb, pb, ix):
+            if key not in known or known[key][0] != o:
+                return True
     return False
 
 

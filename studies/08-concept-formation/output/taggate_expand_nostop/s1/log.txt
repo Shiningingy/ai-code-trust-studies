@@ -1,0 +1,93 @@
+seed 1 K 300 levels 1-10 W 100; train 1780 entries; languages ({'max_prem': 3, 'fresh': False}, {'max_prem': 4, 'fresh': True}); teacher noise 0.000 (0 answers wrong)
+after L1 (0 s): language 0; active rules 0; sleep {}; broken 0; wrong on test 0; stats {}
+   test det: L1 1.00 L2 0.88 L3 0.75 L4 0.40 L5 0.10 L6 0.00 L7 0.00 L8 0.00 L9 0.00 L10 0.00
+   test unknown (L10): 1.00
+    + rule 0 (entry 10, L2, language 0): A+p1->B, B+p2->C, D+p1->C  =>  A+p2->D
+after L2 (1 s): language 0; active rules 1; sleep {}; broken 0; wrong on test 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+   test unknown (L10): 1.00
+after L3 (1 s): language 0; active rules 1; sleep {}; broken 0; wrong on test 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+   test unknown (L10): 1.00
+after L4 (1 s): language 0; active rules 1; sleep {}; broken 0; wrong on test 0; stats {'impasses': 1, 'proposals': 287, 'rejected_current': 2, 'accepted': 1, 'impasses_solved': 1}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 0.92 L6 0.60 L7 0.29 L8 0.06 L9 0.04 L10 0.02
+   test unknown (L10): 1.00
+    + rule 1 (entry 132, L5, language 0): A+p1->B, A+p2->C, B+p2->D  =>  C+p1->D
+after L5 (3 s): language 0; active rules 2; sleep {}; broken 0; wrong on test 0; stats {'impasses': 3, 'proposals': 813, 'rejected_current': 3, 'accepted': 2, 'impasses_solved': 2}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 0.63 L7 0.44 L8 0.13 L9 0.11 L10 0.05
+   test unknown (L10): 1.00
+    + rule 2 (entry 230, L6, language 0): A+p1->A, B+p1->A, C+p1->D  =>  D+p1->D
+    + rule 3 (entry 230, L6, language 0): A+p1->B, C+p2->B  =>  B+p1->B
+    sleep L6: + rule 4 generalised from 2: A+p1->B, C+p1->D  =>  B+p1->B
+    sleep L6: + rule 5 generalised from 2: A+p1->A, B+p1->C  =>  C+p1->C
+    sleep L6: + rule 6 generalised from 3: A+p1->B  =>  B+p1->B
+    sleep L6: gate off rule 2 (redundant): A+p1->A, B+p1->A, C+p1->D  =>  D+p1->D
+    sleep L6: gate off rule 4 (redundant): A+p1->B, C+p1->D  =>  B+p1->B
+    sleep L6: gate off rule 5 (redundant): A+p1->A, B+p1->C  =>  C+p1->C
+    sleep L6: gate off rule 3 (redundant): A+p1->B, C+p2->B  =>  B+p1->B
+after L6 (7 s): language 0; active rules 3; sleep {'gen_tried': 3, 'gen_kept': 3, 'pruned': 4}; broken 0; wrong on test 0; stats {'impasses': 5, 'proposals': 821, 'rejected_current': 3, 'accepted': 4, 'impasses_solved': 4}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.96 L8 0.38 L9 0.38 L10 0.29
+   test unknown (L10): 1.00
+    + rule 7 (entry 380, L7, language 0): A+p1->A, A+p2->B, C+p1->A  =>  B+p1->B
+    + rule 8 (entry 384, L7, language 0): A+p1->A, B+p2->A  =>  B+p1->B
+    sleep L7: + rule 9 generalised from 7: A+p1->B, B+p2->C  =>  C+p1->C
+    sleep L7: gate off rule 7 (redundant): A+p1->A, A+p2->B, C+p1->A  =>  B+p1->B
+after L7 (12 s): language 0; active rules 5; sleep {'gen_tried': 2, 'gen_kept': 1, 'pruned': 1}; broken 0; wrong on test 0; stats {'impasses': 45, 'proposals': 12234, 'rejected_current': 13, 'accepted': 6, 'impasses_solved': 6}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 0.99 L8 0.49 L9 0.52 L10 0.48
+   test unknown (L10): 1.00
+  SELF: language 0 spent (100 impasses failed in a row) at entry 599, L8 -> language 1
+    + rule 10 (entry 600, L8, language 1): A+p1->B, B+p2->C, C+p3->D, E+p1->D  =>  A+p4->A
+    + rule 11 (entry 601, L8, language 1): A+p1->B, A+p2->C, B+p2->D, D+p3->E  =>  F+p3->F
+    + rule 12 (entry 612, L8, language 1): A+p1->B, C+p1->D, E+p1->F, G+p2->B  =>  H+p2->A
+    + rule 13 (entry 617, L8, language 1): A+p1->A, B+p1->C, C+p2->B, D+p1->E  =>  E+p2->D
+    + rule 14 (entry 630, L8, language 1): A+p1->B, A+p2->C, D+p3->A, E+p3->F  =>  B+p2->F
+    + rule 15 (entry 638, L8, language 1): A+p1->A, A+p2->B, C+p1->C, C+p3->B  =>  B+p1->B
+    + rule 16 (entry 657, L8, language 1): A+p1->B, A+p2->C, B+p3->D, D+p4->E  =>  B+p4->A
+    + rule 17 (entry 675, L8, language 1): A+p1->A, A+p2->B, C+p3->A, D+p4->B  =>  B+p1->A
+    + rule 18 (entry 683, L8, language 1): A+p1->A, A+p2->A, B+p3->A, B+p4->B  =>  A+p4->B
+    + rule 19 (entry 683, L8, language 1): A+p1->A, B+p1->B, C+p2->A, D+p3->A  =>  B+p2->D
+    + rule 20 (entry 728, L8, language 1): A+p1->A, B+p2->A, C+p3->B, C+p4->D  =>  D+p1->C
+    + rule 21 (entry 728, L8, language 1): A+p1->A, B+p1->C, B+p2->D, B+p3->E  =>  B+p4->B
+    + rule 22 (entry 758, L8, language 1): A+p1->A, B+p1->C, D+p2->A, E+p2->F  =>  F+p1->A
+    + rule 23 (entry 765, L8, language 1): A+p1->A, B+p1->C, C+p2->D, E+p3->A  =>  C+p3->C
+    + rule 24 (entry 776, L8, language 1): A+p1->A, A+p2->A, B+p1->B, B+p2->C  =>  C+p1->C
+    + rule 25 (entry 808, L8, language 1): A+p1->A, B+p1->C, D+p2->A, E+p3->C  =>  A+p3->D
+    + rule 26 (entry 837, L8, language 1): A+p1->A, B+p1->B, C+p2->A, D+p3->B  =>  A+p3->C
+    sleep L8: + rule 27 generalised from 13: A+p1->B, B+p2->A, C+p1->D  =>  D+p2->C
+    sleep L8: gate off rule 15 (redundant): A+p1->A, A+p2->B, C+p1->C, C+p3->B  =>  B+p1->B
+    sleep L8: gate off rule 23 (redundant): A+p1->A, B+p1->C, C+p2->D, E+p3->A  =>  C+p3->C
+    sleep L8: gate off rule 25 (redundant): A+p1->A, B+p1->C, D+p2->A, E+p3->C  =>  A+p3->D
+    sleep L8: gate off rule 17 (redundant): A+p1->A, A+p2->B, C+p3->A, D+p4->B  =>  B+p1->A
+    sleep L8: gate off rule 13 (redundant): A+p1->A, B+p1->C, C+p2->B, D+p1->E  =>  E+p2->D
+after L8 (198 s): language 1; active rules 18; sleep {'gen_tried': 27, 'gen_kept': 1, 'pruned': 5}; broken 0; wrong on test 0; stats {'impasses': 577, 'proposals': 168468, 'rejected_current': 9343, 'accepted': 23, 'impasses_solved': 23, 'rejected_suite': 190}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.86 L9 0.84 L10 0.64
+   test unknown (L10): 1.00
+    + rule 28 (entry 915, L9, language 1): A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  F+p2->F
+    + rule 29 (entry 972, L9, language 1): A+p1->A, A+p2->B, C+p1->D, C+p2->E  =>  B+p1->B
+    + rule 30 (entry 993, L9, language 1): A+p1->A, B+p1->C, D+p2->A, D+p3->E  =>  B+p3->B
+    + rule 31 (entry 1042, L9, language 1): A+p1->A, A+p2->B, C+p1->D, C+p3->B  =>  D+p3->A
+    + rule 32 (entry 1089, L9, language 1): A+p1->A, B+p1->C, C+p2->D, C+p3->E  =>  A+p2->A
+    + rule 33 (entry 1112, L9, language 1): A+p1->A, A+p2->B, B+p3->C, C+p1->D  =>  B+p1->A
+  SELF: last language judged spent at entry 1175, L9 (NO_STOP: drawing goes on)
+    + rule 34 (entry 1255, L9, language 1): A+p1->B, B+p2->C, D+p1->E, F+p1->G  =>  H+p1->C
+    sleep L9: gate off rule 28 (redundant): A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  F+p2->F
+    sleep L9: gate off rule 14 (redundant): A+p1->B, A+p2->C, D+p3->A, E+p3->F  =>  B+p2->F
+    sleep L9: gate off rule 12 (redundant): A+p1->B, C+p1->D, E+p1->F, G+p2->B  =>  H+p2->A
+after L9 (488 s): language 1; active rules 22; sleep {'gen_tried': 31, 'pruned': 3}; broken 0; wrong on test 0; stats {'impasses': 1186, 'proposals': 346874, 'rejected_current': 11537, 'accepted': 30, 'impasses_solved': 30, 'rejected_suite': 256}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.87 L9 0.84 L10 0.65
+   test unknown (L10): 1.00
+  SELF: last language judged spent at entry 1331, L10 (NO_STOP: drawing goes on)
+  SELF: last language judged spent at entry 1403, L10 (NO_STOP: drawing goes on)
+    + rule 35 (entry 1433, L10, language 1): A+p1->A, B+p1->B, C+p2->A, D+p3->C  =>  B+p2->B
+    + rule 36 (entry 1491, L10, language 1): A+p1->A, B+p1->C, C+p2->D, C+p3->E  =>  D+p3->A
+    + rule 37 (entry 1528, L10, language 1): A+p1->A, B+p1->C, C+p2->D, E+p3->C  =>  A+p3->D
+    + rule 38 (entry 1538, L10, language 1): A+p1->A, A+p2->B, C+p1->D, E+p3->A  =>  C+p2->C
+  SELF: last language judged spent at entry 1612, L10 (NO_STOP: drawing goes on)
+    + rule 39 (entry 1620, L10, language 1): A+p1->B, B+p2->C, D+p2->E, F+p3->C  =>  E+p1->F
+    + rule 40 (entry 1661, L10, language 1): A+p1->B, A+p2->C, B+p3->D, E+p1->F  =>  C+p3->E
+  SELF: last language judged spent at entry 1752, L10 (NO_STOP: drawing goes on)
+    sleep L10: gate off rule 32 (redundant): A+p1->A, B+p1->C, C+p2->D, C+p3->E  =>  A+p2->A
+    sleep L10: gate off rule 16 (redundant): A+p1->B, A+p2->C, B+p3->D, D+p4->E  =>  B+p4->A
+after L10 (871 s): language 1; active rules 26; sleep {'gen_tried': 36, 'pruned': 2}; broken 0; wrong on test 0; stats {'impasses': 1798, 'proposals': 524996, 'rejected_current': 12139, 'accepted': 36, 'impasses_solved': 36, 'rejected_suite': 329}
+   test det: L1 1.00 L2 1.00 L3 1.00 L4 1.00 L5 1.00 L6 1.00 L7 1.00 L8 0.87 L9 0.85 L10 0.67
+   test unknown (L10): 1.00

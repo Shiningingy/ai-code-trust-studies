@@ -2419,3 +2419,10 @@ teacher looks again and gives the true answer (assumption). Won: the stored answ
 strengthened or the candidate accepted, theta -> max(1, theta - 1). Lost: the rule gated off or the candidate
 rejected, theta -> 2 theta. theta0 = 5. Challenging the question itself (the fixed/unknown signal) not yet built.
 Running: NOISE 0.05 seeds 0-2 (TAG _noise05) and a clean control seed 0 (TAG _clean).
+No-stop rerun (NO_STOP=1, W 100; output/taggate_expand_nostop): after L10, L8 / L9 / L10 = 0.88 / 0.84 / 0.69 (s0),
+0.87 / 0.85 / 0.67 (s1), 0.87 / 0.84 / 0.65 (s2), against 0.85 / 0.81 / 0.60, 0.87 / 0.84 / 0.65, 0.82 / 0.80 / 0.60
+with the stop; wrong 0, L10 unknowns 1.00, broken 0; 24-28 active rules; ~500-530k draws (stop version 84-306k, v0
+1.05M); ~15 min a seed. The "last language spent" judgement was made 5-8 times per seed (entries 706-1779), and new
+rules kept coming after each: at W = 100 the judgement is mostly a false alarm, so the self-record's stop signal is
+not yet reliable. The no-stop seeds reach or pass the union-of-seeds estimate (0.881 / 0.851 / 0.678); the exact
+ceiling is still not computed and may be higher (seeds were still finding rules near the end).

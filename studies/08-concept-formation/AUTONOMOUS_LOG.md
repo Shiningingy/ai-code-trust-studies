@@ -2471,3 +2471,15 @@ Reruns with the review fixes (theta now moved only by answering / learning chall
   16 / 12, facts 35; teacher errors corrected 520 / 489 / 520 of 589 (88 / 83 / 88%), left 69 / 100 / 69. Wrongful
   gate-offs of sound rules on corrupted answers 1 / 1 / 2; conflict-cap rejections 0 / 11 / 0. 12-15 min a seed.
 - Clean control: 0 challenges, theta 5, identical to step b seed 0.
+
+## Entry 44 (2027-01-02 ~03:30): confidence is not a cold number
+His words, recorded by Claude from Allen's own words: "I think the challenge is something when it believes itself and
+gets different voices. Like our humans experience this kind of diversity every day: sometimes we keep our ideas,
+sometimes we change. The process is not just as simple as changing the idea blindly; there will be some reasonings and
+learnings behind. For example, if someone is known famous and familiar with the problem, it's more likely to be
+convinced until we meet a contradiction. Like before we hit the wall in practice, we can keep a wrong knowledge in our
+mind since there is no formal check on it. And overconfidence or underconfidence are both bad in self-development. So
+I think it's pretty hard to put a cold number here to represent the model's confidence; it must be things beyond
+combined + experience."
+(Before this he asked whether only answers or also the process are checked; Claude proposed a process audit: record
+each derived fact's premises to rebuild proof trees and compare them with derive.py's. Not yet decided.)
